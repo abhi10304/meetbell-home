@@ -1,0 +1,407 @@
+#!/usr/bin/env node
+// Builds Meetbell's website: the pages in _src/ are written, filled in, to the repository root, which GitHub Pages
+// publishes as it is (Jekyll skips folders starting with "_", so _src/ and _tools/ are never served).
+//
+// Why a build at all: every absolute address the site needs (canonical links, og:url, the sitemap, robots.txt,
+// llms.txt, JSON-LD) comes from ONE value, `siteUrl` in _src/site.config.json, so the home domain is the only
+// address search engines are told about. Sources write tokens instead of facts:
+//   %SITE_URL%       the site's address (ends in "/")
+//   %MS_STORE% %MAC_STORE% %WINGET%   the two store pages and the winget line
+//   %WIN_VERSION% %MAC_VERSION%       what each store has today
+//   %LANG_COUNT% %LANGUAGES_JSON%     the app's languages (count, and a JSON list of codes for inLanguage)
+//   %UPDATED% %UPDATED_LONG%          when the site was last updated (ISO, and in words)
+//   %CHECKED% %CHECKED_LONG%          when other products' facts were last checked on their own pages
+// and the parts every page shares, or that must equal what the page shows, are made, never typed twice:
+//   %HEAD% %HEADER% %FOOTER%   _src/_layout/{head,header,footer}.html (the header marks the page you are on)
+//   %SOCIAL%                   Open Graph and Twitter tags from the page's own title, description and canonical,
+//                              with img/og-<page>.jpg (img/og.jpg when a page has none)
+//   %BREADCRUMB_JSONLD%        BreadcrumbList from the page's visible breadcrumb
+//   %ARTICLE_JSONLD%           Article from the page's h1, description and visible "Updated" date
+//   %LLMS_PAGES%               (llms.txt) one line per indexable page
+// It also writes sitemap.xml (every indexable page) and llms-full.txt (every indexable page's text).
+// style.css, img/, CNAME and the search engines' key file live at the root and are not touched.
+//
+// Zero dependencies.
+//   node _tools/build-site.js            write the pages at the root
+//   node _tools/build-site.js --check    exit 1 when a published file differs from a fresh build
+//   node _tools/build-site.js --out <dir>
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+
+const ROOT = path.join(__dirname, '..');
+const SRC = path.join(ROOT, '_src');
+const LAYOUT_DIR = '_layout';
+const NOT_PUBLISHED = new Set(['site.config.json', 'README.md']);
+const TEXT_EXT = new Set(['.txt', '.xml']);
+const GENERATED = new Set(['SOCIAL', 'BREADCRUMB_JSONLD', 'ARTICLE_JSONLD', 'LLMS_PAGES']);
+const TOKEN = /%[A-Z][A-Z0-9_]*%/g;
+const AUTHOR = 'Abhishek Johri';
+
+const toLf = (text) => text.replace(/\r\n/g, '\n');
+
+function readConfig(srcDir = SRC) {
+  return JSON.parse(fs.readFileSync(path.join(srcDir, 'site.config.json'), 'utf8'));
+}
+
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+function longDate(iso) {
+  const [y, m, d] = iso.split('-').map(Number);
+  return `${d} ${MONTHS[m - 1]} ${y}`;
+}
+
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+const VERSION = /^\d+\.\d+\.\d+$/;
+function checkConfig(config) {
+  const { siteUrl } = config;
+  let u;
+  try {
+    u = new URL(siteUrl);
+  } catch (e) {
+    throw new Error(`build-site: siteUrl "${siteUrl}" is not an address.`);
+  }
+  if (u.protocol !== 'https:') throw new Error(`build-site: siteUrl must use https: ${siteUrl}`);
+  if (u.search || u.hash) throw new Error(`build-site: siteUrl must not have a query or #fragment: ${siteUrl}`);
+  if (!siteUrl.endsWith('/')) throw new Error(`build-site: siteUrl must end with "/": ${siteUrl}`);
+  for (const k of ['msStoreUrl', 'macStoreUrl']) {
+    if (!/^https:\/\/[^\s"<>]+$/.test(config[k] || '')) throw new Error(`build-site: ${k} must be an https address.`);
+  }
+  if (!/^winget install \S+/.test(config.winget || '')) throw new Error('build-site: winget must be a "winget install …" line.');
+  for (const k of ['updated', 'competitorsChecked']) {
+    if (!ISO_DATE.test(config[k] || '')) throw new Error(`build-site: ${k} must be a YYYY-MM-DD date.`);
+  }
+  for (const k of ['winVersion', 'macVersion']) {
+    if (!VERSION.test(config[k] || '')) throw new Error(`build-site: ${k} must be a version like 1.2.3.`);
+  }
+  if (!Array.isArray(config.languages) || !config.languages.length) throw new Error('build-site: languages must list the app\'s language codes.');
+}
+
+const ENTITIES = { '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'", '&nbsp;': ' ', '&rsquo;': '’', '&lsquo;': '‘', '&ldquo;': '“', '&rdquo;': '”', '&mdash;': '—', '&ndash;': '–', '&hellip;': '…', '&rarr;': '→', '&times;': '×', '&middot;': '·', '&rsaquo;': '›' };
+const decode = (s) => s.replace(/&[a-z#0-9]+;/gi, (e) => ENTITIES[e] ?? e);
+// A block's edge is a word break ("</li><li>" must not join two items into one sentence); an inline tag is not.
+const BLOCK_EDGE = /<\/?(?:p|li|ul|ol|dl|dt|dd|h[1-6]|div|section|article|header|footer|nav|main|aside|details|summary|table|tr|td|th|blockquote|pre|figure|figcaption)\b[^>]*>|<br\s*\/?>/gi;
+function htmlToText(html) {
+  return decode(html.replace(BLOCK_EDGE, ' ').replace(/<[^>]+>/g, ''))
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+// "</" can't appear inside a <script> block; JSON allows "<\/".
+const jsonLd = (data) => JSON.stringify(data, null, 2).replace(/<\//g, '<\\/');
+const attr = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+
+// The visible breadcrumb: <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Home</a></li>…
+// <li><span aria-current="page">This page</span></li></ol></nav>
+function extractCrumbs(html) {
+  const nav = html.match(/<nav class="crumbs" aria-label="Breadcrumb">([\s\S]*?)<\/nav>/);
+  if (!nav) return [];
+  return [...nav[1].matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => {
+    const a = m[1].match(/<a href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/);
+    return a ? { name: htmlToText(a[2]), href: a[1] } : { name: htmlToText(m[1]), href: null };
+  });
+}
+
+function breadcrumbJsonLd(html, siteUrl) {
+  const crumbs = extractCrumbs(html);
+  if (crumbs.length < 2) throw new Error('build-site: %BREADCRUMB_JSONLD% on a page with no visible breadcrumb');
+  const canonical = (html.match(/<link rel="canonical" href="([^"]+)"/) || [])[1];
+  return jsonLd({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: c.href ? (c.href === './' ? siteUrl : siteUrl + c.href) : canonical }))
+  });
+}
+
+// An article page's data, from what it shows: its h1, its description, its canonical address and the date in its
+// visible dateline (<p class="dateline">Updated <time datetime="…">…</time></p>).
+function articleJsonLd(html, vars) {
+  const pick = (re) => (html.match(re) || [])[1];
+  const date = pick(/<p class="dateline">[\s\S]*?<time datetime="(\d{4}-\d{2}-\d{2})"/);
+  if (!date) throw new Error('build-site: %ARTICLE_JSONLD% on a page with no visible dateline');
+  const person = { '@type': 'Person', '@id': `${vars.SITE_URL}about.html#abhishek`, name: AUTHOR, url: `${vars.SITE_URL}about.html` };
+  return jsonLd({
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: htmlToText(pick(/<h1[^>]*>([\s\S]*?)<\/h1>/) || ''),
+    description: decode(pick(/<meta name="description" content="([^"]*)"/) || ''),
+    mainEntityOfPage: pick(/<link rel="canonical" href="([^"]+)"/),
+    datePublished: pick(/<meta name="article:published" content="(\d{4}-\d{2}-\d{2})"/) || date,
+    dateModified: date,
+    inLanguage: 'en',
+    author: person,
+    publisher: { '@id': `${vars.SITE_URL}#publisher` },
+    about: { '@id': `${vars.SITE_URL}#app` }
+  });
+}
+
+// The header's links: the page itself gets aria-current="page"; a link with data-nav="a b" also lights up on the
+// pages whose names start with "a-" or "b-" (its section).
+function markCurrent(html, page) {
+  return html.replace(/<nav class="site-nav"[\s\S]*?<\/nav>/, (nav) =>
+    nav.replace(/<a href="([^"]+)"( data-nav="([^"]+)")?/g, (a, href, _d, section) => {
+      const target = href === './' ? 'index.html' : href;
+      if (target === page) return `${a} aria-current="page"`;
+      if (section && section.split(/\s+/).some((s) => page.startsWith(s + '-'))) return `${a} aria-current="true"`;
+      return a;
+    })
+  );
+}
+
+// A page that needs a script of its own (approved.html reads Microsoft's answer from its address) gets exactly that
+// script allowed, by its SHA-256, instead of script-src 'none'; JSON-LD blocks are data, not code, and need nothing.
+function allowInlineScripts(html) {
+  const hashes = [...html.matchAll(/<script(?![^>]*type="application\/ld\+json")[^>]*>([\s\S]*?)<\/script>/g)].map((m) => `'sha256-${require('crypto').createHash('sha256').update(m[1], 'utf8').digest('base64')}'`);
+  if (!hashes.length) return html;
+  return html.replace(/(<meta http-equiv="Content-Security-Policy" content="[^"]*?)script-src 'none'/, `$1script-src ${hashes.join(' ')}`);
+}
+
+// The 404 page is served at any missing address, however deep, so its links and files are full addresses.
+function absoluteAddresses(html, siteUrl) {
+  return html.replace(/(href|src)="(?![a-z]+:|#|\/\/)([^"]*)"/g, (m, a, v) => `${a}="${siteUrl}${v === './' ? '' : v}"`);
+}
+
+function socialTags(meta, siteUrl, ogImage) {
+  return [
+    '<meta property="og:type" content="website" />',
+    '<meta property="og:site_name" content="Meetbell" />',
+    '<meta property="og:locale" content="en_US" />',
+    `<meta property="og:title" content="${attr(meta.title)}" />`,
+    `<meta property="og:description" content="${attr(meta.description)}" />`,
+    `<meta property="og:url" content="${meta.canonical || siteUrl}" />`,
+    `<meta property="og:image" content="${siteUrl}${ogImage}" />`,
+    '<meta property="og:image:type" content="image/jpeg" />',
+    '<meta property="og:image:width" content="1200" />',
+    '<meta property="og:image:height" content="630" />',
+    `<meta property="og:image:alt" content="${attr(meta.ogAlt || meta.title)}" />`,
+    '<meta name="twitter:card" content="summary_large_image" />',
+    `<meta name="twitter:title" content="${attr(meta.title)}" />`,
+    `<meta name="twitter:description" content="${attr(meta.description)}" />`,
+    `<meta name="twitter:image" content="${siteUrl}${ogImage}" />`
+  ].join('\n');
+}
+
+// What a built page says about itself.
+function pageMeta(html, file, updated) {
+  const pick = (re) => (html.match(re) || [])[1];
+  return {
+    file,
+    title: htmlToText(pick(/<title>([\s\S]*?)<\/title>/) || ''),
+    description: decode(pick(/<meta name="description" content="([^"]*)"/) || ''),
+    canonical: pick(/<link rel="canonical" href="([^"]+)"/),
+    noindex: /<meta name="robots" content="[^"]*noindex/.test(html),
+    h1: htmlToText(pick(/<h1[^>]*>([\s\S]*?)<\/h1>/) || ''),
+    ogAlt: decode(pick(/<meta name="og-alt" content="([^"]*)"/) || ''),
+    lastmod: pick(/<p class="dateline">[\s\S]*?<time datetime="(\d{4}-\d{2}-\d{2})"/) || updated,
+    main: pick(/<main[^>]*>([\s\S]*?)<\/main>/) || ''
+  };
+}
+
+// A page's main content as plain text with its structure kept: what llms-full.txt carries.
+function htmlToMarkdown(html) {
+  return decode(
+    html
+      .replace(/<(script|style|svg|picture|nav)[\s\S]*?<\/\1>/gi, '')
+      .replace(/<h([1-4])[^>]*>([\s\S]*?)<\/h\1>/gi, (_, n, t) => `\n\n${'#'.repeat(Number(n))} ${t.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()}\n\n`)
+      .replace(/<summary[^>]*>([\s\S]*?)<\/summary>/gi, (_, t) => `\n\n**${t.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()}**\n`)
+      .replace(/(<li[^>]*>)\s*<p[^>]*>/gi, '$1')
+      .replace(/<\/p>\s*(<\/li>)/gi, '$1')
+      .replace(/<li[^>]*>/gi, '\n- ')
+      .replace(/<(dt)[^>]*>/gi, '\n- ')
+      .replace(/<\/dt>\s*<dd[^>]*>/gi, ': ')
+      .replace(/<\/?(p|div|section|article|ul|ol|dl|table|tr|figure|figcaption|details|blockquote|pre|header|footer|aside)[^>]*>/gi, '\n\n')
+      .replace(/<br\s*\/?>/gi, '\n')
+      .replace(/<(td|th)[^>]*>/gi, ' | ')
+      .replace(/<img[^>]*alt="([^"]+)"[^>]*>/gi, '[Picture: $1]')
+      .replace(/<[^>]+>/g, '')
+  )
+    .split('\n')
+    .map((l) => l.replace(/[ \t]+/g, ' ').trim())
+    .join('\n')
+    .replace(/^-\n+(?=#)/gm, '\n')
+    .replace(/^-\n+(?=[^-\s])/gm, '- ')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+}
+
+// llms.txt's page list, grouped by what a reader wants, most useful first ("Optional" is the llms.txt convention
+// for what can be skipped).
+const LLMS_GROUPS = [
+  ['Product', /^(index|features|download|faq|changelog|about|festivals)\.html$/],
+  ['Guides and fixes', /^(guides|guide-|outlook-|google-|never-|adhd-)/],
+  ['Comparisons', /^(compare-|meetingbar-|full-screen-)/],
+  ['Optional', /./]
+];
+function llmsPages(pages) {
+  const left = pages.filter((p) => !p.noindex);
+  const sections = [];
+  for (const [name, re] of LLMS_GROUPS) {
+    const mine = left.filter((p) => re.test(p.file));
+    for (const p of mine) left.splice(left.indexOf(p), 1);
+    if (mine.length) sections.push(`## ${name}\n\n${mine.map((p) => `- [${p.title}](${p.canonical}): ${p.description}`).join('\n')}`);
+  }
+  return sections.join('\n\n');
+}
+
+// llms-full.txt reads in the order llms.txt lists the pages, the changelog last; each page's title once.
+function llmsFull(pages, vars, order) {
+  const rank = (p) => (p.file === 'changelog.html' ? 2e9 : order.indexOf(`](${p.canonical})`) >= 0 ? order.indexOf(`](${p.canonical})`) : 1e9);
+  const list = pages.filter((p) => !p.noindex).map((p, i) => [p, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map(([p]) => p);
+  const head = `# Meetbell: the full text of every page\n\nWindows ${vars.WIN_VERSION}, Mac ${vars.MAC_VERSION}; site updated ${vars.UPDATED}. The short guide is ${vars.SITE_URL}llms.txt.\n`;
+  return head + list.map((p) => `\n---\n\n# ${p.h1}\n\nAddress: ${p.canonical}\n\n${htmlToMarkdown(p.main.replace(/<h1[\s>][\s\S]*?<\/h1>/i, ''))}\n`).join('');
+}
+
+function sitemapXml(pages) {
+  const urls = pages.filter((p) => !p.noindex).map((p) => `  <url>\n    <loc>${p.canonical}</loc>\n    <lastmod>${p.lastmod}</lastmod>\n  </url>`);
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`;
+}
+
+// The facts every page may use.
+function siteVars(config) {
+  return {
+    SITE_URL: config.siteUrl,
+    MS_STORE: config.msStoreUrl,
+    MAC_STORE: config.macStoreUrl,
+    WINGET: config.winget,
+    WIN_VERSION: config.winVersion,
+    MAC_VERSION: config.macVersion,
+    LANG_COUNT: String(config.languages.length),
+    LANGUAGES_JSON: JSON.stringify(config.languages),
+    UPDATED: config.updated,
+    UPDATED_LONG: longDate(config.updated),
+    CHECKED: config.competitorsChecked,
+    CHECKED_LONG: longDate(config.competitorsChecked)
+  };
+}
+
+// Fills the plain facts and the shared parts, then what is made from the page itself.
+function render(text, vars, ctx = {}) {
+  let out = text;
+  if (ctx.partials) out = out.replace(/%(HEAD|HEADER|FOOTER)%/g, (t, name) => ctx.partials[name] ?? t);
+  out = out.replace(TOKEN, (t) => {
+    const name = t.slice(1, -1);
+    if (GENERATED.has(name)) return t;
+    return name in vars ? vars[name] : t;
+  });
+  if (out.includes('%LLMS_PAGES%')) {
+    if (!ctx.pages) throw new Error('build-site: %LLMS_PAGES% needs the page list');
+    out = out.replace('%LLMS_PAGES%', () => llmsPages(ctx.pages));
+  }
+  if (out.includes('%SOCIAL%')) out = out.replace('%SOCIAL%', () => socialTags(pageMeta(out, ctx.page || '', vars.UPDATED), vars.SITE_URL, ctx.ogImage || 'img/og.jpg'));
+  if (out.includes('%BREADCRUMB_JSONLD%')) out = out.replace('%BREADCRUMB_JSONLD%', () => breadcrumbJsonLd(out, vars.SITE_URL));
+  if (out.includes('%ARTICLE_JSONLD%')) out = out.replace('%ARTICLE_JSONLD%', () => articleJsonLd(out, vars));
+  return out;
+}
+
+function buildSite({ srcDir = SRC, outDir = ROOT, imgDir = path.join(ROOT, 'img'), config } = {}) {
+  config = config || readConfig(srcDir);
+  checkConfig(config);
+  const vars = siteVars(config);
+  const partials = {};
+  for (const name of ['HEAD', 'HEADER', 'FOOTER']) {
+    const f = path.join(srcDir, LAYOUT_DIR, name.toLowerCase() + '.html');
+    if (fs.existsSync(f)) partials[name] = toLf(fs.readFileSync(f, 'utf8')).replace(/\n$/, '');
+  }
+  fs.mkdirSync(outDir, { recursive: true });
+  const written = [];
+  const later = [];
+  const pages = [];
+  const write = (name, text) => {
+    const left = text.match(TOKEN);
+    if (left) throw new Error(`build-site: ${name} has unknown placeholders: ${[...new Set(left)].join(', ')}`);
+    fs.writeFileSync(path.join(outDir, name), text);
+    written.push(name);
+  };
+  for (const name of fs.readdirSync(srcDir).sort()) {
+    const src = path.join(srcDir, name);
+    if (NOT_PUBLISHED.has(name) || !fs.statSync(src).isFile()) continue;
+    const ext = path.extname(name);
+    if (ext === '.html') {
+      const base = path.basename(name, '.html');
+      const ogImage = fs.existsSync(path.join(imgDir, `og-${base}.jpg`)) ? `img/og-${base}.jpg` : 'img/og.jpg';
+      let html = markCurrent(render(toLf(fs.readFileSync(src, 'utf8')), vars, { partials, page: name, ogImage }), name);
+      if (name === '404.html') html = absoluteAddresses(html, vars.SITE_URL);
+      html = allowInlineScripts(html);
+      write(name, html);
+      pages.push(pageMeta(html, name, vars.UPDATED));
+    } else if (TEXT_EXT.has(ext)) {
+      later.push(name);
+    }
+  }
+  // The home page first, then the rest by name: the order of the sitemap and the llms files.
+  pages.sort((a, b) => (a.file === 'index.html' ? -1 : b.file === 'index.html' ? 1 : a.file.localeCompare(b.file)));
+  let llmsTxt = '';
+  for (const name of later) {
+    const text = render(toLf(fs.readFileSync(path.join(srcDir, name), 'utf8')), vars, { pages });
+    if (name === 'llms.txt') llmsTxt = text;
+    write(name, text);
+  }
+  write('sitemap.xml', sitemapXml(pages));
+  write('llms-full.txt', llmsFull(pages, vars, llmsTxt));
+  return { outDir, files: written.sort(), vars, pages, config };
+}
+
+// What differs between the published files at `root` and a fresh build of `srcDir`: a generated file changed by
+// hand, or a page at the root with no source (config.keepHtml lists pages that live only at the root on purpose,
+// such as a search engine's verification file).
+function checkBuilt({ srcDir = SRC, root = ROOT } = {}) {
+  const out = fs.mkdtempSync(path.join(os.tmpdir(), 'meetbell-check-'));
+  try {
+    const built = buildSite({ srcDir, outDir: out, imgDir: path.join(root, 'img') });
+    const problems = [];
+    for (const f of built.files) {
+      const mine = path.join(root, f);
+      if (!fs.existsSync(mine)) problems.push(`${f} is missing; run node _tools/build-site.js`);
+      else if (toLf(fs.readFileSync(mine, 'utf8')) !== fs.readFileSync(path.join(out, f), 'utf8')) problems.push(`${f} differs from a fresh build`);
+    }
+    const keep = new Set(built.config.keepHtml || []);
+    for (const f of fs.readdirSync(root).filter((n) => n.endsWith('.html'))) {
+      if (!built.files.includes(f) && !keep.has(f)) problems.push(`${f} has no source in _src`);
+    }
+    return problems;
+  } finally {
+    fs.rmSync(out, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+  }
+}
+
+module.exports = {
+  buildSite,
+  checkBuilt,
+  checkConfig,
+  readConfig,
+  siteVars,
+  render,
+  markCurrent,
+  socialTags,
+  breadcrumbJsonLd,
+  articleJsonLd,
+  extractCrumbs,
+  absoluteAddresses,
+  allowInlineScripts,
+  sitemapXml,
+  llmsPages,
+  llmsFull,
+  pageMeta,
+  htmlToText,
+  htmlToMarkdown,
+  longDate,
+  ROOT,
+  SRC,
+  TOKEN
+};
+
+if (require.main === module) {
+  const args = process.argv.slice(2);
+  try {
+    if (args.includes('--check')) {
+      const problems = checkBuilt();
+      for (const p of problems) console.error(p);
+      console.log(problems.length ? `${problems.length} published file(s) out of step with _src.` : 'The published files match a fresh build of _src.');
+      process.exit(problems.length ? 1 : 0);
+    }
+    const outIdx = args.indexOf('--out');
+    const r = buildSite(outIdx >= 0 ? { outDir: path.resolve(args[outIdx + 1]) } : {});
+    console.log(`Built ${r.files.length} files (${r.pages.length} pages) in ${r.outDir} for ${r.vars.SITE_URL}`);
+  } catch (e) {
+    console.error(e.message);
+    process.exit(1);
+  }
+}

@@ -1,0 +1,159 @@
+// _tools/build-site.js writes the published pages at the repository root from _src/.
+// What these pin, and why:
+// - one address (siteUrl) feeds every canonical, og:url, sitemap, robots and llms line, so the home domain is
+//   the only address search engines are told about;
+// - the parts every page shares (head, header, footer, social tags, breadcrumb and article data) are made once,
+//   from what the page itself shows, so structured data never says something the page doesn't;
+// - the published files at the root are exactly what a fresh build writes (nobody edits them by hand).
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+const B = require('../build-site.js');
+
+const tmpDirs = [];
+test.after(() => {
+  for (const d of tmpDirs) fs.rmSync(d, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+});
+function tmp() {
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), 'meetbell-site-'));
+  tmpDirs.push(d);
+  return d;
+}
+
+const GOOD = {
+  siteUrl: 'https://meetbell.accessisight.com/',
+  msStoreUrl: 'https://apps.microsoft.com/detail/9P13SJFZP6DD',
+  macStoreUrl: 'https://apps.apple.com/app/meetbell-meeting-reminders/id6820375345',
+  winget: 'winget install 9P13SJFZP6DD -s msstore',
+  winVersion: '1.1.2',
+  macVersion: '1.1.1',
+  updated: '2026-11-08',
+  competitorsChecked: '2026-11-08',
+  languages: ['en', 'hi']
+};
+
+test('checkConfig refuses an address that is not https, has no trailing slash or a query, and bad dates or versions', () => {
+  assert.doesNotThrow(() => B.checkConfig(GOOD));
+  const bad = (patch, re) => assert.throws(() => B.checkConfig({ ...GOOD, ...patch }), re);
+  bad({ siteUrl: 'http://meetbell.accessisight.com/' }, /https/);
+  bad({ siteUrl: 'https://meetbell.accessisight.com' }, /end with/);
+  bad({ siteUrl: 'https://meetbell.accessisight.com/?a=1' }, /query/);
+  bad({ siteUrl: 'not a url' }, /not an address/);
+  bad({ msStoreUrl: 'http://apps.microsoft.com/x' }, /msStoreUrl/);
+  bad({ updated: '8 Nov 2026' }, /updated/);
+  bad({ competitorsChecked: '' }, /competitorsChecked/);
+  bad({ winVersion: '1.1' }, /winVersion/);
+  bad({ languages: [] }, /languages/);
+});
+
+test('longDate writes an ISO date in words', () => {
+  assert.equal(B.longDate('2026-11-08'), '8 November 2026');
+  assert.equal(B.longDate('2026-01-31'), '31 January 2026');
+});
+
+test('render fills the facts and the shared parts, and leaves made-from-the-page tokens for later', () => {
+  const vars = B.siteVars(GOOD);
+  const out = B.render('<p>%SITE_URL% %WIN_VERSION% %MAC_VERSION% %LANG_COUNT% %UPDATED_LONG% %CHECKED_LONG%</p>%HEADER%', vars, { partials: { HEADER: '<header>h</header>' } });
+  assert.equal(out, '<p>https://meetbell.accessisight.com/ 1.1.2 1.1.1 2 8 November 2026 8 November 2026</p><header>h</header>');
+  assert.equal(B.render('%UNKNOWN_THING%', vars), '%UNKNOWN_THING%', 'an unknown token is left for the build to refuse');
+});
+
+test('markCurrent marks the page you are on, and its section for a guide or a comparison', () => {
+  const nav = '<nav class="site-nav" aria-label="Site"><a href="features.html">Features</a><a href="guides.html" data-nav="guide">Guides</a><a href="faq.html">FAQ</a></nav>';
+  assert.match(B.markCurrent(nav, 'features.html'), /<a href="features.html" aria-current="page">/);
+  assert.match(B.markCurrent(nav, 'guide-teams-meeting-reminder.html'), /data-nav="guide" aria-current="true"/);
+  assert.match(B.markCurrent(nav, 'guides.html'), /href="guides.html" data-nav="guide" aria-current="page"/);
+  assert.doesNotMatch(B.markCurrent(nav, 'index.html'), /aria-current/);
+});
+
+test('socialTags: Open Graph and Twitter from the page itself, with its canonical address and a 1200x630 picture', () => {
+  const tags = B.socialTags({ title: 'A & B', description: 'Say "hi"', canonical: 'https://x.org/a.html' }, 'https://x.org/', 'img/og.jpg');
+  assert.match(tags, /<meta property="og:title" content="A &amp; B" \/>/);
+  assert.match(tags, /<meta property="og:description" content="Say &quot;hi&quot;" \/>/);
+  assert.match(tags, /<meta property="og:url" content="https:\/\/x.org\/a.html" \/>/);
+  assert.match(tags, /<meta property="og:image" content="https:\/\/x.org\/img\/og.jpg" \/>/);
+  assert.match(tags, /og:image:width" content="1200"/);
+  assert.match(tags, /og:image:height" content="630"/);
+  assert.match(tags, /twitter:card" content="summary_large_image"/);
+  assert.match(tags, /twitter:image" content="https:\/\/x.org\/img\/og.jpg"/);
+});
+
+test('breadcrumbJsonLd is made from the visible breadcrumb, the last item being the page', () => {
+  const html = '<link rel="canonical" href="https://x.org/guide-a.html" /><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Home</a></li><li><a href="guides.html">Guides</a></li><li><span aria-current="page">Guide A</span></li></ol></nav>';
+  const data = JSON.parse(B.breadcrumbJsonLd(html, 'https://x.org/'));
+  assert.equal(data['@type'], 'BreadcrumbList');
+  assert.deepEqual(data.itemListElement.map((i) => [i.position, i.name, i.item]), [[1, 'Home', 'https://x.org/'], [2, 'Guides', 'https://x.org/guides.html'], [3, 'Guide A', 'https://x.org/guide-a.html']]);
+  assert.throws(() => B.breadcrumbJsonLd('<p>none</p>', 'https://x.org/'), /no visible breadcrumb/);
+});
+
+test('articleJsonLd takes its headline, description, address and date from the page; the author is a real person', () => {
+  const html = '<title>T</title><meta name="description" content="D &amp; more" /><link rel="canonical" href="https://x.org/a.html" /><h1>Head <em>line</em></h1><p class="dateline">Updated <time datetime="2026-11-08">8 November 2026</time></p>';
+  const data = JSON.parse(B.articleJsonLd(html, B.siteVars({ ...GOOD, siteUrl: 'https://x.org/' })));
+  assert.equal(data['@type'], 'Article');
+  assert.equal(data.headline, 'Head line');
+  assert.equal(data.description, 'D & more');
+  assert.equal(data.mainEntityOfPage, 'https://x.org/a.html');
+  assert.equal(data.dateModified, '2026-11-08');
+  assert.equal(data.author['@type'], 'Person');
+  assert.equal(data.author.name, 'Abhishek Johri');
+  assert.throws(() => B.articleJsonLd('<h1>x</h1>', B.siteVars(GOOD)), /dateline/);
+});
+
+test('the 404 page uses full addresses, since it is served at any missing path', () => {
+  const out = B.absoluteAddresses('<a href="./">h</a><a href="faq.html">f</a><img src="img/a.png"><a href="#main">s</a><a href="https://o.org/">o</a>', 'https://x.org/');
+  assert.equal(out, '<a href="https://x.org/">h</a><a href="https://x.org/faq.html">f</a><img src="https://x.org/img/a.png"><a href="#main">s</a><a href="https://o.org/">o</a>');
+});
+
+test('sitemapXml lists every indexable page with its own date, and never a noindex page', () => {
+  const xml = B.sitemapXml([{ canonical: 'https://x.org/', noindex: false, lastmod: '2026-11-08' }, { canonical: 'https://x.org/404.html', noindex: true, lastmod: '2026-11-08' }, { canonical: 'https://x.org/a.html', noindex: false, lastmod: '2026-10-28' }]);
+  assert.match(xml, /^<\?xml version="1.0" encoding="UTF-8"\?>/);
+  assert.match(xml, /<loc>https:\/\/x.org\/<\/loc>\s*<lastmod>2026-11-08<\/lastmod>/);
+  assert.match(xml, /<loc>https:\/\/x.org\/a.html<\/loc>\s*<lastmod>2026-10-28<\/lastmod>/);
+  assert.doesNotMatch(xml, /404/);
+});
+
+test('htmlToMarkdown keeps headings, lists, definition lists and tables readable', () => {
+  const md = B.htmlToMarkdown('<h2>Facts</h2><dl><dt>Price</dt><dd>Free</dd></dl><ul><li>One</li><li>Two</li></ul><table><tr><th>A</th><td>B</td></tr></table><p>Plain &amp; simple.</p>');
+  assert.match(md, /## Facts/);
+  assert.match(md, /- Price: Free/);
+  assert.match(md, /- One\n- Two/);
+  assert.match(md, /\| A \| B/);
+  assert.match(md, /Plain & simple\./);
+});
+
+test('buildSite refuses a page with a token it does not know', () => {
+  const src = tmp();
+  fs.mkdirSync(path.join(src, '_layout'));
+  fs.writeFileSync(path.join(src, 'site.config.json'), JSON.stringify(GOOD));
+  fs.writeFileSync(path.join(src, 'index.html'), '<title>x</title><link rel="canonical" href="%SITE_URL%" /><h1>x</h1>%NOPE%');
+  assert.throws(() => B.buildSite({ srcDir: src, outDir: tmp() }), /unknown placeholders: %NOPE%/);
+});
+
+test('checkBuilt names a published file that differs from a fresh build, and a page with no source', () => {
+  const src = tmp();
+  const out = tmp();
+  fs.mkdirSync(path.join(src, '_layout'));
+  fs.writeFileSync(path.join(src, 'site.config.json'), JSON.stringify(GOOD));
+  fs.writeFileSync(path.join(src, 'index.html'), '<title>Home</title><meta name="description" content="d" /><link rel="canonical" href="%SITE_URL%" /><main><h1>Home</h1></main>');
+  fs.writeFileSync(path.join(src, 'robots.txt'), 'User-agent: *\nAllow: /\nSitemap: %SITE_URL%sitemap.xml\n');
+  B.buildSite({ srcDir: src, outDir: out });
+  assert.deepEqual(B.checkBuilt({ srcDir: src, root: out }), []);
+  fs.appendFileSync(path.join(out, 'index.html'), '<!-- edited by hand -->');
+  fs.writeFileSync(path.join(out, 'orphan.html'), '<p>no source</p>');
+  assert.deepEqual(B.checkBuilt({ srcDir: src, root: out }).sort(), ['index.html differs from a fresh build', 'orphan.html has no source in _src']);
+});
+
+test('allowInlineScripts lets a page run only its own inline script, by its hash; JSON-LD needs none', () => {
+  const crypto = require('crypto');
+  const csp = '<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'none\'; style-src \'self\'" />';
+  const code = '\n      const q = 1;\n    ';
+  const page = `${csp}<script type="application/ld+json">{"a":1}</script><script>${code}</script>`;
+  const hash = crypto.createHash('sha256').update(code, 'utf8').digest('base64');
+  const out = B.allowInlineScripts(page);
+  assert.ok(out.includes(`script-src 'sha256-${hash}'`), out);
+  assert.doesNotMatch(out, /script-src 'none'/);
+  const data = `${csp}<script type="application/ld+json">{"a":1}</script>`;
+  assert.equal(B.allowInlineScripts(data), data, 'structured data is not code: the policy stays script-src none');
+});

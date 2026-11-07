@@ -1,0 +1,13 @@
+{
+  "siteUrl": "https://meetbell.accessisight.com/",
+  "legacyUrl": "https://abhi10304.github.io/meetbell-site/",
+  "msStoreUrl": "https://apps.microsoft.com/detail/9P13SJFZP6DD",
+  "macStoreUrl": "https://apps.apple.com/app/meetbell-meeting-reminders/id6820375345",
+  "winget": "winget install 9P13SJFZP6DD -s msstore",
+  "winVersion": "1.1.2",
+  "macVersion": "1.1.1",
+  "updated": "2026-11-08",
+  "competitorsChecked": "2026-11-08",
+  "languages": ["en", "hi", "bn", "ta", "te", "mr", "gu", "kn", "ml", "pa", "ur", "es", "fr", "de", "pt-BR", "it", "ru", "ar", "zh-CN", "ja", "ko", "tr", "id", "vi"],
+  "keepHtml": []
+}

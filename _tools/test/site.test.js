@@ -1,0 +1,167 @@
+// The published site at the repository root, checked from its files. What these pin, and why:
+// - every page tells search engines one address (its canonical on the home domain), one title under 60 characters,
+//   one description under 155, one h1, and structured data that parses;
+// - sitemap.xml lists exactly the indexable pages; robots.txt allows everything and names the sitemap;
+// - every internal link and #anchor resolves, every picture has its size and a text alternative, and nothing loads
+//   from another site (the pages' own Content-Security-Policy);
+// - what the site says about other products is dated and sourced from their own pages;
+// - the root is exactly what a fresh build of _src writes.
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('fs');
+const path = require('path');
+const B = require('../build-site.js');
+
+const ROOT = B.ROOT;
+const CONFIG = B.readConfig();
+const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
+const PAGES = fs.readdirSync(ROOT).filter((f) => f.endsWith('.html')).sort();
+const html = Object.fromEntries(PAGES.map((p) => [p, read(p)]));
+const indexable = PAGES.filter((p) => !/<meta name="robots" content="[^"]*noindex/.test(html[p]));
+const pick = (h, re) => (h.match(re) || [])[1];
+
+test('the published files are exactly a fresh build of _src', () => {
+  assert.deepEqual(B.checkBuilt(), []);
+});
+
+test('every page: one canonical on the home domain (its own address), a short title and description, one h1', () => {
+  for (const p of indexable) {
+    const canon = [...html[p].matchAll(/<link rel="canonical" href="([^"]+)"/g)].map((m) => m[1]);
+    assert.equal(canon.length, 1, `${p}: one canonical`);
+    assert.equal(canon[0], p === 'index.html' ? CONFIG.siteUrl : CONFIG.siteUrl + p, `${p}: canonical is its own address`);
+    const title = B.htmlToText(pick(html[p], /<title>([\s\S]*?)<\/title>/) || '');
+    assert.ok(title.length > 10 && title.length < 60, `${p}: title "${title}" is ${title.length} characters`);
+    const desc = pick(html[p], /<meta name="description" content="([^"]*)"/) || '';
+    assert.ok(desc.length > 50 && desc.length < 155, `${p}: description is ${desc.length} characters`);
+    assert.equal((html[p].match(/<h1[\s>]/g) || []).length, 1, `${p}: one h1`);
+  }
+  const titles = indexable.map((p) => pick(html[p], /<title>([\s\S]*?)<\/title>/));
+  assert.equal(new Set(titles).size, titles.length, 'no two pages share a title');
+});
+
+test('every page has the shared head: its own security policy, the social card, the skip link and one main', () => {
+  for (const p of PAGES) {
+    assert.match(html[p], /<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src [^;]+; style-src 'self';/, `${p}: CSP`);
+    assert.match(html[p], /<meta property="og:image" content="https:\/\/meetbell\.accessisight\.com\/img\/og[\w-]*\.jpg" \/>/, `${p}: og:image on the home domain`);
+    assert.match(html[p], /<meta name="twitter:card" content="summary_large_image" \/>/, `${p}: twitter card`);
+    assert.match(html[p], /<a class="skip" href="(https:\/\/meetbell\.accessisight\.com\/)?#main">/, `${p}: skip link`);
+    assert.equal((html[p].match(/<main id="main"/g) || []).length, 1, `${p}: one main#main`);
+    assert.doesNotMatch(html[p], /\sstyle="/, `${p}: no inline style (the CSP allows none)`);
+    const og = pick(html[p], /<meta property="og:url" content="([^"]+)"/);
+    if (indexable.includes(p)) assert.equal(og, pick(html[p], /<link rel="canonical" href="([^"]+)"/), `${p}: og:url is the canonical`);
+  }
+});
+
+test('the social pictures named are real 1200 x 630 JPEGs', () => {
+  const used = new Set(PAGES.map((p) => pick(html[p], /<meta property="og:image" content="https:\/\/meetbell\.accessisight\.com\/([^"]+)"/)));
+  for (const f of used) {
+    const buf = fs.readFileSync(path.join(ROOT, f));
+    assert.equal(buf.readUInt16BE(0), 0xffd8, `${f} is a JPEG`);
+    let i = 2;
+    let size = null;
+    while (i < buf.length) {
+      const marker = buf.readUInt16BE(i);
+      const len = buf.readUInt16BE(i + 2);
+      if (marker >= 0xffc0 && marker <= 0xffc2) {
+        size = [buf.readUInt16BE(i + 7), buf.readUInt16BE(i + 5)];
+        break;
+      }
+      i += 2 + len;
+    }
+    assert.deepEqual(size, [1200, 630], `${f} is 1200 x 630`);
+  }
+});
+
+test('JSON-LD parses on every page; the home names the app, its publisher and the site, and claims no rating', () => {
+  for (const p of PAGES) {
+    for (const m of html[p].matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+      assert.doesNotThrow(() => JSON.parse(m[1]), `${p}: JSON-LD parses`);
+    }
+  }
+  const blocks = [...html['index.html'].matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+  const app = blocks.find((b) => b['@type'] === 'SoftwareApplication');
+  assert.ok(app && blocks.some((b) => b['@type'] === 'Organization') && blocks.some((b) => b['@type'] === 'WebSite'));
+  assert.equal(app.offers.price, '0');
+  assert.match(app.operatingSystem, /Windows/);
+  assert.match(app.operatingSystem, /macOS/);
+  assert.deepEqual(app.downloadUrl, [CONFIG.msStoreUrl, CONFIG.macStoreUrl]);
+  assert.equal(app.inLanguage.length, 24);
+  assert.equal(app.softwareVersion, CONFIG.winVersion);
+  for (const p of PAGES) assert.doesNotMatch(html[p], /aggregateRating|ratingValue|reviewCount/, `${p}: no rating in the structured data`);
+});
+
+test('sitemap.xml lists exactly the indexable pages; robots.txt allows all and names it', () => {
+  const locs = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]).sort();
+  const want = indexable.map((p) => (p === 'index.html' ? CONFIG.siteUrl : CONFIG.siteUrl + p)).sort();
+  assert.deepEqual(locs, want);
+  assert.ok(!locs.some((l) => l.includes('404')), 'the 404 page is not listed');
+  const robots = read('robots.txt');
+  assert.match(robots, /^User-agent: \*\nAllow: \/\n/);
+  assert.match(robots, /Sitemap: https:\/\/meetbell\.accessisight\.com\/sitemap\.xml/);
+  assert.doesNotMatch(robots, /Disallow: \/\s*$/m);
+});
+
+test('llms.txt lists every indexable page and the key facts; llms-full.txt carries their text', () => {
+  const llms = read('llms.txt');
+  for (const p of indexable) assert.ok(llms.includes(`](${p === 'index.html' ? CONFIG.siteUrl : CONFIG.siteUrl + p})`), `llms.txt lists ${p}`);
+  assert.match(llms, /^# Meetbell\n\n> Meetbell is a free desktop app for Windows and Mac/);
+  assert.ok(llms.includes(CONFIG.msStoreUrl) && llms.includes(CONFIG.macStoreUrl) && llms.includes(CONFIG.winget));
+  const full = read('llms-full.txt');
+  for (const p of indexable) assert.ok(full.includes(`Address: ${p === 'index.html' ? CONFIG.siteUrl : CONFIG.siteUrl + p}`), `llms-full.txt has ${p}`);
+});
+
+test('the 404 page is never indexed and its links work from any depth', () => {
+  const h = html['404.html'];
+  assert.match(h, /<meta name="robots" content="noindex" \/>/);
+  assert.doesNotMatch(h, /rel="canonical"/);
+  for (const m of h.matchAll(/(?:href|src)="([^"#][^"]*)"/g)) assert.match(m[1], /^(https:|mailto:)/, `404: ${m[1]} is a full address`);
+});
+
+test('every internal link and #anchor resolves; links to other sites are https and open safely', () => {
+  const broken = [];
+  for (const p of PAGES) {
+    for (const m of html[p].matchAll(/(href|src|srcset)="([^"]+)"/g)) {
+      const vals = m[1] === 'srcset' ? m[2].split(',').map((c) => c.trim().split(/\s+/)[0]) : [m[2]];
+      for (let v of vals) {
+        if (/^mailto:/.test(v)) continue;
+        if (v.startsWith(CONFIG.siteUrl)) v = v.slice(CONFIG.siteUrl.length) || './';
+        if (/^https?:/.test(v)) {
+          if (!/^https:/.test(v)) broken.push(`${p} → ${v} (not https)`);
+          continue;
+        }
+        const [file, anchor] = v.split('#');
+        const target = file === '' ? p : file === './' ? 'index.html' : file;
+        if (!fs.existsSync(path.join(ROOT, target))) broken.push(`${p} → ${v}`);
+        else if (anchor && target.endsWith('.html') && !new RegExp(`id="${anchor}"`).test(html[target])) broken.push(`${p} → ${v} (no #${anchor})`);
+      }
+    }
+    for (const a of html[p].matchAll(/<a [^>]*href="https:\/\/(?!meetbell\.accessisight\.com)[^"]+"[^>]*>/g)) {
+      if (/<link /.test(a[0])) continue;
+      assert.match(a[0], /rel="[^"]*noopener/, `${p}: ${a[0]} has rel=noopener`);
+    }
+  }
+  assert.deepEqual(broken, []);
+});
+
+test('every picture has its width, height and a text alternative (empty only when decorative)', () => {
+  for (const p of PAGES) {
+    for (const m of html[p].matchAll(/<img [^>]*>/g)) {
+      assert.match(m[0], /\swidth="\d+"/, `${p}: ${m[0]} has a width`);
+      assert.match(m[0], /\sheight="\d+"/, `${p}: ${m[0]} has a height`);
+      assert.match(m[0], /\salt="[^"]*"/, `${p}: ${m[0]} has alt`);
+    }
+  }
+});
+
+test('the stylesheet: no fixed background (it repaints on every scroll on phones), and one file', () => {
+  const css = read('style.css');
+  assert.doesNotMatch(css, /background-attachment:\s*fixed/);
+  for (const p of PAGES) assert.equal((html[p].match(/<link rel="stylesheet"/g) || []).length, 1, `${p}: one stylesheet`);
+});
+
+test('the IndexNow key is one file at the root whose content is its own name, and no page or sitemap lists it', () => {
+  const keys = fs.readdirSync(ROOT).filter((f) => /^[a-f0-9]{32}\.txt$/.test(f));
+  assert.equal(keys.length, 1);
+  assert.equal(read(keys[0]).trim(), keys[0].replace('.txt', ''));
+  assert.ok(!read('sitemap.xml').includes(keys[0]));
+});

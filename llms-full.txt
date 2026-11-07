@@ -1,0 +1,319 @@
+# Meetbell: the full text of every page
+
+Windows 1.1.2, Mac 1.1.1; site updated 2026-11-08. The short guide is https://meetbell.accessisight.com/llms.txt.
+
+---
+
+# Never miss a meeting again.
+
+Address: https://meetbell.accessisight.com/
+
+A few minutes before each meeting, a little airliner flies across your screen towing your reminder. One click
+joins: Teams and Zoom open straight in their apps, Google Meet, Webex and others in your browser.
+
+Get it from the Microsoft Store
+
+Free for Windows 10 and 11. No account, no ads.
+
+Or in a terminal: winget install 9P13SJFZP6DD -s msstore
+
+[Picture: A plane flies across a document towing a reminder for a Teams meeting, with Join now, Snooze and Running late buttons]
+
+## Hard to miss. Never in your way.
+
+### A plane before every meeting
+
+The meeting's name, when it starts, and a Join now button. It flies in your real sky: golden at sunset, its lights on at night, into a cloud that matches the weather.
+
+### Quiet on calls
+
+On a call, presenting or sharing your screen? It comes small and silent in a corner, and people watching your screen don't see it. When it matters, it flies in big.
+
+### Fly where you like
+
+Across the screen, small in a corner, or a spot you pick.
+
+### Snooze or running late
+
+Snooze, or draft a note to the organizer that you're running late, in one click.
+
+### Your day at a glance
+
+A widget with your next meeting, the weather and the air quality, plus a boarding pass for the day.
+
+### 25 festivals
+
+Each with its own animation and sound; Diwali, Holi, Eid, Christmas, Lunar New Year, Halloween and India's national days fly in their own liveries. In 24 languages.
+
+## See it fly
+
+[Picture: A plane at golden hour, lit warm by the setting sun, towing a reminder for a Zoom client call]
+
+Lit by your real sky: golden at sunset, cabin lights at night.
+
+[Picture: The plane in its Diwali livery at night, with diyas on its card and fireworks on both sides]
+
+Festivals all year: on Diwali the plane flies in its own livery.
+
+[Picture: The widget: a city under the live sky, the weather, air quality, CPU, memory and storage, and the next meeting]
+
+Your day at a glance, under a live sky.
+
+## Private by design
+
+No account, no ads, no tracking. Your calendar is read on your computer and stays there. Works with Microsoft 365
+and Outlook.com, Outlook (classic) on your PC, iCloud, Fastmail, Yahoo, Zoho, GMX, WEB.DE, Nextcloud, Synology or
+any CalDAV calendar, and calendar links (.ics), Google Calendar's private address included. Read the
+privacy policy.
+
+With Google Calendar, Meetbell can sign in with your Google account to read your events and the list of your
+calendars (read-only), only to show your reminders on your computer; nothing is sent to us. Until Google
+sign-in is available, use Google Calendar's private address.
+
+## Support
+
+Questions, ideas or a problem? Write to elyxaj@gmail.com.
+
+---
+
+# Meetbell is approved ✈
+
+Address: https://meetbell.accessisight.com/approved.html
+
+Thank you. Everyone in your organisation can now open Meetbell › Calendars › Continue with
+Microsoft and sign in with their work account. No further approval is needed.
+
+You can close this page.
+
+---
+
+# Meetbell for IT administrators
+
+Address: https://meetbell.accessisight.com/for-it.html
+
+Last updated: 8 November 2026
+
+Someone at your organisation asked to use Meetbell, a free desktop app for Windows and Mac (Microsoft Store and Mac App
+Store) that flies a small animated reminder across the screen before each meeting,
+with a button to join it. To read their calendar it signs in with Microsoft, and your tenant asks an
+administrator to approve that once. One approval covers everyone in your organisation.
+
+## What it asks for
+
+|
+
+| Permission | Type | Why
+
+| Calendars.Read (Microsoft Graph) | Delegated | Read the signed-in person's own upcoming meetings (title, time, organizer, attendees, location and join link) and the list of their calendars, to choose which ones get reminders.
+
+| openid, profile, email | Delegated | Sign in, and show which account is connected (its name and address, kept on that computer).
+
+| offline_access | Delegated | Keep the connection without asking the person to sign in again.
+
+It never writes to calendars, never reads mail or files, has no application (app-only) permissions, and only
+sees the calendar of the person who signs in.
+
+## Where the data goes
+
+- Meetbell has no server. It talks to Microsoft Graph directly from each person's computer.
+
+- Meeting details stay on that computer, in memory and in the app's own folder. Nothing is sent to us or to anyone else.
+
+- Sign-in tokens are stored encrypted by Windows (DPAPI) or the macOS Keychain, and removed when the person signs out.
+
+- No analytics, no advertising, no tracking. Full details: privacy policy.
+
+## How to approve
+
+- Open the approval link the person sent you, or
+this one.
+
+- Sign in as a Global Administrator, Cloud Application Administrator or Application Administrator.
+
+- Check the permissions and select Accept. The approval link asks for exactly what the app's
+sign-in asks for, by name (not /.default): Calendars.Read, with openid, profile and email.
+offline_access needs no administrator: Microsoft grants it with any delegated permission. There is no
+User.Read: the app takes the person's name and address from the sign-in itself and never calls the profile API.
+
+If your tenant uses the admin consent workflow, people can press "Request approval" on
+Microsoft's sign-in page instead; the request arrives under Microsoft Entra admin center › Enterprise
+applications › Admin consent requests, and approving it there is the same approval.
+
+Application (client) ID: 9e4ab8f9-7769-43dc-a076-ad5f9fe0ccc5. You can also review it under
+Microsoft Entra admin center › Enterprise applications once anyone has tried to sign in.
+
+## How to remove it
+
+Microsoft Entra admin center › Enterprise applications › Meetbell › Properties › Delete (or set
+"Enabled for users to sign in?" to No). People can also sign out inside Meetbell, which deletes their tokens.
+
+## Conditional Access
+
+Meetbell's sign-in is an ordinary Microsoft sign-in in the system browser, so your Conditional Access policies
+apply as they are. Where only managed or compliant devices may sign in, Meetbell tells people that in plain
+words (from Microsoft's error codes AADSTS53000 to 53003) and points them to classic Outlook on a company PC, or
+to you; it never tries to work around a policy.
+
+## Without approval
+
+On Windows, Meetbell can read classic Outlook on the same PC with no sign-in. For work calendars it doesn't
+suggest publishing a calendar link: a published link is an address anyone can open, with the meetings' join
+links in it, so it's offered only behind "Other ways", with a note to check with you first.
+
+## Contact
+
+Abhishek Johri, elyxaj@gmail.com
+
+---
+
+# Privacy policy
+
+Address: https://meetbell.accessisight.com/privacy.html
+
+Last updated: 28 October 2026
+
+Meetbell is a desktop app that reminds you of your meetings. It is built so that nothing about you leaves your computer except what is needed to show your calendar and the weather, and none of it reaches us: the app has no servers, no accounts, no analytics and no advertising. Meetbell is made by Abhishek Johri, an independent developer in India.
+
+## What the app reads, and where it goes
+
+|
+
+| What | Why | Where it goes
+
+| Your calendar events (title, time, meeting link, location, organizer and attendee addresses)
+| To fly a reminder before each meeting, open the meeting, mark VIP meetings and write the "running late" message
+| Read directly from Microsoft 365 / Outlook.com, Google Calendar, iCloud or another CalDAV calendar (Fastmail, Yahoo, Zoho, GMX, WEB.DE, Nextcloud, Synology…), a calendar (.ics) link you add, classic Outlook on this computer, or (on a Mac) the calendars in Apple's Calendar app. Meetbell only reads them: Microsoft and Google grant read-only access, and an app password or calendar link is used only to read. Right after you connect a calendar, its next 7 days are read once, to show you its next meeting. Never sent anywhere else.
+
+| The last meetings read from each calendar (title, time, meeting link, location, organizer and attendees; not the invitation text)
+| So reminders still come right after the computer starts, while you're offline, or while a calendar can't be reached
+| Kept on your computer in cache.json in the app's folder, for 24 hours at most; a calendar you remove is taken out of it. Never sent anywhere.
+
+| Sign-in tokens for Microsoft or Google (only if you connect those)
+| To keep reading your calendar without signing in again
+| Stored on your computer, encrypted by Windows (DPAPI) or the macOS Keychain. Sent only to Microsoft or Google. Removed when you sign out, and on Windows when you uninstall the app (see Your control). If you untick the calendar box on Google's consent page, Meetbell has nothing it may read and gives the sign-in back to Google at once (a revoke request to oauth2.googleapis.com).
+
+| Your account's name and e-mail address (only if you sign in with Microsoft or Google)
+| To show which account is connected, put your first name on the boarding pass, and recognise meetings you declined
+| Stored on your computer, encrypted with the sign-in. Never sent anywhere.
+
+| The e-mail address you sign in with (only when you press a sign-in button)
+| So Microsoft's or Google's sign-in page opens on that account, in your language, without asking you for it again
+| Sent only to Microsoft or Google, as part of the sign-in page that opens in your browser: the address you typed or picked (login_hint); for a Microsoft work account also your organisation's tenant ID when Meetbell knows it (domain_hint); and Meetbell's language (ui_locales for Microsoft, hl for Google). Nothing is sent before you press the button.
+
+| The domain of the e-mail address you type to connect a calendar (only after you press Continue)
+| To find out which service holds your calendar (Microsoft 365, Google Workspace, iCloud, Zoho, a CalDAV server…), so you don't have to know
+| For Gmail, Outlook.com, iCloud, Yahoo, Fastmail, Zoho, GMX, WEB.DE and Proton addresses, nothing: Meetbell knows them. For any other address, only its domain (the part after the @), never the address itself: Microsoft's public sign-in service (login.microsoftonline.com) is asked whether it is a Microsoft 365 organisation, and your DNS resolver (usually your internet provider's or your company's) for the domain's mail servers (an MX lookup). If neither tells, your DNS resolver is asked for the domain's calendar server (_caldavs._tcp.<domain>), and https://<domain>/.well-known/caldav is asked, without any user name or password, whether it has one.
+
+| The accounts already set up on this computer (Windows): the work or school account Windows or Office is signed in with, the Microsoft account Windows uses, and classic Outlook's accounts
+| To offer them in the Calendars window, so you can connect one with a click
+| Read on your computer (from the Windows registry, without changing it) when the Calendars window opens, and only shown there. Not stored and never sent anywhere; only an address you click goes to Microsoft, as the sign-in hint above.
+
+| Your computer's user name (only when no Microsoft or Google sign-in gives a name)
+| To put a first name on the boarding pass and the flight-log picture
+| Read on your computer when the pass or the picture is drawn; not stored and never sent anywhere. The picture leaves your computer only if you share it yourself, and "Hide my name" leaves the name off.
+
+| The user name and app password of an iCloud or other CalDAV calendar (only if you add one)
+| To read that calendar
+| Stored on your computer, encrypted like the sign-ins. Sent only to that calendar's own server, over an encrypted (https) connection; never to another website, even if the server points somewhere else. For a Zoho account whose region isn't known yet, they are tried on each of Zoho's own regional calendar servers (calendar.zoho.com, .eu, .in, .com.au, .jp, .sa and calendar.zohocloud.ca) at once, to find yours. For Nextcloud you can instead sign in on your own Nextcloud's page in your browser: Meetbell asks your server, without a password, to start its login, opens that page, then asks your server with the one-time token it gave until it hands over an app password. Removed when you remove the calendar.
+
+| Calendar (.ics) links you add
+| To read those calendars
+| Stored on your computer, encrypted like the sign-ins (they work like passwords). Sent only to the calendar's own server, which is asked once when you add the link, to check that it works, before it is kept. Never written to the app's log.
+
+| The calendars on your Mac (only if you allow it)
+| To read the events in Apple's Calendar app
+| macOS asks you first, and you can turn it off in System Settings › Privacy & Security › Calendars. Read on your Mac; nothing is sent anywhere.
+
+| Your work e-mail domain (only if you use "Ask IT" or the admin-approval link in the Calendars window)
+| To find your organisation's Microsoft tenant, so the approval link goes to the right place
+| Sent to Microsoft's public sign-in service (login.microsoftonline.com), which answers with the organisation's ID. Nothing else is sent.
+
+| What's on your clipboard (only in the Calendars window)
+| To paste an app password for you, and to offer a Google secret address you have just copied
+| Read on your computer only when you press Paste, and on the Google calendar-link steps when you come back to the window (only a shortened hint of the address is shown). Not stored and never sent anywhere; a link goes to its calendar only if you add it.
+
+| The city you choose for the weather (its name and map position)
+| To show weather and air quality in the widget
+| While you search for a city, what you type (and the app's language, for the place names) is sent to Open-Meteo's place search; afterwards only the city's map position (latitude and longitude) is sent to Open-Meteo, a free weather service, from your computer. No account and nothing about you is sent; like any website, Open-Meteo sees your internet (IP) address.
+
+| Whether an app is using your microphone or camera right now, whether a full-screen app is running, and whether Windows' "Do not disturb" is on (Windows)
+| To make reminders small and silent while you're on a call, sharing your screen, presenting or not to be disturbed, and to notice that you joined a meeting from another app
+| Checked on your computer when a reminder is about to fly and, while "Notice when I join from another app" is on (the default), a few times from 2 minutes before to 10 minutes after the start of each online meeting you didn't join from Meetbell. Only whether the microphone or camera is in use is read: Meetbell never hears or sees anything. If it was in use, today's meeting log marks that meeting as joined. Nothing is sent.
+
+| Your settings, frequent-flyer miles, the reminders you add, today's meeting log, a count-only summary of past days (how many meetings, how many on time; no titles or people) and the recurring series you mute
+| To remember your choices, show your boarding pass and landing report, make your flight-log picture, and stop reminders for a muted series
+| Stored on your computer in the app's folder. Today's meeting log keeps the meetings' titles until the next day: once Meetbell runs on a later day, only that day's counts are kept, and the summary keeps the counts of up to 400 days. A muted series keeps its title until you unmute it. Never sent anywhere. The flight-log picture is made on your computer and leaves it only if you copy, save or post it yourself.
+
+| A request for the latest version number (only in the versions downloaded from Meetbell's website, not the Microsoft Store or Mac App Store ones)
+| To tell you when a new version is out: the stores update their copies, but a downloaded copy doesn't update itself
+| Once a day, https://abhi10304.github.io/meetbell-site/version.json is asked, with no cookies and nothing about you or your computer: no ID, no settings, no app or system version. The answer is a version number and a link. The website has no analytics; like any website, its host, GitHub, sees your internet (IP) address. Turn it off in Settings › General.
+
+| A log of what the app did and crash reports
+| To find out what went wrong if you ask for help
+| Kept on your computer only, in the app's folder. Calendar links, e-mail addresses, tokens and passwords are taken out before anything is written, and meeting titles are never written. Nothing is uploaded; "Copy diagnostics" copies a short report to your clipboard for you to send yourself.
+
+When you press Running late?, the app opens a Teams chat or an e-mail draft addressed to the organizer. Nothing is sent until you press Send in that app yourself.
+
+When you press Save video (Share › Flight video), a short clip (about 8 seconds) is made on your computer and saved as a file in your Videos folder (on the Mac App Store version, where you choose): a sample plane with the title you type, never a meeting from your calendar. It leaves your computer only if you share it yourself.
+
+Tell me what to improve on the landing report opens an e-mail draft to the developer with only the app's version in the subject: no meetings, calendar or computer details. Nothing is sent until you press Send yourself.
+
+When a reminder can't be shown as a plane (your screen is locked, you're away, or the plane couldn't fly), the app may also show it as a system notification. On the lock screen, and while you're away, that notification says "Meeting" instead of the meeting's title.
+
+## Google user data
+
+Meetbell's use and transfer of information received from Google APIs adheres to the Google API Services User Data Policy, including the Limited Use requirements. Google Calendar data is used only on your computer: to show your reminders, the widget, your boarding pass and landing report, and to address a “running late” message that you choose to send. It is not stored on any server, not used for advertising, not sold, not used to train AI models, and not read by people. It is protected as described in How your data is protected.
+
+## How your data is protected
+
+Meetbell treats your calendar events, sign-in tokens, app passwords and calendar links as sensitive data, including all Google user data, and protects them with these mechanisms:
+
+- No servers, no copies with us. Your data is processed only on your computer. Meetbell has no servers or database, so the developer never receives, stores or has access to your calendar, sign-ins or passwords.
+
+- Encrypted in transit. Everything Meetbell reads from Google, Microsoft, iCloud and other calendar servers travels over encrypted HTTPS (TLS) connections, directly between your computer and that service. Calendar links that start with http:// or webcal:// are changed to https://. An app password is sent only to its own calendar server over HTTPS, and never passed on when a server redirects elsewhere.
+
+- Encrypted at rest. Sign-in tokens and app passwords are stored encrypted with your operating system's key store: Windows Data Protection (DPAPI), tied to your Windows account, or the macOS Keychain. They are never saved unencrypted: if that encryption isn't available, Meetbell doesn't save them. Calendar links are encrypted the same way wherever the key store is available.
+
+- Least access. Meetbell asks Google only for your name and e-mail address and for read-only access to your calendar events and list of calendars (calendar.events.readonly and calendar.calendarlist.readonly), and Microsoft only for read-only calendar access (Calendars.Read). It can't change, send or delete anything. If you untick calendar access on Google's consent page, Meetbell gives the sign-in back to Google at once.
+
+- Secure sign-in. You sign in on Google's or Microsoft's own page in your browser (OAuth 2.0 with PKCE), so Meetbell never sees your Google or Microsoft password.
+
+- Kept briefly, on your computer only. Meeting details are kept only in the app's folder in your own user profile, protected by your operating system's account permissions: the last meetings read from each calendar for 24 hours at most, today's meeting titles until the next day, and a series you mute keeps its title until you unmute it. Disconnecting a calendar deletes its tokens or app password, revokes the tokens where the provider supports it, and removes its meetings from the cache.
+
+- An isolated app. Meetbell's windows run in Chromium's sandbox with a strict content security policy. They show only Meetbell's own pages and can't send anything to the internet themselves.
+
+- Nothing sensitive in logs. Calendar links, e-mail addresses, tokens and passwords are removed before anything is written to the app's log, and meeting titles are never written. Nothing is uploaded.
+
+- No human access. No person, including the developer, reads your Google user data. It is never sold, shared, or used for advertising or to train AI models.
+
+## What the app does not do
+
+- It does not collect, sell or share personal information.
+
+- It does not track you, show ads, or use analytics or crash-reporting services.
+
+- It never writes to your calendar.
+
+- It does not record your screen, microphone or camera.
+
+## Your control
+
+- Disconnect a calendar from the app's Calendars window; its tokens or app password are deleted (and the tokens revoked where the provider supports it), and its meetings leave cache.json.
+
+- Turn the weather off, or remove your city, in Settings › General.
+
+- Turn the version check off in Settings › General (in the versions downloaded from the website).
+
+- Uninstalling Meetbell from the Microsoft Store removes everything it stored. The Windows installer removes your sign-ins, calendar links and cache.json; your settings, miles, reminders, today's meeting log and muted series stay in &#37;APPDATA&#37;\Meetbell for a reinstall, and you can delete that folder (the portable version removes nothing). On a Mac, remove your calendars in Meetbell before deleting the app; what remains is in ~/Library/Containers/com.meetbell.app, plus the app's “Meetbell Safe Storage” key in Keychain Access.
+
+## Children
+
+The app is a work tool and is not directed at children.
+
+## Changes
+
+If this policy changes, the new version will be published at this address with a new date.
+
+## Contact
+
+Questions: elyxaj@gmail.com

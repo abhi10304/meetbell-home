@@ -1,5 +1,44 @@
 # Meetbell home (meetbell.accessisight.com)
 
-The home page and privacy policy of Meetbell on its own domain, for Google's OAuth verification.
-A copy of index.html, privacy.html, style.css and img/ from the meetbell-site repo (which stays as it is:
-the app's daily version check reads its version.json). Change both copies together.
+Meetbell's website: the SEO home, the address in the privacy policy Google holds. GitHub Pages publishes the
+repository root as it is (branch `main`, folder `/`, Jekyll; folders starting with `_` are never served).
+
+The old copy at <https://abhi10304.github.io/meetbell-site/> (repository meetbell-site) stays online for the app's
+version check (`version.json`) and Microsoft's admin approval (`approved.html`); its pages name their twins here as
+canonical. New pages go here only. The privacy policy's text must stay the same in both repositories.
+
+| Where | What |
+| --- | --- |
+| `_src/` | The page sources. `site.config.json` is the one place the site's address, the store links, the versions on each store and the dates live. `_layout/` holds the head, header and footer every page shares. |
+| `_tools/build-site.js` | Writes the pages, `robots.txt`, `sitemap.xml`, `llms.txt` and `llms-full.txt` at the root from `_src/` (tokens like `%SITE_URL%` filled in; social tags, breadcrumb and article JSON-LD made from what each page shows). |
+| `_tools/site-audit.js` | The quality gate in real headless Chrome: speed, contrast, focus, headings, landmarks, reflow at 320 px, links. |
+| `_tools/shoot-pages.js` | Full-page screenshots at any widths. |
+| `_tools/indexnow.js` | Tells Bing and the other IndexNow engines about the pages. Sends nothing without `--send`. |
+| `_tools/test/` | `node --test _tools/test/*.test.js`: the build, the published files, the audit's own logic, IndexNow (offline), and the github.io copy if it is checked out beside this one (`../site-gh`). |
+| `style.css`, `img/`, `CNAME`, `<key>.txt` | Published as they are; the build does not touch them. |
+
+## Change a page
+
+1. Edit `_src/<page>.html` (or the layout), then `node _tools/build-site.js`.
+2. `node --test _tools/test/*.test.js` (fails if a published file differs from a fresh build, a title is 60 characters
+   or more, a description 155 or more, a link is broken, a picture has no size, JSON-LD doesn't parse…).
+3. Look at it: `node _tools/shoot-pages.js . all --widths 320,390,1440 --pattern "{page}-{width}.png" --serve --out <dir>`,
+   and run `node _tools/site-audit.js`.
+4. When facts change (a new version on a store, a re-checked competitor), change `_src/site.config.json`
+   (`winVersion`, `macVersion`, `updated`, `competitorsChecked`). Claims about other products come only from their own
+   pages, checked on the day, with the date shown and the page linked under "Sources".
+
+A literal percent word in a page (like `%APPDATA%`) is written `&#37;APPDATA&#37;`, since the build refuses unknown
+tokens.
+
+## After publishing
+
+- Search Console and Bing Webmaster Tools: submit `https://meetbell.accessisight.com/sitemap.xml`.
+- `node _tools/indexnow.js` prints what it would send; `node _tools/indexnow.js --send` sends it (only after the owner
+  says the site may go live).
+
+## Response headers
+
+The pages carry their own Content-Security-Policy and referrer policy as `<meta>` tags (no script runs except
+`approved.html`'s own, allowed by its hash). GitHub Pages can't send other headers; tick **Enforce HTTPS** in the
+repository's Pages settings so plain http redirects and HSTS is sent.
