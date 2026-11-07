@@ -1165,8 +1165,8 @@ I make Meetbell, so read its row with that in mind. Every other row comes from t
 
 5 and 1 minutes before by default; the final call stays until you answer it.
 
-Every feature: features. If you are on a Mac and miss MeetingBar's style, see
-MeetingBar for Windows.
+Every feature: features. Used MeetingBar on a Mac? See
+what to use on Windows instead of MeetingBar.
 
 ## Sources
 

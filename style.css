@@ -515,3 +515,6 @@ footer .row {
 .heart {
   color: #ff7eb3;
 }
+.nw {
+  white-space: nowrap;
+}

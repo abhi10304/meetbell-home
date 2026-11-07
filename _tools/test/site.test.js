@@ -214,6 +214,7 @@ test('the facts the site states match its config: both stores, versions, the win
   const home = html['index.html'];
   assert.ok(home.includes(`href="${CONFIG.msStoreUrl}"`) && home.includes(`href="${CONFIG.macStoreUrl}"`), 'the home links both stores');
   const dl = html['download.html'];
-  for (const s of [CONFIG.msStoreUrl, CONFIG.macStoreUrl, CONFIG.winget, CONFIG.winVersion, CONFIG.macVersion]) assert.ok(dl.includes(s), `download.html says ${s}`);
+  for (const s of [CONFIG.msStoreUrl, CONFIG.macStoreUrl, CONFIG.winVersion, CONFIG.macVersion]) assert.ok(dl.includes(s), `download.html says ${s}`);
+  assert.ok(B.htmlToText(dl).includes(CONFIG.winget), 'download.html shows the winget line');
   assert.doesNotMatch(dl, /\.exe"/, 'no installer file is linked (the stores sign and update it)');
 });

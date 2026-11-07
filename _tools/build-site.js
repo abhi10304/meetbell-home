@@ -261,6 +261,8 @@ function siteVars(config) {
     MS_STORE: config.msStoreUrl,
     MAC_STORE: config.macStoreUrl,
     WINGET: config.winget,
+    // The command with each word kept whole (a phone would otherwise break "-s" after its hyphen).
+    WINGET_HTML: config.winget.split(' ').map((w) => `<span class="nw">${w}</span>`).join(' '),
     WIN_VERSION: config.winVersion,
     MAC_VERSION: config.macVersion,
     LANG_COUNT: String(config.languages.length),

@@ -157,3 +157,9 @@ test('allowInlineScripts lets a page run only its own inline script, by its hash
   const data = `${csp}<script type="application/ld+json">{"a":1}</script>`;
   assert.equal(B.allowInlineScripts(data), data, 'structured data is not code: the policy stays script-src none');
 });
+
+test('WINGET_HTML keeps each word of the command whole, so a phone never breaks "-s" in two', () => {
+  const v = B.siteVars(GOOD);
+  assert.equal(v.WINGET_HTML, '<span class="nw">winget</span> <span class="nw">install</span> <span class="nw">9P13SJFZP6DD</span> <span class="nw">-s</span> <span class="nw">msstore</span>');
+  assert.equal(B.htmlToText(v.WINGET_HTML), GOOD.winget, 'it reads (and copies) as the same command');
+});
