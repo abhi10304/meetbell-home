@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Meeting reminders for Fastmail, Yahoo, Zoho and CalDAV</title>
+    <meta name="description" content="Meeting reminders for Fastmail, Yahoo, Zoho, GMX, WEB.DE, Nextcloud, Synology or any CalDAV calendar: where each makes the app password you need." />
+    <link rel="canonical" href="%SITE_URL%guide-caldav-calendars.html" />
+%HEAD%
+    <script type="application/ld+json">
+%BREADCRUMB_JSONLD%
+    </script>
+    <script type="application/ld+json">
+%ARTICLE_JSONLD%
+    </script>
+  </head>
+  <body>
+    <div class="wrap">
+%HEADER%
+
+      <main id="main" class="doc">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Home</a></li><li><a href="guides.html">Guides</a></li><li><span aria-current="page">CalDAV calendars</span></li></ol></nav>
+        <h1>Meeting reminders for Fastmail, Yahoo, Zoho and other CalDAV calendars</h1>
+        <p class="dateline">Updated <time datetime="%UPDATED%">%UPDATED_LONG%</time> · by <a href="about.html">Abhishek Johri</a></p>
+        <p class="lead">
+          Fastmail, Yahoo, Zoho, GMX, WEB.DE, Nextcloud, Synology and many other calendars speak CalDAV, so Meetbell (free,
+          Windows and Mac) can read them with your user name and an <strong>app password</strong>: a separate password
+          you create for Meetbell in your account's security settings and can revoke at any time. Then a plane flies
+          across your screen before each meeting.
+        </p>
+
+        <h2 id="steps">The same four steps for every service</h2>
+        <ol class="steps">
+          <li><h3>Create an app password</h3><p>Where depends on the service: see the table below. Your main password is never asked for.</p></li>
+          <li><h3>Pick the service in Meetbell</h3><p>Type your e-mail address in the Calendars window and press Continue, or choose <strong>Other calendar</strong> and the service. Meetbell shows that service's steps and opens the right page.</p></li>
+          <li><h3>Enter your address and the app password</h3><p>Press <strong>Find my calendars</strong>. For most services the server is found by itself.</p></li>
+          <li><h3>Choose calendars and save</h3><p>Switch on the calendars that should get planes, then <strong>Save</strong>. Meetbell names your next meeting so you know it worked.</p></li>
+        </ol>
+
+        <h2 id="services">Where each service makes its app password</h2>
+        <div class="table">
+          <table>
+            <thead><tr><th>Service</th><th>Where</th><th>Server</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" data-th="Service">Fastmail</th><td data-th="Where">Settings › Privacy &amp; Security › Manage app passwords and access › New app password, with access to calendars (CalDAV). Fastmail says its Basic plan doesn't include CalDAV.</td><td data-th="Server">Found by itself</td></tr>
+              <tr><th scope="row" data-th="Service">Yahoo</th><td data-th="Where">Account Security page › External connections › Create app password</td><td data-th="Server">Found by itself</td></tr>
+              <tr><th scope="row" data-th="Service">Zoho</th><td data-th="Where">With two-factor sign-in on, an application-specific password from your Zoho account; otherwise your usual password works</td><td data-th="Server">Found by itself (Meetbell tries Zoho's regions)</td></tr>
+              <tr><th scope="row" data-th="Service">GMX</th><td data-th="Where">Your GMX account's security settings › an application-specific password</td><td data-th="Server">Picked from your address</td></tr>
+              <tr><th scope="row" data-th="Service">WEB.DE</th><td data-th="Where">Account verwalten › Login &amp; Sicherheit › App-Passwörter (für externe Apps) › Neues App-Passwort erstellen</td><td data-th="Server">Found by itself</td></tr>
+              <tr><th scope="row" data-th="Service">Nextcloud</th><td data-th="Where">Settings › Security › Devices &amp; sessions › create an app password named Meetbell, or sign in through Nextcloud's own login page from Meetbell</td><td data-th="Server">Your Nextcloud's address</td></tr>
+              <tr><th scope="row" data-th="Service">Synology</th><td data-th="Where">Your Synology user name and password</td><td data-th="Server">The address under Synology Calendar › CalDAV Account</td></tr>
+              <tr><th scope="row" data-th="Service">Any other CalDAV server</th><td data-th="Where">Its password, or an app password if it uses two-step sign-in</td><td data-th="Server">Its address (https)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>iCloud works the same way, with Apple's app-specific password: <a href="guide-icloud-calendar-windows.html">iCloud Calendar on Windows</a>.</p>
+
+        <h2 id="safe">What Meetbell does with the password</h2>
+        <p>
+          It keeps the password encrypted on your computer and sends it only over https to that service's own server. It
+          only reads: one quick request on each refresh asks whether a calendar changed, and only a changed calendar is
+          read again. Details: <a href="privacy.html">privacy policy</a>.
+        </p>
+
+        <h2 id="not-caldav">Not CalDAV</h2>
+        <ul>
+          <li><strong>Google Calendar:</strong> <a href="google-calendar-reminders-windows.html">its private address</a>.</li>
+          <li><strong>Outlook.com and Microsoft 365:</strong> sign in with Microsoft, or <a href="guide-teams-meeting-reminder.html">Outlook (classic) on your PC</a>.</li>
+          <li><strong>Proton Calendar:</strong> a shared calendar link (Meetbell reads any .ics link).</li>
+        </ul>
+
+        <h2 id="sources">Sources</h2>
+        <p class="sources">Each service's own help page, checked on <time datetime="%CHECKED%">%CHECKED_LONG%</time>:</p>
+        <ul class="sources">
+          <li>Fastmail, <a href="https://www.fastmail.help/hc/en-us/articles/360058752854-App-passwords" rel="noopener">App passwords</a></li>
+          <li>Yahoo, <a href="https://help.yahoo.com/kb/generate-manage-rd-party-passwords-sln15241.html" rel="noopener">Generate and manage 3rd-party app passwords</a></li>
+          <li>Zoho, <a href="https://www.zoho.com/calendar/help/setup-caldav-sync.html" rel="noopener">Setting up CalDAV sync</a></li>
+          <li>WEB.DE, <a href="https://hilfe.web.de/sicherheit/2fa/anwendungsspezifisches-passwort.html" rel="noopener">Wie richte ich ein App-Passwort ein?</a></li>
+          <li>GMX, <a href="https://support.gmx.com/security/2fa/application-specific-passwords.html" rel="noopener">How do I set up application-specific passwords?</a></li>
+        </ul>
+
+        <div class="cta">
+          <a class="pill" href="download.html">Get Meetbell, free</a>
+          <a class="pill ghost" href="guides.html">More guides</a>
+        </div>
+      </main>
+
+%FOOTER%
+    </div>
+  </body>
+</html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>iCloud Calendar reminders on Windows (no public link)</title>
+    <meta name="description" content="Get reminders for your iCloud Calendar meetings on a Windows PC with an Apple app-specific password: private, read-only, no public calendar link." />
+    <link rel="canonical" href="%SITE_URL%guide-icloud-calendar-windows.html" />
+%HEAD%
+    <script type="application/ld+json">
+%BREADCRUMB_JSONLD%
+    </script>
+    <script type="application/ld+json">
+%ARTICLE_JSONLD%
+    </script>
+  </head>
+  <body>
+    <div class="wrap">
+%HEADER%
+
+      <main id="main" class="doc">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Home</a></li><li><a href="guides.html">Guides</a></li><li><span aria-current="page">iCloud Calendar on Windows</span></li></ol></nav>
+        <h1>iCloud Calendar reminders on Windows</h1>
+        <p class="dateline">Updated <time datetime="%UPDATED%">%UPDATED_LONG%</time> · by <a href="about.html">Abhishek Johri</a></p>
+        <p class="lead">
+          To get reminders for your iCloud Calendar on a Windows PC, create an app-specific password for your Apple
+          Account and give it to Meetbell (free). It reads your iCloud calendars privately over CalDAV, read-only, and
+          flies a reminder across your screen before each meeting. No calendar has to be made public.
+        </p>
+
+        <h2 id="steps">Step by step</h2>
+        <ol class="steps">
+          <li><h3>Create an app-specific password</h3><p>Sign in at <a href="https://account.apple.com/" rel="noopener">account.apple.com</a>. In <strong>Sign-In and Security</strong>, choose <strong>App-Specific Passwords</strong> and generate one; name it <strong>Meetbell</strong>. Your Apple Account needs two-factor authentication for this.</p></li>
+          <li><h3>Open the iCloud tile in Meetbell</h3><p>In Meetbell's Calendars window, type your iCloud address and press Continue, or choose <strong>iCloud</strong>. Meetbell finds Apple's calendar server by itself.</p></li>
+          <li><h3>Enter your address and the password</h3><p>Your Apple Account e-mail and the app-specific password (never your usual Apple password). Press <strong>Find my calendars</strong>.</p></li>
+          <li><h3>Choose calendars and save</h3><p>Switch on the calendars that should get planes and press <strong>Save</strong>. Meetbell names your next meeting so you know it worked.</p></li>
+        </ol>
+        <div class="callout">
+          <p><strong>Safe to undo.</strong> The password is kept encrypted on your computer and sent only to Apple's calendar server. You can revoke it any time on account.apple.com, which disconnects Meetbell without touching your main password.</p>
+        </div>
+
+        <h2 id="link">Why not a public calendar link?</h2>
+        <p>
+          iCloud can share a calendar as a public link, and Meetbell can read links too. But anyone with that link can
+          see the calendar, meeting links included, so the app-specific password is the better way for anything private.
+        </p>
+
+        <h2 id="mac">On a Mac?</h2>
+        <p>
+          No password needed: Meetbell reads the calendars already in Apple's Calendar app, iCloud included. Get it on
+          the <a href="download.html">Mac App Store</a>.
+        </p>
+
+        <h2 id="more">Related</h2>
+        <ul>
+          <li><a href="guide-caldav-calendars.html">Fastmail, Yahoo, Zoho, GMX, Nextcloud and other CalDAV calendars</a></li>
+          <li><a href="google-calendar-reminders-windows.html">Google Calendar reminders on the desktop</a></li>
+          <li><a href="privacy.html">What Meetbell keeps, and where</a></li>
+        </ul>
+
+        <h2 id="sources">Sources</h2>
+        <p class="sources">Checked on <time datetime="%CHECKED%">%CHECKED_LONG%</time>:</p>
+        <ul class="sources">
+          <li>Apple Support, <a href="https://support.apple.com/en-us/102654" rel="noopener">Sign in to apps with your Apple Account using app-specific passwords</a></li>
+        </ul>
+
+        <div class="cta">
+          <a class="pill" href="download.html">Get Meetbell, free</a>
+          <a class="pill ghost" href="guides.html">More guides</a>
+        </div>
+      </main>
+
+%FOOTER%
+    </div>
+  </body>
+</html>
