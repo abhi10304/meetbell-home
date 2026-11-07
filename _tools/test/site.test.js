@@ -165,3 +165,55 @@ test('the IndexNow key is one file at the root whose content is its own name, an
   assert.equal(read(keys[0]).trim(), keys[0].replace('.txt', ''));
   assert.ok(!read('sitemap.xml').includes(keys[0]));
 });
+
+// Other products, the domain of their own page (the only source a claim about them may have).
+const OTHERS = {
+  'In Your Face': 'inyourface.app',
+  'Ahem!': 'ahemapp.com',
+  'NextUp Alert': 'nextupalert.com',
+  'Meeting Ringer': 'meetingringer-site.pages.dev',
+  MeetingBar: 'github.com/leits/MeetingBar',
+  Dato: 'sindresorhus.com/dato'
+};
+
+test('a page that describes another product links that product\'s own page as its source and says when it was checked', () => {
+  for (const p of indexable) {
+    const main = pick(html[p], /<main[^>]*>([\s\S]*?)<\/main>/) || '';
+    // A link to one of our own pages is not a claim (that page has the sources), so its text is left out.
+    const said = main.replace(/<a href="[a-z0-9-]+\.html(#[^"]*)?"[^>]*>[\s\S]*?<\/a>/g, '');
+    const named = Object.keys(OTHERS).filter((n) => said.includes(n));
+    if (!named.length) continue;
+    const sources = pick(main, /<h2 id="sources">Sources<\/h2>([\s\S]*?)(?:<h2|$)/);
+    assert.ok(sources, `${p} names ${named.join(', ')} and needs a Sources section`);
+    assert.ok(sources.includes(`<time datetime="${CONFIG.competitorsChecked}">`), `${p}: the sources say when they were checked`);
+    for (const n of named) assert.ok(sources.includes(`https://${OTHERS[n]}`) || sources.includes(`https://www.${OTHERS[n]}`), `${p}: ${n}'s own page is a source`);
+  }
+});
+
+test('the content pages: the nav offers Features, Guides, FAQ and Download; the guides hub links every guide and comparison', () => {
+  for (const p of ['features.html', 'download.html', 'faq.html', 'guides.html', 'changelog.html', 'about.html']) assert.ok(PAGES.includes(p), `${p} exists`);
+  assert.match(html['index.html'], /<nav class="site-nav" aria-label="Site"><a href="features.html">Features<\/a><a href="guides.html"[^>]*>Guides<\/a><a href="faq.html">FAQ<\/a><a href="download.html">Download<\/a><\/nav>/);
+  const hub = html['guides.html'];
+  for (const p of indexable.filter((f) => /^(guide-|compare-|meetingbar-|outlook-|full-screen-|google-|never-|adhd-)/.test(f))) {
+    assert.ok(hub.includes(`href="${p}"`), `guides.html links ${p}`);
+  }
+});
+
+test('every article page has a visible breadcrumb and dateline, article data, and links on to at least two other pages', () => {
+  for (const p of indexable.filter((f) => /<p class="dateline">/.test(html[f]))) {
+    assert.match(html[p], /<nav class="crumbs" aria-label="Breadcrumb">/, `${p}: breadcrumb`);
+    assert.match(html[p], /"@type": "BreadcrumbList"/, `${p}: breadcrumb data`);
+    assert.match(html[p], /"@type": "Article"/, `${p}: article data`);
+    const main = pick(html[p], /<main[^>]*>([\s\S]*?)<\/main>/);
+    const links = new Set([...main.matchAll(/href="([a-z0-9-]+\.html)/g)].map((m) => m[1]).filter((f) => f !== p));
+    assert.ok(links.size >= 2, `${p} links on to ${links.size} other page(s)`);
+  }
+});
+
+test('the facts the site states match its config: both stores, versions, the winget line, free', () => {
+  const home = html['index.html'];
+  assert.ok(home.includes(`href="${CONFIG.msStoreUrl}"`) && home.includes(`href="${CONFIG.macStoreUrl}"`), 'the home links both stores');
+  const dl = html['download.html'];
+  for (const s of [CONFIG.msStoreUrl, CONFIG.macStoreUrl, CONFIG.winget, CONFIG.winVersion, CONFIG.macVersion]) assert.ok(dl.includes(s), `download.html says ${s}`);
+  assert.doesNotMatch(dl, /\.exe"/, 'no installer file is linked (the stores sign and update it)');
+});

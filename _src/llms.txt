@@ -18,6 +18,4 @@
 - Maker: Abhishek Johri, an independent developer in India. Support: elyxaj@gmail.com.
 - Meetbell is not affiliated with Microsoft, Zoom, Google, Cisco, Slack or Apple.
 
-## Pages
-
 %LLMS_PAGES%
