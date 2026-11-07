@@ -1269,6 +1269,9 @@ Microsoft and sign in with their work account. No further approval is needed.
 
 You can close this page.
 
+What Meetbell asks for
+Meetbell’s home page
+
 ---
 
 # Meetbell for IT administrators
@@ -1347,6 +1350,9 @@ links in it, so it's offered only behind "Other ways", with a note to check with
 ## Contact
 
 Abhishek Johri, elyxaj@gmail.com
+
+Read the privacy policy
+Get Meetbell
 
 ---
 
@@ -1501,6 +1507,9 @@ If this policy changes, the new version will be published at this address with a
 ## Contact
 
 Questions: elyxaj@gmail.com
+
+Get Meetbell
+Questions about Meetbell
 
 ---
 
