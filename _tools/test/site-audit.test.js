@@ -87,3 +87,18 @@ test('the link check finds a missing page and a missing anchor, and skips other 
   assert.equal(r.checked, 8);
   assert.deepEqual(r.broken.sort(), ['index.html → a.html#gone (no #gone)', 'index.html → gone@2x.webp', 'index.html → missing.html']);
 });
+
+test('the audit server sends scripts and SVG with their real types (nosniff would refuse them otherwise)', async () => {
+  const root = tmp();
+  fs.mkdirSync(path.join(root, 'js'));
+  fs.writeFileSync(path.join(root, 'js', 'a.js'), 'var a = 1;');
+  fs.writeFileSync(path.join(root, 'b.svg'), '<svg xmlns="http://www.w3.org/2000/svg"/>');
+  const { server, port } = await startServer(root);
+  const type = (p) => new Promise((resolve) => http.get({ host: '127.0.0.1', port, path: p }, (res) => { res.resume(); resolve(res.headers['content-type']); }));
+  try {
+    assert.match(await type('/js/a.js'), /^text\/javascript/);
+    assert.match(await type('/b.svg'), /^image\/svg\+xml/);
+  } finally {
+    server.close();
+  }
+});
