@@ -125,10 +125,16 @@ h1 {
   font-weight: 900;
 }
 .hi {
+  color: #c9beff;
   background: var(--hi);
   -webkit-background-clip: text;
   background-clip: text;
-  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+@media (forced-colors: active) {
+  .hi {
+    -webkit-text-fill-color: currentColor;
+  }
 }
 .lead {
   max-width: 680px;
