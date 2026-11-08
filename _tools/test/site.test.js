@@ -218,3 +218,24 @@ test('the facts the site states match its config: both stores, versions, the win
   assert.ok(B.htmlToText(dl).includes(CONFIG.winget), 'download.html shows the winget line');
   assert.doesNotMatch(dl, /\.exe"/, 'no installer file is linked (the stores sign and update it)');
 });
+
+test('the home hero: Meetbell first in the h1, the painted sky preloaded, one deferred same-origin script, nothing third-party', () => {
+  const home = html['index.html'];
+  assert.match(B.htmlToText(pick(home, /<h1[^>]*>([\s\S]*?)<\/h1>/)), /^Meetbell\b/);
+  for (const [img, media] of [['img/sky/golden-d.webp', '(min-width: 1024px)'], ['img/sky/golden-p.webp', '(max-width: 1023px)']]) {
+    assert.ok(home.includes(`<link rel="preload" as="image" href="${img}" media="${media}" fetchpriority="high" />`), `preloads ${img}`);
+    assert.ok(fs.existsSync(path.join(ROOT, img)));
+  }
+  const scripts = [...home.matchAll(/<script(?![^>]*application\/ld\+json)([^>]*)>/g)].map((m) => m[1]);
+  assert.deepEqual(scripts, [' src="js/boot.js" defer'], 'one tiny same-origin script in the page');
+  const boot = fs.readFileSync(path.join(ROOT, 'js', 'boot.js'), 'utf8');
+  assert.ok(boot.length < 1024, 'boot.js stays tiny');
+  assert.ok(boot.includes("addEventListener('load'"), 'the live sky is fetched only after the page has loaded, so it never competes with the first paint');
+  assert.ok(boot.includes('js/live-sky.js'));
+  assert.doesNotMatch(home, /<img[^>]+whole\.webp/, 'the clouds are CSS pictures, fetched after the stylesheet, not with it');
+  assert.match(home, /script-src 'self';/);
+  for (const p of PAGES.filter((f) => !['index.html', 'approved.html'].includes(f))) assert.match(html[p], /script-src 'none';/, `${p} runs no script`);
+  for (const p of PAGES) assert.doesNotMatch(html[p], /fonts\.googleapis|fonts\.gstatic|<link[^>]+href="https?:\/\/(?!meetbell\.accessisight\.com)[^"]*"[^>]*rel="(stylesheet|preload)"/, `${p} loads nothing from another site`);
+  const gz = require('zlib').gzipSync(fs.readFileSync(path.join(ROOT, 'js', 'live-sky.js'))).length;
+  assert.ok(gz < 30 * 1024, `the live sky is ${Math.round(gz / 1024)} KB gzipped`);
+});

@@ -8,6 +8,42 @@
   "macVersion": "1.1.1",
   "updated": "2026-11-08",
   "competitorsChecked": "2026-11-08",
-  "languages": ["en", "hi", "bn", "ta", "te", "mr", "gu", "kn", "ml", "pa", "ur", "es", "fr", "de", "pt-BR", "it", "ru", "ar", "zh-CN", "ja", "ko", "tr", "id", "vi"],
-  "keepHtml": []
+  "languages": [
+    "en",
+    "hi",
+    "bn",
+    "ta",
+    "te",
+    "mr",
+    "gu",
+    "kn",
+    "ml",
+    "pa",
+    "ur",
+    "es",
+    "fr",
+    "de",
+    "pt-BR",
+    "it",
+    "ru",
+    "ar",
+    "zh-CN",
+    "ja",
+    "ko",
+    "tr",
+    "id",
+    "vi"
+  ],
+  "keepHtml": [],
+  "bundles": {
+    "js/live-sky.js": [
+      "js/astro.js",
+      "js/scene.js",
+      "js/sky.js",
+      "js/live-sky.js"
+    ],
+    "js/boot.js": [
+      "js/boot.js"
+    ]
+  }
 }

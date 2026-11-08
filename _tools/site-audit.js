@@ -205,7 +205,7 @@ async function auditPage(chrome, base, page) {
         let prev = 0;
         for (const h of hs) { const l = Number(h.tagName[1]); if (prev && l > prev + 1) skipped.push(h.tagName + ' after H' + prev + ': ' + h.textContent.trim().slice(0, 40)); prev = l; }
         const main = document.querySelector('main');
-        return { h1: document.querySelectorAll('h1').length, skippedLevels: skipped, nextStep: !!(main && main.querySelector('a.pill, .cta a, .card a, .steps a')) };
+        return { h1: document.querySelectorAll('h1').length, skippedLevels: skipped, nextStep: !!(main && main.querySelector('a.pill, a.btn, .cta a, .card a, .steps a')) };
       })()`);
       s.landmarks = [...new Set(nodes.filter((n) => !n.ignored && n.role && ['banner', 'main', 'navigation', 'contentinfo'].includes(n.role.value)).map((n) => n.role.value))];
       s.unnamed = nodes.filter((n) => !n.ignored && n.role && INTER.has(n.role.value) && !((n.name && n.name.value) || '').trim()).map((n) => n.role.value);

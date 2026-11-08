@@ -4,22 +4,53 @@ Windows 1.1.2, Mac 1.1.1; site updated 2026-11-08. The short guide is https://me
 
 ---
 
-# Never miss a meeting again.
+# Meetbell · meeting reminders for Windows and Mac. Your next meeting arrives by air.
 
 Address: https://meetbell.accessisight.com/
 
-Meetbell is a free Windows and Mac app: a few minutes before each meeting, a little airliner flies across your
-screen towing your reminder. One click joins: Teams and Zoom open straight in their apps, Google Meet, Webex
-and others in your browser.
+Design review
+
+Teams meeting · 4:30 PM
+
+Starting in 5 minutes
+
+Join nowSnooze 2 min
+Running late?
+
+Meetbell is a free meeting reminder for Windows and Mac. Five minutes before every meeting, a little airliner flies across your screen towing your reminder. One click joins: Teams and Zoom open in their apps, Google Meet and Webex in your browser.
 
 Get it from the Microsoft Store
 Mac App Store
 
-Free · No account, no ads · Windows 10 and 11 · macOS 13 or later · 24 languages
+- Free
+- No account, no ads
+- Windows 10 and 11
+- macOS 13 or later
+- 24 languages
 
-Or in a terminal: winget install 9P13SJFZP6DD -s msstore
+## What it looks like on your screen
 
-[Picture: A plane flies across a document towing a reminder for a Teams meeting, with Join now, Snooze and Running late buttons]
+Five minutes before Design review, over whatever you are working on, the plane flies in towing its card. Answer it, and it climbs away into a cloud.
+
+[Picture: A computer desktop with a week calendar open. Over it a little airliner painted Teams flies in towing a reminder card: Design review, Teams meeting at 9:30 AM, starting in 5 minutes, with Join now, Snooze 2 min and Running late?]
+
+- [Picture: The Calendars window: connect a calendar by typing its e-mail address]
+
+### Connect your calendar
+
+Microsoft 365, Outlook on your PC with no sign-in, Google Calendar, iCloud, Fastmail or any calendar link. Read-only, and it stays on your computer.
+
+- [Picture: Three planes over a week calendar, one for each of three meetings at the same time]
+
+### A plane flies in, five minutes before
+
+And again at one minute. Meetings at the same time arrive together. Presenting? It comes small and silent in a corner.
+
+- [Picture: The reminder card with Join now, Snooze 2 min and Running late?]
+
+### Join in one click
+
+Teams and Zoom open in their apps, Meet and Webex in your browser. Or snooze it, or draft a note to the organizer that you are running late.
 
 ## Hard to miss. Never in your way.
 
@@ -49,19 +80,15 @@ Each with its own animation and sound; Diwali, Holi, Eid, Christmas, Lunar New Y
 
 Everything Meetbell does
 
-## How it works
+## Your day, as a boarding pass
 
-### Connect your calendar
+[Picture: Today's boarding pass: three meetings printed as flights with their times, gates (Teams, Zoom, a room) and boarding times, and the frequent-flyer miles]
 
-Type your calendar's e-mail address and Meetbell opens the easiest way in: Microsoft 365, Outlook on your PC with no sign-in, Google, iCloud, any CalDAV or .ics calendar, or the Mac's own Calendar app.
+Every morning: today's meetings as flights, with Join on each.
 
-### A plane flies before each meeting
+[Picture: The widget: a city under the live sky, the weather, air quality, CPU, memory and storage, and the next meeting]
 
-5 and 1 minutes before by default, towing the meeting's name and start time. Small and silent in a corner while you're on a call or presenting.
-
-### Join in one click
-
-Join now opens the meeting in Teams, Zoom or your browser. Or snooze it, or draft a note that you're running late.
+All day: the next meeting, the weather and the air, under a live sky.
 
 ## See it fly
 
@@ -73,17 +100,13 @@ Lit by your real sky: golden at sunset, cabin lights at night.
 
 Festivals all year: on Diwali the plane flies in its own livery.
 
-[Picture: The widget: a city under the live sky, the weather, air quality, CPU, memory and storage, and the next meeting]
-
-Your day at a glance, under a live sky.
-
 ## Meetbell in short
 
 - What it is: A desktop meeting reminder: it reads the calendars you already use and flies a reminder across your screen before each meeting.
 
 - Price: Free. No in-app purchases, no subscription, no account.
 
-- Windows: Windows 10 (version 1809) or later and Windows 11, x64 and Arm64, from the Microsoft Store (version 1.1.2) or winget.
+- Windows: Windows 10 (version 1809) or later and Windows 11, x64 and Arm64, from the Microsoft Store (version 1.1.2), or in a terminal: winget install 9P13SJFZP6DD -s msstore
 
 - Mac: macOS 13 or later, from the Mac App Store (version 1.1.1).
 

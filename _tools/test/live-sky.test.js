@@ -47,13 +47,16 @@ test('every sky the script can paint keeps the words at 4.5:1 or better, and the
   const phases = new Set();
   for (const s of skies()) {
     phases.add(s.alt < -6 ? 'night' : s.alt < 0 ? 'twilight' : s.alt < 8 ? 'golden' : 'day');
-    const band = Live.samplePixels(SkyScene, s.look, Live.BAND[0], Live.BAND[1]);
-    const pick = Live.chooseInk(band);
-    const ink = pick.ink === 'dark' ? Live.INK : WHITE;
-    for (const p of band) {
-      const behind = Live.mix(p, Live.NAVY, pick.scrim);
-      const c = Live.contrast(ink, behind);
-      assert.ok(c >= 4.5, `alt ${s.alt} az ${s.az}: ${pick.ink} ink on rgb(${behind.map(Math.round)}) is ${c.toFixed(2)}:1`);
+    // wherever the words begin on this layout (phones about 0.5 of the hero, desktops about 0.7)
+    for (const from of [0.4, 0.55, 0.7, 0.85]) {
+      const band = Live.samplePixels(SkyScene, s.look, from, 1);
+      const pick = Live.chooseInk(band);
+      const ink = pick.ink === 'dark' ? Live.INK : WHITE;
+      for (const p of band) {
+        const behind = Live.mix(p, Live.NAVY, pick.scrim);
+        const c = Live.contrast(ink, behind);
+        assert.ok(c >= 4.5, `alt ${s.alt} az ${s.az} from ${from}: ${pick.ink} ink on rgb(${behind.map(Math.round)}) is ${c.toFixed(2)}:1`);
+      }
     }
     const top = Live.samplePixels(SkyScene, s.look, Live.TOP[0], Live.TOP[1]);
     const nav = Live.navScrim(top);
@@ -61,6 +64,13 @@ test('every sky the script can paint keeps the words at 4.5:1 or better, and the
     assert.ok(nav >= 0.42, 'the navigation keeps at least its painted scrim');
   }
   assert.deepEqual([...phases].sort(), ['day', 'golden', 'night', 'twilight']);
+});
+
+test('the band starts just above where the words stand, never above 0.4 of the hero (the scrim at full) or below 0.9', () => {
+  assert.equal(Live.bandStart(630, 900), 0.68);
+  assert.equal(Live.bandStart(200, 900), 0.4);
+  assert.equal(Live.bandStart(890, 900), 0.9);
+  assert.equal(Live.bandStart(100, 0), 0.4, 'no height: the whole band');
 });
 
 test('the place comes from the time zone alone', () => {
@@ -81,4 +91,11 @@ test('the script waits for the page to load, sends nothing and reads nothing but
   const code = fs.readFileSync(path.join(SRC, 'live-sky.js'), 'utf8');
   assert.match(code, /addEventListener\('load'/);
   assert.doesNotMatch(code, /fetch\(|XMLHttpRequest|sendBeacon|navigator\.geolocation|localStorage|document\.cookie|WebSocket/);
+});
+
+test('the painter works row by row (short tasks) and samples the words\' band from those rows, the same colours as sampling afresh', () => {
+  const look = SkyLook.look({ alt: 3, az: 250, lat: 28.6, condition: 'clear', aqi: 55 });
+  const grid = Live.newGrid(SkyScene);
+  for (let y = 0; y < grid.h; y += 7) Live.fillRows(SkyScene, look, grid, y, Math.min(grid.h, y + 7));
+  for (const [from, to] of [[0.4, 1], [0.7, 1], [0, 0.16]]) assert.deepEqual(Live.gridPixels(grid, from, to), Live.samplePixels(SkyScene, look, from, to));
 });

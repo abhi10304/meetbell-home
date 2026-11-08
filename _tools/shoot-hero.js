@@ -38,8 +38,7 @@ const MOMENTS = { static: '?at=golden', day: '?t=2026-11-08T06:30:00Z', golden: 
       const tab = await chrome.open(base + 'index.html', size);
       await new Promise((r) => setTimeout(r, 2500));
       const height = Number(await tab.evaluate('Math.ceil(document.documentElement.scrollHeight)'));
-      await tab.resize(height);
-      await new Promise((r) => setTimeout(r, 400));
+      // captured beyond the viewport without resizing it, so the hero keeps its first-screen height (svh)
       const parts = [];
       for (const t of tilePlan(height, size.deviceScaleFactor)) parts.push(await tab.capture({ clip: { x: 0, y: t.y, width, height: t.h, scale: 1 }, captureBeyondViewport: true }));
       fs.writeFileSync(path.join(out, `home-full-${width}.png`), parts.length === 1 ? parts[0] : stackPngs(parts));

@@ -69,6 +69,35 @@
     return out;
   }
 
+  // The same colours, worked out a few rows at a time (each slice a short task on a slow phone) into one grid.
+  function newGrid(SkyScene) {
+    const w = SkyScene.W / 4;
+    const h = Math.ceil(SkyScene.WATER / 4);
+    return { w, h, enc: SkyScene.enc, rgb: new Float64Array(w * h * 3) };
+  }
+  function fillRows(SkyScene, look, grid, y0, y1) {
+    for (let y = y0; y < y1; y++) {
+      for (let x = 0; x < grid.w; x++) {
+        const c = SkyScene.skyAt(look, 4 * x + 2, 4 * y + 2);
+        const i = (y * grid.w + x) * 3;
+        grid.rgb[i] = c[0];
+        grid.rgb[i + 1] = c[1];
+        grid.rgb[i + 2] = c[2];
+      }
+    }
+  }
+  function gridPixels(grid, from, to) {
+    const enc = grid.enc;
+    const out = [];
+    for (let y = Math.floor(grid.h * from); y < Math.min(grid.h, Math.ceil(grid.h * to)); y++) {
+      for (let x = 0; x < grid.w; x++) {
+        const i = (y * grid.w + x) * 3;
+        out.push([enc(grid.rgb[i], 0), enc(grid.rgb[i + 1], 0), enc(grid.rgb[i + 2], 0)]);
+      }
+    }
+    return out;
+  }
+
   // Dark ink when it reads on the darkest pixel; else white, with the least navy scrim the brightest pixel needs.
   function chooseInk(pixels) {
     let lo = null;
@@ -95,7 +124,17 @@
 
   const css = (c) => `rgb(${c.map(Math.round).join(', ')})`;
 
-  function run() {
+  // Where the words' band starts, as a fraction of the hero: just above their top, never above BAND[0] (where the
+  // scrim is at full strength) and never below 0.9.
+  function bandStart(wordsTop, heroHeight) {
+    if (!(heroHeight > 0)) return BAND[0];
+    return Math.min(0.9, Math.max(BAND[0], Math.round((wordsTop / heroHeight - 0.02) * 100) / 100));
+  }
+
+  // A short pause between slices of work, so a slow phone never has a long task.
+  const yieldNow = () => new Promise((resolve) => root.setTimeout(resolve, 0));
+
+  async function run() {
     const doc = root.document;
     const hero = doc.querySelector('[data-live-sky]');
     const { SkyLook, SkyScene, Astro } = root;
@@ -112,25 +151,25 @@
     const look = SkyLook.look({ alt, az, lat, condition: 'clear', aqi: 55 });
 
     // the sky at a quarter of the painter's 680 x 322 with its dither, scaled up (a smooth gradient)
-    const { W, WATER, skyAt, enc, rng } = SkyScene;
-    const w = W / 4;
-    const h = Math.ceil(WATER / 4);
+    const { enc, rng } = SkyScene;
+    const grid = newGrid(SkyScene);
+    const { w, h } = grid;
+    for (let y = 0; y < h; y += 8) {
+      fillRows(SkyScene, look, grid, y, Math.min(h, y + 8));
+      await yieldNow();
+    }
     const small = doc.createElement('canvas');
     small.width = w;
     small.height = h;
     const sctx = small.getContext('2d');
     const img = sctx.createImageData(w, h);
     const dither = rng(7);
-    for (let y = 0; y < h; y++) {
-      for (let x = 0; x < w; x++) {
-        const c = skyAt(look, 4 * x + 2, 4 * y + 2);
-        const i = (y * w + x) * 4;
-        const n = dither() - 0.5;
-        img.data[i] = enc(c[0], n);
-        img.data[i + 1] = enc(c[1], n);
-        img.data[i + 2] = enc(c[2], n);
-        img.data[i + 3] = 255;
-      }
+    for (let p = 0; p < w * h; p++) {
+      const n = dither() - 0.5;
+      img.data[p * 4] = enc(grid.rgb[p * 3], n);
+      img.data[p * 4 + 1] = enc(grid.rgb[p * 3 + 1], n);
+      img.data[p * 4 + 2] = enc(grid.rgb[p * 3 + 2], n);
+      img.data[p * 4 + 3] = 255;
     }
     sctx.putImageData(img, 0, 0);
 
@@ -164,25 +203,23 @@
     hero.prepend(canvas);
     root.addEventListener('resize', paint);
 
-    const pick = chooseInk(samplePixels(SkyScene, look, BAND[0], BAND[1]));
+    const words = hero.querySelector('.say');
+    const pick = chooseInk(gridPixels(grid, bandStart(words ? words.offsetTop : 0, hero.clientHeight), BAND[1]));
     hero.dataset.phase = phase;
     hero.dataset.sun = az < 180 ? 'east' : 'west';
     hero.dataset.ink = pick.ink;
     hero.style.setProperty('--scrim', String(pick.scrim));
-    hero.style.setProperty('--nav-scrim', String(navScrim(samplePixels(SkyScene, look, TOP[0], TOP[1]))));
+    hero.style.setProperty('--nav-scrim', String(navScrim(gridPixels(grid, TOP[0], TOP[1]))));
     hero.style.backgroundColor = css(pick.backdrop); // the colour behind the words where they read worst
 
-    // after dark the plane has its cabin lights on; the cloud is the one for this light, mirrored when the Sun is east
+    // after dark the plane has its cabin lights on
     const night = phase === 'night' || phase === 'twilight';
     if (night) {
       doc.querySelectorAll('[data-night-srcset]').forEach((el) => {
         el.srcset = el.dataset.nightSrcset;
       });
     }
-    const cloud = { night: 'night-moon', twilight: 'dusk', golden: 'golden', day: 'day' }[phase];
-    doc.querySelectorAll('[data-cloud]').forEach((el) => {
-      el.src = `img/sky/${cloud}-${el.dataset.cloud}.webp`;
-    });
+    // the cloud for this light comes from the stylesheet (data-phase), mirrored when the Sun is east (data-sun)
     doc.querySelectorAll('.flight').forEach((el) => el.classList.toggle('golden', phase === 'golden'));
 
     // the card's meeting starts five minutes from now, on the visitor's own clock
@@ -193,17 +230,12 @@
   }
 
   function start() {
-    const go = () => {
-      try {
-        run();
-      } catch (e) {
-        // the painted golden-hour picture stays
-      }
-    };
+    // whatever fails, the painted golden-hour picture stays
+    const go = () => run().catch(() => {});
     const later = () => (root.requestIdleCallback ? root.requestIdleCallback(go, { timeout: 1500 }) : root.setTimeout(go, 100));
     if (root.document.readyState === 'complete') later();
     else root.addEventListener('load', later, { once: true });
   }
 
-  return { NAVY, INK, BAND, TOP, NAV_SCRIM, placeFor, phaseOf, contrast, mix, samplePixels, chooseInk, navScrim, start };
+  return { NAVY, INK, BAND, TOP, NAV_SCRIM, placeFor, phaseOf, contrast, mix, samplePixels, chooseInk, navScrim, bandStart, newGrid, fillRows, gridPixels, start };
 });
