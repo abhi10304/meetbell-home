@@ -532,80 +532,23 @@ footer .row {
 .flight {
   --glow: #8f86ff;
   --ink: #5b4fd6;
-  --grade: none;
   position: absolute;
   width: var(--w);
 }
+/* The plane is one picture per sky with its drop shadow, golden-hour light, painted name and lights baked in
+   (img/sky/plane-<sky>-725 / 1360.webp, drawn once from the app's poses by the looks lane's flight.css): no filter or
+   blend layer for a phone to repaint. The picture is 1360 x 681 for a 1200 x 501 plane, so it hangs past the plane's
+   box by 80 px each side, 40 above and 140 below (its shadow). */
 .flight .pose {
   position: relative;
-  container-type: inline-size;
-  isolation: isolate; /* the rim, sheen and name blend with the plane only, so the bob moves one finished layer */
 }
 .flight .plane {
   display: block;
-  width: 100%;
+  width: 113.3333%;
+  max-width: none;
   height: auto;
-  filter: drop-shadow(0 26px 34px rgba(0, 0, 0, var(--drop, 0.22))) var(--grade);
+  margin: -3.3333% 0 -11.6667% -6.6667%;
 }
-/* the low Sun on the plane's sun side (here the right): the picture minus itself moved away from the Sun */
-.flight .rim,
-.flight .sheen {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  mask-image: var(--pic);
-  mask-size: 100% 100%;
-  mask-repeat: no-repeat;
-  display: none;
-}
-.flight.golden .rim {
-  display: block;
-  mask-image: var(--pic), var(--pic);
-  mask-size: 100% 100%, 100% 100%;
-  mask-position: 0 0, calc(-0.97 * 1.1cqw) calc(0.1 * 1.1cqw);
-  mask-composite: subtract;
-  background: linear-gradient(270deg, rgba(255, 204, 140, 1), rgba(255, 168, 96, 0.8) 45%, rgba(255, 140, 70, 0.35));
-  mix-blend-mode: screen;
-  opacity: 0.8;
-}
-.flight.golden .sheen {
-  display: block;
-  background: linear-gradient(270deg, rgb(255, 206, 150), rgb(255, 226, 190) 30%, rgb(250, 242, 232) 60%, rgb(226, 230, 246));
-  mix-blend-mode: multiply;
-  opacity: 0.8;
-}
-.flight.golden {
-  --grade: sepia(0.14) saturate(1.12) brightness(1.02);
-}
-/* the platform's name on the white band above the windows (poses.js side.label) */
-.flight .livery-label {
-  position: absolute;
-  left: 59.88%;
-  top: 43.36%;
-  transform: translate(-50%, -50%) skewY(-7.12deg);
-  font: 700 3.03cqw/1 'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif;
-  letter-spacing: 0.035em;
-  white-space: nowrap;
-  color: var(--ink);
-  mix-blend-mode: multiply;
-}
-/* the painted name is decoration (the plane picture says it): drawn by CSS, not page text */
-.flight .livery-label::after {
-  content: attr(data-label);
-}
-/* the lights: steady green nav light at the near wingtip, red beacons, white tail light, warm landing lights */
-.flight .light {
-  position: absolute;
-  width: 0.55cqw;
-  height: 0.55cqw;
-  border-radius: 50%;
-  translate: -50% -50%;
-}
-.flight .nav { left: 8.68%; top: 47.56%; background: #c8ffd8; box-shadow: 0 0 0.6cqw 0.3cqw rgba(40, 235, 110, 0.85), 0 0 1.8cqw 0.6cqw rgba(40, 235, 110, 0.35); }
-.flight .beacon-top { left: 49.56%; top: 42%; background: #ffd0c8; box-shadow: 0 0 0.6cqw 0.25cqw rgba(255, 60, 50, 0.8), 0 0 1.6cqw 0.5cqw rgba(255, 60, 50, 0.3); }
-.flight .beacon-belly { left: 64.24%; top: 79%; background: #ffd0c8; box-shadow: 0 0 0.6cqw 0.25cqw rgba(255, 60, 50, 0.8), 0 0 1.6cqw 0.5cqw rgba(255, 60, 50, 0.3); }
-.flight .tail { left: 13.95%; top: 64.27%; background: #fff; box-shadow: 0 0 0.6cqw 0.2cqw rgba(255, 250, 235, 0.7); }
-.flight .landing { left: 86.71%; top: 72.12%; width: 0.8cqw; height: 0.8cqw; background: #fffbe8; box-shadow: 0 0 0.8cqw 0.35cqw rgba(255, 248, 225, 0.9), 0 0 2.6cqw 1cqw rgba(255, 238, 190, 0.35); }
 
 /* the tow line and the card hanging from it */
 .flight .banner {
@@ -703,7 +646,7 @@ footer .row {
   gap: 5px 6px;
   margin-top: 12px;
 }
-.rcard .actions span {
+.rcard .actions :is(span, button) {
   display: inline-flex;
   align-items: center;
   min-height: 30px;
@@ -730,13 +673,6 @@ footer .row {
   height: 27px;
   padding: 5px;
   box-sizing: border-box;
-}
-.flight.teams {
-  --glow: #8f86ff;
-  --ink: #5b4fd6;
-}
-.flight .pose {
-  --pic: url(img/sky/indigo-640.webp);
 }
 
 .home header.top {
@@ -804,15 +740,18 @@ footer .row {
   right: -300px;
   top: -40px;
   aspect-ratio: 860 / 580;
-  background: url(img/sky/golden-whole.webp) center / contain no-repeat;
+  background: center / contain no-repeat;
 }
-.sky-hero[data-phase='day'] .cloud {
+.sky-hero.ready .cloud {
+  background-image: url(img/sky/golden-whole.webp);
+}
+.sky-hero.ready[data-phase='day'] .cloud {
   background-image: url(img/sky/day-whole.webp);
 }
-.sky-hero[data-phase='twilight'] .cloud {
+.sky-hero.ready[data-phase='twilight'] .cloud {
   background-image: url(img/sky/dusk-whole.webp);
 }
-.sky-hero[data-phase='night'] .cloud {
+.sky-hero.ready[data-phase='night'] .cloud {
   background-image: url(img/sky/night-moon-whole.webp);
 }
 .sky-hero .cloud.far {
@@ -821,7 +760,6 @@ footer .row {
   right: auto;
   top: 200px;
   opacity: 0.5;
-  filter: blur(0.7px) saturate(0.85);
 }
 .sky-hero[data-sun='east'] .cloud {
   transform: scaleX(-1);
@@ -851,7 +789,6 @@ footer .row {
   letter-spacing: -0.035em;
   font-weight: 800;
   color: var(--sky-ink);
-  text-wrap: balance;
 }
 .sky-hero h1 .kicker {
   display: block;
@@ -1012,9 +949,8 @@ footer .row {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .sky-hero .flight {
+  .sky-hero.ready .flight {
     animation: bob 7s ease-in-out infinite;
-    will-change: translate;
   }
   @keyframes bob {
     50% {
@@ -1178,4 +1114,67 @@ footer .row {
 .closing .cta {
   justify-content: center;
   margin-top: 22px;
+}
+
+/* The hero card to try (js/try-card.js): real buttons, a bubble over the card, a note under the store button */
+.rcard .actions button {
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+.rcard .actions button:focus-visible {
+  outline: 3px solid #5b4fd6;
+  outline-offset: 2px;
+}
+.rcard .actions button:disabled {
+  cursor: default;
+}
+.rcard .try-bubble {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% + 10px);
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #fff;
+  color: #14151f;
+  font-size: 13px;
+  line-height: 1.4;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+.sky-hero .try-note {
+  max-width: 30em;
+  margin: 12px 0 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--sky-ink);
+}
+.sky-hero .btn.nudge {
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.6), 0 0 0 8px rgba(91, 79, 214, 0.5);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sky-hero .btn.nudge {
+    animation: nudge 1.2s ease-in-out 2;
+  }
+  @keyframes nudge {
+    50% {
+      transform: scale(1.04);
+    }
+  }
+}
+
+/* Below the hero, the paper section is laid out and its pictures fetched only as it comes near (a slow phone spends
+   its first paint on the hero alone). A fixed intrinsic size, not 'auto': remembering sizes made Chrome lay every
+   skipped section out in one ~300 ms task right after the first paint (long-animation-frame entries, phone profile). */
+.home .paper,
+.home main > .wrap > section {
+  content-visibility: auto;
+  contain-intrinsic-size: 900px;
+}
+.home .paper {
+  contain-intrinsic-size: 1600px;
+}
+.rcard .late {
+  background: transparent;
 }

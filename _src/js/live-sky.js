@@ -43,6 +43,30 @@
     if (ZONES[tz]) return ZONES[tz];
     return [/^(Australia|Antarctica)\//.test(tz || '') ? -30 : 30, stdOffsetMinutes / 4];
   }
+  // The same guess from the clock alone: the offsets in January and July (minutes east of UTC), so no Intl has to
+  // start up. A known pair names its main city; else 30 degrees north (south when summer time is in January) at the
+  // standard offset as longitude.
+  const OFFSETS = {
+    '330,330': [28.6, 77.2],
+    '0,60': [51.5, -0.1],
+    '60,120': [52.5, 13.4],
+    '-300,-240': [40.7, -74],
+    '-360,-300': [41.9, -87.6],
+    '-480,-420': [34.05, -118.2],
+    '540,540': [35.7, 139.7],
+    '480,480': [1.35, 103.8],
+    '240,240': [25.2, 55.3],
+    '660,600': [-33.9, 151.2]
+  };
+  function placeFromOffsets(jan, jul) {
+    if (OFFSETS[`${jan},${jul}`]) return OFFSETS[`${jan},${jul}`];
+    return [jan > jul ? -30 : 30, Math.min(jan, jul) / 4];
+  }
+  // "4:35 PM": the card's time, as the English page writes it.
+  function timeText(d) {
+    const h = d.getHours();
+    return `${h % 12 || 12}:${String(d.getMinutes()).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`;
+  }
   const phaseOf = (alt) => (alt < -6 ? 'night' : alt < 0 ? 'twilight' : alt < 8 ? 'golden' : 'day');
 
   const lin = (v) => (v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4);
@@ -102,9 +126,12 @@
   function chooseInk(pixels) {
     let lo = null;
     let hi = null;
+    let loL = Infinity;
+    let hiL = -1;
     for (const p of pixels) {
-      if (!lo || lum(p) < lum(lo)) lo = p;
-      if (!hi || lum(p) > lum(hi)) hi = p;
+      const l = lum(p);
+      if (l < loL) [lo, loL] = [p, l];
+      if (l > hiL) [hi, hiL] = [p, l];
     }
     if (contrast(INK, lo) >= NEED) return { ink: 'dark', scrim: 0, backdrop: lo };
     for (let a = 0; a <= 0.9001; a += 0.05) {
@@ -117,7 +144,11 @@
   // The navigation is white on a scrim: at least the painted one, more if this sky's top is bright.
   function navScrim(pixels) {
     let hi = pixels[0];
-    for (const p of pixels) if (lum(p) > lum(hi)) hi = p;
+    let hiL = lum(hi);
+    for (const p of pixels) {
+      const l = lum(p);
+      if (l > hiL) [hi, hiL] = [p, l];
+    }
     for (let a = NAV_SCRIM; a <= 0.9001; a += 0.04) if (contrast(WHITE, mix(hi, NAVY, a)) >= NEED) return Math.round(a * 100) / 100;
     return 0.9;
   }
@@ -143,19 +174,21 @@
     const q = new URLSearchParams(root.location.search);
     if (q.get('at') === 'golden') return;
 
-    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-    const [lat, lon] = placeFor(tz, -new Date(Date.UTC(2026, 0, 15)).getTimezoneOffset());
+    const year = new Date().getFullYear();
+    const [lat, lon] = placeFromOffsets(-new Date(year, 0, 15).getTimezoneOffset(), -new Date(year, 6, 15).getTimezoneOffset());
     const now = q.get('t') && !Number.isNaN(Date.parse(q.get('t'))) ? Date.parse(q.get('t')) : Date.now();
     const { alt, az } = Astro.sunPosition(now, lat, lon);
+    await yieldNow();
     const phase = phaseOf(alt);
     const look = SkyLook.look({ alt, az, lat, condition: 'clear', aqi: 55 });
+    await yieldNow();
 
     // the sky at a quarter of the painter's 680 x 322 with its dither, scaled up (a smooth gradient)
     const { enc, rng } = SkyScene;
     const grid = newGrid(SkyScene);
     const { w, h } = grid;
-    for (let y = 0; y < h; y += 8) {
-      fillRows(SkyScene, look, grid, y, Math.min(h, y + 8));
+    for (let y = 0; y < h; y += 2) {
+      fillRows(SkyScene, look, grid, y, Math.min(h, y + 2));
       await yieldNow();
     }
     const small = doc.createElement('canvas');
@@ -172,6 +205,7 @@
       img.data[p * 4 + 3] = 255;
     }
     sctx.putImageData(img, 0, 0);
+    await yieldNow();
 
     const canvas = doc.createElement('canvas');
     canvas.className = 'live-sky';
@@ -202,6 +236,7 @@
     paint();
     hero.prepend(canvas);
     root.addEventListener('resize', paint);
+    await yieldNow();
 
     const words = hero.querySelector('.say');
     const pick = chooseInk(gridPixels(grid, bandStart(words ? words.offsetTop : 0, hero.clientHeight), BAND[1]));
@@ -211,19 +246,20 @@
     hero.style.setProperty('--scrim', String(pick.scrim));
     hero.style.setProperty('--nav-scrim', String(navScrim(gridPixels(grid, TOP[0], TOP[1]))));
     hero.style.backgroundColor = css(pick.backdrop); // the colour behind the words where they read worst
+    await yieldNow();
 
-    // after dark the plane has its cabin lights on
-    const night = phase === 'night' || phase === 'twilight';
-    if (night) {
+    // the plane for this light: the golden picture the page starts with, the day one, or after dark its cabin lights on
+    const kind = phase === 'golden' ? null : phase === 'day' ? 'daySrcset' : 'nightSrcset';
+    if (kind) {
       doc.querySelectorAll('[data-night-srcset]').forEach((el) => {
-        el.srcset = el.dataset.nightSrcset;
+        el.srcset = el.dataset[kind];
       });
     }
     // the cloud for this light comes from the stylesheet (data-phase), mirrored when the Sun is east (data-sun)
-    doc.querySelectorAll('.flight').forEach((el) => el.classList.toggle('golden', phase === 'golden'));
 
+    await yieldNow();
     // the card's meeting starts five minutes from now, on the visitor's own clock
-    const when = new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' }).format(new Date(Math.floor((now + 5 * 60000) / 60000) * 60000));
+    const when = timeText(new Date(Math.floor((now + 5 * 60000) / 60000) * 60000));
     doc.querySelectorAll('[data-live-time]').forEach((el) => {
       el.textContent = el.dataset.liveTime.replace('{time}', when);
     });
@@ -237,5 +273,5 @@
     else root.addEventListener('load', later, { once: true });
   }
 
-  return { NAVY, INK, BAND, TOP, NAV_SCRIM, placeFor, phaseOf, contrast, mix, samplePixels, chooseInk, navScrim, bandStart, newGrid, fillRows, gridPixels, start };
+  return { NAVY, INK, BAND, TOP, NAV_SCRIM, placeFor, phaseOf, contrast, mix, samplePixels, chooseInk, navScrim, bandStart, placeFromOffsets, timeText, newGrid, fillRows, gridPixels, start };
 });

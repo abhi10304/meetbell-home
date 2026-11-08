@@ -99,3 +99,22 @@ test('the painter works row by row (short tasks) and samples the words\' band fr
   for (let y = 0; y < grid.h; y += 7) Live.fillRows(SkyScene, look, grid, y, Math.min(grid.h, y + 7));
   for (const [from, to] of [[0.4, 1], [0.7, 1], [0, 0.16]]) assert.deepEqual(Live.gridPixels(grid, from, to), Live.samplePixels(SkyScene, look, from, to));
 });
+
+test('placeFromOffsets: the place from the clock\'s winter and summer offsets alone (no Intl, which costs a slow phone ~0.1 s to start)', () => {
+  assert.deepEqual(Live.placeFromOffsets(330, 330), [28.6, 77.2], 'India');
+  assert.deepEqual(Live.placeFromOffsets(0, 60), [51.5, -0.1], 'the UK');
+  assert.deepEqual(Live.placeFromOffsets(60, 120), [52.5, 13.4], 'central Europe');
+  assert.deepEqual(Live.placeFromOffsets(-300, -240), [40.7, -74], 'US Eastern');
+  assert.deepEqual(Live.placeFromOffsets(-480, -420), [34.05, -118.2], 'US Pacific');
+  assert.deepEqual(Live.placeFromOffsets(660, 600), [-33.9, 151.2], 'Sydney: summer in January');
+  assert.deepEqual(Live.placeFromOffsets(540, 540), [35.7, 139.7], 'Japan');
+  assert.deepEqual(Live.placeFromOffsets(60, 60), [30, 15], 'no daylight saving, unknown: 30 degrees north, the offset as longitude');
+  assert.deepEqual(Live.placeFromOffsets(-180, -180), [30, -45]);
+  assert.deepEqual(Live.placeFromOffsets(-120, -180), [-30, -45], 'summer time in January: the south');
+});
+
+test('timeText: the card\'s time in English 12-hour form without Intl', () => {
+  assert.equal(Live.timeText(new Date(2026, 10, 8, 16, 35)), '4:35 PM');
+  assert.equal(Live.timeText(new Date(2026, 10, 8, 0, 5)), '12:05 AM');
+  assert.equal(Live.timeText(new Date(2026, 10, 8, 12, 0)), '12:00 PM');
+});

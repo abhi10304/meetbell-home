@@ -81,7 +81,9 @@ test('JSON-LD parses on every page; the home names the app, its publisher and th
   }
   const blocks = [...html['index.html'].matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
   const app = blocks.find((b) => b['@type'] === 'SoftwareApplication');
-  assert.ok(app && blocks.some((b) => b['@type'] === 'Organization') && blocks.some((b) => b['@type'] === 'WebSite'));
+  const maker = `${CONFIG.siteUrl}about.html#abhishek`;
+  assert.ok(app && blocks.some((b) => b['@type'] === 'Person' && b['@id'] === maker) && blocks.some((b) => b['@type'] === 'WebSite'), 'the app, its maker (a person, as both stores name him) and the site');
+  assert.equal(app.publisher['@id'], maker);
   assert.equal(app.offers.price, '0');
   assert.match(app.operatingSystem, /Windows/);
   assert.match(app.operatingSystem, /macOS/);
@@ -263,4 +265,16 @@ test('the home ends with a way to get Meetbell, and the download page shows both
   const dl = pick(html['download.html'], /<main[^>]*>([\s\S]*?)<\/main>/);
   const firstDl = dl.indexOf('<dl');
   assert.ok(dl.indexOf(`href="${CONFIG.msStoreUrl}"`) < firstDl && dl.indexOf(`href="${CONFIG.macStoreUrl}"`) < firstDl, 'both store buttons come before the details');
+});
+
+test('the hero paints cheaply: one baked plane picture, no filter or blend layer, the bob and clouds only after load', () => {
+  const css = read('style.css');
+  assert.doesNotMatch(css, /mix-blend-mode|filter:/, 'no blend mode or filter anywhere on the site');
+  assert.doesNotMatch(css, /^\s*\.sky-hero \.flight \{[^}]*animation/m, 'the bob never runs during the first paint');
+  assert.match(css, /\.sky-hero\.ready \.flight \{\s*animation: bob/);
+  assert.match(css, /\.sky-hero\.ready \.cloud \{\s*background-image: url\(img\/sky\/golden-whole\.webp\)/);
+  assert.ok(read('js/boot.js').includes("classList.add('ready')"), 'boot.js marks the hero ready once the page has loaded');
+  const pose = pick(html['index.html'], /<div class="pose">([\s\S]*?)<\/div>/);
+  assert.deepEqual([...pose.matchAll(/<(\w+)/g)].map((m) => m[1]), ['img'], 'the plane is one picture');
+  for (const sky of ['golden', 'day', 'night']) for (const w of [725, 1360]) assert.ok(fs.existsSync(path.join(ROOT, 'img', 'sky', `plane-${sky}-${w}.webp`)), `plane-${sky}-${w}.webp`);
 });

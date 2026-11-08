@@ -128,7 +128,7 @@ function articleJsonLd(html, vars) {
     dateModified: date,
     inLanguage: 'en',
     author: person,
-    publisher: { '@id': `${vars.SITE_URL}#publisher` },
+    publisher: { '@id': `${vars.SITE_URL}about.html#abhishek` },
     about: { '@id': `${vars.SITE_URL}#app` }
   });
 }

@@ -1,4 +1,4 @@
-// Built by _tools/build-site.js from js/astro.js, js/scene.js, js/sky.js, js/live-sky.js: edit those, not this file.
+// Built by _tools/build-site.js from js/astro.js, js/scene.js, js/sky.js, js/live-sky.js, js/try-card.js: edit those, not this file.
 // Just enough astronomy to find festival days in any year, without date tables:
 // the Sun's and the Moon's ecliptic longitudes (J. Meeus, "Astronomical Algorithms", ch. 25 and 47), and from
 // them the Hindu calendar's tithi (lunar day), nakshatra and sidereal (Lahiri) sun sign.
@@ -1205,6 +1205,30 @@ else root.Astro = api;
     if (ZONES[tz]) return ZONES[tz];
     return [/^(Australia|Antarctica)\//.test(tz || '') ? -30 : 30, stdOffsetMinutes / 4];
   }
+  // The same guess from the clock alone: the offsets in January and July (minutes east of UTC), so no Intl has to
+  // start up. A known pair names its main city; else 30 degrees north (south when summer time is in January) at the
+  // standard offset as longitude.
+  const OFFSETS = {
+    '330,330': [28.6, 77.2],
+    '0,60': [51.5, -0.1],
+    '60,120': [52.5, 13.4],
+    '-300,-240': [40.7, -74],
+    '-360,-300': [41.9, -87.6],
+    '-480,-420': [34.05, -118.2],
+    '540,540': [35.7, 139.7],
+    '480,480': [1.35, 103.8],
+    '240,240': [25.2, 55.3],
+    '660,600': [-33.9, 151.2]
+  };
+  function placeFromOffsets(jan, jul) {
+    if (OFFSETS[`${jan},${jul}`]) return OFFSETS[`${jan},${jul}`];
+    return [jan > jul ? -30 : 30, Math.min(jan, jul) / 4];
+  }
+  // "4:35 PM": the card's time, as the English page writes it.
+  function timeText(d) {
+    const h = d.getHours();
+    return `${h % 12 || 12}:${String(d.getMinutes()).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`;
+  }
   const phaseOf = (alt) => (alt < -6 ? 'night' : alt < 0 ? 'twilight' : alt < 8 ? 'golden' : 'day');
 
   const lin = (v) => (v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4);
@@ -1264,9 +1288,12 @@ else root.Astro = api;
   function chooseInk(pixels) {
     let lo = null;
     let hi = null;
+    let loL = Infinity;
+    let hiL = -1;
     for (const p of pixels) {
-      if (!lo || lum(p) < lum(lo)) lo = p;
-      if (!hi || lum(p) > lum(hi)) hi = p;
+      const l = lum(p);
+      if (l < loL) [lo, loL] = [p, l];
+      if (l > hiL) [hi, hiL] = [p, l];
     }
     if (contrast(INK, lo) >= NEED) return { ink: 'dark', scrim: 0, backdrop: lo };
     for (let a = 0; a <= 0.9001; a += 0.05) {
@@ -1279,7 +1306,11 @@ else root.Astro = api;
   // The navigation is white on a scrim: at least the painted one, more if this sky's top is bright.
   function navScrim(pixels) {
     let hi = pixels[0];
-    for (const p of pixels) if (lum(p) > lum(hi)) hi = p;
+    let hiL = lum(hi);
+    for (const p of pixels) {
+      const l = lum(p);
+      if (l > hiL) [hi, hiL] = [p, l];
+    }
     for (let a = NAV_SCRIM; a <= 0.9001; a += 0.04) if (contrast(WHITE, mix(hi, NAVY, a)) >= NEED) return Math.round(a * 100) / 100;
     return 0.9;
   }
@@ -1305,19 +1336,21 @@ else root.Astro = api;
     const q = new URLSearchParams(root.location.search);
     if (q.get('at') === 'golden') return;
 
-    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-    const [lat, lon] = placeFor(tz, -new Date(Date.UTC(2026, 0, 15)).getTimezoneOffset());
+    const year = new Date().getFullYear();
+    const [lat, lon] = placeFromOffsets(-new Date(year, 0, 15).getTimezoneOffset(), -new Date(year, 6, 15).getTimezoneOffset());
     const now = q.get('t') && !Number.isNaN(Date.parse(q.get('t'))) ? Date.parse(q.get('t')) : Date.now();
     const { alt, az } = Astro.sunPosition(now, lat, lon);
+    await yieldNow();
     const phase = phaseOf(alt);
     const look = SkyLook.look({ alt, az, lat, condition: 'clear', aqi: 55 });
+    await yieldNow();
 
     // the sky at a quarter of the painter's 680 x 322 with its dither, scaled up (a smooth gradient)
     const { enc, rng } = SkyScene;
     const grid = newGrid(SkyScene);
     const { w, h } = grid;
-    for (let y = 0; y < h; y += 8) {
-      fillRows(SkyScene, look, grid, y, Math.min(h, y + 8));
+    for (let y = 0; y < h; y += 2) {
+      fillRows(SkyScene, look, grid, y, Math.min(h, y + 2));
       await yieldNow();
     }
     const small = doc.createElement('canvas');
@@ -1334,6 +1367,7 @@ else root.Astro = api;
       img.data[p * 4 + 3] = 255;
     }
     sctx.putImageData(img, 0, 0);
+    await yieldNow();
 
     const canvas = doc.createElement('canvas');
     canvas.className = 'live-sky';
@@ -1364,6 +1398,7 @@ else root.Astro = api;
     paint();
     hero.prepend(canvas);
     root.addEventListener('resize', paint);
+    await yieldNow();
 
     const words = hero.querySelector('.say');
     const pick = chooseInk(gridPixels(grid, bandStart(words ? words.offsetTop : 0, hero.clientHeight), BAND[1]));
@@ -1373,19 +1408,20 @@ else root.Astro = api;
     hero.style.setProperty('--scrim', String(pick.scrim));
     hero.style.setProperty('--nav-scrim', String(navScrim(gridPixels(grid, TOP[0], TOP[1]))));
     hero.style.backgroundColor = css(pick.backdrop); // the colour behind the words where they read worst
+    await yieldNow();
 
-    // after dark the plane has its cabin lights on
-    const night = phase === 'night' || phase === 'twilight';
-    if (night) {
+    // the plane for this light: the golden picture the page starts with, the day one, or after dark its cabin lights on
+    const kind = phase === 'golden' ? null : phase === 'day' ? 'daySrcset' : 'nightSrcset';
+    if (kind) {
       doc.querySelectorAll('[data-night-srcset]').forEach((el) => {
-        el.srcset = el.dataset.nightSrcset;
+        el.srcset = el.dataset[kind];
       });
     }
     // the cloud for this light comes from the stylesheet (data-phase), mirrored when the Sun is east (data-sun)
-    doc.querySelectorAll('.flight').forEach((el) => el.classList.toggle('golden', phase === 'golden'));
 
+    await yieldNow();
     // the card's meeting starts five minutes from now, on the visitor's own clock
-    const when = new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' }).format(new Date(Math.floor((now + 5 * 60000) / 60000) * 60000));
+    const when = timeText(new Date(Math.floor((now + 5 * 60000) / 60000) * 60000));
     doc.querySelectorAll('[data-live-time]').forEach((el) => {
       el.textContent = el.dataset.liveTime.replace('{time}', when);
     });
@@ -1399,5 +1435,122 @@ else root.Astro = api;
     else root.addEventListener('load', later, { once: true });
   }
 
-  return { NAVY, INK, BAND, TOP, NAV_SCRIM, placeFor, phaseOf, contrast, mix, samplePixels, chooseInk, navScrim, bandStart, newGrid, fillRows, gridPixels, start };
+  return { NAVY, INK, BAND, TOP, NAV_SCRIM, placeFor, phaseOf, contrast, mix, samplePixels, chooseInk, navScrim, bandStart, placeFromOffsets, timeText, newGrid, fillRows, gridPixels, start };
+});
+
+// The home hero's card, made something to try once the page has loaded (W1): its three buttons become real buttons
+// that show what they do in the app, honestly, without pretending a meeting is joined.
+//   Join now      the plane takes off with its card (a fade with reduced motion), a note under the store button says
+//                 what Join does in the app, the focus moves to that store button, and the plane comes back.
+//   Snooze 2 min  a bubble over the card: in the app the plane comes back in 2 minutes.
+//   Running late? a bubble: the app drafts "Running 5 minutes late" to the organizer; you press Send.
+// Screen readers hear each result through one polite status line. Without script the card stays a picture
+// (aria-hidden, inside the plane's role="img"), so no button is ever dead.
+(function (root, factory) {
+  const api = factory(root);
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else {
+    root.MeetbellTryCard = api;
+    api.start();
+  }
+})(this, function (root) {
+  const SAY = {
+    join: 'In Meetbell, Join now opens your meeting straight in Teams or Zoom. Get it to fly before your real meetings.',
+    snooze: 'Snoozed. In Meetbell the plane comes back in 2 minutes.',
+    late: 'Meetbell drafts “Running 5 minutes late” to the organizer. You press Send.'
+  };
+  const LABEL = { join: 'Join now', snooze: 'Snooze 2 min', late: 'Running late?' };
+
+  // How the plane leaves and comes back: a climb to the right, or only a fade with reduced motion.
+  function plan(reduce) {
+    return reduce
+      ? { leave: [{ opacity: 1 }, { opacity: 0 }], leaveMs: 250, back: [{ opacity: 0 }, { opacity: 1 }], backMs: 250, away: 2600 }
+      : {
+          leave: [{ transform: 'translate(0, 0) rotate(0deg)', opacity: 1 }, { transform: 'translate(40vw, -42vh) rotate(-9deg) scale(0.9)', opacity: 0 }],
+          leaveMs: 1300,
+          back: [{ opacity: 0, transform: 'translateX(-6vw)' }, { opacity: 1, transform: 'none' }],
+          backMs: 700,
+          away: 2400
+        };
+  }
+
+  function start() {
+    const doc = root.document;
+    const flight = doc.querySelector('.sky-hero .flight');
+    const card = flight && flight.querySelector('.rcard');
+    const store = doc.querySelector('.sky-hero .btn');
+    if (!flight || !card || !store || !card.animate) return;
+    const reduce = root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const banner = flight.querySelector('.banner');
+
+    // the plane stays a described picture; its card becomes a group of real buttons
+
+    flight.removeAttribute('role');
+    flight.removeAttribute('aria-label');
+    const plane = flight.querySelector('.plane');
+    if (plane) plane.alt = 'A little airliner painted Teams';
+    banner.removeAttribute('aria-hidden');
+    card.setAttribute('role', 'group');
+    card.setAttribute('aria-label', 'Try the reminder card');
+    card.querySelectorAll('.tools').forEach((el) => el.setAttribute('aria-hidden', 'true'));
+    const status = doc.createElement('p');
+    status.className = 'sr-only';
+    status.setAttribute('role', 'status');
+    flight.parentNode.appendChild(status);
+    const bubble = doc.createElement('p');
+    bubble.className = 'try-bubble';
+    bubble.setAttribute('aria-hidden', 'true');
+    bubble.hidden = true;
+    card.appendChild(bubble);
+    const note = doc.createElement('p');
+    note.className = 'try-note';
+    note.setAttribute('aria-hidden', 'true');
+    note.hidden = true;
+    store.parentNode.after(note);
+
+    let bubbleTimer = 0;
+    const say = (text) => {
+      status.textContent = '';
+      root.setTimeout(() => (status.textContent = text), 50);
+    };
+    const show = (text) => {
+      bubble.textContent = text;
+      bubble.hidden = false;
+      root.clearTimeout(bubbleTimer);
+      bubbleTimer = root.setTimeout(() => (bubble.hidden = true), 4500);
+      say(text);
+    };
+
+    const buttons = [];
+    for (const kind of ['join', 'snooze', 'late']) {
+      const span = card.querySelector(`.actions .${kind}`);
+      if (!span) continue;
+      const b = doc.createElement('button');
+      b.type = 'button';
+      b.className = span.className;
+      b.innerHTML = span.innerHTML;
+      b.setAttribute('aria-label', `${LABEL[kind]} (try it)`);
+      span.replaceWith(b);
+      buttons.push(b);
+      b.addEventListener('click', () => {
+        if (kind !== 'join') return show(SAY[kind]);
+        bubble.hidden = true;
+        buttons.forEach((x) => (x.disabled = true));
+        const p = plan(reduce);
+        flight.animate(p.leave, { duration: p.leaveMs, easing: 'cubic-bezier(.4,0,.7,.4)', fill: 'forwards' });
+        note.textContent = SAY.join;
+        note.hidden = false;
+        say(SAY.join);
+        store.classList.add('nudge');
+        store.focus({ preventScroll: true });
+        root.setTimeout(() => {
+          flight.animate(p.back, { duration: p.backMs, easing: 'ease-out', fill: 'forwards' });
+          buttons.forEach((x) => (x.disabled = false));
+          store.classList.remove('nudge');
+        }, p.leaveMs + p.away);
+      });
+    }
+  }
+
+  return { SAY, LABEL, plan, start };
 });
