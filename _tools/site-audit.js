@@ -81,7 +81,7 @@ function startServer(root, { siteUrl = null } = {}) {
     }
     // Text is sent gzipped when the browser asks, as static hosts do; images as they are.
     let data = body(file);
-    const gzip = /\.(html|css|txt|xml)$/.test(file) && /\bgzip\b/.test(req.headers['accept-encoding'] || '');
+    const gzip = /\.(html|css|txt|xml|js|svg)$/.test(file) && /\bgzip\b/.test(req.headers['accept-encoding'] || '');
     if (gzip) data = zlib.gzipSync(data);
     res.writeHead(200, { ...headers, 'Content-Type': TYPES[path.extname(file)] || 'application/octet-stream', ...(gzip ? { 'Content-Encoding': 'gzip', Vary: 'Accept-Encoding' } : {}) });
     res.end(data);
