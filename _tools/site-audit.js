@@ -13,7 +13,8 @@
 // Writes a JSON report and prints one line per page; exit 1 when any page
 // misses a budget below.
 //
-//   node _tools/build-site.js && node _tools/site-audit.js [--out report.json] [--pages a.html,b.html]
+//   node _tools/build-site.js && node _tools/site-audit.js [--out report.json] [--pages a.html,b.html] [--runs 3]
+// Page speed is the median of --runs runs (3 by default), so a busy PC's slow run does not fail a page.
 // (Copied from RequestFox's bin/site-audit.js, same owner. Meetbell's site is dark only, so it is measured in the
 // dark colour scheme.)
 const fs = require('fs');
@@ -149,24 +150,40 @@ function judge(page, b = BUDGETS) {
   return out;
 }
 
-async function auditPage(chrome, base, page) {
+// The median of several runs, number by number: a busy PC slows one run, not the page. lcpRuns keeps every LCP.
+function medianSpeed(runs) {
+  const out = {};
+  for (const k of Object.keys(runs[0])) {
+    const v = runs.map((r) => r[k]).sort((x, y) => x - y);
+    out[k] = v[Math.floor((v.length - 1) / 2)];
+  }
+  out.runs = runs.length;
+  out.lcpRuns = runs.map((r) => r.lcp);
+  return out;
+}
+
+async function auditPage(chrome, base, page, { runs = 1 } = {}) {
   const url = base + page;
   const result = { page, speed: {}, a11y: {}, structure: null };
   for (const [dev, opts] of [
     ['desktop', { width: 1440, height: 900 }],
     ['mobile', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true, network: SLOW_4G, cpu: 4 }]
   ]) {
+    const each = [];
+    for (let i = 0; i < runs; i++) {
     const tab = await chrome.open(url, { ...opts, theme: 'dark' });
     await new Promise((r) => setTimeout(r, 1200));
-    result.speed[dev] = await tab.evaluate(`(() => {
+    each.push(await tab.evaluate(`(() => {
       const nav = performance.getEntriesByType('navigation')[0];
       const res = performance.getEntriesByType('resource');
       const bytes = (nav ? nav.transferSize : 0) + res.reduce((n, r) => n + (r.transferSize || 0), 0);
       const fcp = (performance.getEntriesByName('first-contentful-paint')[0] || {}).startTime || 0;
       const css = res.filter((r) => r.initiatorType === 'link' && /\\.css$/.test(r.name)).reduce((n, r) => n + (r.transferSize || 0), 0);
       return { lcp: Math.round(window.__lcp), fcp: Math.round(fcp), cls: Math.round(window.__cls * 1000) / 1000, tbt: Math.round(window.__tbt), kb: Math.round(bytes / 102.4) / 10, cssKB: Math.round(css / 102.4) / 10, requests: res.length + 1, stylesheets: document.querySelectorAll('link[rel=stylesheet]').length };
-    })()`);
+    })()`));
     await tab.close();
+    }
+    result.speed[dev] = medianSpeed(each);
   }
   for (const theme of ['dark']) {
     const tab = await chrome.open(url, { width: 1280, height: 900, theme });
@@ -232,7 +249,7 @@ async function auditPage(chrome, base, page) {
   return result;
 }
 
-module.exports = { BUDGETS, safePath, judge, linkCheck, startServer };
+module.exports = { BUDGETS, safePath, judge, linkCheck, startServer, medianSpeed };
 
 if (require.main === module) {
   const args = process.argv.slice(2);
@@ -246,11 +263,11 @@ if (require.main === module) {
     const report = { date: new Date().toISOString(), budgets: BUDGETS, links, pages: [] };
     try {
       for (const p of pages) {
-        const r = await auditPage(chrome, `http://127.0.0.1:${port}/`, p);
+        const r = await auditPage(chrome, `http://127.0.0.1:${port}/`, p, { runs: Number(opt('--runs') || 3) });
         report.pages.push(r);
         const d = r.speed.desktop;
         const m = r.speed.mobile;
-        console.log(`${p.padEnd(44)} LCP ${d.lcp}/${m.lcp} ms  CLS ${d.cls}/${m.cls}  TBT ${d.tbt}/${m.tbt}  ${m.kb} KB  tab ${r.a11y.dark.tabStops}  min contrast ${r.a11y.dark.minTextRatio}  ${r.misses.length ? 'MISS: ' + r.misses.join('; ') : 'ok'}`);
+        console.log(`${p.padEnd(44)} LCP ${d.lcp}/${m.lcp} ms  CLS ${d.cls}/${m.cls}  TBT ${d.tbt}/${m.tbt}  ${m.kb} KB  tab ${r.a11y.dark.tabStops}  min contrast ${r.a11y.dark.minTextRatio}  phone LCP runs ${m.lcpRuns.join('/')}  ${r.misses.length ? 'MISS: ' + r.misses.join('; ') : 'ok'}`);
         fs.writeFileSync(out, JSON.stringify(report, null, 1));
       }
     } finally {

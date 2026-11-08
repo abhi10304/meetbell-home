@@ -102,3 +102,10 @@ test('the audit server sends scripts and SVG with their real types (nosniff woul
     server.close();
   }
 });
+
+test('medianSpeed: each number is the median of the runs, so one slow run on a busy PC is not a miss', () => {
+  const { medianSpeed } = require('../site-audit.js');
+  const runs = [{ lcp: 1200, cls: 0, tbt: 0, kb: 30, stylesheets: 1 }, { lcp: 6300, cls: 0.01, tbt: 280, kb: 30, stylesheets: 1 }, { lcp: 1400, cls: 0, tbt: 20, kb: 31, stylesheets: 1 }];
+  assert.deepEqual(medianSpeed(runs), { lcp: 1400, cls: 0, tbt: 20, kb: 30, stylesheets: 1, runs: 3, lcpRuns: [1200, 6300, 1400] });
+  assert.deepEqual(medianSpeed([{ lcp: 900, cls: 0, tbt: 5 }]), { lcp: 900, cls: 0, tbt: 5, runs: 1, lcpRuns: [900] });
+});
