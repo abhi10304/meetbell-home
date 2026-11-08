@@ -14,7 +14,8 @@ const B = require('../build-site.js');
 
 const ROOT = B.ROOT;
 const CONFIG = B.readConfig();
-const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
+// A Windows checkout may have CRLF line endings (core.autocrlf); the files are compared as LF.
+const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/\r\n/g, '\n');
 const PAGES = fs.readdirSync(ROOT).filter((f) => f.endsWith('.html')).sort();
 const html = Object.fromEntries(PAGES.map((p) => [p, read(p)]));
 const indexable = PAGES.filter((p) => !/<meta name="robots" content="[^"]*noindex/.test(html[p]));
