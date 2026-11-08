@@ -163,3 +163,29 @@ test('WINGET_HTML keeps each word of the command whole, so a phone never breaks 
   assert.equal(v.WINGET_HTML, '<span class="nw">winget</span> <span class="nw">install</span> <span class="nw">9P13SJFZP6DD</span> <span class="nw">-s</span> <span class="nw">msstore</span>');
   assert.equal(B.htmlToText(v.WINGET_HTML), GOOD.winget, 'it reads (and copies) as the same command');
 });
+
+test('a page that loads a same-origin script file gets script-src self (and only then)', () => {
+  const csp = '<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'none\'; style-src \'self\'" />';
+  const out = B.allowInlineScripts(`${csp}<script src="js/live-sky.js" defer></script>`);
+  assert.ok(out.includes("script-src 'self'"), out);
+  assert.throws(() => B.allowInlineScripts(`${csp}<script src="https://cdn.example.org/x.js"></script>`), /another site/);
+});
+
+test('bundles: the build joins the listed sources into one published file, in order', () => {
+  const src = tmp();
+  const out = tmp();
+  fs.mkdirSync(path.join(src, '_layout'));
+  fs.mkdirSync(path.join(src, 'js'));
+  fs.writeFileSync(path.join(src, 'js', 'a.js'), 'var a = 1;\n');
+  fs.writeFileSync(path.join(src, 'js', 'b.js'), 'var b = 2;\r\n');
+  fs.writeFileSync(path.join(src, 'site.config.json'), JSON.stringify({ ...GOOD, bundles: { 'js/ab.js': ['js/a.js', 'js/b.js'] } }));
+  fs.writeFileSync(path.join(src, 'index.html'), '<title>Home</title><meta name="description" content="d" /><link rel="canonical" href="%SITE_URL%" /><main><h1>Home</h1></main>');
+  const r = B.buildSite({ srcDir: src, outDir: out });
+  const text = fs.readFileSync(path.join(out, 'js', 'ab.js'), 'utf8');
+  assert.match(text, /^\/\/ Built by _tools\/build-site\.js from js\/a\.js, js\/b\.js/);
+  assert.ok(text.indexOf('var a = 1;') < text.indexOf('var b = 2;') && !text.includes('\r'));
+  assert.ok(r.files.includes('js/ab.js'));
+  assert.deepEqual(B.checkBuilt({ srcDir: src, root: out }), []);
+  fs.appendFileSync(path.join(out, 'js', 'ab.js'), '// edited');
+  assert.deepEqual(B.checkBuilt({ srcDir: src, root: out }), ['js/ab.js differs from a fresh build']);
+});

@@ -146,12 +146,28 @@ function markCurrent(html, page) {
   );
 }
 
-// A page that needs a script of its own (approved.html reads Microsoft's answer from its address) gets exactly that
-// script allowed, by its SHA-256, instead of script-src 'none'; JSON-LD blocks are data, not code, and need nothing.
+// A page that needs a script of its own gets exactly that allowed instead of script-src 'none': an inline one
+// (approved.html reads Microsoft's answer from its address) by its SHA-256, a file of this site (the home's live sky)
+// by 'self'. A script from another site is refused. JSON-LD blocks are data, not code, and need nothing.
 function allowInlineScripts(html) {
-  const hashes = [...html.matchAll(/<script(?![^>]*type="application\/ld\+json")[^>]*>([\s\S]*?)<\/script>/g)].map((m) => `'sha256-${require('crypto').createHash('sha256').update(m[1], 'utf8').digest('base64')}'`);
-  if (!hashes.length) return html;
-  return html.replace(/(<meta http-equiv="Content-Security-Policy" content="[^"]*?)script-src 'none'/, `$1script-src ${hashes.join(' ')}`);
+  const allow = [];
+  for (const m of html.matchAll(/<script(?![^>]*type="application\/ld\+json")([^>]*)>([\s\S]*?)<\/script>/g)) {
+    const src = (m[1].match(/\ssrc="([^"]+)"/) || [])[1];
+    if (src) {
+      if (/^([a-z]+:)?\/\//i.test(src)) throw new Error(`build-site: a script from another site (${src}); the pages load only their own`);
+      if (!allow.includes("'self'")) allow.push("'self'");
+    } else {
+      allow.push(`'sha256-${require('crypto').createHash('sha256').update(m[2], 'utf8').digest('base64')}'`);
+    }
+  }
+  if (!allow.length) return html;
+  return html.replace(/(<meta http-equiv="Content-Security-Policy" content="[^"]*?)script-src 'none'/, `$1script-src ${allow.join(' ')}`);
+}
+
+// Scripts published as one file, joined from their sources in _src (config.bundles: { "js/x.js": ["js/a.js", …] }),
+// so a page makes one request for them.
+function bundleText(srcDir, parts) {
+  return `// Built by _tools/build-site.js from ${parts.join(', ')}: edit those, not this file.\n` + parts.map((p) => toLf(fs.readFileSync(path.join(srcDir, p), 'utf8')).replace(/\n*$/, '\n')).join('\n');
 }
 
 // The 404 page is served at any missing address, however deep, so its links and files are full addresses.
@@ -337,6 +353,11 @@ function buildSite({ srcDir = SRC, outDir = ROOT, imgDir = path.join(ROOT, 'img'
     write(name, text);
   }
   write('sitemap.xml', sitemapXml(pages));
+  for (const [name, parts] of Object.entries(config.bundles || {})) {
+    fs.mkdirSync(path.dirname(path.join(outDir, name)), { recursive: true });
+    fs.writeFileSync(path.join(outDir, name), bundleText(srcDir, parts));
+    written.push(name);
+  }
   write('llms-full.txt', llmsFull(pages, vars, llmsTxt));
   return { outDir, files: written.sort(), vars, pages, config };
 }

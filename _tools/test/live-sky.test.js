@@ -1,0 +1,84 @@
+// _src/js/live-sky.js paints the home page's sky for the visitor's own moment with the app's own painter
+// (src/widget/sky.js look, src/widget/scene.js skyAt, src/ui/astro.js sunPosition, copied into _src/js).
+// What these pin, and why:
+// - every word on the sky reads at 4.5:1 or better on every sky the script can paint, day, golden hour, twilight and
+//   night, Sun east or west: the script picks dark or white ink and, when white needs it, a navy scrim behind the
+//   words; the navigation's white keeps 4.5:1 over its own scrim;
+// - the place comes from the time zone only (nothing is asked for or sent);
+// - it is one same-origin file that waits for the page to load.
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('fs');
+const path = require('path');
+
+const SRC = path.join(__dirname, '..', '..', '_src', 'js');
+const Astro = require(path.join(SRC, 'astro.js'));
+const SkyScene = require(path.join(SRC, 'scene.js'));
+const SkyLook = require(path.join(SRC, 'sky.js'));
+const Live = require(path.join(SRC, 'live-sky.js'));
+
+const WHITE = [255, 255, 255];
+
+function skies() {
+  const out = [];
+  for (let alt = -40; alt <= 72; alt += 2) {
+    for (const az of [100, 260]) out.push({ alt, az, look: SkyLook.look({ alt, az, lat: 28.6, condition: 'clear', aqi: 55 }) });
+  }
+  return out;
+}
+
+test('contrast follows WCAG: white on black is 21:1, equal colours 1:1', () => {
+  assert.equal(Math.round(Live.contrast(WHITE, [0, 0, 0])), 21);
+  assert.equal(Live.contrast([120, 120, 120], [120, 120, 120]), 1);
+});
+
+test('chooseInk: dark ink on a bright band, white with just enough navy scrim on a dark or mid one', () => {
+  assert.deepEqual(Live.chooseInk([[250, 210, 160], [240, 200, 150]]).ink, 'dark');
+  const night = Live.chooseInk([[10, 14, 40], [30, 40, 80]]);
+  assert.equal(night.ink, 'light');
+  assert.equal(night.scrim, 0);
+  const mid = Live.chooseInk([[90, 110, 160], [150, 160, 200]]);
+  assert.equal(mid.ink, 'light');
+  assert.ok(mid.scrim > 0, 'a mid-tone sky gets a scrim');
+  assert.ok(Live.contrast(WHITE, mid.backdrop) >= 4.5);
+});
+
+test('every sky the script can paint keeps the words at 4.5:1 or better, and the navigation too', () => {
+  const phases = new Set();
+  for (const s of skies()) {
+    phases.add(s.alt < -6 ? 'night' : s.alt < 0 ? 'twilight' : s.alt < 8 ? 'golden' : 'day');
+    const band = Live.samplePixels(SkyScene, s.look, Live.BAND[0], Live.BAND[1]);
+    const pick = Live.chooseInk(band);
+    const ink = pick.ink === 'dark' ? Live.INK : WHITE;
+    for (const p of band) {
+      const behind = Live.mix(p, Live.NAVY, pick.scrim);
+      const c = Live.contrast(ink, behind);
+      assert.ok(c >= 4.5, `alt ${s.alt} az ${s.az}: ${pick.ink} ink on rgb(${behind.map(Math.round)}) is ${c.toFixed(2)}:1`);
+    }
+    const top = Live.samplePixels(SkyScene, s.look, Live.TOP[0], Live.TOP[1]);
+    const nav = Live.navScrim(top);
+    for (const p of top) assert.ok(Live.contrast(WHITE, Live.mix(p, Live.NAVY, nav)) >= 4.5, `alt ${s.alt}: navigation`);
+    assert.ok(nav >= 0.42, 'the navigation keeps at least its painted scrim');
+  }
+  assert.deepEqual([...phases].sort(), ['day', 'golden', 'night', 'twilight']);
+});
+
+test('the place comes from the time zone alone', () => {
+  assert.deepEqual(Live.placeFor('Asia/Kolkata', 330), [28.6, 77.2]);
+  assert.deepEqual(Live.placeFor('America/New_York', -300), [40.7, -74]);
+  assert.deepEqual(Live.placeFor('Africa/Lagos', 60), [30, 15], 'an unknown zone: 30 degrees north, its standard offset as longitude');
+  assert.deepEqual(Live.placeFor('Australia/Perth', 480), [-30, 120]);
+});
+
+test('phaseOf matches the app (night < -6 <= twilight < 0 <= golden < 8 <= day)', () => {
+  assert.equal(Live.phaseOf(-7), 'night');
+  assert.equal(Live.phaseOf(-3), 'twilight');
+  assert.equal(Live.phaseOf(4), 'golden');
+  assert.equal(Live.phaseOf(30), 'day');
+});
+
+test('the script waits for the page to load, sends nothing and reads nothing but the clock and the time zone', () => {
+  const code = fs.readFileSync(path.join(SRC, 'live-sky.js'), 'utf8');
+  assert.match(code, /addEventListener\('load'/);
+  assert.doesNotMatch(code, /fetch\(|XMLHttpRequest|sendBeacon|navigator\.geolocation|localStorage|document\.cookie|WebSocket/);
+});
