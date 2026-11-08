@@ -240,3 +240,27 @@ test('the home hero: Meetbell first in the h1, the painted sky preloaded, one de
   const gz = require('zlib').gzipSync(fs.readFileSync(path.join(ROOT, 'js', 'live-sky.js'))).length;
   assert.ok(gz < 30 * 1024, `the live sky is ${Math.round(gz / 1024)} KB gzipped`);
 });
+
+test('approved.html on the home domain is never indexed (a searcher must not land on "your IT approved Meetbell")', () => {
+  assert.match(html['approved.html'], /<meta name="robots" content="noindex" \/>/);
+  assert.ok(!read('sitemap.xml').includes('approved.html'));
+  assert.ok(!read('llms.txt').includes('approved.html'));
+});
+
+test('the home and features say which platform notices calls and presentations (a Mac cannot)', () => {
+  for (const p of ['index.html', 'features.html']) {
+    const text = B.htmlToText(pick(html[p], /<main[^>]*>([\s\S]*?)<\/main>/));
+    for (const m of text.matchAll(/[^.?!]*(on a call|presenting)[^.?!]*[.?!]/gi)) {
+      assert.match(m[0], /Windows|Mac|menu bar|I'm presenting|tray/, `${p}: "${m[0].trim()}" names the platform`);
+    }
+  }
+});
+
+test('the home ends with a way to get Meetbell, and the download page shows both store buttons before its details', () => {
+  const main = pick(html['index.html'], /<main[^>]*>([\s\S]*?)<\/main>/);
+  const last = main.slice(main.lastIndexOf('<section'));
+  assert.ok(last.includes(`href="${CONFIG.msStoreUrl}"`) && last.includes(`href="${CONFIG.macStoreUrl}"`), 'the last section offers both stores');
+  const dl = pick(html['download.html'], /<main[^>]*>([\s\S]*?)<\/main>/);
+  const firstDl = dl.indexOf('<dl');
+  assert.ok(dl.indexOf(`href="${CONFIG.msStoreUrl}"`) < firstDl && dl.indexOf(`href="${CONFIG.macStoreUrl}"`) < firstDl, 'both store buttons come before the details');
+});

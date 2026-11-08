@@ -1143,3 +1143,39 @@ footer .row {
     grid-template-columns: 1fr;
   }
 }
+
+/* Home: works-with row and the closing call to action */
+.works-h {
+  margin: 22px 0 10px;
+  font-size: 16px;
+}
+.works {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+}
+.works li {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--glass);
+  font-size: 14.5px;
+}
+.closing {
+  margin-top: 40px;
+  padding: 56px 24px;
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  background: var(--glass);
+  text-align: center;
+}
+.closing h2 {
+  margin-bottom: 4px;
+}
+.closing .cta {
+  justify-content: center;
+  margin-top: 22px;
+}

@@ -44,7 +44,7 @@ Microsoft 365, Outlook on your PC with no sign-in, Google Calendar, iCloud, Fast
 
 ### A plane flies in, five minutes before
 
-And again at one minute. Meetings at the same time arrive together. Presenting? It comes small and silent in a corner.
+And again at one minute. Meetings at the same time arrive together. Presenting on Windows? It comes small and silent in a corner.
 
 - [Picture: The reminder card with Join now, Snooze 2 min and Running late?]
 
@@ -60,7 +60,7 @@ The meeting's name, when it starts, and a Join now button. It flies in your real
 
 ### Quiet on calls
 
-On a call, presenting or sharing your screen? It comes small and silent in a corner, and people watching your screen don't see it. When it matters, it flies in big.
+On a call, presenting or sharing your screen on Windows? It comes small and silent in a corner, and people watching your screen don't see it. On a Mac it stays out of screen shares too. When it matters, it flies in big.
 
 ### Fly where you like
 
@@ -126,7 +126,7 @@ On Windows, yes: Meetbell reads Outlook (classic) on the same PC with no sign-in
 
 **Will people see it when I share my screen?**
 
-Not while you're on a call or presenting: the planes are hidden from screen shares and recordings then.
+On Windows, not while you're on a call or presenting: the planes are hidden from screen shares and recordings then. On a Mac they are hidden from screen shares by default.
 
 **How is it different from Outlook's or Teams' own reminders?**
 
@@ -136,18 +136,40 @@ All questions · Guides and comparisons
 
 ## Private by design
 
-No account, no ads, no tracking. Your calendar is read on your computer and stays there. Works with Microsoft 365
-and Outlook.com, Outlook (classic) on your PC, iCloud, Fastmail, Yahoo, Zoho, GMX, WEB.DE, Nextcloud, Synology or
-any CalDAV calendar, and calendar links (.ics), Google Calendar's private address included. Read the
-privacy policy.
+No account, no ads, no tracking. Your calendar is read on your computer and stays there. Read the privacy policy.
+
+### Works with
+
+- Microsoft 365
+- Outlook.com
+- Outlook (classic) on your PC
+- Google Calendar
+- iCloud
+- Fastmail
+- Yahoo
+- Zoho
+- GMX
+- WEB.DE
+- Nextcloud
+- Synology
+- any CalDAV calendar
+- calendar links (.ics)
+- the Mac's Calendar app
 
 With Google Calendar, Meetbell can sign in with your Google account to read your events and the list of your
-calendars (read-only), only to show your reminders on your computer; nothing is sent to us. Until Google
-sign-in is available, use Google Calendar's private address.
+calendars (read-only), only to show your reminders on your computer; nothing is sent to us. Google sign-in is
+waiting for Google's verification; Google Calendar's private address works today.
 
 ## Support
 
 Questions, ideas or a problem? Write to elyxaj@gmail.com.
+
+## Your next meeting can arrive by air.
+
+Get it from the Microsoft Store
+Get it from the Mac App Store
+
+Free · No account, no ads · Windows 10 and 11 · macOS 13 or later · 24 languages
 
 ---
 
@@ -191,8 +213,10 @@ What's new
 
 Address: https://meetbell.accessisight.com/download.html
 
-Meetbell is free on the Microsoft Store for Windows 10 and 11, and on the Mac App Store for macOS 13 or later.
-The stores check and sign it and keep it updated. There is no account to create and nothing to pay.
+Meetbell is free on the Microsoft Store and the Mac App Store, which sign it and keep it updated. No account, nothing to pay.
+
+Get it from the Microsoft Store
+Get it from the Mac App Store
 
 ## Windows
 
@@ -458,7 +482,7 @@ can also fly your company's own picture.
 ## Accessible and in your language
 
 24 languages, Arabic and Urdu right to left. Screen readers hear each reminder as a notification with Join,
-Snooze and Running late; the cards follow contrast themes and reduce motion when your system asks.
+Snooze and Running late; the cards follow contrast themes and reduce motion when your system asks. More in the accessibility statement.
 
 ## Private by design
 
@@ -1283,17 +1307,58 @@ What Meetbell does
 
 ---
 
-# Meetbell is approved ✈
+# Accessibility statement
 
-Address: https://meetbell.accessisight.com/approved.html
+Address: https://meetbell.accessisight.com/accessibility.html
 
-Thank you. Everyone in your organisation can now open Meetbell › Calendars › Continue with
-Microsoft and sign in with their work account. No further approval is needed.
+Updated 8 November 2026 · by Abhishek Johri
 
-You can close this page.
+Meetbell, the app and this site, aims to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA.
+A reminder you can't miss has to be one everyone can use: with a screen reader, with the keyboard alone, in a
+contrast theme, without motion, and in their own language.
 
-What Meetbell asks for
-Meetbell’s home page
+## In the app (Windows and Mac)
+
+- Screen readers. Each reminder card is a dialog named by the meeting's title and described by its time, its countdown and its keyboard shortcuts; it is announced once when it arrives. With a screen reader on, every reminder is also a system notification with Join, Snooze and Running late (Settings › Accessibility & keyboard › notifications), so the plane is never the only way to hear about a meeting.
+
+- Keyboard. Every button on the card has a shortcut: Alt+Shift+J, S, L and X on Windows, ⌥⌘J, S, L and X on a Mac; Alt+Shift+M (⌥⌘M) moves the keyboard to the card, Tab goes between its buttons and Esc gives the keyboard back to your app. You can change or turn off each shortcut. Every window works with the keyboard alone and shows where the focus is.
+
+- Contrast themes. With a Windows contrast theme (forced colours) the windows and the card use the theme's own colours and real borders.
+
+- Reduced motion and transparency. The app follows the system's settings: with reduced motion the planes fade in and out instead of flying, with no confetti, swinging or blinking lights; with reduced transparency the glass becomes solid.
+
+- Text size. The card's text comes in four sizes (Settings › Accessibility & keyboard); windows zoom with Ctrl and + or −.
+
+- Colour. Text is at least 4.5:1 against its background, and meaning never rests on colour or sound alone.
+
+- Languages. 24 languages, Arabic and Urdu laid out right to left.
+
+- Never in the way. The plane lets clicks through everywhere but its card and never takes the keyboard by itself.
+
+## On this site
+
+- Every page is checked in Chrome by the site's own audit: text contrast, a keyboard-only Tab walk with a visible focus ring, no sideways scrolling at 320 px wide (400 % zoom), headings, landmarks, names for every control, text spacing and reduced motion.
+
+- A skip link leads to each page's content; tables become labelled rows on narrow screens.
+
+- The pages need no script. The home page's sky is painted for your time of day after the page has loaded; without it you see a painted golden-hour sky, and the words always keep at least 4.5:1 contrast on it.
+
+## Known limits
+
+- On a Mac the app can't tell that you are on a call; use the menu bar's I'm presenting switch for a quiet plane.
+
+- In Urdu, the Nastaliq script's tall lines are checked by eye, and a few may still be cut.
+
+- We check the accessibility tree each window exposes, but have not yet run full tests with every screen reader (Narrator, NVDA, JAWS, VoiceOver). Reports are very welcome.
+
+## Report a problem
+
+If something in Meetbell or on this site doesn't work for you, write to
+elyxaj@gmail.com with what you were trying to do, your system and any
+assistive technology you use. Fixes are listed in what's new.
+
+Get Meetbell, free
+See every feature
 
 ---
 

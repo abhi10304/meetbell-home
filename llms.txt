@@ -47,6 +47,6 @@
 
 ## Optional
 
-- [Meetbell approved](https://meetbell.accessisight.com/approved.html): Meetbell has been approved for your organisation: everyone there can now sign in with their work account in Meetbell’s Calendars window.
+- [Meetbell accessibility statement](https://meetbell.accessisight.com/accessibility.html): How Meetbell and this site work with screen readers, keyboards, contrast themes, reduced motion and 24 languages; known limits; how to report a problem.
 - [Meetbell for IT administrators](https://meetbell.accessisight.com/for-it.html): What Meetbell asks for in Microsoft 365, why, where the data goes, and how to approve or remove it.
 - [Meetbell privacy policy](https://meetbell.accessisight.com/privacy.html): Meetbell has no servers, no accounts, no analytics and no advertising. Your calendar is read on your computer and stays there.
