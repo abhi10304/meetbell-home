@@ -232,7 +232,7 @@ test('the home hero: Meetbell first in the h1, the painted sky preloaded, one de
   const scripts = [...home.matchAll(/<script(?![^>]*application\/ld\+json)([^>]*)>/g)].map((m) => m[1]);
   assert.deepEqual(scripts, [' src="js/boot.js" defer'], 'one tiny same-origin script in the page');
   const boot = fs.readFileSync(path.join(ROOT, 'js', 'boot.js'), 'utf8');
-  assert.ok(boot.length < 1024, 'boot.js stays tiny');
+  assert.ok(boot.length < 1500, 'boot.js stays tiny');
   assert.ok(boot.includes("addEventListener('load'"), 'the live sky is fetched only after the page has loaded, so it never competes with the first paint');
   assert.ok(boot.includes('js/live-sky.js'));
   assert.doesNotMatch(home, /<img[^>]+whole\.webp/, 'the clouds are CSS pictures, fetched after the stylesheet, not with it');

@@ -10,6 +10,14 @@ const { launchChrome, tilePlan, stackPngs } = require('./shoot-pages.js');
 const { startServer } = require('./site-audit.js');
 const { readConfig, ROOT } = require('./build-site.js');
 
+async function waitFor(tab, expr, ms) {
+  for (let t = 0; t < ms; t += 200) {
+    if (await tab.evaluate(`!!(${expr})`)) return true;
+    await new Promise((r) => setTimeout(r, 200));
+  }
+  return false;
+}
+
 const MOMENTS = { static: '?at=golden', day: '?t=2026-11-08T06:30:00Z', golden: '?t=2026-11-08T11:50:00Z', night: '?t=2026-11-08T16:30:00Z' };
 
 (async () => {
@@ -28,15 +36,21 @@ const MOMENTS = { static: '?at=golden', day: '?t=2026-11-08T06:30:00Z', golden: 
       for (const [name, query] of Object.entries(MOMENTS)) {
         const tab = await chrome.open(base + 'index.html' + query, size);
         await tab.send('Emulation.setTimezoneOverride', { timezoneId: 'Asia/Kolkata' });
-        await tab.evaluate('location.reload(), true');
-        await new Promise((r) => setTimeout(r, 2500));
+        // reload in the time zone set above; the old document is marked so the wait never reads it
+        await tab.evaluate('window.__old = true; location.reload(), true');
+        await waitFor(tab, "!window.__old && document.readyState === 'complete'", 15000);
+        // wait for what this moment should show: the hero ready, and on a wide screen the live sky painted
+        const live = name !== 'static' && !mobile;
+        await waitFor(tab, live ? "document.querySelector('.sky-hero.ready canvas.live-sky') && document.querySelector('.sky-hero').dataset.ink" : "document.querySelector('.sky-hero.ready')", 15000);
+        await new Promise((r) => setTimeout(r, 400));
         const info = await tab.evaluate(`(() => { const h = document.querySelector('[data-live-sky]'); return { ink: h.dataset.ink || 'static', phase: h.dataset.phase || 'static', scrim: getComputedStyle(h).getPropertyValue('--scrim') || '0', painted: !!h.querySelector('canvas.live-sky'), scrollWidth: document.documentElement.scrollWidth, cls: window.__cls }; })()`);
         fs.writeFileSync(path.join(out, `hero-${name}-${width}.png`), await tab.capture());
         report.push({ width, name, ...info });
         await tab.close();
       }
       const tab = await chrome.open(base + 'index.html', size);
-      await new Promise((r) => setTimeout(r, 2500));
+      await waitFor(tab, "document.querySelector('.sky-hero.ready')", 15000);
+      await new Promise((r) => setTimeout(r, 1500));
       const height = Number(await tab.evaluate('Math.ceil(document.documentElement.scrollHeight)'));
       // captured beyond the viewport without resizing it, so the hero keeps its first-screen height (svh)
       const parts = [];

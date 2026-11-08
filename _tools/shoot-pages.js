@@ -129,6 +129,8 @@ async function launchChrome() {
     await send('Page.addScriptToEvaluateOnNewDocument', { source: CLS_OBSERVER }, s);
     const metrics = { width, height, deviceScaleFactor, mobile };
     await send('Emulation.setDeviceMetricsOverride', metrics, s);
+    // a phone has a touch screen: its pointer is coarse, as the pages' media queries and scripts see it
+    if (mobile) await send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 }, s);
     await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: theme }, { name: 'prefers-reduced-motion', value: reducedMotion ? 'reduce' : 'no-preference' }] }, s);
     if (network) {
       await send('Network.enable', {}, s);

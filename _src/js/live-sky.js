@@ -162,8 +162,28 @@
     return Math.min(0.9, Math.max(BAND[0], Math.round((wordsTop / heroHeight - 0.02) * 100) / 100));
   }
 
-  // A short pause between slices of work, so a slow phone never has a long task.
-  const yieldNow = () => new Promise((resolve) => root.setTimeout(resolve, 0));
+  // Where painting is worth it: not on a phone (a coarse pointer on a screen under 1024 px) and not on 4 cores or
+  // fewer (or unknown); there the painted golden-hour picture stays. js/boot.js applies the same rule before it
+  // fetches this file at all.
+  function shouldPaint({ coarse, width, cores }) {
+    if (coarse && width < 1024) return false;
+    return Number(cores) > 4;
+  }
+
+  // Work done in slices of at most `budget` ms (measured with `now`), waiting (`wait`) between slices.
+  async function runInSlices(units, { now, wait, budget = 12 }) {
+    let start = now();
+    for (const unit of units) {
+      if (now() - start >= budget) {
+        await wait();
+        start = now();
+      }
+      unit();
+    }
+  }
+  // The pause between slices: the browser's next idle moment (at most 3 s away), else the next task.
+  const yieldNow = () => new Promise((resolve) => (root.requestIdleCallback ? root.requestIdleCallback(() => resolve(), { timeout: 3000 }) : root.setTimeout(resolve, 0)));
+  const clock = () => (root.performance ? root.performance.now() : Date.now());
 
   async function run() {
     const doc = root.document;
@@ -187,23 +207,29 @@
     const { enc, rng } = SkyScene;
     const grid = newGrid(SkyScene);
     const { w, h } = grid;
-    for (let y = 0; y < h; y += 2) {
-      fillRows(SkyScene, look, grid, y, Math.min(h, y + 2));
-      await yieldNow();
-    }
+    await runInSlices(
+      Array.from({ length: h }, (_, y) => () => fillRows(SkyScene, look, grid, y, y + 1)),
+      { now: clock, wait: yieldNow }
+    );
+    await yieldNow();
     const small = doc.createElement('canvas');
     small.width = w;
     small.height = h;
     const sctx = small.getContext('2d');
     const img = sctx.createImageData(w, h);
     const dither = rng(7);
-    for (let p = 0; p < w * h; p++) {
-      const n = dither() - 0.5;
-      img.data[p * 4] = enc(grid.rgb[p * 3], n);
-      img.data[p * 4 + 1] = enc(grid.rgb[p * 3 + 1], n);
-      img.data[p * 4 + 2] = enc(grid.rgb[p * 3 + 2], n);
-      img.data[p * 4 + 3] = 255;
-    }
+    await runInSlices(
+      Array.from({ length: h }, (_, y) => () => {
+        for (let p = y * w; p < (y + 1) * w; p++) {
+          const n = dither() - 0.5;
+          img.data[p * 4] = enc(grid.rgb[p * 3], n);
+          img.data[p * 4 + 1] = enc(grid.rgb[p * 3 + 1], n);
+          img.data[p * 4 + 2] = enc(grid.rgb[p * 3 + 2], n);
+          img.data[p * 4 + 3] = 255;
+        }
+      }),
+      { now: clock, wait: yieldNow }
+    );
     sctx.putImageData(img, 0, 0);
     await yieldNow();
 
@@ -273,5 +299,5 @@
     else root.addEventListener('load', later, { once: true });
   }
 
-  return { NAVY, INK, BAND, TOP, NAV_SCRIM, placeFor, phaseOf, contrast, mix, samplePixels, chooseInk, navScrim, bandStart, placeFromOffsets, timeText, newGrid, fillRows, gridPixels, start };
+  return { NAVY, INK, BAND, TOP, NAV_SCRIM, placeFor, phaseOf, contrast, mix, samplePixels, chooseInk, navScrim, bandStart, placeFromOffsets, timeText, shouldPaint, runInSlices, newGrid, fillRows, gridPixels, start };
 });

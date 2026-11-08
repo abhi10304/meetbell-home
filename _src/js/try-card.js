@@ -100,13 +100,17 @@
         flight.animate(p.leave, { duration: p.leaveMs, easing: 'cubic-bezier(.4,0,.7,.4)', fill: 'forwards' });
         note.textContent = SAY.join;
         note.hidden = false;
+        note.parentNode.classList.add('noting');
         say(SAY.join);
         store.classList.add('nudge');
-        store.focus({ preventScroll: true });
+        // on a wide screen the button is in view; on a phone it may be below, so the focus brings it (and the note) in
+        store.focus({ preventScroll: root.innerWidth >= 600 });
         root.setTimeout(() => {
           flight.animate(p.back, { duration: p.backMs, easing: 'ease-out', fill: 'forwards' });
           buttons.forEach((x) => (x.disabled = false));
           store.classList.remove('nudge');
+          note.hidden = true;
+          note.parentNode.classList.remove('noting');
         }, p.leaveMs + p.away);
       });
     }

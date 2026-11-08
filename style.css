@@ -693,6 +693,7 @@ footer .row {
 .sky-hero {
   --m: 64px;
   --sky-ink: #12163a;
+  --sky-ring-in: #fff;
   --nav-solid: 72px;
   position: relative;
   isolation: isolate;
@@ -710,6 +711,7 @@ footer .row {
 }
 .sky-hero[data-ink='light'] {
   --sky-ink: #fff;
+  --sky-ring-in: #12163a;
 }
 /* the navigation's scrim, and the words' scrim (0 unless the live sky needs one) */
 .sky-hero::before,
@@ -838,8 +840,12 @@ footer .row {
   text-underline-offset: 4px;
   text-decoration-thickness: 1.5px;
 }
-.sky-hero :focus-visible {
-  outline-color: currentColor;
+/* A two-tone focus ring: the outer ring in the words' ink (it reads at 4.5:1 on this sky, by the painter's choice),
+   the inner one the opposite, so it shows on the sky and on the button alike. */
+.sky-hero :is(.btn, .alt):focus-visible {
+  outline: 3px solid var(--sky-ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--sky-ring-in);
 }
 .sky-hero .hero-facts {
   display: flex;
@@ -1143,9 +1149,17 @@ footer .row {
   line-height: 1.4;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
 }
+/* the note after Join takes the facts row's place, which keeps room for two lines, so the hero never grows */
+.sky-hero .hero-facts {
+  min-height: 3.2em;
+}
+.sky-hero .noting .hero-facts {
+  display: none;
+}
 .sky-hero .try-note {
   max-width: 30em;
-  margin: 12px 0 0;
+  margin: 16px 0 0;
+  line-height: 1.4;
   font-size: 15px;
   font-weight: 600;
   color: var(--sky-ink);
@@ -1170,10 +1184,10 @@ footer .row {
 .home .paper,
 .home main > .wrap > section {
   content-visibility: auto;
-  contain-intrinsic-size: 900px;
+  contain-intrinsic-block-size: 900px;
 }
 .home .paper {
-  contain-intrinsic-size: 1600px;
+  contain-intrinsic-block-size: 1600px;
 }
 .rcard .late {
   background: transparent;

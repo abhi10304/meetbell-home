@@ -118,3 +118,52 @@ test('timeText: the card\'s time in English 12-hour form without Intl', () => {
   assert.equal(Live.timeText(new Date(2026, 10, 8, 0, 5)), '12:05 AM');
   assert.equal(Live.timeText(new Date(2026, 10, 8, 12, 0)), '12:00 PM');
 });
+
+test('W14: the hero\'s focus ring is two-tone, its outer ring the words\' ink, so it reads at 3:1 on every sky the painter can make', () => {
+  const css = fs.readFileSync(path.join(__dirname, '..', '..', 'style.css'), 'utf8').replace(/\r\n/g, '\n');
+  const rule = css.match(/\.sky-hero :is\(\.btn, \.alt\):focus-visible \{([^}]*)\}/);
+  assert.ok(rule, 'a focus rule for the hero\'s store button and Mac link');
+  assert.match(rule[1], /outline: 3px solid var\(--sky-ink\);/);
+  assert.match(rule[1], /box-shadow: 0 0 0 3px var\(--sky-ring-in\);/);
+  assert.match(css, /\.sky-hero \{[^}]*--sky-ring-in: #fff;/);
+  assert.match(css, /\.sky-hero\[data-ink='light'\] \{[^}]*--sky-ring-in: #12163a;/);
+  assert.doesNotMatch(css, /outline-color: currentColor/);
+  for (const s of skies()) {
+    for (const from of [0.4, 0.7]) {
+      const band = Live.samplePixels(SkyScene, s.look, from, 1);
+      const pick = Live.chooseInk(band);
+      const outer = pick.ink === 'dark' ? Live.INK : WHITE;
+      for (const p of band) assert.ok(Live.contrast(outer, Live.mix(p, Live.NAVY, pick.scrim)) >= 3, `alt ${s.alt}: ring`);
+    }
+  }
+});
+
+test('shouldPaint: phones (a coarse pointer on a small screen) and machines with 4 cores or fewer keep the painted sky', () => {
+  assert.equal(Live.shouldPaint({ coarse: true, width: 390, cores: 8 }), false);
+  assert.equal(Live.shouldPaint({ coarse: false, width: 1440, cores: 4 }), false);
+  assert.equal(Live.shouldPaint({ coarse: false, width: 1440, cores: 8 }), true);
+  assert.equal(Live.shouldPaint({ coarse: true, width: 1366, cores: 8 }), true, 'a touch laptop paints');
+  assert.equal(Live.shouldPaint({ coarse: false, width: 1440, cores: undefined }), false, 'unknown cores: the painted sky');
+});
+
+test('runInSlices: the work is done in slices of at most the budget, waiting between them', async () => {
+  let t = 0;
+  const slices = [];
+  let current = 0;
+  const units = Array.from({ length: 30 }, () => () => {
+    t += 3;
+    current += 3;
+  });
+  await Live.runInSlices(units, {
+    now: () => t,
+    wait: async () => {
+      slices.push(current);
+      current = 0;
+    },
+    budget: 12
+  });
+  slices.push(current);
+  assert.equal(slices.reduce((a, b) => a + b, 0), 90, 'every unit ran');
+  assert.ok(slices.every((s) => s <= 15), `slices ${slices.join(',')} stay within the budget plus one unit`);
+  assert.ok(slices.length >= 7);
+});

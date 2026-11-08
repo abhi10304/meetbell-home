@@ -30,5 +30,6 @@ test('without script the card is part of the plane\'s picture: aria-hidden, no b
   const flight = home.match(/<div class="flight[^"]*" role="img" aria-label="[^"]+">([\s\S]*?)<div class="say">/)[1];
   assert.match(flight, /<div class="banner" aria-hidden="true">/);
   assert.doesNotMatch(flight, /<button/);
-  assert.ok(fs.readFileSync(path.join(__dirname, '..', '..', 'js', 'live-sky.js'), 'utf8').includes('MeetbellTryCard'), 'the hero bundle carries the try-it card');
+  assert.ok(fs.readFileSync(path.join(__dirname, '..', '..', 'js', 'try-card.js'), 'utf8').includes('MeetbellTryCard'), 'the card to try is its own file');
+  assert.ok(!fs.readFileSync(path.join(__dirname, '..', '..', 'js', 'live-sky.js'), 'utf8').includes('MeetbellTryCard'), 'and not in the sky bundle');
 });

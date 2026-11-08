@@ -40,11 +40,13 @@
       "js/astro.js",
       "js/scene.js",
       "js/sky.js",
-      "js/live-sky.js",
-      "js/try-card.js"
+      "js/live-sky.js"
     ],
     "js/boot.js": [
       "js/boot.js"
+    ],
+    "js/try-card.js": [
+      "js/try-card.js"
     ]
   }
 }

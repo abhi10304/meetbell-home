@@ -1,4 +1,4 @@
-// Built by _tools/build-site.js from js/astro.js, js/scene.js, js/sky.js, js/live-sky.js, js/try-card.js: edit those, not this file.
+// Built by _tools/build-site.js from js/astro.js, js/scene.js, js/sky.js, js/live-sky.js: edit those, not this file.
 // Just enough astronomy to find festival days in any year, without date tables:
 // the Sun's and the Moon's ecliptic longitudes (J. Meeus, "Astronomical Algorithms", ch. 25 and 47), and from
 // them the Hindu calendar's tithi (lunar day), nakshatra and sidereal (Lahiri) sun sign.
@@ -1324,8 +1324,28 @@ else root.Astro = api;
     return Math.min(0.9, Math.max(BAND[0], Math.round((wordsTop / heroHeight - 0.02) * 100) / 100));
   }
 
-  // A short pause between slices of work, so a slow phone never has a long task.
-  const yieldNow = () => new Promise((resolve) => root.setTimeout(resolve, 0));
+  // Where painting is worth it: not on a phone (a coarse pointer on a screen under 1024 px) and not on 4 cores or
+  // fewer (or unknown); there the painted golden-hour picture stays. js/boot.js applies the same rule before it
+  // fetches this file at all.
+  function shouldPaint({ coarse, width, cores }) {
+    if (coarse && width < 1024) return false;
+    return Number(cores) > 4;
+  }
+
+  // Work done in slices of at most `budget` ms (measured with `now`), waiting (`wait`) between slices.
+  async function runInSlices(units, { now, wait, budget = 12 }) {
+    let start = now();
+    for (const unit of units) {
+      if (now() - start >= budget) {
+        await wait();
+        start = now();
+      }
+      unit();
+    }
+  }
+  // The pause between slices: the browser's next idle moment (at most 3 s away), else the next task.
+  const yieldNow = () => new Promise((resolve) => (root.requestIdleCallback ? root.requestIdleCallback(() => resolve(), { timeout: 3000 }) : root.setTimeout(resolve, 0)));
+  const clock = () => (root.performance ? root.performance.now() : Date.now());
 
   async function run() {
     const doc = root.document;
@@ -1349,23 +1369,29 @@ else root.Astro = api;
     const { enc, rng } = SkyScene;
     const grid = newGrid(SkyScene);
     const { w, h } = grid;
-    for (let y = 0; y < h; y += 2) {
-      fillRows(SkyScene, look, grid, y, Math.min(h, y + 2));
-      await yieldNow();
-    }
+    await runInSlices(
+      Array.from({ length: h }, (_, y) => () => fillRows(SkyScene, look, grid, y, y + 1)),
+      { now: clock, wait: yieldNow }
+    );
+    await yieldNow();
     const small = doc.createElement('canvas');
     small.width = w;
     small.height = h;
     const sctx = small.getContext('2d');
     const img = sctx.createImageData(w, h);
     const dither = rng(7);
-    for (let p = 0; p < w * h; p++) {
-      const n = dither() - 0.5;
-      img.data[p * 4] = enc(grid.rgb[p * 3], n);
-      img.data[p * 4 + 1] = enc(grid.rgb[p * 3 + 1], n);
-      img.data[p * 4 + 2] = enc(grid.rgb[p * 3 + 2], n);
-      img.data[p * 4 + 3] = 255;
-    }
+    await runInSlices(
+      Array.from({ length: h }, (_, y) => () => {
+        for (let p = y * w; p < (y + 1) * w; p++) {
+          const n = dither() - 0.5;
+          img.data[p * 4] = enc(grid.rgb[p * 3], n);
+          img.data[p * 4 + 1] = enc(grid.rgb[p * 3 + 1], n);
+          img.data[p * 4 + 2] = enc(grid.rgb[p * 3 + 2], n);
+          img.data[p * 4 + 3] = 255;
+        }
+      }),
+      { now: clock, wait: yieldNow }
+    );
     sctx.putImageData(img, 0, 0);
     await yieldNow();
 
@@ -1435,122 +1461,5 @@ else root.Astro = api;
     else root.addEventListener('load', later, { once: true });
   }
 
-  return { NAVY, INK, BAND, TOP, NAV_SCRIM, placeFor, phaseOf, contrast, mix, samplePixels, chooseInk, navScrim, bandStart, placeFromOffsets, timeText, newGrid, fillRows, gridPixels, start };
-});
-
-// The home hero's card, made something to try once the page has loaded (W1): its three buttons become real buttons
-// that show what they do in the app, honestly, without pretending a meeting is joined.
-//   Join now      the plane takes off with its card (a fade with reduced motion), a note under the store button says
-//                 what Join does in the app, the focus moves to that store button, and the plane comes back.
-//   Snooze 2 min  a bubble over the card: in the app the plane comes back in 2 minutes.
-//   Running late? a bubble: the app drafts "Running 5 minutes late" to the organizer; you press Send.
-// Screen readers hear each result through one polite status line. Without script the card stays a picture
-// (aria-hidden, inside the plane's role="img"), so no button is ever dead.
-(function (root, factory) {
-  const api = factory(root);
-  if (typeof module === 'object' && module.exports) module.exports = api;
-  else {
-    root.MeetbellTryCard = api;
-    api.start();
-  }
-})(this, function (root) {
-  const SAY = {
-    join: 'In Meetbell, Join now opens your meeting straight in Teams or Zoom. Get it to fly before your real meetings.',
-    snooze: 'Snoozed. In Meetbell the plane comes back in 2 minutes.',
-    late: 'Meetbell drafts “Running 5 minutes late” to the organizer. You press Send.'
-  };
-  const LABEL = { join: 'Join now', snooze: 'Snooze 2 min', late: 'Running late?' };
-
-  // How the plane leaves and comes back: a climb to the right, or only a fade with reduced motion.
-  function plan(reduce) {
-    return reduce
-      ? { leave: [{ opacity: 1 }, { opacity: 0 }], leaveMs: 250, back: [{ opacity: 0 }, { opacity: 1 }], backMs: 250, away: 2600 }
-      : {
-          leave: [{ transform: 'translate(0, 0) rotate(0deg)', opacity: 1 }, { transform: 'translate(40vw, -42vh) rotate(-9deg) scale(0.9)', opacity: 0 }],
-          leaveMs: 1300,
-          back: [{ opacity: 0, transform: 'translateX(-6vw)' }, { opacity: 1, transform: 'none' }],
-          backMs: 700,
-          away: 2400
-        };
-  }
-
-  function start() {
-    const doc = root.document;
-    const flight = doc.querySelector('.sky-hero .flight');
-    const card = flight && flight.querySelector('.rcard');
-    const store = doc.querySelector('.sky-hero .btn');
-    if (!flight || !card || !store || !card.animate) return;
-    const reduce = root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const banner = flight.querySelector('.banner');
-
-    // the plane stays a described picture; its card becomes a group of real buttons
-
-    flight.removeAttribute('role');
-    flight.removeAttribute('aria-label');
-    const plane = flight.querySelector('.plane');
-    if (plane) plane.alt = 'A little airliner painted Teams';
-    banner.removeAttribute('aria-hidden');
-    card.setAttribute('role', 'group');
-    card.setAttribute('aria-label', 'Try the reminder card');
-    card.querySelectorAll('.tools').forEach((el) => el.setAttribute('aria-hidden', 'true'));
-    const status = doc.createElement('p');
-    status.className = 'sr-only';
-    status.setAttribute('role', 'status');
-    flight.parentNode.appendChild(status);
-    const bubble = doc.createElement('p');
-    bubble.className = 'try-bubble';
-    bubble.setAttribute('aria-hidden', 'true');
-    bubble.hidden = true;
-    card.appendChild(bubble);
-    const note = doc.createElement('p');
-    note.className = 'try-note';
-    note.setAttribute('aria-hidden', 'true');
-    note.hidden = true;
-    store.parentNode.after(note);
-
-    let bubbleTimer = 0;
-    const say = (text) => {
-      status.textContent = '';
-      root.setTimeout(() => (status.textContent = text), 50);
-    };
-    const show = (text) => {
-      bubble.textContent = text;
-      bubble.hidden = false;
-      root.clearTimeout(bubbleTimer);
-      bubbleTimer = root.setTimeout(() => (bubble.hidden = true), 4500);
-      say(text);
-    };
-
-    const buttons = [];
-    for (const kind of ['join', 'snooze', 'late']) {
-      const span = card.querySelector(`.actions .${kind}`);
-      if (!span) continue;
-      const b = doc.createElement('button');
-      b.type = 'button';
-      b.className = span.className;
-      b.innerHTML = span.innerHTML;
-      b.setAttribute('aria-label', `${LABEL[kind]} (try it)`);
-      span.replaceWith(b);
-      buttons.push(b);
-      b.addEventListener('click', () => {
-        if (kind !== 'join') return show(SAY[kind]);
-        bubble.hidden = true;
-        buttons.forEach((x) => (x.disabled = true));
-        const p = plan(reduce);
-        flight.animate(p.leave, { duration: p.leaveMs, easing: 'cubic-bezier(.4,0,.7,.4)', fill: 'forwards' });
-        note.textContent = SAY.join;
-        note.hidden = false;
-        say(SAY.join);
-        store.classList.add('nudge');
-        store.focus({ preventScroll: true });
-        root.setTimeout(() => {
-          flight.animate(p.back, { duration: p.backMs, easing: 'ease-out', fill: 'forwards' });
-          buttons.forEach((x) => (x.disabled = false));
-          store.classList.remove('nudge');
-        }, p.leaveMs + p.away);
-      });
-    }
-  }
-
-  return { SAY, LABEL, plan, start };
+  return { NAVY, INK, BAND, TOP, NAV_SCRIM, placeFor, phaseOf, contrast, mix, samplePixels, chooseInk, navScrim, bandStart, placeFromOffsets, timeText, shouldPaint, runInSlices, newGrid, fillRows, gridPixels, start };
 });
