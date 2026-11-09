@@ -102,7 +102,8 @@
       <section class="sky-hero" id="hero" data-live-sky aria-labelledby="hero-h">
         <!-- The plane: fixed, it stays with the camera from the hero to the runway. Its pictures share one framing
              (side, gear up, dusk, night with the gear up, night), crossfaded by scroll; only the first has a source
-             before the page has loaded. The card on its tow line counts down, and can be tried (js/try-card.js). -->
+             before the page has loaded. p-goldgu brings the golden light back after the live sky (js/live-sky.js
+             gives it its picture only when it has lit the plane for another moment). The card on its tow line counts down, and can be tried (js/try-card.js). -->
         <div class="rig">
           <div class="descent">
             <div class="att-a">
@@ -113,7 +114,7 @@
                       <div class="pose">
                         <img class="plane p-golden" src="img/sky/plane-golden-725.webp" srcset="img/sky/plane-golden-725.webp 725w, img/sky/plane-golden-1360.webp 1360w" sizes="(max-width: 380px) 308px, (max-width: 759px) 360px, (max-width: 1099px) 612px, (max-height: 779px) 521px, (max-height: 879px) 612px, 725px" data-day-srcset="img/sky/plane-day-725.webp 725w, img/sky/plane-day-1360.webp 1360w" data-night-srcset="img/sky/plane-night-725.webp 725w, img/sky/plane-night-1360.webp 1360w" width="1360" height="681" fetchpriority="high" alt="" />
                         <img class="plane p-gearup" data-srcset="img/sky/plane-golden-gearup-725.webp 725w, img/sky/plane-golden-gearup-1360.webp 1360w" data-night-srcset="img/sky/plane-night-gearup-725.webp 725w, img/sky/plane-night-gearup-1360.webp 1360w" sizes="(max-width: 759px) 230px, (max-width: 1099px) 300px, 400px" width="1360" height="681" alt="" />
-                        <img class="plane p-goldgu" data-srcset="img/sky/plane-golden-gearup-725.webp 725w, img/sky/plane-golden-gearup-1360.webp 1360w" sizes="(max-width: 759px) 230px, (max-width: 1099px) 300px, 400px" width="1360" height="681" alt="" />
+                        <img class="plane p-goldgu" data-day-srcset="img/sky/plane-golden-gearup-725.webp 725w, img/sky/plane-golden-gearup-1360.webp 1360w" data-night-srcset="img/sky/plane-golden-gearup-725.webp 725w, img/sky/plane-golden-gearup-1360.webp 1360w" sizes="(max-width: 759px) 230px, (max-width: 1099px) 300px, 400px" width="1360" height="681" alt="" />
                         <img class="plane p-dusk" data-srcset="img/sky/plane-dusk-gearup-725.webp 725w, img/sky/plane-dusk-gearup-1360.webp 1360w" sizes="(max-width: 759px) 230px, (max-width: 1099px) 300px, 400px" width="1360" height="681" alt="" />
                         <img class="plane p-nightgu" data-srcset="img/sky/plane-night-gearup-725.webp 725w, img/sky/plane-night-gearup-1360.webp 1360w" sizes="(max-width: 759px) 230px, (max-width: 1099px) 300px, 400px" width="1360" height="681" alt="" />
                         <img class="plane p-night" data-srcset="img/sky/plane-night-725.webp 725w, img/sky/plane-night-1360.webp 1360w" sizes="(max-width: 759px) 230px, (max-width: 1099px) 300px, 400px" width="1360" height="681" alt="" />

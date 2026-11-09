@@ -97,12 +97,13 @@ header.top {
   view-timeline: --hero block;
 }
 /* the navigation's scrim at the top, on the hero only, and the words' scrim (none unless the live sky needs one) */
-.sky-hero::before, .sky-hero::after { content: ''; position: absolute; pointer-events: none; z-index: 1; }
+.sky-hero::before, .sky-hero[data-ink]::after { content: ''; position: absolute; pointer-events: none; z-index: 1; }
 .sky-hero::before {
   inset: 0 0 auto; height: calc(var(--nav-solid) + 80px);
   background: linear-gradient(rgba(11, 16, 48, var(--nav-scrim, 0.42)) 0 var(--nav-solid), rgba(11, 16, 48, 0));
 }
-.sky-hero::after { inset: 0; background: linear-gradient(rgba(11, 16, 48, 0) 32%, rgba(11, 16, 48, var(--scrim, 0)) 40%); }
+/* (only once the live sky has chosen the words' ink: with none it would be a transparent layer the size of the hero) */
+.sky-hero[data-ink]::after { inset: 0; background: linear-gradient(rgba(11, 16, 48, 0) 32%, rgba(11, 16, 48, var(--scrim, 0)) 40%); }
 /* the live sky (js/live-sky.js, where painting is cheap) may choose white words */
 .sky-hero[data-ink='light'] { --sky-ink: #fff; --sky-ring-in: #12163a; }
 .sky-hero[data-ink='light'] .btn { background: #fff; color: #12163a; }
