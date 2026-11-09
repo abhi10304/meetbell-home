@@ -172,10 +172,12 @@ header.top {
 .rig img.plane:not([src], [srcset]) { visibility: hidden; }
 .rig :is(.att-a, .att-b, .att-c) { transform-origin: 50% 50%; }
 .rig .beam {
-  position: absolute; left: 66%; top: 62%; width: 90%; height: 46%;
+  /* the light is transparent from 0.405 of the plane's width past its start, so the box ends there and stays on a
+     narrow screen (it was 0.9 wide: the same gradient, radius 0.54 of the plane, and the same cone, then nothing) */
+  position: absolute; left: 66%; top: 62%; width: 40.5%; height: 46%;
   translate: 0 -50%;
-  background: radial-gradient(60% 50% at 0% 50%, rgba(255, 246, 220, 0.42), rgba(255, 238, 200, 0.12) 55%, transparent 75%);
-  clip-path: polygon(0 46%, 100% 0, 100% 100%, 0 54%);
+  background: radial-gradient(133.333% 50% at 0% 50%, rgba(255, 246, 220, 0.42), rgba(255, 238, 200, 0.12) 55%, transparent 75%);
+  clip-path: polygon(0 46%, 100% 25.3%, 100% 74.7%, 0 54%);
   opacity: 0;
   /* not drawn at all before the flight is under way (it reaches past a narrow screen's edge, unseen, at the top) */
   visibility: hidden;
@@ -529,7 +531,9 @@ footer .row { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: sp
   .rig .att-a { animation-name: att-golden; }
   .rig .att-b { animation-name: att-dusk; }
   .rig .att-c { animation-name: att-land; }
-  .rig .plane + .plane, .rig .beam, .sky.dusk, .sky.night { animation-name: fade-in; }
+  .rig .plane + .plane, .sky.dusk, .sky.night { animation-name: fade-in; }
+  /* the beam reaches past a narrow screen's edge: hidden, not just transparent, until night begins to show it */
+  .rig .beam { animation-name: beam-in; }
   .rig .reel { animation-name: reel-in; animation-timing-function: cubic-bezier(0.5, 0, 0.75, 0); }
   .count-strip { animation-name: count; }
   .cl { animation-name: drift; }
@@ -554,6 +558,7 @@ footer .row { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: sp
   .sign { animation: sign-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
 }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes beam-in { from { opacity: 0; visibility: hidden; } to { opacity: 1; visibility: visible; } }
 @keyframes shade { to { opacity: 0.35; } }
 @keyframes fade-out { from { opacity: 1; } to { opacity: 0; } }
 @keyframes rig-cruise { to { transform: translate(var(--dx), var(--dy)) scale(var(--s)); } }

@@ -110,6 +110,8 @@ test('only the signs take the mouse (a column\'s empty top over a rising sign to
   const css = read('home.css');
   assert.match(css, /\.col \{ pointer-events: none; \}\n\.col \.sign \{ pointer-events: auto; \}/);
   assert.match(css, /\.rig \.beam \{[^}]*visibility: hidden;[^}]*\}\n\.art \.rig \.beam \{ visibility: visible; \}/);
+  assert.match(css, /\.rig \.beam \{ animation-name: beam-in; \}/, 'in flight: hidden, not just transparent, until night shows it');
+  assert.match(css, /@keyframes beam-in \{ from \{ opacity: 0; visibility: hidden; \} to \{ opacity: 1; visibility: visible; \} \}/);
 });
 
 test('the gear really comes up: the first picture goes once the gear-up one is decoded, and a picture with no source draws nothing', () => {
@@ -184,6 +186,35 @@ test('in Chrome: the plane\'s stacked pictures stay exactly on top of each other
       assert.ok(worst < 0.01, `${view.width} x ${view.height}: the pictures are ${worst} px apart`);
     });
   }
+});
+
+test('in Chrome: at 320 px nothing reaches past the screen\'s edge once the flight\'s pictures have come (the audit\'s reflow scan)', { skip: !CHROME, timeout: 120000 }, async () => {
+  // the site audit's own scan, wherever its Tab walk leaves the page (the first scroll brings .art): the landing
+  // light's beam, transparent until night and lit from then on, reached 48-128 px past a 320 px screen
+  await withHome({ width: 320, height: 800 }, async (tab) => {
+    await tab.evaluate(fs.readFileSync(path.join(__dirname, '..', 'site-audit-inpage.js'), 'utf8') + ';true');
+    const r = await tab.evaluate(`(async () => {
+      const settle = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 300))));
+      scrollTo(0, 1);
+      await new Promise((r) => setTimeout(r, 300));
+      const out = { art: document.documentElement.classList.contains('art'), at: {} };
+      const max = document.documentElement.scrollHeight - innerHeight;
+      for (const [name, y] of [['top', 0], ['night', document.querySelector('#st-night').getBoundingClientRect().top + scrollY], ['landing', max]]) {
+        scrollTo(0, y);
+        await settle();
+        const s = __a11y.overflowScan();
+        out.at[name] = { wide: s.wide, over: s.docScrollWidth > s.vw, beam: getComputedStyle(document.querySelector('.rig .beam')).visibility };
+      }
+      return out;
+    })()`);
+    assert.ok(r.art, 'the flight\'s pictures were asked for');
+    for (const [name, a] of Object.entries(r.at)) {
+      assert.deepEqual(a.wide, [], `${name}: no element past the edge`);
+      assert.equal(a.over, false, `${name}: no sideways scroll`);
+    }
+    assert.equal(r.at.top.beam, 'hidden', 'the beam is not there before night');
+    assert.equal(r.at.landing.beam, 'visible', 'and lights the landing');
+  });
 });
 
 test('in Chrome: with reduced motion nothing animates, and one still plane stays in the hero', { skip: !CHROME, timeout: 120000 }, async () => {
