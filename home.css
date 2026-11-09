@@ -297,10 +297,10 @@ header.top {
 .sea { inset: 0; }
 .sea-in { position: absolute; inset: 0; }
 .deck { background: center / 100% 100% no-repeat; aspect-ratio: 1280 / 864; }
-.art .deck.back { background-image: url(img/world/deck-golden-back.webp); }
-.art .deck.front { background-image: url(img/world/deck-golden-front.webp); }
-.art .deck.fog { background-image: url(img/world/deck-fog-back.webp); }
-.art .deck.fog-front { background-image: url(img/world/deck-fog-front.webp); }
+.art .deck.back { background-image: url(img/world/deck-golden-back-960.webp); }
+.art .deck.front { background-image: url(img/world/deck-golden-front-960.webp); }
+.art .deck.fog { background-image: url(img/world/deck-fog-back-960.webp); }
+.art .deck.fog-front { background-image: url(img/world/deck-fog-front-960.webp); }
 .deck.d1 { width: 90vw; left: -24vw; top: 0; }
 .deck.d2 { width: 70vw; left: 40vw; top: 14vh; }
 .deck.d3 { width: 86vw; left: 30vw; top: 30vh; }
@@ -355,20 +355,21 @@ header.top {
 #st-land { view-timeline: --land block; }
 @media (max-width: 759px) { #st-deck { height: 100svh; } }
 
-/* ---------- the signs: the page's words on glass that rise past the plane ---------- */
+/* ---------- the signs: the page's words on glass that rise past the plane ----------
+   No backdrop blur (the prototype had one on a desktop): every sign's blur was a render pass of the moving world
+   behind it in every frame, three to five times the compositing work of the whole scroll. The glass is as opaque as
+   the phone's instead, which reads the same: the world shows through at 8-14 %. */
 .stage > .col { padding-top: var(--gap); }
 .sign {
   position: relative;
   padding: 30px 32px;
   border-radius: 22px;
-  background: rgba(12, 16, 46, 0.8);
+  background: rgba(12, 16, 46, 0.86);
   border: 1px solid var(--line);
   box-shadow: 0 30px 70px rgba(4, 6, 24, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-  -webkit-backdrop-filter: blur(14px) saturate(1.2);
-  backdrop-filter: blur(14px) saturate(1.2);
 }
 .sign.light {
-  background: rgba(250, 247, 242, 0.86);
+  background: rgba(250, 247, 242, 0.92);
   color: #12163a;
   border-color: rgba(255, 255, 255, 0.7);
   box-shadow: 0 30px 70px rgba(70, 40, 30, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.9);
@@ -414,8 +415,7 @@ figcaption { padding: 10px 2px 0; color: var(--muted); font-size: 14.5px; }
 .works { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; padding: 0; list-style: none; }
 .works li { padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.06); font-size: 14.5px; }
 @media (max-width: 759px) {
-  .sign { padding: 22px 20px; border-radius: 18px; -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(12, 16, 46, 0.86); }
-  .sign.light { background: rgba(250, 247, 242, 0.92); }
+  .sign { padding: 22px 20px; border-radius: 18px; }
   .how li { grid-template-columns: 1fr; gap: 14px; }
   .how { gap: 8svh; }
   .grid { grid-template-columns: 1fr; }
@@ -581,7 +581,6 @@ footer .row { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: sp
   .sky-hero { background: #c9a48c url(img/sky/golden-d.webp) center / cover no-repeat; overflow: hidden; }
   .rig { position: absolute; z-index: 3; }
   .rig .plane + .plane, .rig .beam { display: none; }
-  .sign { -webkit-backdrop-filter: none; backdrop-filter: none; }
   #st-deck { height: 0; }
   .stage > .col { padding-top: 64px; }
   .how { gap: 16px; }

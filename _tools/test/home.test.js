@@ -81,7 +81,7 @@ test('the world\'s pictures come in two steps after load: the golden hour first,
   const tierOf = (file) => [...css.matchAll(/([^{}]*)\{[^}]*url\(img\/(?:sky|world)\/([\w-]+)\.webp\)/g)].filter((m) => m[2] === file).map((m) => (/\.art /.test(m[1]) ? 'art' : /\.ready/.test(m[1]) ? 'ready' : 'first'));
   for (const f of ['golden-whole', 'cloud-golden-soft']) assert.deepEqual([...new Set(tierOf(f))], ['ready'], `${f} with the golden hour`);
   // (dusk-whole is also the first screen's cloud when the live sky is at twilight)
-  for (const f of ['sky-dusk', 'sky-night', 'cloud-dusk-soft', 'cloud-night-soft', 'deck-golden-back', 'deck-golden-front', 'deck-fog-back', 'deck-fog-front', 'city-desktop', 'city-phone', 'runway-desktop', 'runway-phone']) {
+  for (const f of ['sky-dusk', 'sky-night', 'cloud-dusk-soft', 'cloud-night-soft', 'deck-golden-back-960', 'deck-golden-front-960', 'deck-fog-back-960', 'deck-fog-front-960', 'city-desktop', 'city-phone', 'runway-desktop', 'runway-phone']) {
     assert.ok(tierOf(f).length && tierOf(f).every((t) => t === 'art'), `${f} later (${tierOf(f)})`);
   }
   const js = read('js/home.js');

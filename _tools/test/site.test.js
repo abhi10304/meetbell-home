@@ -275,9 +275,7 @@ test('the hero paints cheaply: one baked plane picture to start, no filter or bl
   assert.doesNotMatch(read('style.css'), /mix-blend-mode|filter:/, 'no blend mode or filter on the other pages');
   const css = read('home.css');
   assert.doesNotMatch(css, /mix-blend-mode/, 'no blend mode on the home');
-  assert.doesNotMatch(css.replace(/backdrop-filter:/g, ''), /filter:/, "no filter on the home (the glass signs' backdrop blur aside)");
-  const phone = css.match(/@media \(max-width: 759px\) \{\n  \.sign \{([^}]*)\}/);
-  assert.ok(phone && /backdrop-filter: none/.test(phone[1]), 'no backdrop blur on a phone');
+  assert.doesNotMatch(css, /filter:/, 'no filter on the home, not even a backdrop blur behind the signs (a render pass of the moving world for each, every frame)');
   assert.doesNotMatch(css, /^\s*\.rig \.bob \{[^}]*animation/m, 'the bob never runs during the first paint');
   assert.match(css, /\.ready \.rig \.bob \{ animation: bob/);
   assert.match(css, /\.ready \.cl\.hero-cloud, \.ready \.cl\.hero-far \{ background-image: url\(img\/sky\/golden-whole\.webp\)/);
