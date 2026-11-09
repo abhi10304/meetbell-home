@@ -266,7 +266,7 @@ html:not(.ready) .world > :not(.golden, .sky-light), html:not(.ready) .world.fro
 .sky-light { inset: 0; }
 .sky-light > i {
   position: absolute; inset: 0; opacity: 0;
-  background: linear-gradient(rgb(var(--light) / 0.44), rgb(var(--light) / 0.4) 25%, rgb(var(--light) / 0.3) 45%, rgb(var(--light) / 0.14) 62%, rgb(var(--light) / 0) 76%);
+  background: linear-gradient(rgb(var(--light) / 0.46), rgb(var(--light) / 0.43) 25%, rgb(var(--light) / 0.38) 45%, rgb(var(--light) / 0.3) 62%, rgb(var(--light) / 0.12) 82%, rgb(var(--light) / 0) 100%);
 }
 .world { --light: 255 236 218; }
 [data-phase='day'] .world { --light: 238 245 255; }
