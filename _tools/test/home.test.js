@@ -106,6 +106,12 @@ test("the light the hero's words rise into: the whole sky's top, by the words' o
   assert.match(read('js/home.js'), /'--say': '#hero \.say'/, 'the fallback knows the words\' timeline');
 });
 
+test('only the signs take the mouse (a column\'s empty top over a rising sign took its links\' clicks); the beam is not drawn before the flight', () => {
+  const css = read('home.css');
+  assert.match(css, /\.col \{ pointer-events: none; \}\n\.col \.sign \{ pointer-events: auto; \}/);
+  assert.match(css, /\.rig \.beam \{[^}]*visibility: hidden;[^}]*\}\n\.art \.rig \.beam \{ visibility: visible; \}/);
+});
+
 test('the gear really comes up: the first picture goes once the gear-up one is decoded, and a picture with no source draws nothing', () => {
   const css = read('home.css');
   assert.match(css, /\.plane\.p-golden \{ --tl: --hero; --r0: exit 45%; --r1: exit 52%; \}/, 'after the gear-up picture is in (exit 30-45 %)');

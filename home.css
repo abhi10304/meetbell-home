@@ -62,6 +62,10 @@ body {
 @media (max-width: 759px) { body { --w: 318px; --cz: 1; --top: 116px; --s: 0.72; --cruise-top: 58px; --touch-y: 31svh; --rw: 300vw; } }
 @media (max-width: 380px) { body { --w: 272px; --cz: 0.8; } }
 .col { position: relative; z-index: 5; width: var(--col); margin-inline: auto; }
+/* only the signs take the mouse: a column's empty top lies over the sign before it while that one is still rising
+   into place, and would take its links' clicks (and hide their focus from a check of what is under the pointer) */
+.col { pointer-events: none; }
+.col .sign { pointer-events: auto; }
 @media (min-width: 1100px) {
   body { --col: min(680px, 46vw); --gap: 22vh; }
   .col { margin-inline: auto 4vw; }
@@ -173,7 +177,10 @@ header.top {
   background: radial-gradient(60% 50% at 0% 50%, rgba(255, 246, 220, 0.42), rgba(255, 238, 200, 0.12) 55%, transparent 75%);
   clip-path: polygon(0 46%, 100% 0, 100% 100%, 0 54%);
   opacity: 0;
+  /* not drawn at all before the flight is under way (it reaches past a narrow screen's edge, unseen, at the top) */
+  visibility: hidden;
 }
+.art .rig .beam { visibility: visible; }
 .rig .banner { position: absolute; top: calc(100% + 4px); left: 50%; translate: -50% 0; zoom: var(--cz); transform-origin: 50% 0; }
 .rig .reel { display: flex; flex-direction: column; align-items: center; transform-origin: 50% 0; }
 .rig .rope { width: 2px; height: 40px; border-radius: 1px; background: linear-gradient(color-mix(in srgb, var(--glow) 30%, transparent), var(--glow)); box-shadow: 0 0 8px var(--glow); }
