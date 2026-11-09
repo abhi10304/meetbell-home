@@ -89,6 +89,12 @@ test("the world's pictures come in two steps after load: the first screen's clou
   assert.doesNotMatch(js, /setTimeout\(art/, 'never by a timer: a visitor who only reads the first screen fetches no more');
 });
 
+test('the first paint draws only the golden sky and the light from the world; the rest is laid out after load', () => {
+  const css = read('home.css');
+  assert.match(css, /html:not\(\.ready\) \.world > :not\(\.golden, \.sky-light\), html:not\(\.ready\) \.world\.front \{ display: none; \}/);
+  assert.match(read('js/home.js'), /function ready\(\) \{\s*html\.classList\.add\('ready'\);[\s\S]*?if \(fallback\) \{\s*collect\(\);\s*again\(\);/, 'the fallback then drives the layers that came');
+});
+
 test('the gear really comes up: the first picture goes once the gear-up one is decoded, and a picture with no source draws nothing', () => {
   const css = read('home.css');
   assert.match(css, /\.plane\.p-golden \{ --tl: --hero; --r0: exit 45%; --r1: exit 52%; \}/, 'after the gear-up picture is in (exit 30-45 %)');

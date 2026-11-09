@@ -230,6 +230,9 @@ header.top {
 /* ---------- the world: fixed behind the page ---------- */
 .world { position: fixed; inset: 0; z-index: 0; overflow: clip; pointer-events: none; }
 .world.front { z-index: 4; }
+/* the first paint draws only the golden sky and the light the words rise into: the rest of the world (some sixty
+   layers, nearly all transparent or off screen at the top) is laid out once the page has loaded and is quiet */
+html:not(.ready) .world > :not(.golden, .sky-light), html:not(.ready) .world.front { display: none; }
 .world > *, .world .sea-in > *, .world .ground-in > * { position: absolute; }
 .sky { inset: 0; background: center / cover no-repeat; }
 .sky.golden { background-color: #c9a48c; background-image: url(img/sky/golden-d.webp); }

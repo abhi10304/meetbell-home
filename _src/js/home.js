@@ -138,6 +138,11 @@
     function ready() {
       html.classList.add('ready');
       if (reduce.matches) return;
+      // the world's layers are laid out from here on (not in the first paint): the fallback drives their animations too
+      if (fallback) {
+        collect();
+        again();
+      }
       decodeAhead(urlsOf(doc, (el) => root.getComputedStyle(el)));
       if (root.scrollY > 0) art();
       else root.addEventListener('scroll', art, { passive: true });
