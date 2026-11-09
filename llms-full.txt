@@ -14,6 +14,16 @@ Teams meeting · 4:30 PM
 
 Starting in 5 minutes
 
+Starting in 4 minutes
+
+Starting in 3 minutes
+
+Starting in 2 minutes
+
+Starting in 1 minute
+
+Starting now
+
 Join nowSnooze 2 min
 Running late?
 
@@ -164,7 +174,11 @@ waiting for Google's verification; Google Calendar's private address works today
 
 Questions, ideas or a problem? Write to elyxaj@gmail.com.
 
-## Your next meeting can arrive by air.
+Arrival gate
+
+## Land Meetbell on your desktop.
+
+Your next meeting can arrive by air.
 
 Get it from the Microsoft Store
 Get it from the Mac App Store

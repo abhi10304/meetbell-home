@@ -1,0 +1,188 @@
+// Meetbell home: the little script beside the CSS scroll-driven animations of home.css (look C, "fly with the plane").
+// js/boot.js adds it once the page has loaded, so none of it competes with the first paint.
+//   1. The card's meeting starts five minutes from now, on the visitor's own clock.
+//   2. In a quiet moment: html.ready (home.css then fetches the world's pictures), the plane's other pictures (gear up,
+//      dusk, night) get their sources, and every picture of the world is decoded ahead, one at a time, and kept, so
+//      none is first decoded in the frame it scrolls into view.
+//   3. The card on the tow line swings a little when the scroll changes speed: a damped spring (the app's: stiffness
+//      60, damping ratio 0.2) toward a lean from the smoothed scroll acceleration. One `rotate` on one small layer,
+//      only while something moves; nothing with reduced motion.
+//   4. Where CSS scroll-driven animations are missing (Firefox; ?fallback forces it to check it), the same keyframes
+//      are paused and their currentTime set from the scroll position: one passive scroll listener, one
+//      requestAnimationFrame, the stages' positions measured only on load and resize (no layout reads per frame).
+(function (root, factory) {
+  const api = factory(root);
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else {
+    root.MeetbellHome = api;
+    api.start();
+  }
+})(this, function (root) {
+  // "4:35 PM": the card's time, as the English page writes it (no Intl, which costs a slow phone ~0.1 s to start)
+  function timeText(d) {
+    const h = d.getHours();
+    return `${h % 12 || 12}:${String(d.getMinutes()).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`;
+  }
+
+  // Where a range point is, in scroll px: "cover 30%", "exit 0%", "contain 0%", "cover 40vh", or "25%" of the root's
+  // scroll. `box` is the subject's { top, height } in page px, `max` the root's scroll range, `vh` the viewport.
+  function point(spec, box, max, vh) {
+    const m = String(spec).trim().match(/^(?:(cover|contain|entry|exit)\s+)?(-?[\d.]+)(%|px|vh|svh|lvh|dvh)?$/);
+    if (!m) return 0;
+    const [, name, num, unit = '%'] = m;
+    let a = 0;
+    let b = max;
+    if (box) {
+      const { top: t, height: h } = box;
+      const c0 = h >= vh ? t : t + h - vh; // contain 0%
+      const c1 = h >= vh ? t + h - vh : t; // contain 100%
+      const r = { cover: [t - vh, t + h], contain: [c0, c1], entry: [t - vh, c0], exit: [c1, t + h] }[name || 'cover'];
+      a = r[0];
+      b = r[1];
+    }
+    const n = parseFloat(num);
+    if (unit === '%') return a + ((b - a) * n) / 100;
+    return a + (unit === 'px' ? n : (n * vh) / 100);
+  }
+  // How far through [a, b] the scroll is, 0..1 (a range of no length is a step at b).
+  const progress = (y, a, b) => (b > a ? Math.min(1, Math.max(0, (y - a) / (b - a))) : y >= b ? 1 : 0);
+
+  // The card's swing: one step of the spring (the app's numbers), from the scroll position y at frame time dt (s).
+  const SPRING = { K: 60, ZETA: 0.2, GAIN: 2.6e-4, MAX: 6, SMOOTH: 0.12 };
+  function swingStep(s, y, dt) {
+    const raw = (y - s.y) / dt;
+    const prev = s.v;
+    const v = prev + (raw - prev) * (1 - Math.exp(-dt / SPRING.SMOOTH));
+    const target = Math.max(-SPRING.MAX, Math.min(SPRING.MAX, ((v - prev) / dt) * SPRING.GAIN));
+    const C = 2 * SPRING.ZETA * Math.sqrt(SPRING.K);
+    const omega = s.omega + (SPRING.K * (target - s.theta) - C * s.omega) * dt;
+    return { y, v, omega, theta: s.theta + omega * dt, still: raw === 0 ? s.still + dt : 0 };
+  }
+
+  // The world's pictures in the order the flight meets them (the ones a stage shows first, first).
+  function urlsOf(doc, getStyle) {
+    const urls = [];
+    doc.querySelectorAll('.world, .world *').forEach((el) => {
+      for (const m of getStyle(el).backgroundImage.matchAll(/url\("?([^")]+)"?\)/g)) if (!urls.includes(m[1])) urls.push(m[1]);
+    });
+    return urls;
+  }
+
+  function start() {
+    const doc = root.document;
+    const html = doc.documentElement;
+    const reduce = root.matchMedia('(prefers-reduced-motion: reduce)');
+    const query = root.location.search;
+
+    const when = timeText(new Date(Math.floor((Date.now() + 5 * 60000) / 60000) * 60000));
+    doc.querySelectorAll('[data-live-time]').forEach((el) => {
+      el.textContent = el.dataset.liveTime.replace('{time}', when);
+    });
+
+    // the decoded pictures are kept here, so the browser keeps them decoded until they are drawn
+    const kept = [];
+    function ready() {
+      html.classList.add('ready');
+      if (reduce.matches) return;
+      doc.querySelectorAll('img[data-srcset]').forEach((img) => {
+        img.srcset = img.dataset.srcset;
+        img.removeAttribute('data-srcset');
+      });
+      const list = /[?&]nodecode/.test(query) ? [] : urlsOf(doc, (el) => root.getComputedStyle(el));
+      const idle = root.requestIdleCallback ? (fn) => root.requestIdleCallback(fn, { timeout: 2000 }) : (fn) => root.setTimeout(fn, 50);
+      const next = () => {
+        const url = list.shift();
+        if (!url) return;
+        const img = new root.Image();
+        img.src = url;
+        kept.push(img);
+        (img.decode ? img.decode() : Promise.resolve()).catch(() => {}).then(() => idle(next));
+      };
+      idle(next);
+      doc.querySelectorAll('.rig img.plane').forEach((img) => img.decode && img.decode().catch(() => {}));
+    }
+    if (root.requestIdleCallback) root.requestIdleCallback(ready, { timeout: 1200 });
+    else root.setTimeout(ready, 200);
+
+    // ---------- the fallback: the CSS keyframes driven by the scroll position ----------
+    // the world reads the stages' named view timelines from outside their subtrees, so it needs timeline-scope too
+    const CSS = root.CSS;
+    const supported = CSS && CSS.supports && CSS.supports('animation-timeline: scroll()') && CSS.supports('timeline-scope: --a');
+    const fallback = (!supported || /[?&]fallback\b/.test(query)) && !reduce.matches;
+    const SUBJECT = { '--hero': '#hero', '--golden': '#st-golden', '--deck': '#st-deck', '--dusk': '#st-dusk', '--night': '#st-night', '--land': '#st-land' };
+    const items = [];
+
+    function measure() {
+      const vh = root.innerHeight;
+      const max = Math.max(1, html.scrollHeight - vh);
+      const boxes = {};
+      for (const [name, sel] of Object.entries(SUBJECT)) {
+        const el = doc.querySelector(sel);
+        if (!el) continue;
+        const r = el.getBoundingClientRect();
+        boxes[name] = { top: r.top + root.scrollY, height: r.height };
+      }
+      for (const it of items) {
+        const box = it.tl === 'scroll(root)' ? null : boxes[it.tl];
+        it.a = point(it.r0, box, max, vh);
+        it.b = point(it.r1, box, max, vh);
+      }
+    }
+    function drive() {
+      const y = root.scrollY;
+      for (const it of items) it.anim.currentTime = progress(y, it.a, it.b) * 1000;
+    }
+
+    if (fallback) {
+      html.classList.add('sda-fallback');
+      // home.css gives every scroll-driven animation a 1 s duration under .sda-fallback, paused; collect them
+      for (const anim of doc.getAnimations()) {
+        if (!anim.animationName || /^(bob|rabbit|sign-rise|nudge)$/.test(anim.animationName)) continue;
+        const fx = anim.effect;
+        if (!fx || !fx.target) continue;
+        const cs = root.getComputedStyle(fx.target, fx.pseudoElement || null);
+        const tl = cs.getPropertyValue('--tl').trim();
+        if (!tl) continue;
+        anim.pause();
+        items.push({ anim, tl, r0: cs.getPropertyValue('--r0').trim() || '0%', r1: cs.getPropertyValue('--r1').trim() || '100%' });
+      }
+      const again = () => {
+        measure();
+        drive();
+      };
+      again();
+      root.addEventListener('resize', again);
+      if (root.ResizeObserver) new root.ResizeObserver(again).observe(doc.body);
+    }
+
+    // ---------- the card's swing, and the fallback's frame ----------
+    const banner = doc.querySelector('.rig .banner');
+    const swing = !reduce.matches && banner;
+    let raf = 0;
+    let lastT = 0;
+    let s = { y: root.scrollY, v: 0, theta: 0, omega: 0, still: 0 };
+    function frame(t) {
+      raf = 0;
+      if (fallback) drive();
+      if (!swing) return;
+      const dt = lastT ? Math.min(0.05, (t - lastT) / 1000) : 1 / 60;
+      lastT = t;
+      s = swingStep(s, root.scrollY, dt);
+      banner.style.rotate = s.theta.toFixed(2) + 'deg';
+      if (s.still < 0.25 || Math.abs(s.theta) > 0.02 || Math.abs(s.omega) > 0.05) raf = root.requestAnimationFrame(frame);
+      else {
+        s = { y: root.scrollY, v: 0, theta: 0, omega: 0, still: 0 };
+        lastT = 0;
+        banner.style.rotate = '';
+      }
+    }
+    function onScroll() {
+      if (raf) return;
+      if (!lastT) s.y = root.scrollY;
+      raf = root.requestAnimationFrame(frame);
+    }
+    if (swing || fallback) root.addEventListener('scroll', onScroll, { passive: true });
+  }
+
+  return { timeText, point, progress, swingStep, SPRING, urlsOf, start };
+});

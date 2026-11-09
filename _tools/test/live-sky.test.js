@@ -120,7 +120,7 @@ test('timeText: the card\'s time in English 12-hour form without Intl', () => {
 });
 
 test('W14: the hero\'s focus ring is two-tone, its outer ring the words\' ink, so it reads at 3:1 on every sky the painter can make', () => {
-  const css = fs.readFileSync(path.join(__dirname, '..', '..', 'style.css'), 'utf8').replace(/\r\n/g, '\n');
+  const css = fs.readFileSync(path.join(__dirname, '..', '..', 'home.css'), 'utf8').replace(/\r\n/g, '\n');
   const rule = css.match(/\.sky-hero :is\(\.btn, \.alt\):focus-visible \{([^}]*)\}/);
   assert.ok(rule, 'a focus rule for the hero\'s store button and Mac link');
   assert.match(rule[1], /outline: 3px solid var\(--sky-ink\);/);

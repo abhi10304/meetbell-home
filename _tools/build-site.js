@@ -13,6 +13,8 @@
 //   %CHECKED% %CHECKED_LONG%          when other products' facts were last checked on their own pages
 // and the parts every page shares, or that must equal what the page shows, are made, never typed twice:
 //   %HEAD% %HEADER% %FOOTER%   _src/_layout/{head,header,footer}.html (the header marks the page you are on)
+//   %STYLESHEET%               the page's one stylesheet: style.css, or the file config.stylesheets names for it
+//                              (the home's scroll world is home.css, so no other page carries it)
 //   %SOCIAL%                   Open Graph and Twitter tags from the page's own title, description and canonical,
 //                              with img/og-<page>.jpg (img/og.jpg when a page has none)
 //   %BREADCRUMB_JSONLD%        BreadcrumbList from the page's visible breadcrumb
@@ -270,6 +272,13 @@ function sitemapXml(pages) {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`;
 }
 
+// A page's one stylesheet: style.css unless config.stylesheets names another for it (a plain file of this site).
+function stylesheetFor(config, page) {
+  const sheet = (config.stylesheets || {})[page] || 'style.css';
+  if (!/^[a-z0-9-]+\.css$/.test(sheet)) throw new Error(`build-site: stylesheet "${sheet}" for ${page} must be a .css file at the root`);
+  return sheet;
+}
+
 // The facts every page may use.
 function siteVars(config) {
   return {
@@ -335,7 +344,8 @@ function buildSite({ srcDir = SRC, outDir = ROOT, imgDir = path.join(ROOT, 'img'
     if (ext === '.html') {
       const base = path.basename(name, '.html');
       const ogImage = fs.existsSync(path.join(imgDir, `og-${base}.jpg`)) ? `img/og-${base}.jpg` : 'img/og.jpg';
-      let html = markCurrent(render(toLf(fs.readFileSync(src, 'utf8')), vars, { partials, page: name, ogImage }), name);
+      const pageVars = { ...vars, STYLESHEET: stylesheetFor(config, name) };
+      let html = markCurrent(render(toLf(fs.readFileSync(src, 'utf8')), pageVars, { partials, page: name, ogImage }), name);
       if (name === '404.html') html = absoluteAddresses(html, vars.SITE_URL);
       html = allowInlineScripts(html);
       write(name, html);
@@ -391,6 +401,7 @@ module.exports = {
   checkConfig,
   readConfig,
   siteVars,
+  stylesheetFor,
   render,
   markCurrent,
   socialTags,

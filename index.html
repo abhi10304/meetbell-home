@@ -14,7 +14,7 @@
 <meta name="application-name" content="Meetbell" />
 <link rel="icon" href="img/favicon.png" type="image/png" />
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
-<link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="home.css" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Meetbell" />
 <meta property="og:locale" content="en_US" />
@@ -30,8 +30,8 @@
 <meta name="twitter:title" content="Meetbell: meeting reminder app for Windows and Mac" />
 <meta name="twitter:description" content="A free Windows and Mac app: a little airliner flies across your screen before every meeting, towing your reminder. Join in one click. No account, no ads." />
 <meta name="twitter:image" content="https://meetbell.accessisight.com/img/og.jpg" />
-    <link rel="preload" as="image" href="img/sky/golden-d.webp" media="(min-width: 1024px)" fetchpriority="high" />
-    <link rel="preload" as="image" href="img/sky/golden-p.webp" media="(max-width: 1023px)" fetchpriority="high" />
+    <link rel="preload" as="image" href="img/sky/golden-d.webp" media="(min-width: 760px)" fetchpriority="high" />
+    <link rel="preload" as="image" href="img/sky/golden-p.webp" media="(max-width: 759px)" fetchpriority="high" />
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -99,33 +99,58 @@
 </header>
 
     <main id="main">
-      <section class="sky-hero" data-live-sky aria-labelledby="hero-h">
-        <div class="cloud far" aria-hidden="true"></div>
-        <div class="cloud" aria-hidden="true"></div>
-
-        <div class="flight-wrap">
-          <div class="flight teams" role="img" aria-label="A little airliner painted Teams flies across the sky towing a reminder card: Design review, a Teams meeting starting in 5 minutes, with Join now, Snooze 2 min and Running late? buttons.">
-            <div class="pose">
-              <img class="plane" src="img/sky/plane-golden-725.webp" srcset="img/sky/plane-golden-725.webp 725w, img/sky/plane-golden-1360.webp 1360w" sizes="(max-width: 380px) 308px, (max-width: 599px) 360px, (max-width: 1023px) 612px, (max-height: 779px) 521px, (max-height: 879px) 612px, 725px" data-day-srcset="img/sky/plane-day-725.webp 725w, img/sky/plane-day-1360.webp 1360w" data-night-srcset="img/sky/plane-night-725.webp 725w, img/sky/plane-night-1360.webp 1360w" width="1360" height="681" fetchpriority="high" alt="" />
-            </div>
-            <div class="banner" aria-hidden="true">
-              <div class="rope"></div>
-              <div class="rcard">
-                <div class="head">
-                  <img class="logo" src="img/sky/people.svg" width="40" height="40" alt="" />
-                  <div class="text">
-                    <div class="title">Design review</div>
-                    <div class="meta" data-live-time="Teams meeting · {time}">Teams meeting · 4:30 PM</div>
-                    <div class="countdown">Starting in <span class="flap">5</span> minutes</div>
+      <section class="sky-hero" id="hero" data-live-sky aria-labelledby="hero-h">
+        <!-- The plane: fixed, it stays with the camera from the hero to the runway. Its pictures share one framing
+             (side, gear up, dusk, night with the gear up, night), crossfaded by scroll; only the first has a source
+             before the page has loaded. The card on its tow line counts down, and can be tried (js/try-card.js). -->
+        <div class="rig">
+          <div class="descent">
+            <div class="att-a">
+              <div class="att-b">
+                <div class="att-c">
+                  <div class="flight teams" role="img" aria-label="A little airliner painted Teams flies across the sky towing a reminder card: Design review, a Teams meeting starting in 5 minutes, with Join now, Snooze 2 min and Running late? buttons.">
+                    <div class="bob">
+                      <div class="pose">
+                        <img class="plane p-golden" src="img/sky/plane-golden-725.webp" srcset="img/sky/plane-golden-725.webp 725w, img/sky/plane-golden-1360.webp 1360w" sizes="(max-width: 380px) 308px, (max-width: 759px) 360px, (max-width: 1099px) 612px, (max-height: 779px) 521px, (max-height: 879px) 612px, 725px" data-day-srcset="img/sky/plane-day-725.webp 725w, img/sky/plane-day-1360.webp 1360w" data-night-srcset="img/sky/plane-night-725.webp 725w, img/sky/plane-night-1360.webp 1360w" width="1360" height="681" fetchpriority="high" alt="" />
+                        <img class="plane p-gearup" data-srcset="img/sky/plane-golden-gearup-725.webp 725w, img/sky/plane-golden-gearup-1360.webp 1360w" data-night-srcset="img/sky/plane-night-gearup-725.webp 725w, img/sky/plane-night-gearup-1360.webp 1360w" sizes="(max-width: 759px) 230px, (max-width: 1099px) 300px, 400px" width="1360" height="681" alt="" />
+                        <img class="plane p-goldgu" data-srcset="img/sky/plane-golden-gearup-725.webp 725w, img/sky/plane-golden-gearup-1360.webp 1360w" sizes="(max-width: 759px) 230px, (max-width: 1099px) 300px, 400px" width="1360" height="681" alt="" />
+                        <img class="plane p-dusk" data-srcset="img/sky/plane-dusk-gearup-725.webp 725w, img/sky/plane-dusk-gearup-1360.webp 1360w" sizes="(max-width: 759px) 230px, (max-width: 1099px) 300px, 400px" width="1360" height="681" alt="" />
+                        <img class="plane p-nightgu" data-srcset="img/sky/plane-night-gearup-725.webp 725w, img/sky/plane-night-gearup-1360.webp 1360w" sizes="(max-width: 759px) 230px, (max-width: 1099px) 300px, 400px" width="1360" height="681" alt="" />
+                        <img class="plane p-night" data-srcset="img/sky/plane-night-725.webp 725w, img/sky/plane-night-1360.webp 1360w" sizes="(max-width: 759px) 230px, (max-width: 1099px) 300px, 400px" width="1360" height="681" alt="" />
+                        <i class="beam"></i>
+                      </div>
+                      <div class="banner" aria-hidden="true">
+                        <div class="reel">
+                          <div class="rope"></div>
+                          <div class="rcard">
+                            <div class="head">
+                              <img class="logo" src="img/sky/people.svg" width="40" height="40" alt="" />
+                              <div class="text">
+                                <div class="title">Design review</div>
+                                <div class="meta" data-live-time="Teams meeting · {time}">Teams meeting · 4:30 PM</div>
+                                <div class="countdown"><div class="count-strip">
+                                  <div>Starting in <span class="flap">5</span> minutes</div>
+                                  <div>Starting in <span class="flap">4</span> minutes</div>
+                                  <div>Starting in <span class="flap">3</span> minutes</div>
+                                  <div>Starting in <span class="flap">2</span> minutes</div>
+                                  <div>Starting in <span class="flap">1</span> minute</div>
+                                  <div>Starting <span class="flap now">now</span></div>
+                                </div></div>
+                              </div>
+                            </div>
+                            <div class="actions">
+                              <span class="join">Join now</span><span class="snooze">Snooze 2 min</span>
+                              <span class="late"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10.5" r="6.6" fill="none" stroke="currentColor" stroke-width="1.7" /><path d="M10 7v3.7l2.4 1.5M8 2.5h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>Running late?</span>
+                            </div>
+                            <div class="tools">
+                              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" /><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+                              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" /></svg>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
                   </div>
-                </div>
-                <div class="actions">
-                  <span class="join">Join now</span><span class="snooze">Snooze 2 min</span>
-                  <span class="late"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10.5" r="6.6" fill="none" stroke="currentColor" stroke-width="1.7" /><path d="M10 7v3.7l2.4 1.5M8 2.5h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>Running late?</span>
-                </div>
-                <div class="tools">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" /><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" /></svg>
                 </div>
               </div>
             </div>
@@ -147,114 +172,146 @@
         </div>
       </section>
 
-      <section class="paper" id="how" aria-labelledby="how-h">
-        <div class="wrap">
-          <h2 id="how-h">What it looks like on your screen</h2>
-          <p class="intro">Five minutes before Design review, over whatever you are working on, the plane flies in towing its card. Answer it, and it climbs away into a cloud.</p>
-          <figure class="desk"><img src="img/desk.webp" srcset="img/desk-800.webp 800w, img/desk.webp 1440w" sizes="(max-width: 1112px) calc(100vw - 32px), 1080px" width="1440" height="810" alt="A computer desktop with a week calendar open. Over it a little airliner painted Teams flies in towing a reminder card: Design review, Teams meeting at 9:30 AM, starting in 5 minutes, with Join now, Snooze 2 min and Running late?" loading="lazy" decoding="async" fetchpriority="low" /></figure>
+      <!-- Golden hour, above the clouds: light signs -->
+      <div class="stage golden" id="st-golden">
+        <section class="col" id="how" aria-labelledby="how-h">
+          <div class="sign light">
+            <h2 id="how-h">What it looks like on your screen</h2>
+            <p class="intro">Five minutes before Design review, over whatever you are working on, the plane flies in towing its card. Answer it, and it climbs away into a cloud.</p>
+            <figure class="desk"><img src="img/desk.webp" srcset="img/desk-800.webp 800w, img/desk.webp 1440w" sizes="(max-width: 759px) calc(100vw - 64px), (max-width: 1099px) 620px, 640px" width="1440" height="810" alt="A computer desktop with a week calendar open. Over it a little airliner painted Teams flies in towing a reminder card: Design review, Teams meeting at 9:30 AM, starting in 5 minutes, with Join now, Snooze 2 min and Running late?" loading="lazy" decoding="async" fetchpriority="low" /></figure>
+          </div>
           <ol class="how">
-            <li>
+            <li class="sign light">
               <img src="img/calendars.webp" width="542" height="522" alt="The Calendars window: connect a calendar by typing its e-mail address" loading="lazy" decoding="async" fetchpriority="low" />
-              <h3>Connect your calendar</h3>
-              <p>Microsoft 365, Outlook on your PC with no sign-in, Google Calendar, iCloud, Fastmail or any calendar link. Read-only, and it stays on your computer.</p>
+              <div><h3>Connect your calendar</h3>
+              <p>Microsoft 365, Outlook on your PC with no sign-in, Google Calendar, iCloud, Fastmail or any calendar link. Read-only, and it stays on your computer.</p></div>
             </li>
-            <li>
-              <img src="img/formation-800.webp" srcset="img/formation-800.webp 800w, img/formation.webp 1440w" sizes="(max-width: 760px) calc(100vw - 32px), 340px" width="1440" height="600" alt="Three planes over a week calendar, one for each of three meetings at the same time" loading="lazy" decoding="async" fetchpriority="low" />
-              <h3>A plane flies in, five minutes before</h3>
-              <p>And again at one minute. Meetings at the same time arrive together. Presenting on Windows? It comes small and silent in a corner.</p>
+            <li class="sign light">
+              <img src="img/formation-800.webp" srcset="img/formation-800.webp 800w, img/formation.webp 1440w" sizes="(max-width: 759px) calc(100vw - 64px), 260px" width="1440" height="600" alt="Three planes over a week calendar, one for each of three meetings at the same time" loading="lazy" decoding="async" fetchpriority="low" />
+              <div><h3>A plane flies in, five minutes before</h3>
+              <p>And again at one minute. Meetings at the same time arrive together. Presenting on Windows? It comes small and silent in a corner.</p></div>
             </li>
-            <li>
-              <img src="img/2-call-800.webp" srcset="img/2-call-800.webp 800w, img/2-call.webp 1600w" sizes="(max-width: 760px) calc(100vw - 32px), 340px" width="1600" height="900" alt="The reminder card with Join now, Snooze 2 min and Running late?" loading="lazy" decoding="async" fetchpriority="low" />
-              <h3>Join in one click</h3>
-              <p>Teams and Zoom open in their apps, Meet and Webex in your browser. Or snooze it, or draft a note to the organizer that you are running late.</p>
+            <li class="sign light">
+              <img src="img/2-call-800.webp" srcset="img/2-call-800.webp 800w, img/2-call.webp 1600w" sizes="(max-width: 759px) calc(100vw - 64px), 260px" width="1600" height="900" alt="The reminder card with Join now, Snooze 2 min and Running late?" loading="lazy" decoding="async" fetchpriority="low" />
+              <div><h3>Join in one click</h3>
+              <p>Teams and Zoom open in their apps, Meet and Webex in your browser. Or snooze it, or draft a note to the organizer that you are running late.</p></div>
             </li>
           </ol>
-        </div>
-      </section>
+        </section>
 
-      <div class="wrap">
-        <section id="features">
-          <h2>Hard to miss. Never in your way.</h2>
+        <section class="col" id="features" aria-labelledby="features-h">
+          <div class="sign light head-sign">
+            <h2 id="features-h">Hard to miss. Never in your way.</h2>
+          </div>
           <div class="grid">
-            <div class="card"><h3>A plane before every meeting</h3><p>The meeting's name, when it starts, and a Join now button. It flies in your real sky: golden at sunset, its lights on at night, into a cloud that matches the weather.</p></div>
-            <div class="card"><h3>Quiet on calls</h3><p>On a call, presenting or sharing your screen on Windows? It comes small and silent in a corner, and people watching your screen don't see it. On a Mac it stays out of screen shares too. When it matters, it flies in big.</p></div>
-            <div class="card"><h3>Fly where you like</h3><p>Across the screen, small in a corner, or a spot you pick.</p></div>
-            <div class="card"><h3>Snooze or running late</h3><p>Snooze, or draft a note to the organizer that you're running late, in one click.</p></div>
-            <div class="card"><h3>Your day at a glance</h3><p>A widget with your next meeting, the weather and the air quality, plus a boarding pass for the day.</p></div>
-            <div class="card"><h3>25 festivals</h3><p>Each with its own animation and sound; Diwali, Holi, Eid, Christmas, Lunar New Year, Halloween and India's national days fly in their own liveries. In 24 languages.</p></div>
+            <div class="card sign light"><h3>A plane before every meeting</h3><p>The meeting's name, when it starts, and a Join now button. It flies in your real sky: golden at sunset, its lights on at night, into a cloud that matches the weather.</p></div>
+            <div class="card sign light"><h3>Quiet on calls</h3><p>On a call, presenting or sharing your screen on Windows? It comes small and silent in a corner, and people watching your screen don't see it. On a Mac it stays out of screen shares too. When it matters, it flies in big.</p></div>
+            <div class="card sign light"><h3>Fly where you like</h3><p>Across the screen, small in a corner, or a spot you pick.</p></div>
+            <div class="card sign light"><h3>Snooze or running late</h3><p>Snooze, or draft a note to the organizer that you're running late, in one click.</p></div>
+            <div class="card sign light"><h3>Your day at a glance</h3><p>A widget with your next meeting, the weather and the air quality, plus a boarding pass for the day.</p></div>
+            <div class="card sign light"><h3>25 festivals</h3><p>Each with its own animation and sound; Diwali, Holi, Eid, Christmas, Lunar New Year, Halloween and India's national days fly in their own liveries. In 24 languages.</p></div>
           </div>
-          <p><a href="features.html">Everything Meetbell does</a></p>
+          <p class="sign light more"><a href="features.html">Everything Meetbell does</a></p>
         </section>
+      </div>
 
-        <section id="day">
-          <h2>Your day, as a boarding pass</h2>
-          <div class="day-pics">
-            <figure><img src="img/boarding-pass.webp" width="420" height="494" alt="Today's boarding pass: three meetings printed as flights with their times, gates (Teams, Zoom, a room) and boarding times, and the frequent-flyer miles" loading="lazy" decoding="async" fetchpriority="low" /><figcaption>Every morning: today's meetings as flights, with Join on each.</figcaption></figure>
-            <figure><img src="img/5-widget.webp" srcset="img/5-widget-800.webp 800w, img/5-widget.webp 1600w" sizes="(max-width: 760px) calc(100vw - 32px), 640px" width="1600" height="900" alt="The widget: a city under the live sky, the weather, air quality, CPU, memory and storage, and the next meeting" loading="lazy" decoding="async" fetchpriority="low" /><figcaption>All day: the next meeting, the weather and the air, under a live sky.</figcaption></figure>
+      <!-- the cloud deck: open sky while the plane sinks through it -->
+      <div class="deck-gap" id="st-deck" aria-hidden="true"></div>
+
+      <!-- Dusk, under the clouds: dark glass signs from here on -->
+      <div class="stage dusk" id="st-dusk">
+        <section class="col" id="day" aria-labelledby="day-h">
+          <div class="sign">
+            <h2 id="day-h">Your day, as a boarding pass</h2>
+            <div class="day-pics">
+              <figure><img src="img/boarding-pass.webp" width="420" height="494" alt="Today's boarding pass: three meetings printed as flights with their times, gates (Teams, Zoom, a room) and boarding times, and the frequent-flyer miles" loading="lazy" decoding="async" fetchpriority="low" /><figcaption>Every morning: today's meetings as flights, with Join on each.</figcaption></figure>
+              <figure><img src="img/5-widget.webp" srcset="img/5-widget-800.webp 800w, img/5-widget.webp 1600w" sizes="(max-width: 759px) calc(100vw - 64px), 380px" width="1600" height="900" alt="The widget: a city under the live sky, the weather, air quality, CPU, memory and storage, and the next meeting" loading="lazy" decoding="async" fetchpriority="low" /><figcaption>All day: the next meeting, the weather and the air, under a live sky.</figcaption></figure>
+            </div>
           </div>
         </section>
 
-        <section>
-          <h2>See it fly</h2>
-          <div class="gallery">
-            <figure><img src="img/2-call.webp" srcset="img/2-call-800.webp 800w, img/2-call.webp 1600w" sizes="(max-width: 700px) calc(100vw - 32px), 530px" width="1600" height="900" alt="A plane at golden hour, lit warm by the setting sun, towing a reminder for a Zoom client call" loading="lazy" decoding="async" fetchpriority="low" /><figcaption>Lit by your real sky: golden at sunset, cabin lights at night.</figcaption></figure>
-            <figure><img src="img/4-festival.webp" srcset="img/4-festival-800.webp 800w, img/4-festival.webp 1600w" sizes="(max-width: 700px) calc(100vw - 32px), 530px" width="1600" height="900" alt="The plane in its Diwali livery at night, with diyas on its card and fireworks on both sides" loading="lazy" decoding="async" fetchpriority="low" /><figcaption>Festivals all year: on Diwali the plane flies in its own livery.</figcaption></figure>
+        <section class="col" id="fly" aria-labelledby="fly-h">
+          <div class="sign">
+            <h2 id="fly-h">See it fly</h2>
+            <div class="gallery">
+              <figure><img src="img/2-call.webp" srcset="img/2-call-800.webp 800w, img/2-call.webp 1600w" sizes="(max-width: 759px) calc(100vw - 64px), 600px" width="1600" height="900" alt="A plane at golden hour, lit warm by the setting sun, towing a reminder for a Zoom client call" loading="lazy" decoding="async" fetchpriority="low" /><figcaption>Lit by your real sky: golden at sunset, cabin lights at night.</figcaption></figure>
+              <figure><img src="img/4-festival.webp" srcset="img/4-festival-800.webp 800w, img/4-festival.webp 1600w" sizes="(max-width: 759px) calc(100vw - 64px), 600px" width="1600" height="900" alt="The plane in its Diwali livery at night, with diyas on its card and fireworks on both sides" loading="lazy" decoding="async" fetchpriority="low" /><figcaption>Festivals all year: on Diwali the plane flies in its own livery.</figcaption></figure>
+            </div>
           </div>
         </section>
 
-        <section id="facts">
-          <h2>Meetbell in short</h2>
-          <dl class="facts">
-            <dt>What it is</dt><dd>A desktop meeting reminder: it reads the calendars you already use and flies a reminder across your screen before each meeting.</dd>
-            <dt>Price</dt><dd>Free. No in-app purchases, no subscription, no account.</dd>
-            <dt>Windows</dt><dd>Windows 10 (version 1809) or later and Windows 11, x64 and Arm64, from the <a href="https://apps.microsoft.com/detail/9P13SJFZP6DD" rel="noopener">Microsoft Store</a> (version 1.1.2), or in a terminal: <code><span class="nw">winget</span> <span class="nw">install</span> <span class="nw">9P13SJFZP6DD</span> <span class="nw">-s</span> <span class="nw">msstore</span></code></dd>
-            <dt>Mac</dt><dd>macOS 13 or later, from the <a href="https://apps.apple.com/app/meetbell-meeting-reminders/id6820375345" rel="noopener">Mac App Store</a> (version 1.1.1).</dd>
-            <dt>Meeting apps</dt><dd>Teams, Zoom, Google Meet, Webex, Slack and 14 other services; in-person meetings show the room.</dd>
-            <dt>Languages</dt><dd>24, including Hindi and eight more Indian languages, Arabic and Urdu.</dd>
-            <dt>Your data</dt><dd>Read on your computer and kept there. No server, no analytics, no ads.</dd>
-            <dt>Made by</dt><dd><a href="about.html">Abhishek Johri</a>, an independent developer in India.</dd>
-          </dl>
-        </section>
-
-        <section id="questions">
-          <h2>Questions people ask</h2>
-          <details class="qa"><summary>Does it work with my work Outlook if IT hasn't approved any apps?</summary><div><p>On Windows, yes: Meetbell reads Outlook (classic) on the same PC with no sign-in and no approval. For Microsoft 365 sign-in, one approval from IT covers everyone; <a href="for-it.html">what IT needs to know</a>.</p></div></details>
-          <details class="qa"><summary>Will people see it when I share my screen?</summary><div><p>On Windows, not while you're on a call or presenting: the planes are hidden from screen shares and recordings then. On a Mac they are hidden from screen shares by default.</p></div></details>
-          <details class="qa"><summary>How is it different from Outlook's or Teams' own reminders?</summary><div><p>Those are small notifications or a reminder window, which Do not disturb can hold back and other windows can cover. Meetbell's plane crosses the screen with a Join button. <a href="compare-windows-notifications.html">The comparison</a>.</p></div></details>
-          <p><a href="faq.html">All questions</a> · <a href="guides.html">Guides and comparisons</a></p>
-        </section>
-
-        <section id="privacy">
-          <h2>Private by design</h2>
-          <p class="muted">No account, no ads, no tracking. Your calendar is read on your computer and stays there. Read the <a href="privacy.html">privacy policy</a>.</p>
-          <h3 class="works-h">Works with</h3>
-          <ul class="works">
-            <li>Microsoft 365</li><li>Outlook.com</li><li>Outlook (classic) on your PC</li><li>Google Calendar</li><li>iCloud</li><li>Fastmail</li><li>Yahoo</li><li>Zoho</li><li>GMX</li><li>WEB.DE</li><li>Nextcloud</li><li>Synology</li><li>any CalDAV calendar</li><li>calendar links (.ics)</li><li>the Mac's Calendar app</li>
-          </ul>
-          <p class="muted">
-            With Google Calendar, Meetbell can sign in with your Google account to read your events and the list of your
-            calendars (read-only), only to show your reminders on your computer; nothing is sent to us. Google sign-in is
-            waiting for Google's verification; Google Calendar's private address works today.
-          </p>
-        </section>
-
-        <section id="support">
-          <h2>Support</h2>
-          <p class="muted">Questions, ideas or a problem? Write to <a href="mailto:elyxaj@gmail.com">elyxaj@gmail.com</a>.</p>
-        </section>
-
-        <section class="closing" aria-labelledby="closing-h">
-          <h2 id="closing-h">Your next meeting can arrive by air.</h2>
-          <div class="cta">
-            <a class="pill" href="https://apps.microsoft.com/detail/9P13SJFZP6DD" rel="noopener">Get it from the Microsoft Store</a>
-            <a class="pill ghost" href="https://apps.apple.com/app/meetbell-meeting-reminders/id6820375345" rel="noopener">Get it from the Mac App Store</a>
+        <section class="col" id="facts" aria-labelledby="facts-h">
+          <div class="sign">
+            <h2 id="facts-h">Meetbell in short</h2>
+            <dl class="facts">
+              <dt>What it is</dt><dd>A desktop meeting reminder: it reads the calendars you already use and flies a reminder across your screen before each meeting.</dd>
+              <dt>Price</dt><dd>Free. No in-app purchases, no subscription, no account.</dd>
+              <dt>Windows</dt><dd>Windows 10 (version 1809) or later and Windows 11, x64 and Arm64, from the <a href="https://apps.microsoft.com/detail/9P13SJFZP6DD" rel="noopener">Microsoft Store</a> (version 1.1.2), or in a terminal: <code><span class="nw">winget</span> <span class="nw">install</span> <span class="nw">9P13SJFZP6DD</span> <span class="nw">-s</span> <span class="nw">msstore</span></code></dd>
+              <dt>Mac</dt><dd>macOS 13 or later, from the <a href="https://apps.apple.com/app/meetbell-meeting-reminders/id6820375345" rel="noopener">Mac App Store</a> (version 1.1.1).</dd>
+              <dt>Meeting apps</dt><dd>Teams, Zoom, Google Meet, Webex, Slack and 14 other services; in-person meetings show the room.</dd>
+              <dt>Languages</dt><dd>24, including Hindi and eight more Indian languages, Arabic and Urdu.</dd>
+              <dt>Your data</dt><dd>Read on your computer and kept there. No server, no analytics, no ads.</dd>
+              <dt>Made by</dt><dd><a href="about.html">Abhishek Johri</a>, an independent developer in India.</dd>
+            </dl>
           </div>
-          <p class="muted small">Free · No account, no ads · Windows 10 and 11 · macOS 13 or later · 24 languages</p>
+        </section>
+      </div>
+
+      <!-- Night over the city -->
+      <div class="stage night" id="st-night">
+        <section class="col" id="questions" aria-labelledby="questions-h">
+          <div class="sign">
+            <h2 id="questions-h">Questions people ask</h2>
+            <details class="qa"><summary>Does it work with my work Outlook if IT hasn't approved any apps?</summary><div><p>On Windows, yes: Meetbell reads Outlook (classic) on the same PC with no sign-in and no approval. For Microsoft 365 sign-in, one approval from IT covers everyone; <a href="for-it.html">what IT needs to know</a>.</p></div></details>
+            <details class="qa"><summary>Will people see it when I share my screen?</summary><div><p>On Windows, not while you're on a call or presenting: the planes are hidden from screen shares and recordings then. On a Mac they are hidden from screen shares by default.</p></div></details>
+            <details class="qa"><summary>How is it different from Outlook's or Teams' own reminders?</summary><div><p>Those are small notifications or a reminder window, which Do not disturb can hold back and other windows can cover. Meetbell's plane crosses the screen with a Join button. <a href="compare-windows-notifications.html">The comparison</a>.</p></div></details>
+            <p class="links"><a href="faq.html">All questions</a> · <a href="guides.html">Guides and comparisons</a></p>
+          </div>
+        </section>
+
+        <section class="col" id="privacy" aria-labelledby="privacy-h">
+          <div class="sign">
+            <h2 id="privacy-h">Private by design</h2>
+            <p class="muted">No account, no ads, no tracking. Your calendar is read on your computer and stays there. Read the <a href="privacy.html">privacy policy</a>.</p>
+            <h3 class="works-h">Works with</h3>
+            <ul class="works">
+              <li>Microsoft 365</li><li>Outlook.com</li><li>Outlook (classic) on your PC</li><li>Google Calendar</li><li>iCloud</li><li>Fastmail</li><li>Yahoo</li><li>Zoho</li><li>GMX</li><li>WEB.DE</li><li>Nextcloud</li><li>Synology</li><li>any CalDAV calendar</li><li>calendar links (.ics)</li><li>the Mac's Calendar app</li>
+            </ul>
+            <p class="muted">
+              With Google Calendar, Meetbell can sign in with your Google account to read your events and the list of your
+              calendars (read-only), only to show your reminders on your computer; nothing is sent to us. Google sign-in is
+              waiting for Google's verification; Google Calendar's private address works today.
+            </p>
+          </div>
+        </section>
+
+        <section class="col" id="support" aria-labelledby="support-h">
+          <div class="sign">
+            <h2 id="support-h">Support</h2>
+            <p class="muted">Questions, ideas or a problem? Write to <a href="mailto:elyxaj@gmail.com">elyxaj@gmail.com</a>.</p>
+          </div>
+        </section>
+      </div>
+
+      <!-- The runway: the plane lands, the store buttons are the arrival gate -->
+      <div class="stage land" id="st-land">
+        <section class="col closing" aria-labelledby="closing-h">
+          <div class="sign gate">
+            <p class="gate-tag">Arrival gate</p>
+            <h2 id="closing-h">Land Meetbell on your desktop.</h2>
+            <p class="gate-lead">Your next meeting can arrive by air.</p>
+            <div class="cta">
+              <a class="pill" href="https://apps.microsoft.com/detail/9P13SJFZP6DD" rel="noopener">Get it from the Microsoft Store</a>
+              <a class="pill ghost" href="https://apps.apple.com/app/meetbell-meeting-reminders/id6820375345" rel="noopener">Get it from the Mac App Store</a>
+            </div>
+            <p class="muted small">Free · No account, no ads · Windows 10 and 11 · macOS 13 or later · 24 languages</p>
+          </div>
         </section>
       </div>
     </main>
 
-    <div class="wrap">
+    <div class="col foot">
+      <div class="sign">
 <footer>
   <nav class="foot-cols" aria-label="Footer">
     <div>
@@ -304,6 +361,63 @@
   </div>
   <p>© 2026 Abhishek Johri. Teams, Outlook, Microsoft 365, Zoom, Google Meet, Google Calendar, Webex, Slack, iCloud and other names are trademarks of their owners; Meetbell is not affiliated with them.</p>
 </footer>
+      </div>
+    </div>
+
+    <!-- The world the plane flies through: decoration only, fixed behind the page (after it in the source, so it
+         paints over the hero's fallback colour; everything readable sits above it). Scroll moves it past the plane:
+         CSS scroll-driven animations, or js/home.js where those are missing. -->
+    <div class="world" aria-hidden="true">
+      <div class="sky golden"></div>
+      <div class="sky live" data-live-sky-host></div>
+      <div class="sky dusk"></div>
+      <div class="sky night"><div class="stars"></div></div>
+      <div class="dome"></div>
+
+      <!-- the hero's two clouds (as the first screen had them), then the golden hour's far clouds, behind the plane -->
+      <div class="cl w-golden hero-cloud"></div>
+      <div class="cl w-golden hero-far"></div>
+      <div class="sky-light"><i></i></div>
+      <div class="cl w-golden g-far1"></div>
+      <div class="cl w-golden g-far2"></div>
+      <div class="cl w-golden g-mid"></div>
+
+      <!-- the cloud deck: it rises toward the plane through the golden hour, then the plane sinks through it -->
+      <div class="sea">
+        <div class="sea-in">
+          <div class="deck back d1"></div><div class="deck back d2"></div><div class="deck back d3"></div><div class="deck fog f1"></div>
+        </div>
+      </div>
+
+      <!-- under the deck: the city at dusk, then night, then the runway -->
+      <div class="ground">
+        <div class="ground-show">
+          <div class="ground-in">
+            <div class="city"></div>
+            <div class="dusk-tint"></div>
+          </div>
+        </div>
+      </div>
+      <div class="cl w-dusk d-high1"></div>
+      <div class="cl w-dusk d-high2"></div>
+      <div class="cl w-night n-far1"></div>
+      <div class="cl w-night n-far2"></div>
+      <div class="runway">
+        <i class="rabbit"></i><i class="rabbit"></i><i class="rabbit"></i><i class="rabbit"></i><i class="rabbit"></i><i class="rabbit"></i>
+      </div>
+    </div>
+
+    <!-- what passes in front of the plane: the deck's near side, the white-out, soft near clouds -->
+    <div class="world front" aria-hidden="true">
+      <div class="sea">
+        <div class="sea-in">
+          <div class="deck front d1"></div><div class="deck front d3"></div><div class="deck fog-front f1"></div>
+        </div>
+      </div>
+      <div class="veil"></div>
+      <div class="cl soft w-golden g-near"></div>
+      <div class="cl soft w-dusk d-near"></div>
+      <div class="cl soft w-night n-near"></div>
     </div>
     <script src="js/boot.js" defer></script>
   </body>

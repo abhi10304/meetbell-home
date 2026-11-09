@@ -1,6 +1,7 @@
-// js/boot.js decides, once the page has loaded, what the hero may add: the card to try (always, its own file) and
-// the live sky (only where it is cheap: not on phones, not on 4 cores or fewer). What these pin: the rule, and that
-// nothing is fetched before load. Run in a stand-in window.
+// js/boot.js decides, once the page has loaded, what the home may add: the flight's script (always: the world's
+// pictures, the card's swing, the scroll animations where CSS can't run them), the card to try (always, its own file)
+// and the live sky (only where it is cheap: not on phones, not on 4 cores or fewer). What these pin: the rule, and
+// that nothing is fetched before load. Run in a stand-in window.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');
@@ -31,13 +32,12 @@ function boot({ coarse, width, cores }) {
   return { added, hero };
 }
 
-test('a desktop with 8 cores gets the card to try and the live sky; the hero is marked ready', () => {
+test('a desktop with 8 cores gets the flight, the card to try and the live sky', () => {
   const r = boot({ coarse: false, width: 1440, cores: 8 });
-  assert.deepEqual(r.added, ['js/try-card.js', 'js/live-sky.js']);
-  assert.deepEqual(r.hero.classList.added, ['ready']);
+  assert.deepEqual(r.added, ['js/home.js', 'js/try-card.js', 'js/live-sky.js']);
 });
 
-test('a phone or a 4-core machine gets only the card to try (the painted sky stays)', () => {
-  assert.deepEqual(boot({ coarse: true, width: 390, cores: 8 }).added, ['js/try-card.js']);
-  assert.deepEqual(boot({ coarse: false, width: 1440, cores: 4 }).added, ['js/try-card.js']);
+test('a phone or a 4-core machine gets the flight and the card to try, not the live sky (the painted sky stays)', () => {
+  assert.deepEqual(boot({ coarse: true, width: 390, cores: 8 }).added, ['js/home.js', 'js/try-card.js']);
+  assert.deepEqual(boot({ coarse: false, width: 1440, cores: 4 }).added, ['js/home.js', 'js/try-card.js']);
 });

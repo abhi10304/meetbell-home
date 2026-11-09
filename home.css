@@ -1,0 +1,620 @@
+/* Meetbell home: "Fly with the plane, from the sky to your desk" (look C, picked by the owner 9 Nov 2026). Only the
+   home links this file; every other page keeps style.css.
+   The camera flies with the plane: the plane stays near the middle of the screen and scrolling moves the world past it
+   (sky, cloud layers at their own depths, the cloud deck, the city, the runway) while the page's sections rise past
+   it as glass signs. Every moving thing is a CSS scroll-driven animation of transform or opacity on its own small
+   layer (compositor only); js/home.js drives the same keyframes where scroll-driven animations are missing, and swings
+   the card a little when the scroll changes speed. Reduced motion: nothing moves, the plane stays in the hero.
+   Layers, back to front: the world (0), the hero's scrims (1), its words (2), the plane (3), what passes in front of
+   it (4), the signs (5), the header (6). The base type and colours are style.css's; the card is the app's
+   (src/overlay/overlay.css). */
+
+:root {
+  --ink: #0b1030;
+  --text: #f4f5ff;
+  --muted: rgba(230, 233, 255, 0.78);
+  --line: rgba(255, 255, 255, 0.16);
+  --link: #c4beff;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html {
+  background: #0b1030;
+  /* the stages' view timelines, visible to the fixed world and the plane */
+  timeline-scope: --hero, --golden, --deck, --dusk, --night, --land;
+}
+body {
+  margin: 0;
+  color: var(--text);
+  font: 17px/1.6 "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  overflow-wrap: break-word;
+  overflow-x: clip;
+}
+a { color: var(--link); }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; border-radius: 4px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; inset-inline-start: 16px; top: -80px; z-index: 20; padding: 10px 18px; border-radius: 10px; background: #fff; color: #1b1f5e; font-weight: 700; text-decoration: none; }
+.skip:focus { top: 12px; }
+.nw { white-space: nowrap; }
+.heart { color: #ff7eb3; }
+code { font: 0.9em/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace; padding: 1px 6px; border-radius: 6px; background: rgba(255, 255, 255, 0.1); overflow-wrap: anywhere; }
+
+/* ---------- the layout: one column of signs; on a wide screen it keeps to the right and the plane flies the lane on
+   its left ---------- */
+body {
+  --col: min(680px, 100% - 32px);
+  --gap: 26svh;
+  /* the plane's sizes (look A's hero), its cruising scale and slot, and where the runway's touchdown point is: the
+     plane, the city and the runway all read these, so the landing lines up at every size */
+  --w: 640px;
+  --cz: 1.32;
+  --top: 104px;
+  --s: 0.62;
+  --cruise-top: calc(50vh - 190px);
+  --lane-c: calc((100vw - var(--col) - 4vw) / 2);
+  --wheel-x: calc(var(--lane-c) + 0.09 * var(--w) * var(--s));
+  --touch-y: 76vh;
+  --rw: 150vw;
+}
+@media (max-height: 879px) and (min-width: 1100px) { body { --w: 540px; --cz: 1.12; --top: 92px; } }
+@media (max-height: 779px) and (min-width: 1100px) { body { --w: 460px; --cz: 0.96; --top: 84px; } }
+@media (max-width: 1099px) { body { --w: 540px; --cz: 1.25; --top: 104px; --s: 0.6; --cruise-top: 64px; --wheel-x: calc(50vw + 0.09 * var(--w) * var(--s)); --touch-y: 34vh; --rw: 200vw; } }
+@media (max-width: 759px) { body { --w: 318px; --cz: 1; --top: 116px; --s: 0.72; --cruise-top: 58px; --touch-y: 31svh; --rw: 300vw; } }
+@media (max-width: 380px) { body { --w: 272px; --cz: 0.8; } }
+.col { position: relative; z-index: 5; width: var(--col); margin-inline: auto; }
+@media (min-width: 1100px) {
+  body { --col: min(680px, 46vw); --gap: 22vh; }
+  .col { margin-inline: auto 4vw; }
+}
+
+/* ---------- the header, over the hero (as the live site) ---------- */
+header.top {
+  position: absolute; top: 0; left: 0; right: 0; z-index: 6;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 20px;
+  padding: 22px 64px;
+}
+.brand { display: flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; font-weight: 800; font-size: 22px; letter-spacing: -0.02em; }
+.brand img { width: 40px; height: 40px; border-radius: 10px; }
+.site-nav { display: flex; flex-wrap: wrap; gap: 0 22px; }
+.site-nav a { display: inline-block; padding: 6px 0; color: #fff; text-decoration: none; font-size: 15px; }
+.site-nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
+@media (max-width: 1099px) { header.top { padding: 14px 16px; } }
+
+/* ---------- the hero: look A (the plane, its card and the words on the golden-hour sky) ---------- */
+.sky-hero {
+  --m: 64px;
+  --sky-ink: #12163a;
+  --sky-ring-in: #fff;
+  --nav-solid: 72px;
+  position: relative;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  min-height: min(100svh, 1100px);
+  /* the golden sky's own colour: never seen (the world paints over it), but it is the colour behind the words when
+     the world is not there, and what a check that reads the page's colours finds */
+  background-color: #c9a48c;
+  padding: calc(var(--top) + var(--w) * 0.4175 + 4px + 190px * var(--cz) + 24px) var(--m) 56px;
+  color: var(--sky-ink);
+  view-timeline: --hero block;
+}
+/* the navigation's scrim at the top, on the hero only, and the words' scrim (none unless the live sky needs one) */
+.sky-hero::before, .sky-hero::after { content: ''; position: absolute; pointer-events: none; z-index: 1; }
+.sky-hero::before {
+  inset: 0 0 auto; height: calc(var(--nav-solid) + 80px);
+  background: linear-gradient(rgba(11, 16, 48, var(--nav-scrim, 0.42)) 0 var(--nav-solid), rgba(11, 16, 48, 0));
+}
+.sky-hero::after { inset: 0; background: linear-gradient(rgba(11, 16, 48, 0) 32%, rgba(11, 16, 48, var(--scrim, 0)) 40%); }
+/* the live sky (js/live-sky.js, where painting is cheap) may choose white words */
+.sky-hero[data-ink='light'] { --sky-ink: #fff; --sky-ring-in: #12163a; }
+.sky-hero[data-ink='light'] .btn { background: #fff; color: #12163a; }
+.sky-hero .say { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 56px; align-items: end; }
+.sky-hero h1 {
+  margin: 0;
+  font-family: 'Segoe UI Variable Display', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  font-size: clamp(40px, min(6.1vw, 9.6svh), 92px); line-height: 0.98; letter-spacing: -0.035em; font-weight: 800; color: var(--sky-ink);
+}
+.sky-hero h1 .kicker { display: block; margin-bottom: 14px; font-size: 17px; line-height: 1.3; letter-spacing: 0.01em; font-weight: 700; }
+.sky-hero .lead { margin: 0 0 22px; max-width: 34em; font-size: 19px; line-height: 1.5; color: var(--sky-ink); }
+.sky-hero .act { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
+.sky-hero .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 24px; border-radius: 999px; background: #12163a; color: #fff; font-weight: 700; font-size: 17px; text-decoration: none; }
+.sky-hero .btn:hover { background: #262c66; }
+.sky-hero .alt { color: var(--sky-ink); font-size: 16px; font-weight: 600; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
+.sky-hero :is(.btn, .alt):focus-visible { outline: 3px solid var(--sky-ink); outline-offset: 3px; box-shadow: 0 0 0 3px var(--sky-ring-in); }
+.sky-hero .hero-facts { display: flex; flex-wrap: wrap; gap: 2px 18px; margin: 16px 0 0; padding: 0; list-style: none; font-size: 14.5px; font-weight: 600; color: var(--sky-ink); min-height: 3.2em; }
+@media (max-height: 779px) and (min-width: 1100px) { .sky-hero .lead { font-size: 17px; } }
+@media (max-width: 1099px) {
+  .sky-hero { --m: 16px; --nav-solid: 112px; padding-bottom: 40px; }
+  .sky-hero .say { display: block; max-width: 680px; }
+  .sky-hero h1 { font-size: 64px; }
+  .sky-hero .lead { margin: 14px 0 20px; font-size: 18px; }
+}
+@media (max-width: 759px) {
+  .sky-hero h1 { font-size: 40px; line-height: 1.02; }
+  .sky-hero h1 .kicker { margin-bottom: 10px; font-size: 15px; }
+  .sky-hero .lead { font-size: 16.5px; }
+  .sky-hero .btn { width: 100%; }
+  .sky-hero .hero-facts { font-size: 13.5px; gap: 2px 14px; }
+}
+@media (max-width: 380px) {
+  .sky-hero h1 { font-size: 36px; }
+}
+
+/* ---------- the plane, fixed: it rides with the camera from the hero to the runway ----------
+   .rig: from its hero place and size to its cruising slot (the lane left of the signs, or the top of a phone)
+   .descent: the last stretch, down to the runway;  .att-a/b/c: its attitude per stage (a turn after the hero, the
+   nose a little down into the deck, a bank under it, the flare);  .bob: the app's drift and nod, by time. */
+.rig {
+  position: fixed;
+  z-index: 3;
+  left: calc(50% - 470px);
+  top: var(--top);
+  width: var(--w);
+  --dx: calc(var(--lane-c) - var(--w) * var(--s) / 2 - (50vw - 470px));
+  --dy: calc(var(--cruise-top) - var(--top));
+  /* the landing: the main wheels (0.59, 0.41 of the plane's width in its box) 8 px over the runway's touchdown point,
+     on short final (the bob never takes them into it) */
+  /* (inside the scaled rig, so divided by its scale) */
+  --land-y: calc((var(--touch-y) - 8px - var(--cruise-top) - 0.41 * var(--w) * var(--s)) / var(--s));
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+.rig .flight { position: relative; width: 100%; --glow: #8f86ff; --ink: #5b4fd6; }
+.rig .flight .pose { position: relative; }
+.rig .plane { display: block; width: 113.3333%; max-width: none; height: auto; margin: -3.3333% 0 -11.6667% -6.6667%; }
+.rig .plane + .plane { position: absolute; top: 0; left: 0; margin: 0 0 0 -6.6667%; opacity: 0; } /* the first picture's top margin collapses through .pose, so .pose's top is already its top */
+.rig :is(.att-a, .att-b, .att-c) { transform-origin: 50% 50%; }
+.rig .beam {
+  position: absolute; left: 66%; top: 62%; width: 90%; height: 46%;
+  translate: 0 -50%;
+  background: radial-gradient(60% 50% at 0% 50%, rgba(255, 246, 220, 0.42), rgba(255, 238, 200, 0.12) 55%, transparent 75%);
+  clip-path: polygon(0 46%, 100% 0, 100% 100%, 0 54%);
+  opacity: 0;
+}
+.rig .banner { position: absolute; top: calc(100% + 4px); left: 50%; translate: -50% 0; zoom: var(--cz); transform-origin: 50% 0; }
+.rig .reel { display: flex; flex-direction: column; align-items: center; transform-origin: 50% 0; }
+.rig .rope { width: 2px; height: 40px; border-radius: 1px; background: linear-gradient(color-mix(in srgb, var(--glow) 30%, transparent), var(--glow)); box-shadow: 0 0 8px var(--glow); }
+@media (max-width: 1099px) {
+  .rig { left: calc(50% - var(--w) / 2); transform-origin: 50% 0; --dx: 0px; }
+}
+
+/* the real card (the app's, as the live site has it) */
+.rcard {
+  --ring: 0 0 0 1.5px color-mix(in srgb, var(--glow) 55%, white);
+  --halo: 0 0 24px 2px color-mix(in srgb, var(--glow) 55%, transparent);
+  --drop: 0 18px 40px rgba(0, 0, 0, 0.3);
+  position: relative; width: 352px; padding: 14px 14px 13px; border-radius: 18px; background: #fff; color: #14151f;
+  box-shadow: var(--ring);
+  font-family: 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, sans-serif; text-align: start;
+}
+/* the card's glow and drop shadow on a layer of their own: as the plane leaves the hero it passes over the words,
+   and there they fade (opacity only), so they never dim them */
+.rcard::after { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; box-shadow: var(--halo), var(--drop); pointer-events: none; }
+@media (max-width: 759px) { .rcard { --halo: 0 0 18px 1px color-mix(in srgb, var(--glow) 50%, transparent); --drop: 0 10px 22px rgba(0, 0, 0, 0.24); } }
+.rcard .head { display: flex; align-items: flex-start; gap: 12px; }
+.rcard .logo { flex: none; width: 40px; height: 40px; margin-top: 1px; }
+.rcard .text { min-width: 0; flex: 1; }
+.rcard .title { padding-inline-end: 58px; font-size: 15.5px; font-weight: 650; line-height: 1.25; letter-spacing: -0.005em; }
+.rcard .meta { margin-top: 2px; font-size: 12.5px; line-height: 1.35; color: #4f5368; white-space: nowrap; }
+.rcard .countdown { margin-top: 3px; height: 1.5em; overflow: hidden; font-size: 13px; font-weight: 650; line-height: 1.5; color: var(--ink); }
+.rcard .count-strip > div { height: 1.5em; white-space: nowrap; }
+.rcard .flap { position: relative; display: inline-block; margin-inline: 0.18em; padding-inline: 0.3em; border-radius: 0.24em; background: var(--ink); color: #fff; font-weight: 700; line-height: 1.3; box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.18); }
+.rcard .flap::after { content: ''; position: absolute; inset-inline: 0; top: calc(50% - 0.5px); height: 1px; background: linear-gradient(90deg, rgba(0, 0, 0, 0.45) 0 2px, rgba(0, 0, 0, 0.08) 2px calc(100% - 2px), rgba(0, 0, 0, 0.45) calc(100% - 2px)); }
+.rcard .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 6px; margin-top: 12px; }
+.rcard .actions :is(span, button) { display: inline-flex; align-items: center; min-height: 30px; padding: 0 13px; border-radius: 999px; font-size: 12.5px; font-weight: 600; line-height: 1.2; }
+.rcard .join { background: var(--ink); color: #fff; }
+.rcard .snooze { background: #eef0f6; color: #2c2f44; }
+.rcard .late { gap: 5px; padding-inline: 7px 9px !important; color: var(--ink); background: transparent; }
+.rcard .late svg { width: 15px; height: 15px; flex: none; }
+.rcard .tools { position: absolute; top: 7px; inset-inline-end: 7px; display: flex; gap: 4px; color: #575b70; }
+.rcard .tools svg { width: 27px; height: 27px; padding: 5px; box-sizing: border-box; }
+
+/* The card to try (js/try-card.js, once the page has loaded): its buttons are real, so the card takes the mouse (the
+   plane around it never does); a bubble over the card; a note under the store button after Join */
+.rig .rcard[role='group'] { pointer-events: auto; }
+.rcard .actions button { border: 0; font-family: inherit; cursor: pointer; }
+.rcard .actions button:focus-visible { outline: 3px solid #5b4fd6; outline-offset: 2px; }
+.rcard .actions button:disabled { cursor: default; }
+.rcard .try-bubble {
+  position: absolute; left: 0; right: 0; bottom: calc(100% + 10px); margin: 0; padding: 10px 12px; border-radius: 12px;
+  background: #fff; color: #14151f; font-size: 13px; line-height: 1.4; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+/* the note after Join takes the facts row's place, which keeps room for two lines, so the hero never grows */
+.sky-hero .noting .hero-facts { display: none; }
+.sky-hero .try-note { max-width: 30em; margin: 16px 0 0; line-height: 1.4; font-size: 15px; font-weight: 600; color: var(--sky-ink); }
+.sky-hero .btn.nudge { box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.6), 0 0 0 8px rgba(91, 79, 214, 0.5); }
+
+/* ---------- the world: fixed behind the page ---------- */
+.world { position: fixed; inset: 0; z-index: 0; overflow: clip; pointer-events: none; }
+.world.front { z-index: 4; }
+.world > *, .world .sea-in > *, .world .ground-in > * { position: absolute; }
+.sky { inset: 0; background: center / cover no-repeat; }
+.sky.golden { background-color: #c9a48c; background-image: url(img/sky/golden-d.webp); }
+.sky.dusk { background-color: #2a2d6a; opacity: 0; }
+.sky.night { background-color: #0b1030; opacity: 0; }
+.ready .sky.dusk { background-image: url(img/world/sky-dusk.webp); }
+.ready .sky.night { background-image: url(img/world/sky-night.webp); }
+/* the visitor's own sky (js/live-sky.js, where painting is cheap) over the golden one on the first screen; it gives
+   way to the golden hour once the hero's words have gone. Where the world is not drawn, the hero carries it. */
+.sky.live canvas, .sky-hero > .live-sky { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sky-hero > .live-sky { z-index: 0; }
+.ready[data-phase='day'] .cl:is(.hero-cloud, .hero-far) { background-image: url(img/sky/day-whole.webp); }
+.ready[data-phase='twilight'] .cl:is(.hero-cloud, .hero-far) { background-image: url(img/sky/dusk-whole.webp); }
+.ready[data-phase='night'] .cl:is(.hero-cloud, .hero-far) { background-image: url(img/sky/night-moon-whole.webp); }
+.sky.night .stars {
+  position: absolute; inset: 0 0 45%;
+  background:
+    radial-gradient(1.2px 1.2px at 12% 18%, #fff, transparent), radial-gradient(1px 1px at 27% 8%, #dfe6ff, transparent),
+    radial-gradient(1.4px 1.4px at 41% 22%, #fff, transparent), radial-gradient(1px 1px at 56% 12%, #fff, transparent),
+    radial-gradient(1.2px 1.2px at 68% 30%, #e8ecff, transparent), radial-gradient(1px 1px at 79% 6%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 88% 21%, #fff, transparent), radial-gradient(1px 1px at 6% 40%, #cfd8ff, transparent),
+    radial-gradient(1.1px 1.1px at 33% 36%, #fff, transparent), radial-gradient(1px 1px at 49% 44%, #dfe6ff, transparent),
+    radial-gradient(1.3px 1.3px at 94% 46%, #fff, transparent), radial-gradient(1px 1px at 19% 52%, #fff, transparent);
+  opacity: 0.8;
+}
+/* The light the hero's words rise into. The sky stays put while they scroll up into its darker top, where dark ink
+   would drop under 4.5:1: the top of the whole sky lightens as they come (a haze of the sky's own light, full width
+   and edgeless, so it reads as the light changing, not as something behind the words), and goes again with the
+   first screen's sky once they have gone. None at the top, so the first screen is as it was; none behind white
+   words (the live sky at night). Opacity only: the inner layer comes in with the words, the outer one leaves. */
+.sky-light { inset: 0; }
+.sky-light > i {
+  position: absolute; inset: 0; opacity: 0;
+  background: linear-gradient(rgb(var(--light) / 0.42), rgb(var(--light) / 0.36) 22%, rgb(var(--light) / 0.16) 44%, rgb(var(--light) / 0) 62%);
+}
+.world { --light: 255 236 218; }
+[data-phase='day'] .world { --light: 238 245 255; }
+[data-ink='light'] .sky-light { display: none; }
+
+/* the city's glow in the air over the horizon at night */
+.dome {
+  inset: 0; opacity: 0;
+  background: radial-gradient(90% 26% at 50% var(--hz, 46%), rgba(255, 160, 110, 0.22), rgba(170, 110, 140, 0.1) 55%, transparent 80%);
+}
+
+/* clouds: each one a picture moving from (x0, y0, s0) to (x1, y1, s1) over its stage, fading o0 -> om -> o1 */
+.cl { left: 0; top: 0; background: center / 100% 100% no-repeat; aspect-ratio: 860 / 580; transform-origin: 0 0; }
+.ready .cl.w-golden { background-image: url(img/sky/golden-whole.webp); }
+.ready .cl.w-dusk { background-image: url(img/sky/dusk-whole.webp); }
+.ready .cl.w-night { background-image: url(img/sky/night-moon-whole.webp); }
+.ready .cl.soft.w-golden { background-image: url(img/world/cloud-golden-soft.webp); }
+.ready .cl.soft.w-dusk { background-image: url(img/world/cloud-dusk-soft.webp); }
+.ready .cl.soft.w-night { background-image: url(img/world/cloud-night-soft.webp); }
+.cl { width: 52vw; }
+.cl.hero-cloud { width: 720px; left: auto; right: -300px; top: -40px; }
+.cl.hero-far { width: 360px; left: -70px; top: 200px; }
+.cl.g-far1, .cl.g-far2 { width: 40vw; }
+.cl.g-mid { width: 60vw; }
+.cl.d-high1 { width: 70vw; }
+.cl.d-high2 { width: 50vw; }
+.cl.n-far1 { width: 50vw; }
+.cl.soft { width: 60vw; }
+/* the hero's clouds come after the page has loaded, as on the live site (nothing competes with the first paint) */
+.ready .cl.hero-cloud, .ready .cl.hero-far { background-image: url(img/sky/golden-whole.webp); }
+
+/* the cloud deck: a bank wider than the screen, back pictures behind the plane and front ones before it */
+.sea { inset: 0; }
+.sea-in { position: absolute; inset: 0; }
+.deck { background: center / 100% 100% no-repeat; aspect-ratio: 1280 / 864; }
+.ready .deck.back { background-image: url(img/world/deck-golden-back.webp); }
+.ready .deck.front { background-image: url(img/world/deck-golden-front.webp); }
+.ready .deck.fog { background-image: url(img/world/deck-fog-back.webp); }
+.ready .deck.fog-front { background-image: url(img/world/deck-fog-front.webp); }
+.deck.d1 { width: 90vw; left: -24vw; top: 0; }
+.deck.d2 { width: 70vw; left: 40vw; top: 14vh; }
+.deck.d3 { width: 86vw; left: 30vw; top: 30vh; }
+.deck.f1 { width: 120vw; left: -10vw; top: 40vh; }
+/* the white-out inside the deck: warm white high up, cooler toward the cloud's base */
+.veil { inset: 0; opacity: 0; background: radial-gradient(70% 60% at 35% 40%, rgba(255, 250, 240, 0.9), transparent 70%), linear-gradient(rgb(244, 232, 218), rgb(222, 212, 212) 55%, rgb(172, 172, 196)); }
+
+/* the ground: the city (horizon 0.05 of its width below its top) and, for the landing, the runway; both drawn for the
+   same camera, so they share their box: the runway's touchdown point (0.4261, 0.695 of it) under the main wheels */
+.world {
+  --g-left: calc(var(--wheel-x) - 0.4261 * var(--rw));
+  --g-top: calc(var(--touch-y) - 0.1756 * var(--rw));
+}
+.ground { left: var(--g-left); top: var(--g-top); width: var(--rw); height: calc(100vh + 0.2 * var(--rw)); }
+.ground-show, .ground-in { position: absolute; inset: 0; }
+.ground .city { left: 0; top: 0; width: 100%; height: 100%; background: linear-gradient(transparent calc(0.06 * var(--rw)), #06070f calc(0.06 * var(--rw))) 0 0 / 100% 100% no-repeat; }
+.ready .ground .city { background: url(img/world/city-desktop.webp) 0 0 / 100% auto no-repeat, linear-gradient(transparent calc(0.06 * var(--rw)), #06070f calc(0.06 * var(--rw))) 0 0 / 100% 100% no-repeat; }
+.ground .dusk-tint { left: 0; right: 0; bottom: 0; top: calc(0.05 * var(--rw)); background: linear-gradient(rgba(150, 130, 190, 0.5), rgba(60, 64, 120, 0.42) 8vh, rgba(24, 28, 70, 0.3) 30vh); }
+.runway { left: var(--g-left); top: calc(var(--g-top) + 0.025 * var(--rw)); width: var(--rw); aspect-ratio: 2400 / 520; background: center / 100% 100% no-repeat; opacity: 0; }
+.ready .runway { background-image: url(img/world/runway-desktop.webp); }
+/* the approach lights' sequenced flashers, running in to the threshold twice a second */
+.runway .rabbit { position: absolute; width: 0.42%; aspect-ratio: 1; border-radius: 50%; translate: -50% -50%; background: radial-gradient(#fff 0 22%, rgba(220, 235, 255, 0.6) 40%, transparent 70%); opacity: 0; }
+.runway .rabbit:nth-child(1) { left: 8.1%; top: 48.7%; }
+.runway .rabbit:nth-child(2) { left: 9.5%; top: 49.5%; }
+.runway .rabbit:nth-child(3) { left: 11%; top: 50.4%; }
+.runway .rabbit:nth-child(4) { left: 12.6%; top: 51.35%; }
+.runway .rabbit:nth-child(5) { left: 14.2%; top: 52.3%; }
+.runway .rabbit:nth-child(6) { left: 15.9%; top: 53.4%; }
+@media (max-width: 1099px) {
+  .cl { width: 80vw; }
+  .cl.soft { width: 90vw; }
+  .deck.d1 { width: 140vw; left: -50vw; }
+  .deck.d2 { display: none; }
+  .deck.d3 { width: 140vw; left: 10vw; top: 26vh; }
+  .deck.f1 { width: 180vw; left: -40vw; }
+}
+@media (max-width: 759px) {
+  .sky.golden { background-image: url(img/sky/golden-p.webp); }
+  .ready .ground .city { background: url(img/world/city-phone.webp) 0 0 / 100% auto no-repeat, linear-gradient(transparent calc(0.06 * var(--rw)), #06070f calc(0.06 * var(--rw))) 0 0 / 100% 100% no-repeat; }
+  .ready .runway { background-image: url(img/world/runway-phone.webp); }
+  .cl.hero-cloud { width: 420px; right: -230px; top: 130px; }
+  .cl.hero-far, .cl.g-far2, .cl.d-high2, .cl.n-far2, .world .g-mid { display: none; }
+  .cl { width: 110vw; }
+  .cl.soft { width: 120vw; }
+}
+
+/* ---------- the stages: their view timelines drive the world ---------- */
+#st-golden { view-timeline: --golden block; }
+#st-deck { view-timeline: --deck block; height: 120vh; }
+#st-dusk { view-timeline: --dusk block; }
+#st-night { view-timeline: --night block; }
+#st-land { view-timeline: --land block; }
+@media (max-width: 759px) { #st-deck { height: 100svh; } }
+
+/* ---------- the signs: the page's words on glass that rise past the plane ---------- */
+.stage > .col { padding-top: var(--gap); }
+.sign {
+  position: relative;
+  padding: 30px 32px;
+  border-radius: 22px;
+  background: rgba(12, 16, 46, 0.8);
+  border: 1px solid var(--line);
+  box-shadow: 0 30px 70px rgba(4, 6, 24, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+}
+.sign.light {
+  background: rgba(250, 247, 242, 0.86);
+  color: #12163a;
+  border-color: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 30px 70px rgba(70, 40, 30, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+.sign.light a { color: #3d36b3; }
+.sign.light a:focus-visible { outline-color: #3d36b3; }
+.sign + .sign, .sign + .how, .sign + .grid, .grid + .sign { margin-top: 18px; }
+h2 { font-size: clamp(28px, 4.5vw, 40px); line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 16px; }
+.sign.light h2 { font-size: clamp(30px, 3.4vw, 46px); line-height: 1.04; letter-spacing: -0.03em; }
+.sign > :last-child { margin-bottom: 0; }
+.intro { margin: 0 0 22px; font-size: 18px; color: #2a2f55; }
+.desk { margin: 0; border-radius: 14px; overflow: hidden; box-shadow: 0 16px 40px rgba(20, 30, 70, 0.22), 0 0 0 1px rgba(20, 30, 70, 0.08); }
+.desk img, .day-pics img, .gallery img { display: block; width: 100%; height: auto; }
+.how { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 12vh; }
+.how li { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 22px; align-items: center; padding: 18px; }
+.how img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 11; object-fit: cover; border-radius: 12px; background: #15161d; }
+.how li:first-child img { object-position: 0 0; }
+.how li:last-child img { object-position: 50% 70%; }
+.how h3 { margin: 0 0 6px; font-size: 21px; letter-spacing: -0.02em; line-height: 1.2; }
+.how p { margin: 0; font-size: 16px; color: #2a2f55; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.card { padding: 20px 22px; }
+.card h3 { margin: 0 0 6px; font-size: 18px; line-height: 1.3; }
+.card p { margin: 0; font-size: 15.5px; color: #2a2f55; }
+.more { display: inline-block; padding: 12px 20px; border-radius: 999px; margin-bottom: 0; }
+.head-sign { padding-block: 22px; }
+.head-sign h2 { margin: 0; }
+.day-pics { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.day-pics figure, .gallery figure { margin: 0; }
+.day-pics img, .gallery img { border-radius: 12px; }
+figcaption { padding: 10px 2px 0; color: var(--muted); font-size: 14.5px; }
+.gallery { display: grid; gap: 18px; }
+.facts { display: grid; grid-template-columns: minmax(110px, max-content) minmax(0, 1fr); gap: 10px 22px; margin: 0; }
+.facts dt { color: var(--muted); font-weight: 600; }
+.facts dd { margin: 0; }
+.qa { margin: 10px 0; border-radius: 14px; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--line); }
+.qa summary { cursor: pointer; padding: 14px 18px; font-weight: 700; }
+.qa > div { padding: 0 18px 14px; color: var(--muted); }
+.qa > div p { margin: 0 0 10px; }
+.links { margin: 16px 0 0; }
+.muted { color: var(--muted); }
+.works-h { margin: 22px 0 10px; font-size: 16px; }
+.works { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; padding: 0; list-style: none; }
+.works li { padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.06); font-size: 14.5px; }
+@media (max-width: 759px) {
+  .sign { padding: 22px 20px; border-radius: 18px; -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(12, 16, 46, 0.86); }
+  .sign.light { background: rgba(250, 247, 242, 0.92); }
+  .how li { grid-template-columns: 1fr; gap: 14px; }
+  .how { gap: 8svh; }
+  .grid { grid-template-columns: 1fr; }
+  .day-pics { grid-template-columns: 1fr; }
+  .facts { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .facts dd + dt { margin-top: 10px; }
+}
+
+/* the closing: the runway is under the plane, the store buttons are the arrival gate */
+.closing { min-height: 100svh; display: grid; align-content: center; padding-bottom: 4vh; }
+.stage.land > .closing { padding-top: 0; }
+.gate { border-color: rgba(255, 211, 77, 0.45); box-shadow: 0 0 0 1px rgba(255, 211, 77, 0.12), 0 30px 80px rgba(0, 0, 0, 0.45), 0 0 60px rgba(255, 190, 80, 0.12); }
+.gate-tag {
+  display: inline-block; margin: 0 0 14px; padding: 4px 12px; border-radius: 6px;
+  background: #ffd34d; color: #1d1a08; font-size: 14px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+}
+.gate h2 { font-size: clamp(32px, 4vw, 52px); line-height: 1.04; letter-spacing: -0.03em; margin-bottom: 8px; }
+.gate-lead { margin: 0; font-size: 19px; color: var(--muted); }
+.cta { display: flex; flex-wrap: wrap; gap: 12px 14px; align-items: center; margin-top: 24px; }
+.pill { display: inline-flex; align-items: center; min-height: 50px; padding: 0 26px; border-radius: 999px; background: #fff; color: #1b1f5e; font-weight: 800; text-decoration: none; box-shadow: 0 14px 40px rgba(124, 107, 255, 0.5); }
+.pill:hover { box-shadow: 0 16px 48px rgba(124, 107, 255, 0.7); }
+.pill:focus-visible { outline: 3px solid #ffd34d; outline-offset: 4px; }
+.pill.ghost { background: transparent; color: var(--text); border: 1px solid rgba(255, 255, 255, 0.5); box-shadow: none; }
+.pill.ghost:hover { background: rgba(255, 255, 255, 0.08); }
+.small { margin-top: 14px; font-size: 14px; }
+@media (max-width: 1099px) { .closing { align-content: end; padding-bottom: 6svh; } }
+
+/* the footer: the last sign, on the ground */
+.foot { padding: var(--gap) 0 40px; color: var(--muted); font-size: 14px; }
+.foot footer > p { margin: 14px 0 0; }
+.foot-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 24px; margin-bottom: 22px; }
+.foot-cols h2 { margin: 0 0 8px; font-size: 14px; letter-spacing: 0.02em; color: var(--text); }
+.foot-cols ul { margin: 0; padding: 0; list-style: none; }
+.foot-cols a { display: inline-block; padding: 3px 0; color: var(--muted); }
+footer .row { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: space-between; }
+@media (max-width: 480px) { .foot-cols { grid-template-columns: 1fr; } }
+
+/* each moving element's timeline, range and path (in the stylesheet: the page's CSP allows no inline styles) */
+.cl.w-golden.hero-cloud { --tl: --hero; --r0: exit 0%; --r1: exit 100%; --x0: 0px; --y0: 0px; --s0: 1; --x1: -26vw; --y1: -70vh; --s1: 1.15; --o0: 1; --om: 1; --o1: 0; }
+.cl.w-golden.hero-far { --tl: --hero; --r0: exit 0%; --r1: exit 100%; --x0: 0px; --y0: 0px; --s0: 1; --x1: -10vw; --y1: -40vh; --s1: 1; --o0: 0.5; --om: 0.5; --o1: 0; }
+.cl.w-golden.g-far1 { --tl: --golden; --r0: cover 0%; --r1: cover 100%; --x0: 30vw; --y0: 34vh; --s0: 0.55; --x1: -40vw; --y1: -18vh; --s1: 0.7; --o0: 0; --om: 0.75; --o1: 0; }
+.cl.w-golden.g-far2 { --tl: --golden; --r0: cover 10%; --r1: cover 100%; --x0: 70vw; --y0: 44vh; --s0: 0.4; --x1: 5vw; --y1: -30vh; --s1: 0.55; --o0: 0; --om: 0.7; --o1: 0; }
+.cl.w-golden.g-mid { --tl: --golden; --r0: cover 25%; --r1: cover 100%; --x0: 95vw; --y0: 52vh; --s0: 0.9; --x1: -70vw; --y1: -10vh; --s1: 1.15; --o0: 0.9; --om: 0.95; --o1: 0; }
+.sea { --tl: --golden; --r0: cover 20%; --r1: cover 100%; }
+.sea-in { --tl: --deck; --r0: cover 0%; --r1: cover 100%; }
+.ground { --tl: --dusk; --r0: cover 0%; --r1: cover 100%; }
+.ground-in { --tl: --night; --r0: cover 0%; --r1: cover 100%; }
+.dusk-tint { --tl: --night; --r0: cover 0%; --r1: cover 45%; }
+.cl.w-dusk.d-high1 { --tl: --dusk; --r0: cover 0%; --r1: cover 85%; --x0: 20vw; --y0: -8vh; --s0: 1.2; --x1: -70vw; --y1: -55vh; --s1: 1.3; --o0: 0; --om: 0.85; --o1: 0; }
+.cl.w-dusk.d-high2 { --tl: --dusk; --r0: cover 15%; --r1: cover 90%; --x0: 85vw; --y0: 2vh; --s0: 0.8; --x1: 0vw; --y1: -40vh; --s1: 0.9; --o0: 0; --om: 0.85; --o1: 0; }
+.cl.w-night.n-far2 { --tl: --night; --r0: cover 10%; --r1: cover 100%; --x0: 95vw; --y0: -6vh; --s0: 0.55; --x1: 30vw; --y1: -16vh; --s1: 0.6; --o0: 0; --om: 0.7; --o1: 0.7; }
+.cl.w-night.n-far1 { --tl: --night; --r0: cover 0%; --r1: cover 100%; --x0: 60vw; --y0: 4vh; --s0: 0.7; --x1: -30vw; --y1: -10vh; --s1: 0.8; --o0: 0; --om: 0.8; --o1: 0.6; }
+.runway { --tl: --land; --r0: cover 0%; --r1: contain 0%; }
+.veil { --tl: --deck; --r0: cover 0%; --r1: cover 100%; }
+.cl.soft.w-golden.g-near { --tl: --golden; --r0: cover 40%; --r1: cover 70%; --x0: 80vw; --y0: 30vh; --s0: 2.2; --x1: -150vw; --y1: -20vh; --s1: 3; --o0: 0; --om: 0.7; --o1: 0; }
+.cl.soft.w-dusk.d-near { --tl: --dusk; --r0: cover 35%; --r1: cover 62%; --x0: 80vw; --y0: 10vh; --s0: 2.2; --x1: -150vw; --y1: -30vh; --s1: 2.8; --o0: 0; --om: 0.6; --o1: 0; }
+.cl.soft.w-night.n-near { --tl: --night; --r0: cover 20%; --r1: cover 48%; --x0: 80vw; --y0: 6vh; --s0: 2.2; --x1: -150vw; --y1: -24vh; --s1: 2.8; --o0: 0; --om: 0.55; --o1: 0; }
+.rig { --tl: --hero; --r0: exit 0%; --r1: exit 100%; }
+.descent { --tl: --land; --r0: cover 0%; --r1: contain 0%; }
+.att-a { --tl: --golden; --r0: cover 0%; --r1: cover 100%; }
+.att-b { --tl: --dusk; --r0: cover 0%; --r1: cover 100%; }
+.att-c { --tl: --land; --r0: cover 0%; --r1: contain 0%; }
+.plane.p-gearup { --tl: --hero; --r0: exit 30%; --r1: exit 45%; }
+.plane.p-goldgu { --tl: --golden; --r0: contain 0%; --r1: contain 10%; }
+.sky.live { --tl: --golden; --r0: contain 0%; --r1: contain 10%; }
+.sky-light { --tl: --golden; --r0: contain 0%; --r1: contain 10%; }
+.sky-light > i { --tl: --hero; --r0: exit 4%; --r1: exit 18%; }
+.rig .rcard::after { --tl: --hero; --r0: exit 0%; --r1: exit 18%; }
+.plane.p-dusk { --tl: --deck; --r0: cover 46%; --r1: cover 54%; }
+.plane.p-nightgu { --tl: --dusk; --r0: cover 70%; --r1: cover 95%; }
+.plane.p-night { --tl: --land; --r0: cover 30%; --r1: cover 40%; }
+.beam { --tl: --night; --r0: cover 0%; --r1: cover 25%; }
+.reel { --tl: --land; --r0: cover 8%; --r1: cover 28%; }
+.count-strip { --tl: scroll(root); --r0: 0%; --r1: 100%; }
+.runway .rabbit:nth-child(1) { --i: 0; }
+.runway .rabbit:nth-child(2) { --i: 1; }
+.runway .rabbit:nth-child(3) { --i: 2; }
+.runway .rabbit:nth-child(4) { --i: 3; }
+.runway .rabbit:nth-child(5) { --i: 4; }
+.runway .rabbit:nth-child(6) { --i: 5; }
+
+/* ---------- the motion: CSS scroll-driven animations (compositor only) ----------
+   Each moving element names its timeline and range in --tl, --r0, --r1 (js/c.js reads the same three where
+   scroll-driven animations are missing). One animation per element; nested wrappers add up. */
+@media (prefers-reduced-motion: no-preference) {
+  .sc, .cl, .sea, .sea-in, .veil, .ground, .ground-in, .ground .dusk-tint, .runway, .rig, .rig .descent, .rig :is(.att-a, .att-b, .att-c),
+  .rig .plane + .plane, .rig .beam, .rig .reel, .count-strip, .sky.dusk, .sky.night, .sky.live, .sky-light, .sky-light > i, .dome, .ground-show {
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-duration: auto;
+    animation-timeline: var(--tl);
+    animation-range: var(--r0) var(--r1);
+  }
+  .rig { animation-name: rig-cruise; animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1); }
+  .rig .descent { animation-name: descend; animation-timing-function: cubic-bezier(0.35, 0, 0.25, 1); }
+  .rig .att-a { animation-name: att-golden; }
+  .rig .att-b { animation-name: att-dusk; }
+  .rig .att-c { animation-name: att-land; }
+  .rig .plane + .plane, .rig .beam, .sky.dusk, .sky.night { animation-name: fade-in; }
+  .rig .reel { animation-name: reel-in; animation-timing-function: cubic-bezier(0.5, 0, 0.75, 0); }
+  .count-strip { animation-name: count; }
+  .cl { animation-name: drift; }
+  .sea { animation-name: sea-rise; }
+  .sea-in { animation-name: sea-pass; }
+  .veil { animation-name: white-out; }
+  .ground { animation-name: ground-dusk; }
+  .ground-in { animation-name: ground-night; transform-origin: 42.6% calc(0.05 * var(--rw)); }
+  .ground .dusk-tint, .sky.live, .sky-light { animation-name: fade-out; }
+  .sky-light > i { animation-name: fade-in; }
+  .runway { animation-name: runway-in; animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1); }
+  .dome { animation-name: fade-in; --tl: --night; --r0: cover 0%; --r1: cover 50%; }
+  .sky.dusk { --tl: --deck; --r0: cover 44%; --r1: cover 56%; }
+  .sky.night { --tl: --dusk; --r0: cover 55%; --r1: cover 100%; }
+  .ground-show { animation-name: fade-in; --tl: --deck; --r0: cover 50%; --r1: cover 62%; }
+  /* the time-based ones: the plane's drift and nod (the app's), the runway's flashers */
+  .rig .rcard::after { animation: shade linear both; animation-timeline: --hero; animation-range: exit 0% exit 18%; }
+  .ready .rig .bob { animation: bob 7s ease-in-out infinite; }
+  .sky-hero .btn.nudge { animation: nudge 1.2s ease-in-out 2; }
+  .runway .rabbit { animation: rabbit 0.5s linear infinite; animation-delay: calc(var(--i) * 70ms); }
+  /* signs rise into place as they come in: transform only, so the words stay whole and readable */
+  .sign { animation: sign-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+}
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes shade { to { opacity: 0.35; } }
+@keyframes fade-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes rig-cruise { to { transform: translate(var(--dx), var(--dy)) scale(var(--s)); } }
+@keyframes descend { to { transform: translateY(var(--land-y)); } }
+/* attitude, degrees (clockwise = nose down): a gentle turn after the hero, the nose down into the deck; level and a
+   bank under it; the nose down on the approach, then the flare. Each stage ends where the next begins. */
+@keyframes att-golden { 0% { transform: none; } 22% { transform: rotate(-2.4deg); } 48% { transform: rotate(0deg); } 85%, 100% { transform: rotate(1.8deg); } }
+@keyframes att-dusk { 0% { transform: none; } 22% { transform: rotate(-1.8deg); } 52% { transform: rotate(-4.6deg); } 80%, 100% { transform: rotate(-1.8deg); } }
+@keyframes att-land { 0% { transform: none; } 55% { transform: rotate(1.4deg); } 100% { transform: rotate(-2deg); } }
+@keyframes reel-in { to { transform: translateY(-14px) scale(0.12); opacity: 0; } }
+@keyframes count {
+  0%, 11% { transform: translateY(0); }
+  11.01%, 30% { transform: translateY(-1.5em); }
+  30.01%, 48% { transform: translateY(-3em); }
+  48.01%, 66% { transform: translateY(-4.5em); }
+  66.01%, 84% { transform: translateY(-6em); }
+  84.01%, 100% { transform: translateY(-7.5em); }
+}
+@keyframes drift {
+  0% { transform: translate(var(--x0), var(--y0)) scale(var(--s0)); opacity: var(--o0); }
+  50% { opacity: var(--om); }
+  100% { transform: translate(var(--x1), var(--y1)) scale(var(--s1)); opacity: var(--o1); }
+}
+/* the deck: from below the screen up to just under the plane through the golden hour; then up past it */
+@keyframes sea-rise { from { transform: translateY(108vh); } to { transform: translateY(42vh); } }
+@keyframes sea-pass { from { transform: none; } to { transform: translate(-30vw, -200vh); } }
+@keyframes white-out { 0% { opacity: 0; } 30% { opacity: 0.3; } 44%, 56% { opacity: 0.86; } 72% { opacity: 0.2; } 100% { opacity: 0; } }
+@keyframes ground-dusk { from { transform: translateY(16vh); } to { transform: none; } }
+@keyframes ground-night { from { transform: translate(12vw, 8vh) scale(0.84); } to { transform: none; } }
+@keyframes runway-in { 0% { transform: translate(55vw, 6vh); opacity: 0; } 18% { opacity: 1; } 100% { transform: none; opacity: 1; } }
+@keyframes bob { 50% { translate: 0 -5px; rotate: 0.25deg; } }
+@keyframes nudge { 50% { transform: scale(1.04); } }
+@keyframes rabbit { 0%, 12% { opacity: 1; } 22%, 100% { opacity: 0; } }
+@keyframes sign-rise { from { transform: translateY(7vh) scale(0.97); } to { transform: none; } }
+
+/* ---------- reduced motion: nothing moves; the plane stays in the hero as one picture (look A) ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .world, .ground-show { display: none; }
+  body { background: linear-gradient(#c9a48c 0, #2a2d6a 120vh, #0b1030 260vh) #0b1030; }
+  .sky-hero { background: #c9a48c url(img/sky/golden-d.webp) center / cover no-repeat; overflow: hidden; }
+  .rig { position: absolute; z-index: 2; }
+  .rig .plane + .plane, .rig .beam { display: none; }
+  .sign { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  #st-deck { height: 0; }
+  .stage > .col { padding-top: 64px; }
+  .how { gap: 16px; }
+  /* no plane flies the lane on the left, so the signs take the middle */
+  .col { margin-inline: auto; }
+  .closing { min-height: 0; padding-block: 64px 0; }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 759px) {
+  .sky-hero { background-image: url(img/sky/golden-p.webp); }
+}
+
+/* forced colours: the world goes, the words and controls take the system's colours */
+@media (forced-colors: active) {
+  .world, .rig { display: none; }
+  .sign, .sign.light { background: Canvas; color: CanvasText; border: 1px solid CanvasText; }
+  .sky-hero { color: CanvasText; }
+}
+
+/* where CSS scroll-driven animations are missing, js/c.js drives the same keyframes: 1 s long, paused, their
+   currentTime set from the scroll position (and ?fallback forces it here, to check it) */
+.sda-fallback .rig .rcard::after { animation-timeline: auto !important; animation-range: normal !important; animation-duration: 1s !important; animation-delay: 0s !important; animation-play-state: paused !important; }
+.sda-fallback :is(.cl, .sea, .sea-in, .veil, .ground, .ground-show, .ground-in, .ground .dusk-tint, .runway, .rig, .rig .descent, .rig .att-a, .rig .att-b, .rig .att-c, .rig .plane + .plane, .rig .beam, .rig .reel, .count-strip, .sky.dusk, .sky.night, .sky.live, .sky-light, .sky-light > i, .dome) {
+  animation-timeline: auto !important;
+  animation-range: normal !important;
+  animation-duration: 1s !important;
+  animation-delay: 0s !important;
+  animation-play-state: paused !important;
+}
+.sda-fallback .sign { animation: none !important; }
+/* before the script runs there (and without it), hold every scroll animation at its start: the hero as it is */
+@supports not ((animation-timeline: scroll()) and (timeline-scope: --a)) {
+  :is(.cl, .sea, .sea-in, .veil, .ground, .ground-show, .ground-in, .ground .dusk-tint, .runway, .rig, .rig .descent, .rig .att-a, .rig .att-b, .rig .att-c, .rig .plane + .plane, .rig .beam, .rig .reel, .count-strip, .sky.dusk, .sky.night, .sky.live, .sky-light, .sky-light > i, .dome) {
+    animation-duration: 1s;
+    animation-delay: 0s;
+    animation-play-state: paused;
+  }
+  .sign { animation: none; }
+  .rig .rcard::after { animation-duration: 1s; animation-delay: 0s; animation-play-state: paused; }
+}

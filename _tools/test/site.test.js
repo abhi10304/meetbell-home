@@ -156,10 +156,13 @@ test('every picture has its width, height and a text alternative (empty only whe
   }
 });
 
-test('the stylesheet: no fixed background (it repaints on every scroll on phones), and one file', () => {
-  const css = read('style.css');
-  assert.doesNotMatch(css, /background-attachment:\s*fixed/);
-  for (const p of PAGES) assert.equal((html[p].match(/<link rel="stylesheet"/g) || []).length, 1, `${p}: one stylesheet`);
+test('the stylesheets: no fixed background (it repaints on every scroll on phones), and one file a page: the home its own', () => {
+  for (const f of ['style.css', 'home.css']) assert.doesNotMatch(read(f), /background-attachment:\s*fixed/, f);
+  for (const p of PAGES) {
+    const sheets = [...html[p].matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map((m) => m[1]);
+    assert.deepEqual(sheets.map((h) => h.replace(CONFIG.siteUrl, '')), [p === 'index.html' ? 'home.css' : 'style.css'], `${p}: one stylesheet`);
+  }
+  assert.doesNotMatch(read('style.css'), /sky-hero|\.rcard|\.rig\b/, "the home's flight is in home.css only, so no other page carries it");
 });
 
 test('the IndexNow key is one file at the root whose content is its own name, and no page or sitemap lists it', () => {
@@ -225,7 +228,7 @@ test('the facts the site states match its config: both stores, versions, the win
 test('the home hero: Meetbell first in the h1, the painted sky preloaded, one deferred same-origin script, nothing third-party', () => {
   const home = html['index.html'];
   assert.match(B.htmlToText(pick(home, /<h1[^>]*>([\s\S]*?)<\/h1>/)), /^Meetbell\b/);
-  for (const [img, media] of [['img/sky/golden-d.webp', '(min-width: 1024px)'], ['img/sky/golden-p.webp', '(max-width: 1023px)']]) {
+  for (const [img, media] of [['img/sky/golden-d.webp', '(min-width: 760px)'], ['img/sky/golden-p.webp', '(max-width: 759px)']]) {
     assert.ok(home.includes(`<link rel="preload" as="image" href="${img}" media="${media}" fetchpriority="high" />`), `preloads ${img}`);
     assert.ok(fs.existsSync(path.join(ROOT, img)));
   }
@@ -235,6 +238,7 @@ test('the home hero: Meetbell first in the h1, the painted sky preloaded, one de
   assert.ok(boot.length < 1500, 'boot.js stays tiny');
   assert.ok(boot.includes("addEventListener('load'"), 'the live sky is fetched only after the page has loaded, so it never competes with the first paint');
   assert.ok(boot.includes('js/live-sky.js'));
+  assert.ok(boot.includes('js/home.js'), "the flight's script comes after load too");
   assert.doesNotMatch(home, /<img[^>]+whole\.webp/, 'the clouds are CSS pictures, fetched after the stylesheet, not with it');
   assert.match(home, /script-src 'self';/);
   for (const p of PAGES.filter((f) => !['index.html', 'approved.html'].includes(f))) assert.match(html[p], /script-src 'none';/, `${p} runs no script`);
@@ -267,14 +271,22 @@ test('the home ends with a way to get Meetbell, and the download page shows both
   assert.ok(dl.indexOf(`href="${CONFIG.msStoreUrl}"`) < firstDl && dl.indexOf(`href="${CONFIG.macStoreUrl}"`) < firstDl, 'both store buttons come before the details');
 });
 
-test('the hero paints cheaply: one baked plane picture, no filter or blend layer, the bob and clouds only after load', () => {
-  const css = read('style.css');
-  assert.doesNotMatch(css, /mix-blend-mode|filter:/, 'no blend mode or filter anywhere on the site');
-  assert.doesNotMatch(css, /^\s*\.sky-hero \.flight \{[^}]*animation/m, 'the bob never runs during the first paint');
-  assert.match(css, /\.sky-hero\.ready \.flight \{\s*animation: bob/);
-  assert.match(css, /\.sky-hero\.ready \.cloud \{\s*background-image: url\(img\/sky\/golden-whole\.webp\)/);
-  assert.ok(read('js/boot.js').includes("classList.add('ready')"), 'boot.js marks the hero ready once the page has loaded');
-  const pose = pick(html['index.html'], /<div class="pose">([\s\S]*?)<\/div>/);
-  assert.deepEqual([...pose.matchAll(/<(\w+)/g)].map((m) => m[1]), ['img'], 'the plane is one picture');
-  for (const sky of ['golden', 'day', 'night']) for (const w of [725, 1360]) assert.ok(fs.existsSync(path.join(ROOT, 'img', 'sky', `plane-${sky}-${w}.webp`)), `plane-${sky}-${w}.webp`);
+test('the hero paints cheaply: one baked plane picture to start, no filter or blend layer, the bob and the world only after load', () => {
+  assert.doesNotMatch(read('style.css'), /mix-blend-mode|filter:/, 'no blend mode or filter on the other pages');
+  const css = read('home.css');
+  assert.doesNotMatch(css, /mix-blend-mode/, 'no blend mode on the home');
+  assert.doesNotMatch(css.replace(/backdrop-filter:/g, ''), /filter:/, "no filter on the home (the glass signs' backdrop blur aside)");
+  const phone = css.match(/@media \(max-width: 759px\) \{\n  \.sign \{([^}]*)\}/);
+  assert.ok(phone && /backdrop-filter: none/.test(phone[1]), 'no backdrop blur on a phone');
+  assert.doesNotMatch(css, /^\s*\.rig \.bob \{[^}]*animation/m, 'the bob never runs during the first paint');
+  assert.match(css, /\.ready \.rig \.bob \{ animation: bob/);
+  assert.match(css, /\.ready \.cl\.hero-cloud, \.ready \.cl\.hero-far \{ background-image: url\(img\/sky\/golden-whole\.webp\)/);
+  for (const m of css.matchAll(/^([^{}@]*)\{[^}]*url\(img\/(?:world|sky\/(?!golden-[dp]\.webp))/gm)) assert.match(m[1], /\.ready|reduced/, `${m[1].trim()}: the world's pictures come only after load`);
+  assert.ok(read('js/home.js').includes("classList.add('ready')"), 'home.js marks the page ready once it has loaded');
+  const pose = pick(html['index.html'], /<div class="pose">([\s\S]*?)<i class="beam">/);
+  const pics = [...pose.matchAll(/<img [^>]*>/g)].map((m) => m[0]);
+  assert.ok(pics.length >= 2 && pics.every((p) => /class="plane /.test(p)), 'the pose is a stack of plane pictures');
+  assert.match(pics[0], /\ssrc="img\/sky\/plane-golden-725\.webp"[^>]*fetchpriority="high"/, 'the first is the golden plane, fetched first');
+  for (const p of pics.slice(1)) assert.doesNotMatch(p, /\s(src|srcset)=/, 'the others have no source until the page has loaded');
+  for (const sky of ['golden', 'day', 'night', 'golden-gearup', 'dusk-gearup', 'night-gearup']) for (const w of [725, 1360]) assert.ok(fs.existsSync(path.join(ROOT, 'img', 'sky', `plane-${sky}-${w}.webp`)), `plane-${sky}-${w}.webp`);
 });

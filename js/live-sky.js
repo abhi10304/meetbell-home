@@ -1398,10 +1398,14 @@ else root.Astro = api;
     const canvas = doc.createElement('canvas');
     canvas.className = 'live-sky';
     canvas.setAttribute('aria-hidden', 'true');
+    // the home's sky is fixed behind the page (data-live-sky-host, in its world); where that is not drawn (reduced
+    // motion), the hero carries it, as it did before
+    const world = doc.querySelector('[data-live-sky-host]');
+    const host = world && world.getClientRects().length ? world : hero;
     const paint = () => {
       const dpr = Math.min(1.5, root.devicePixelRatio || 1);
-      canvas.width = Math.round(hero.clientWidth * dpr);
-      canvas.height = Math.round(hero.clientHeight * dpr);
+      canvas.width = Math.round(host.clientWidth * dpr);
+      canvas.height = Math.round(host.clientHeight * dpr);
       const ctx = canvas.getContext('2d');
       ctx.imageSmoothingQuality = 'high';
       ctx.drawImage(small, 0, 0, canvas.width, canvas.height);
@@ -1422,7 +1426,7 @@ else root.Astro = api;
       }
     };
     paint();
-    hero.prepend(canvas);
+    host.prepend(canvas);
     root.addEventListener('resize', paint);
     await yieldNow();
 
@@ -1430,6 +1434,10 @@ else root.Astro = api;
     const pick = chooseInk(gridPixels(grid, bandStart(words ? words.offsetTop : 0, hero.clientHeight), BAND[1]));
     hero.dataset.phase = phase;
     hero.dataset.sun = az < 180 ? 'east' : 'west';
+    // the world's clouds (outside the hero) take the light from the page itself
+    doc.documentElement.dataset.phase = phase;
+    doc.documentElement.dataset.sun = hero.dataset.sun;
+    doc.documentElement.dataset.ink = pick.ink;
     hero.dataset.ink = pick.ink;
     hero.style.setProperty('--scrim', String(pick.scrim));
     hero.style.setProperty('--nav-scrim', String(navScrim(gridPixels(grid, TOP[0], TOP[1]))));
@@ -1437,10 +1445,14 @@ else root.Astro = api;
     await yieldNow();
 
     // the plane for this light: the golden picture the page starts with, the day one, or after dark its cabin lights on
+    // (a picture that has no source yet gets it in data-srcset, which the page's script gives it when it loads)
     const kind = phase === 'golden' ? null : phase === 'day' ? 'daySrcset' : 'nightSrcset';
     if (kind) {
-      doc.querySelectorAll('[data-night-srcset]').forEach((el) => {
-        el.srcset = el.dataset[kind];
+      doc.querySelectorAll('[data-day-srcset], [data-night-srcset]').forEach((el) => {
+        const set = el.dataset[kind];
+        if (!set) return;
+        if (el.dataset.srcset) el.dataset.srcset = set;
+        else el.srcset = set;
       });
     }
     // the cloud for this light comes from the stylesheet (data-phase), mirrored when the Sun is east (data-sun)

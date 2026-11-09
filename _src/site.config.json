@@ -35,6 +35,9 @@
     "vi"
   ],
   "keepHtml": [],
+  "stylesheets": {
+    "index.html": "home.css"
+  },
   "bundles": {
     "js/live-sky.js": [
       "js/astro.js",
@@ -47,6 +50,9 @@
     ],
     "js/try-card.js": [
       "js/try-card.js"
+    ],
+    "js/home.js": [
+      "js/home.js"
     ]
   }
 }
