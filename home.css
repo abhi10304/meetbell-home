@@ -164,6 +164,8 @@ header.top {
    from whichever file loaded (that was 1/32 px between two pictures) */
 .rig .plane { display: block; width: 113.3333%; max-width: none; height: auto; aspect-ratio: 1360 / 681; margin: -3.3333% 0 -11.6667% -6.6667%; }
 .rig .plane + .plane { position: absolute; top: 0; left: 0; margin: 0 0 0 -6.6667%; opacity: 0; } /* the first picture's top margin collapses through .pose, so .pose's top is already its top */
+/* a picture with no source yet draws nothing (not a broken picture's frame) */
+.rig img.plane:not([src], [srcset]) { visibility: hidden; }
 .rig :is(.att-a, .att-b, .att-c) { transform-origin: 50% 50%; }
 .rig .beam {
   position: absolute; left: 66%; top: 62%; width: 90%; height: 46%;
@@ -278,7 +280,7 @@ header.top {
 .ready .cl.w-golden { background-image: url(img/sky/golden-whole.webp); }
 .art .cl.w-dusk { background-image: url(img/sky/dusk-whole.webp); }
 .art .cl.w-night { background-image: url(img/sky/night-moon-whole.webp); }
-.ready .cl.soft.w-golden { background-image: url(img/world/cloud-golden-soft.webp); }
+.art .cl.soft.w-golden { background-image: url(img/world/cloud-golden-soft.webp); }
 .art .cl.soft.w-dusk { background-image: url(img/world/cloud-dusk-soft.webp); }
 .art .cl.soft.w-night { background-image: url(img/world/cloud-night-soft.webp); }
 .cl { width: 52vw; }
@@ -479,6 +481,8 @@ footer .row { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: sp
 .att-b { --tl: --dusk; --r0: cover 0%; --r1: cover 100%; }
 .att-c { --tl: --land; --r0: cover 0%; --r1: contain 0%; }
 .plane.p-gearup { --tl: --hero; --r0: exit 30%; --r1: exit 45%; }
+/* the gear comes up: once the gear-up picture covers it, the first picture (gear down) goes, wheels and all */
+.plane.p-golden { --tl: --hero; --r0: exit 45%; --r1: exit 52%; }
 .plane.p-goldgu { --tl: --golden; --r0: contain 0%; --r1: contain 10%; }
 .sky.live { --tl: --golden; --r0: contain 0%; --r1: contain 10%; }
 .sky-light { --tl: --golden; --r0: contain 0%; --r1: contain 10%; }
@@ -502,7 +506,7 @@ footer .row { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: sp
    scroll-driven animations are missing). One animation per element; nested wrappers add up. */
 @media (prefers-reduced-motion: no-preference) {
   .sc, .cl, .sea, .sea-in, .veil, .ground, .ground-in, .ground .dusk-tint, .runway, .rig, .rig .descent, .rig :is(.att-a, .att-b, .att-c),
-  .rig .plane + .plane, .rig .beam, .rig .reel, .count-strip, .sky.dusk, .sky.night, .sky.live, .sky-light, .sky-light > i, .dome, .ground-show {
+  .rig .plane + .plane, .geared .rig .plane.p-golden, .rig .beam, .rig .reel, .count-strip, .sky.dusk, .sky.night, .sky.live, .sky-light, .sky-light > i, .dome, .ground-show {
     animation-timing-function: linear;
     animation-fill-mode: both;
     animation-duration: auto;
@@ -523,7 +527,7 @@ footer .row { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: sp
   .veil { animation-name: white-out; }
   .ground { animation-name: ground-dusk; }
   .ground-in { animation-name: ground-night; transform-origin: 42.6% calc(0.05 * var(--rw)); }
-  .ground .dusk-tint, .sky.live, .sky-light { animation-name: fade-out; }
+  .ground .dusk-tint, .sky.live, .sky-light, .geared .rig .plane.p-golden { animation-name: fade-out; }
   .sky-light > i { animation-name: fade-in; }
   .runway { animation-name: runway-in; animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1); }
   .dome { animation-name: fade-in; --tl: --night; --r0: cover 0%; --r1: cover 50%; }
@@ -607,7 +611,7 @@ footer .row { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: sp
 /* where CSS scroll-driven animations are missing, js/home.js drives the same keyframes: 1 s long, paused, their
    currentTime set from the scroll position (and ?fallback forces it here, to check it) */
 .sda-fallback .rig .rcard::after { animation-timeline: auto !important; animation-range: normal !important; animation-duration: 1s !important; animation-delay: 0s !important; animation-play-state: paused !important; }
-.sda-fallback :is(.cl, .sea, .sea-in, .veil, .ground, .ground-show, .ground-in, .ground .dusk-tint, .runway, .rig, .rig .descent, .rig .att-a, .rig .att-b, .rig .att-c, .rig .plane + .plane, .rig .beam, .rig .reel, .count-strip, .sky.dusk, .sky.night, .sky.live, .sky-light, .sky-light > i, .dome) {
+.sda-fallback :is(.cl, .sea, .sea-in, .veil, .ground, .ground-show, .ground-in, .ground .dusk-tint, .runway, .rig, .rig .descent, .rig .att-a, .rig .att-b, .rig .att-c, .rig .plane + .plane, .geared .rig .plane.p-golden, .rig .beam, .rig .reel, .count-strip, .sky.dusk, .sky.night, .sky.live, .sky-light, .sky-light > i, .dome) {
   animation-timeline: auto !important;
   animation-range: normal !important;
   animation-duration: 1s !important;
@@ -617,7 +621,7 @@ footer .row { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: sp
 .sda-fallback .sign { animation: none !important; }
 /* before the script runs there (and without it), hold every scroll animation at its start: the hero as it is */
 @supports not ((animation-timeline: scroll()) and (timeline-scope: --a)) {
-  :is(.cl, .sea, .sea-in, .veil, .ground, .ground-show, .ground-in, .ground .dusk-tint, .runway, .rig, .rig .descent, .rig .att-a, .rig .att-b, .rig .att-c, .rig .plane + .plane, .rig .beam, .rig .reel, .count-strip, .sky.dusk, .sky.night, .sky.live, .sky-light, .sky-light > i, .dome) {
+  :is(.cl, .sea, .sea-in, .veil, .ground, .ground-show, .ground-in, .ground .dusk-tint, .runway, .rig, .rig .descent, .rig .att-a, .rig .att-b, .rig .att-c, .rig .plane + .plane, .geared .rig .plane.p-golden, .rig .beam, .rig .reel, .count-strip, .sky.dusk, .sky.night, .sky.live, .sky-light, .sky-light > i, .dome) {
     animation-duration: 1s;
     animation-delay: 0s;
     animation-play-state: paused;

@@ -1,9 +1,9 @@
 // Meetbell home: the little script beside the CSS scroll-driven animations of home.css (look C, "fly with the plane").
 // js/boot.js adds it once the page has loaded, so none of it competes with the first paint.
 //   1. The card's meeting starts five minutes from now, on the visitor's own clock.
-//   2. In a quiet moment: html.ready (home.css then fetches the golden hour's pictures, the plane gets its gear-up
-//      ones), then on the first scroll or 3 s later html.art (the rest of the flight's); every one is decoded ahead,
-//      one at a time, and kept, so none is first decoded in the frame it scrolls into view.
+//   2. In a quiet moment: html.ready (the first screen's clouds), then once the visitor starts to scroll html.art (the
+//      rest of the flight's pictures); every one is decoded ahead, one at a time, and kept, so none is first decoded
+//      in the frame it scrolls into view; html.geared once the plane's gear-up picture is ready to cover the first.
 //   3. The card on the tow line swings a little when the scroll changes speed: a damped spring (the app's: stiffness
 //      60, damping ratio 0.2) toward a lean from the smoothed scroll acceleration. One `rotate` on one small layer,
 //      only while something moves; nothing with reduced motion.
@@ -49,8 +49,6 @@
 
   // The card's swing: one step of the spring (the app's numbers), from the scroll position y at frame time dt (s).
   const SPRING = { K: 60, ZETA: 0.2, GAIN: 2.6e-4, MAX: 6, SMOOTH: 0.12 };
-  // the rest of the flight's pictures come this long after the first ones, if no scroll has asked for them sooner
-  const ART_MS = 3000;
   function swingStep(s, y, dt) {
     const raw = (y - s.y) / dt;
     const prev = s.v;
@@ -81,11 +79,21 @@
       el.textContent = el.dataset.liveTime.replace('{time}', when);
     });
 
-    // The world's pictures come in two steps, after the page has loaded. First (.ready) what the first screen and the
-    // golden hour show: the golden clouds and the plane with its gear up. Then (.art) the rest of the flight (the deck,
-    // dusk, the city at night, the runway), on the first scroll or ART_MS later, whichever is first, so a phone that
-    // only reads the first screen fetches no more than it needs. Each is decoded ahead, one at a time in quiet
-    // moments, and kept, so the browser keeps it decoded until it is drawn.
+    // ---------- the fallback: the CSS keyframes driven by the scroll position ----------
+    // the world reads the stages' named view timelines from outside their subtrees, so it needs timeline-scope too
+    const CSS = root.CSS;
+    const supported = CSS && CSS.supports && CSS.supports('animation-timeline: scroll()') && CSS.supports('timeline-scope: --a');
+    const fallback = (!supported || /[?&]fallback\b/.test(query)) && !reduce.matches;
+    const SUBJECT = { '--hero': '#hero', '--golden': '#st-golden', '--deck': '#st-deck', '--dusk': '#st-dusk', '--night': '#st-night', '--land': '#st-land' };
+    const items = [];
+
+    // The world's pictures come in two steps, after the page has loaded: first (.ready) the first screen's clouds,
+    // which the page has always fetched after load; then, once the visitor starts to scroll (.art), the rest of the
+    // flight: the plane's other pictures, the golden hour's near clouds, the deck, dusk, the city at night, the
+    // runway. A visitor who only reads the first screen fetches no more than the page did before. Each picture is
+    // decoded ahead in the order the flight meets it, one at a time in quiet moments, and kept, so the browser keeps
+    // it decoded until it is drawn. The gear only comes up (.geared: the first picture fades out under the gear-up
+    // one) once the gear-up picture is decoded, so the plane is never missing for a moment.
     const kept = [];
     const decoding = [];
     const idle = root.requestIdleCallback ? (fn) => root.requestIdleCallback(fn, { timeout: 2000 }) : (fn) => root.setTimeout(fn, 50);
@@ -102,15 +110,8 @@
     }
     function decodeAhead(urls) {
       if (nodecode) return;
-      for (const u of urls) if (!decoding.includes(u) && !kept.some((k) => k.src.endsWith(u))) decoding.push(u);
+      for (const u of urls) if (!decoding.includes(u) && !kept.some((k) => k.src === u)) decoding.push(u);
       if (!busy) idle(decodeNext);
-    }
-    function sources(sel) {
-      doc.querySelectorAll(sel).forEach((img) => {
-        img.srcset = img.dataset.srcset;
-        img.removeAttribute('data-srcset');
-        if (img.decode) img.decode().catch(() => {});
-      });
     }
     let arted = false;
     function art() {
@@ -118,27 +119,31 @@
       arted = true;
       root.removeEventListener('scroll', art);
       html.classList.add('art');
-      sources('.rig img[data-srcset]');
+      doc.querySelectorAll('.rig img[data-srcset]').forEach((img) => {
+        img.srcset = img.dataset.srcset;
+        img.removeAttribute('data-srcset');
+        const decoded = img.decode ? img.decode() : Promise.resolve();
+        if (img.classList.contains('p-gearup')) {
+          decoded.then(() => {
+            html.classList.add('geared');
+            if (fallback) {
+              collect();
+              again();
+            }
+          }, () => {});
+        } else decoded.catch(() => {});
+      });
       decodeAhead(urlsOf(doc, (el) => root.getComputedStyle(el)));
     }
     function ready() {
       html.classList.add('ready');
       if (reduce.matches) return;
-      sources('.rig img.p-gearup[data-srcset], .rig img.p-goldgu[data-srcset]');
       decodeAhead(urlsOf(doc, (el) => root.getComputedStyle(el)));
-      root.addEventListener('scroll', art, { passive: true, once: true });
-      root.setTimeout(art, ART_MS);
+      if (root.scrollY > 0) art();
+      else root.addEventListener('scroll', art, { passive: true });
     }
     if (root.requestIdleCallback) root.requestIdleCallback(ready, { timeout: 1200 });
     else root.setTimeout(ready, 200);
-
-    // ---------- the fallback: the CSS keyframes driven by the scroll position ----------
-    // the world reads the stages' named view timelines from outside their subtrees, so it needs timeline-scope too
-    const CSS = root.CSS;
-    const supported = CSS && CSS.supports && CSS.supports('animation-timeline: scroll()') && CSS.supports('timeline-scope: --a');
-    const fallback = (!supported || /[?&]fallback\b/.test(query)) && !reduce.matches;
-    const SUBJECT = { '--hero': '#hero', '--golden': '#st-golden', '--deck': '#st-deck', '--dusk': '#st-dusk', '--night': '#st-night', '--land': '#st-land' };
-    const items = [];
 
     function measure() {
       const vh = root.innerHeight;
@@ -161,11 +166,11 @@
       for (const it of items) it.anim.currentTime = progress(y, it.a, it.b) * 1000;
     }
 
-    if (fallback) {
-      html.classList.add('sda-fallback');
-      // home.css gives every scroll-driven animation a 1 s duration under .sda-fallback, paused; collect them
+    // home.css gives every scroll-driven animation a 1 s duration under .sda-fallback, paused; collect them (again when
+    // one starts later, as the first picture's fade once the gear is up)
+    function collect() {
       for (const anim of doc.getAnimations()) {
-        if (!anim.animationName || /^(bob|rabbit|sign-rise|nudge)$/.test(anim.animationName)) continue;
+        if (!anim.animationName || /^(bob|rabbit|sign-rise|nudge)$/.test(anim.animationName) || items.some((it) => it.anim === anim)) continue;
         const fx = anim.effect;
         if (!fx || !fx.target) continue;
         const cs = root.getComputedStyle(fx.target, fx.pseudoElement || null);
@@ -174,10 +179,14 @@
         anim.pause();
         items.push({ anim, tl, r0: cs.getPropertyValue('--r0').trim() || '0%', r1: cs.getPropertyValue('--r1').trim() || '100%' });
       }
-      const again = () => {
-        measure();
-        drive();
-      };
+    }
+    function again() {
+      measure();
+      drive();
+    }
+    if (fallback) {
+      html.classList.add('sda-fallback');
+      collect();
       again();
       root.addEventListener('resize', again);
       if (root.ResizeObserver) new root.ResizeObserver(again).observe(doc.body);
@@ -212,5 +221,5 @@
     if (swing || fallback) root.addEventListener('scroll', onScroll, { passive: true });
   }
 
-  return { timeText, point, progress, swingStep, SPRING, ART_MS, urlsOf, start };
+  return { timeText, point, progress, swingStep, SPRING, urlsOf, start };
 });

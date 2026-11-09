@@ -76,17 +76,30 @@ test('urlsOf: every picture the world uses, once, in the order of the page', () 
   assert.deepEqual(Home.urlsOf(doc, (el) => ({ backgroundImage: el.bg })), ['img/a.webp', 'img/b.webp']);
 });
 
-test('the world\'s pictures come in two steps after load: the golden hour first, the rest of the flight later', () => {
+test("the world's pictures come in two steps after load: the first screen's clouds, then the rest once the visitor scrolls", () => {
   const css = read('home.css');
   const tierOf = (file) => [...css.matchAll(/([^{}]*)\{[^}]*url\(img\/(?:sky|world)\/([\w-]+)\.webp\)/g)].filter((m) => m[2] === file).map((m) => (/\.art /.test(m[1]) ? 'art' : /\.ready/.test(m[1]) ? 'ready' : 'first'));
-  for (const f of ['golden-whole', 'cloud-golden-soft']) assert.deepEqual([...new Set(tierOf(f))], ['ready'], `${f} with the golden hour`);
+  assert.deepEqual([...new Set(tierOf('golden-whole'))], ['ready'], "the first screen's clouds, as the live home fetched them");
   // (dusk-whole is also the first screen's cloud when the live sky is at twilight)
-  for (const f of ['sky-dusk', 'sky-night', 'cloud-dusk-soft', 'cloud-night-soft', 'deck-golden-back-960', 'deck-golden-front-960', 'deck-fog-back-960', 'deck-fog-front-960', 'city-desktop', 'city-phone', 'runway-desktop', 'runway-phone']) {
+  for (const f of ['cloud-golden-soft', 'sky-dusk', 'sky-night', 'cloud-dusk-soft', 'cloud-night-soft', 'deck-golden-back-960', 'deck-golden-front-960', 'deck-fog-back-960', 'deck-fog-front-960', 'city-desktop', 'city-phone', 'runway-desktop', 'runway-phone']) {
     assert.ok(tierOf(f).length && tierOf(f).every((t) => t === 'art'), `${f} later (${tierOf(f)})`);
   }
   const js = read('js/home.js');
-  assert.match(js, /addEventListener\('scroll', art, \{ passive: true, once: true \}\)/, 'the first scroll asks for the rest');
-  assert.ok(Home.ART_MS >= 2000 && Home.ART_MS <= 5000, 'or a few seconds after the first');
+  assert.match(js, /addEventListener\('scroll', art, \{ passive: true \}\)/, 'the first scroll asks for the rest');
+  assert.doesNotMatch(js, /setTimeout\(art/, 'never by a timer: a visitor who only reads the first screen fetches no more');
+});
+
+test('the gear really comes up: the first picture goes once the gear-up one is decoded, and a picture with no source draws nothing', () => {
+  const css = read('home.css');
+  assert.match(css, /\.plane\.p-golden \{ --tl: --hero; --r0: exit 45%; --r1: exit 52%; \}/, 'after the gear-up picture is in (exit 30-45 %)');
+  assert.match(css, /\.geared \.rig \.plane\.p-golden \{ animation-name: fade-out; \}/);
+  assert.doesNotMatch(css, /(^|[,{]\s*)\.rig \.plane\.p-golden[^{]*\{[^}]*animation-name/m, 'never before .geared: without the gear-up picture the plane would vanish');
+  assert.match(css, /\.rig img\.plane:not\(\[src\], \[srcset\]\) \{ visibility: hidden; \}/);
+  const js = read('js/home.js');
+  assert.match(js, /classList\.contains\('p-gearup'\)\) \{\s*decoded\.then\(\(\) => \{\s*html\.classList\.add\('geared'\)/);
+  const pose = home.match(/<div class="pose">([\s\S]*?)<i class="beam">/)[1];
+  const order = [...pose.matchAll(/class="plane (p-[\w-]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(order, ['p-golden', 'p-gearup', 'p-goldgu', 'p-dusk', 'p-nightgu', 'p-night'], 'the pictures in the order the flight shows them, each over the last');
 });
 
 test('the home keeps every SEO part of the live home', () => {
