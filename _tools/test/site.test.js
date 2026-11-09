@@ -288,5 +288,5 @@ test('the hero paints cheaply: one baked plane picture to start, no filter or bl
   assert.ok(pics.length >= 2 && pics.every((p) => /class="plane /.test(p)), 'the pose is a stack of plane pictures');
   assert.match(pics[0], /\ssrc="img\/sky\/plane-golden-725\.webp"[^>]*fetchpriority="high"/, 'the first is the golden plane, fetched first');
   for (const p of pics.slice(1)) assert.doesNotMatch(p, /\s(src|srcset)=/, 'the others have no source until the page has loaded');
-  for (const sky of ['golden', 'day', 'night', 'golden-gearup', 'dusk-gearup', 'night-gearup']) for (const w of [725, 1360]) assert.ok(fs.existsSync(path.join(ROOT, 'img', 'sky', `plane-${sky}-${w}.webp`)), `plane-${sky}-${w}.webp`);
+  for (const sky of ['golden', 'day', 'night', 'golden-gearup', 'day-gearup', 'dusk-gearup', 'night-gearup']) for (const w of [725, 1360]) assert.ok(fs.existsSync(path.join(ROOT, 'img', 'sky', `plane-${sky}-${w}.webp`)), `plane-${sky}-${w}.webp`);
 });

@@ -579,7 +579,7 @@ footer .row { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: sp
   .world, .ground-show { display: none; }
   body { background: linear-gradient(#c9a48c 0, #2a2d6a 120vh, #0b1030 260vh) #0b1030; }
   .sky-hero { background: #c9a48c url(img/sky/golden-d.webp) center / cover no-repeat; overflow: hidden; }
-  .rig { position: absolute; z-index: 2; }
+  .rig { position: absolute; z-index: 3; }
   .rig .plane + .plane, .rig .beam { display: none; }
   .sign { -webkit-backdrop-filter: none; backdrop-filter: none; }
   #st-deck { height: 0; }
