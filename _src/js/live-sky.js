@@ -162,6 +162,20 @@
     return Math.min(0.9, Math.max(BAND[0], Math.round((wordsTop / heroHeight - 0.02) * 100) / 100));
   }
 
+  // The plane's pictures for this light: the golden ones the page starts with, the day ones, or after dark (twilight
+  // too) the ones with the cabin lights on. A picture with no variant for this light keeps its own; one that has no
+  // source yet gets it in data-srcset, which the page's script (js/home.js) turns into its source after load.
+  function lightPlanes(pictures, phase) {
+    const kind = phase === 'golden' ? null : phase === 'day' ? 'daySrcset' : 'nightSrcset';
+    if (!kind) return;
+    for (const el of pictures) {
+      const set = el.dataset[kind];
+      if (!set) continue;
+      if (el.dataset.srcset) el.dataset.srcset = set;
+      else el.srcset = set;
+    }
+  }
+
   // Where painting is worth it: not on a phone (a coarse pointer on a screen under 1024 px) and not on 4 cores or
   // fewer (or unknown); there the painted golden-hour picture stays. js/boot.js applies the same rule before it
   // fetches this file at all.
@@ -283,16 +297,7 @@
     await yieldNow();
 
     // the plane for this light: the golden picture the page starts with, the day one, or after dark its cabin lights on
-    // (a picture that has no source yet gets it in data-srcset, which the page's script gives it when it loads)
-    const kind = phase === 'golden' ? null : phase === 'day' ? 'daySrcset' : 'nightSrcset';
-    if (kind) {
-      doc.querySelectorAll('[data-day-srcset], [data-night-srcset]').forEach((el) => {
-        const set = el.dataset[kind];
-        if (!set) return;
-        if (el.dataset.srcset) el.dataset.srcset = set;
-        else el.srcset = set;
-      });
-    }
+    lightPlanes(doc.querySelectorAll('[data-day-srcset], [data-night-srcset]'), phase);
     // the cloud for this light comes from the stylesheet (data-phase), mirrored when the Sun is east (data-sun)
 
     await yieldNow();
@@ -311,5 +316,5 @@
     else root.addEventListener('load', later, { once: true });
   }
 
-  return { NAVY, INK, BAND, TOP, NAV_SCRIM, placeFor, phaseOf, contrast, mix, samplePixels, chooseInk, navScrim, bandStart, placeFromOffsets, timeText, shouldPaint, runInSlices, newGrid, fillRows, gridPixels, start };
+  return { NAVY, INK, BAND, TOP, NAV_SCRIM, placeFor, phaseOf, contrast, mix, samplePixels, chooseInk, navScrim, bandStart, placeFromOffsets, timeText, lightPlanes, shouldPaint, runInSlices, newGrid, fillRows, gridPixels, start };
 });

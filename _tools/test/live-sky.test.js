@@ -167,3 +167,21 @@ test('runInSlices: the work is done in slices of at most the budget, waiting bet
   assert.ok(slices.every((s) => s <= 15), `slices ${slices.join(',')} stay within the budget plus one unit`);
   assert.ok(slices.length >= 7);
 });
+
+test("lightPlanes: the plane's pictures for the light; one with no variant keeps its own, one not loaded yet gets it later", () => {
+  const pic = (ds, srcset = '') => ({ dataset: { ...ds }, srcset });
+  const first = pic({ daySrcset: 'day.webp 725w', nightSrcset: 'night.webp 725w' }, 'golden.webp 725w');
+  const gearUp = pic({ srcset: 'golden-gearup.webp 725w', nightSrcset: 'night-gearup.webp 725w' });
+  Live.lightPlanes([first, gearUp], 'golden');
+  assert.equal(first.srcset, 'golden.webp 725w', 'golden: as the page starts');
+  Live.lightPlanes([first, gearUp], 'day');
+  assert.equal(first.srcset, 'day.webp 725w');
+  assert.equal(gearUp.dataset.srcset, 'golden-gearup.webp 725w', 'no day variant: it keeps its own');
+  Live.lightPlanes([first, gearUp], 'night');
+  assert.equal(first.srcset, 'night.webp 725w');
+  assert.equal(gearUp.dataset.srcset, 'night-gearup.webp 725w', "not loaded yet: the page's script gives it this one");
+  assert.equal(gearUp.srcset, '', 'and nothing is fetched before that');
+  const loaded = pic({ nightSrcset: 'night-gearup.webp 725w' }, 'golden-gearup.webp 725w');
+  Live.lightPlanes([loaded], 'twilight');
+  assert.equal(loaded.srcset, 'night-gearup.webp 725w', 'already loaded: its source changes');
+});

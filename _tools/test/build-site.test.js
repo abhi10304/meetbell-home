@@ -189,3 +189,27 @@ test('bundles: the build joins the listed sources into one published file, in or
   fs.appendFileSync(path.join(out, 'js', 'ab.js'), '// edited');
   assert.deepEqual(B.checkBuilt({ srcDir: src, root: out }), ['js/ab.js differs from a fresh build']);
 });
+
+test("stylesheetFor: style.css unless the config names a page's own; only a .css file at the root", () => {
+  assert.equal(B.stylesheetFor({}, 'faq.html'), 'style.css');
+  assert.equal(B.stylesheetFor({ stylesheets: { 'index.html': 'home.css' } }, 'index.html'), 'home.css');
+  assert.equal(B.stylesheetFor({ stylesheets: { 'index.html': 'home.css' } }, 'faq.html'), 'style.css');
+  for (const bad of ['../x.css', 'https://cdn.example/x.css', 'x.js', 'css/x.css']) assert.throws(() => B.stylesheetFor({ stylesheets: { 'a.html': bad } }, 'a.html'), /stylesheet/);
+});
+
+test('the build gives each page its own stylesheet through %STYLESHEET% in the shared head', () => {
+  const src = fs.mkdtempSync(path.join(os.tmpdir(), 'mb-sheet-'));
+  const out = fs.mkdtempSync(path.join(os.tmpdir(), 'mb-sheet-out-'));
+  try {
+    fs.mkdirSync(path.join(src, '_layout'));
+    fs.writeFileSync(path.join(src, '_layout', 'head.html'), '<link rel="stylesheet" href="%STYLESHEET%" />');
+    fs.writeFileSync(path.join(src, 'site.config.json'), JSON.stringify({ ...GOOD, stylesheets: { 'index.html': 'home.css' } }));
+    for (const p of ['index.html', 'faq.html']) fs.writeFileSync(path.join(src, p), `<title>${p}</title><link rel="canonical" href="%SITE_URL%" />%HEAD%<main><h1>x</h1></main>`);
+    B.buildSite({ srcDir: src, outDir: out, imgDir: path.join(out, 'img') });
+    assert.match(fs.readFileSync(path.join(out, 'index.html'), 'utf8'), /href="home.css"/);
+    assert.match(fs.readFileSync(path.join(out, 'faq.html'), 'utf8'), /href="style.css"/);
+  } finally {
+    fs.rmSync(src, { recursive: true, force: true });
+    fs.rmSync(out, { recursive: true, force: true });
+  }
+});

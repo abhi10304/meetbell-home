@@ -1,0 +1,159 @@
+// The home (look C, "fly with the plane"). What these pin, and why:
+// - js/home.js: the card's time, the scroll-range arithmetic the Firefox fallback uses (the same "cover / contain /
+//   entry / exit" points CSS scroll-driven animations use), and the card's swing settling back to rest;
+// - the home keeps every SEO part of the live home it replaced: title, description, canonical, social tags, the three
+//   JSON-LD blocks, relative internal links, the store buttons first, the works-with row, the accessibility statement;
+// - in a real browser: the plane's stacked pictures stay exactly on top of each other at every scroll position (a
+//   pixel apart shows as a double plane), and with reduced motion nothing animates.
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('fs');
+const path = require('path');
+const B = require('../build-site.js');
+const Home = require('../../_src/js/home.js');
+
+const ROOT = B.ROOT;
+const CONFIG = B.readConfig();
+const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/\r\n/g, '\n');
+const home = read('index.html');
+const pick = (h, re) => (h.match(re) || [])[1];
+
+test('timeText: the card\'s time in English 12-hour form without Intl', () => {
+  assert.equal(Home.timeText(new Date(2026, 10, 9, 16, 35)), '4:35 PM');
+  assert.equal(Home.timeText(new Date(2026, 10, 9, 0, 5)), '12:05 AM');
+  assert.equal(Home.timeText(new Date(2026, 10, 9, 12, 0)), '12:00 PM');
+});
+
+test('point: the scroll position of a range point, as CSS view timelines place it', () => {
+  const vh = 900;
+  const tall = { top: 2000, height: 3000 }; // taller than the screen
+  assert.equal(Home.point('cover 0%', tall, 99999, vh), 1100, 'cover 0%: its top at the screen\'s bottom');
+  assert.equal(Home.point('cover 100%', tall, 99999, vh), 5000, 'cover 100%: its bottom at the screen\'s top');
+  assert.equal(Home.point('contain 0%', tall, 99999, vh), 2000, 'contain 0%: its top at the screen\'s top');
+  assert.equal(Home.point('contain 100%', tall, 99999, vh), 4100, 'contain 100%: its bottom at the screen\'s bottom');
+  assert.equal(Home.point('exit 0%', tall, 99999, vh), 4100);
+  assert.equal(Home.point('entry 100%', tall, 99999, vh), 2000);
+  assert.equal(Home.point('cover 50%', tall, 99999, vh), 3050);
+  const short = { top: 2000, height: 400 }; // shorter than the screen
+  assert.equal(Home.point('contain 0%', short, 99999, vh), 1500, 'a short one is contained once its bottom is in');
+  assert.equal(Home.point('contain 100%', short, 99999, vh), 2000);
+  assert.equal(Home.point('cover 40vh', tall, 99999, vh), 1100 + 360);
+  assert.equal(Home.point('25%', null, 8000, vh), 2000, 'a plain percentage is of the root\'s whole scroll');
+  assert.equal(Home.point('nonsense', tall, 99999, vh), 0);
+});
+
+test('progress: clamped to 0..1, and a range of no length is a step', () => {
+  assert.equal(Home.progress(50, 100, 200), 0);
+  assert.equal(Home.progress(150, 100, 200), 0.5);
+  assert.equal(Home.progress(250, 100, 200), 1);
+  assert.equal(Home.progress(99, 100, 100), 0);
+  assert.equal(Home.progress(100, 100, 100), 1);
+});
+
+test('the card\'s swing: a lean while the scroll speeds up, then back to rest within a few seconds, never past a few degrees', () => {
+  let s = { y: 0, v: 0, theta: 0, omega: 0, still: 0 };
+  const dt = 1 / 60;
+  let y = 0;
+  let most = 0;
+  for (let i = 0; i < 60; i++) {
+    y += 40 * Math.min(1, i / 10); // a flick: up to 2,400 px/s
+    s = Home.swingStep(s, y, dt);
+    most = Math.max(most, Math.abs(s.theta));
+  }
+  assert.ok(most > 0.5, `it leans (${most.toFixed(2)} deg)`);
+  for (let i = 0; i < 240; i++) {
+    s = Home.swingStep(s, y, dt); // the scroll stops
+    most = Math.max(most, Math.abs(s.theta));
+  }
+  assert.ok(most <= Home.SPRING.MAX * 1.6, `at most ${most.toFixed(2)} deg`);
+  assert.ok(Math.abs(s.theta) < 0.05 && Math.abs(s.omega) < 0.2, `at rest 4 s later (${s.theta.toFixed(3)} deg)`);
+  assert.ok(s.still > 3.9, 'and it knows the scroll has been still');
+});
+
+test('urlsOf: every picture the world uses, once, in the order of the page', () => {
+  const els = [{ bg: 'url("img/a.webp")' }, { bg: 'none' }, { bg: 'url("img/b.webp"), linear-gradient(red, blue)' }, { bg: 'url(img/a.webp)' }];
+  const doc = { querySelectorAll: () => els };
+  assert.deepEqual(Home.urlsOf(doc, (el) => ({ backgroundImage: el.bg })), ['img/a.webp', 'img/b.webp']);
+});
+
+test('the home keeps every SEO part of the live home', () => {
+  assert.equal(B.htmlToText(pick(home, /<title>([\s\S]*?)<\/title>/)), 'Meetbell: meeting reminder app for Windows and Mac');
+  assert.match(home, /<meta name="description" content="A free Windows and Mac app: a little airliner flies across your screen before every meeting, towing your reminder\. Join in one click\. No account, no ads\." \/>/);
+  assert.match(home, new RegExp(`<link rel="canonical" href="${CONFIG.siteUrl}" />`));
+  for (const tag of ['og:type', 'og:site_name', 'og:title', 'og:description', 'og:url', 'og:image', 'og:image:alt']) assert.match(home, new RegExp(`<meta property="${tag}" content="[^"]+" />`), tag);
+  for (const tag of ['twitter:card', 'twitter:title', 'twitter:description', 'twitter:image']) assert.match(home, new RegExp(`<meta name="${tag}" content="[^"]+" />`), tag);
+  const types = [...home.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1])['@type']);
+  assert.deepEqual(types, ['SoftwareApplication', 'Person', 'WebSite']);
+  const main = pick(home, /<main[^>]*>([\s\S]*?)<\/main>/);
+  const footer = pick(home, /<footer>([\s\S]*?)<\/footer>/);
+  const nav = pick(home, /<header class="top">([\s\S]*?)<\/header>/);
+  for (const part of [main, footer, nav]) assert.doesNotMatch(part, new RegExp(`href="${CONFIG.siteUrl}`), 'internal links are relative');
+  for (const page of ['features.html', 'faq.html', 'guides.html', 'privacy.html', 'for-it.html', 'about.html', 'compare-windows-notifications.html']) assert.ok(main.includes(`href="${page}"`), `main links ${page}`);
+  assert.ok(footer.includes('href="accessibility.html"'), 'the accessibility statement');
+  const hero = pick(home, /<section class="sky-hero"[^>]*>([\s\S]*?)<\/section>/);
+  const links = [...hero.matchAll(/<a [^>]*href="([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(links, [CONFIG.msStoreUrl, CONFIG.macStoreUrl], 'the hero\'s first and only links are the two stores');
+  const works = [...pick(main, /<ul class="works">([\s\S]*?)<\/ul>/).matchAll(/<li>/g)].length;
+  assert.equal(works, 15, 'the works-with row');
+  assert.doesNotMatch(home, /hreflang/, 'one language, no hreflang (as the live home)');
+  assert.equal((home.match(/<h2[\s>]/g) || []).length, 13, 'every section keeps its heading (and the footer\'s four)');
+});
+
+// ---------- in a real browser (skipped where there is no Chrome) ----------
+const CHROME = ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/chromium'].some((p) => fs.existsSync(p)) || !!process.env.CHROME_PATH;
+
+async function withHome(opts, fn) {
+  const { launchChrome } = require('../shoot-pages.js');
+  const { startServer } = require('../site-audit.js');
+  const { server, base } = await startServer(ROOT);
+  const chrome = await launchChrome();
+  try {
+    const tab = await chrome.open(base + 'index.html?at=golden', { theme: 'dark', ...opts });
+    await tab.evaluate("new Promise((r) => { const t0 = Date.now(); const t = () => (document.documentElement.classList.contains('ready') || Date.now() - t0 > 8000 ? r() : setTimeout(t, 50)); t(); })");
+    return await fn(tab);
+  } finally {
+    await chrome.close();
+    server.close();
+  }
+}
+
+test('in Chrome: the plane\'s stacked pictures stay exactly on top of each other at every scroll position', { skip: !CHROME, timeout: 180000 }, async () => {
+  for (const view of [{ width: 1440, height: 900 }, { width: 1280, height: 590, deviceScaleFactor: 1.5 }, { width: 390, height: 844, deviceScaleFactor: 2, mobile: true }]) {
+    await withHome(view, async (tab) => {
+      const max = await tab.evaluate('document.documentElement.scrollHeight - innerHeight');
+      let worst = 0;
+      for (let i = 0; i <= 24; i++) {
+        const y = Math.round((i / 24) * max);
+        const d = await tab.evaluate(`(async () => {
+          scrollTo(0, ${y});
+          await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+          const r = [...document.querySelectorAll('.rig img.plane')].map((p) => p.getBoundingClientRect());
+          return Math.max(...r.map((b) => Math.max(Math.abs(b.left - r[0].left), Math.abs(b.top - r[0].top), Math.abs(b.width - r[0].width), Math.abs(b.height - r[0].height))));
+        })()`);
+        worst = Math.max(worst, d);
+      }
+      assert.ok(worst < 0.01, `${view.width} x ${view.height}: the pictures are ${worst} px apart`);
+    });
+  }
+});
+
+test('in Chrome: with reduced motion nothing animates, and one still plane stays in the hero', { skip: !CHROME, timeout: 120000 }, async () => {
+  for (const view of [{ width: 1440, height: 900 }, { width: 390, height: 844, deviceScaleFactor: 2, mobile: true }]) {
+    await withHome({ ...view, reducedMotion: true }, async (tab) => {
+      await tab.evaluate('new Promise((r) => setTimeout(r, 800))');
+      const r = await tab.evaluate(`(async () => {
+        const before = document.getAnimations().length;
+        scrollTo(0, 3000);
+        await new Promise((r) => setTimeout(r, 300));
+        const visible = [...document.querySelectorAll('.rig img.plane')].filter((p) => p.checkVisibility({ checkOpacity: true }) && p.getBoundingClientRect().width > 0).length;
+        const rig = document.querySelector('.rig').getBoundingClientRect();
+        return { before, after: document.getAnimations().length, visible, world: getComputedStyle(document.querySelector('.world')).display, rigTop: rig.top };
+      })()`);
+      assert.equal(r.before, 0, `${view.width}: no animation`);
+      assert.equal(r.after, 0, `${view.width}: none after a scroll either`);
+      assert.equal(r.visible, 1, 'one plane picture');
+      assert.equal(r.world, 'none', 'no moving world');
+      assert.ok(r.rigTop < -2000, 'the plane stays in the hero, which has scrolled away');
+    });
+  }
+});

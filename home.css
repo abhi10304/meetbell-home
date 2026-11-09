@@ -159,7 +159,9 @@ header.top {
 }
 .rig .flight { position: relative; width: 100%; --glow: #8f86ff; --ink: #5b4fd6; }
 .rig .flight .pose { position: relative; }
-.rig .plane { display: block; width: 113.3333%; max-width: none; height: auto; margin: -3.3333% 0 -11.6667% -6.6667%; }
+/* every picture the same box: the 725 px files are 725 x 363, a hair off 1360 x 681, so the ratio is set, not taken
+   from whichever file loaded (that was 1/32 px between two pictures) */
+.rig .plane { display: block; width: 113.3333%; max-width: none; height: auto; aspect-ratio: 1360 / 681; margin: -3.3333% 0 -11.6667% -6.6667%; }
 .rig .plane + .plane { position: absolute; top: 0; left: 0; margin: 0 0 0 -6.6667%; opacity: 0; } /* the first picture's top margin collapses through .pose, so .pose's top is already its top */
 .rig :is(.att-a, .att-b, .att-c) { transform-origin: 50% 50%; }
 .rig .beam {
