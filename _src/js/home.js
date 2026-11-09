@@ -1,9 +1,9 @@
 // Meetbell home: the little script beside the CSS scroll-driven animations of home.css (look C, "fly with the plane").
 // js/boot.js adds it once the page has loaded, so none of it competes with the first paint.
 //   1. The card's meeting starts five minutes from now, on the visitor's own clock.
-//   2. In a quiet moment: html.ready (home.css then fetches the world's pictures), the plane's other pictures (gear up,
-//      dusk, night) get their sources, and every picture of the world is decoded ahead, one at a time, and kept, so
-//      none is first decoded in the frame it scrolls into view.
+//   2. In a quiet moment: html.ready (home.css then fetches the golden hour's pictures, the plane gets its gear-up
+//      ones), then on the first scroll or 3 s later html.art (the rest of the flight's); every one is decoded ahead,
+//      one at a time, and kept, so none is first decoded in the frame it scrolls into view.
 //   3. The card on the tow line swings a little when the scroll changes speed: a damped spring (the app's: stiffness
 //      60, damping ratio 0.2) toward a lean from the smoothed scroll acceleration. One `rotate` on one small layer,
 //      only while something moves; nothing with reduced motion.
@@ -49,6 +49,8 @@
 
   // The card's swing: one step of the spring (the app's numbers), from the scroll position y at frame time dt (s).
   const SPRING = { K: 60, ZETA: 0.2, GAIN: 2.6e-4, MAX: 6, SMOOTH: 0.12 };
+  // the rest of the flight's pictures come this long after the first ones, if no scroll has asked for them sooner
+  const ART_MS = 3000;
   function swingStep(s, y, dt) {
     const raw = (y - s.y) / dt;
     const prev = s.v;
@@ -79,27 +81,53 @@
       el.textContent = el.dataset.liveTime.replace('{time}', when);
     });
 
-    // the decoded pictures are kept here, so the browser keeps them decoded until they are drawn
+    // The world's pictures come in two steps, after the page has loaded. First (.ready) what the first screen and the
+    // golden hour show: the golden clouds and the plane with its gear up. Then (.art) the rest of the flight (the deck,
+    // dusk, the city at night, the runway), on the first scroll or ART_MS later, whichever is first, so a phone that
+    // only reads the first screen fetches no more than it needs. Each is decoded ahead, one at a time in quiet
+    // moments, and kept, so the browser keeps it decoded until it is drawn.
     const kept = [];
+    const decoding = [];
+    const idle = root.requestIdleCallback ? (fn) => root.requestIdleCallback(fn, { timeout: 2000 }) : (fn) => root.setTimeout(fn, 50);
+    const nodecode = /[?&]nodecode/.test(query);
+    let busy = false;
+    function decodeNext() {
+      const url = decoding.shift();
+      if (!url) return void (busy = false);
+      busy = true;
+      const img = new root.Image();
+      img.src = url;
+      kept.push(img);
+      (img.decode ? img.decode() : Promise.resolve()).catch(() => {}).then(() => idle(decodeNext));
+    }
+    function decodeAhead(urls) {
+      if (nodecode) return;
+      for (const u of urls) if (!decoding.includes(u) && !kept.some((k) => k.src.endsWith(u))) decoding.push(u);
+      if (!busy) idle(decodeNext);
+    }
+    function sources(sel) {
+      doc.querySelectorAll(sel).forEach((img) => {
+        img.srcset = img.dataset.srcset;
+        img.removeAttribute('data-srcset');
+        if (img.decode) img.decode().catch(() => {});
+      });
+    }
+    let arted = false;
+    function art() {
+      if (arted) return;
+      arted = true;
+      root.removeEventListener('scroll', art);
+      html.classList.add('art');
+      sources('.rig img[data-srcset]');
+      decodeAhead(urlsOf(doc, (el) => root.getComputedStyle(el)));
+    }
     function ready() {
       html.classList.add('ready');
       if (reduce.matches) return;
-      doc.querySelectorAll('img[data-srcset]').forEach((img) => {
-        img.srcset = img.dataset.srcset;
-        img.removeAttribute('data-srcset');
-      });
-      const list = /[?&]nodecode/.test(query) ? [] : urlsOf(doc, (el) => root.getComputedStyle(el));
-      const idle = root.requestIdleCallback ? (fn) => root.requestIdleCallback(fn, { timeout: 2000 }) : (fn) => root.setTimeout(fn, 50);
-      const next = () => {
-        const url = list.shift();
-        if (!url) return;
-        const img = new root.Image();
-        img.src = url;
-        kept.push(img);
-        (img.decode ? img.decode() : Promise.resolve()).catch(() => {}).then(() => idle(next));
-      };
-      idle(next);
-      doc.querySelectorAll('.rig img.plane').forEach((img) => img.decode && img.decode().catch(() => {}));
+      sources('.rig img.p-gearup[data-srcset], .rig img.p-goldgu[data-srcset]');
+      decodeAhead(urlsOf(doc, (el) => root.getComputedStyle(el)));
+      root.addEventListener('scroll', art, { passive: true, once: true });
+      root.setTimeout(art, ART_MS);
     }
     if (root.requestIdleCallback) root.requestIdleCallback(ready, { timeout: 1200 });
     else root.setTimeout(ready, 200);
@@ -184,5 +212,5 @@
     if (swing || fallback) root.addEventListener('scroll', onScroll, { passive: true });
   }
 
-  return { timeText, point, progress, swingStep, SPRING, urlsOf, start };
+  return { timeText, point, progress, swingStep, SPRING, ART_MS, urlsOf, start };
 });

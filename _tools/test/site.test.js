@@ -281,7 +281,7 @@ test('the hero paints cheaply: one baked plane picture to start, no filter or bl
   assert.doesNotMatch(css, /^\s*\.rig \.bob \{[^}]*animation/m, 'the bob never runs during the first paint');
   assert.match(css, /\.ready \.rig \.bob \{ animation: bob/);
   assert.match(css, /\.ready \.cl\.hero-cloud, \.ready \.cl\.hero-far \{ background-image: url\(img\/sky\/golden-whole\.webp\)/);
-  for (const m of css.matchAll(/^([^{}@]*)\{[^}]*url\(img\/(?:world|sky\/(?!golden-[dp]\.webp))/gm)) assert.match(m[1], /\.ready|reduced/, `${m[1].trim()}: the world's pictures come only after load`);
+  for (const m of css.matchAll(/^([^{}@]*)\{[^}]*url\(img\/(?:world|sky\/(?!golden-[dp]\.webp))/gm)) assert.match(m[1], /\.ready|\.art|reduced/, `${m[1].trim()}: the world's pictures come only after load`);
   assert.ok(read('js/home.js').includes("classList.add('ready')"), 'home.js marks the page ready once it has loaded');
   const pose = pick(html['index.html'], /<div class="pose">([\s\S]*?)<i class="beam">/);
   const pics = [...pose.matchAll(/<img [^>]*>/g)].map((m) => m[0]);

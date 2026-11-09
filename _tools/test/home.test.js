@@ -76,6 +76,19 @@ test('urlsOf: every picture the world uses, once, in the order of the page', () 
   assert.deepEqual(Home.urlsOf(doc, (el) => ({ backgroundImage: el.bg })), ['img/a.webp', 'img/b.webp']);
 });
 
+test('the world\'s pictures come in two steps after load: the golden hour first, the rest of the flight later', () => {
+  const css = read('home.css');
+  const tierOf = (file) => [...css.matchAll(/([^{}]*)\{[^}]*url\(img\/(?:sky|world)\/([\w-]+)\.webp\)/g)].filter((m) => m[2] === file).map((m) => (/\.art /.test(m[1]) ? 'art' : /\.ready/.test(m[1]) ? 'ready' : 'first'));
+  for (const f of ['golden-whole', 'cloud-golden-soft']) assert.deepEqual([...new Set(tierOf(f))], ['ready'], `${f} with the golden hour`);
+  // (dusk-whole is also the first screen's cloud when the live sky is at twilight)
+  for (const f of ['sky-dusk', 'sky-night', 'cloud-dusk-soft', 'cloud-night-soft', 'deck-golden-back', 'deck-golden-front', 'deck-fog-back', 'deck-fog-front', 'city-desktop', 'city-phone', 'runway-desktop', 'runway-phone']) {
+    assert.ok(tierOf(f).length && tierOf(f).every((t) => t === 'art'), `${f} later (${tierOf(f)})`);
+  }
+  const js = read('js/home.js');
+  assert.match(js, /addEventListener\('scroll', art, \{ passive: true, once: true \}\)/, 'the first scroll asks for the rest');
+  assert.ok(Home.ART_MS >= 2000 && Home.ART_MS <= 5000, 'or a few seconds after the first');
+});
+
 test('the home keeps every SEO part of the live home', () => {
   assert.equal(B.htmlToText(pick(home, /<title>([\s\S]*?)<\/title>/)), 'Meetbell: meeting reminder app for Windows and Mac');
   assert.match(home, /<meta name="description" content="A free Windows and Mac app: a little airliner flies across your screen before every meeting, towing your reminder\. Join in one click\. No account, no ads\." \/>/);

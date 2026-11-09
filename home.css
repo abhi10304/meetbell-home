@@ -232,8 +232,8 @@ header.top {
 .sky.golden { background-color: #c9a48c; background-image: url(img/sky/golden-d.webp); }
 .sky.dusk { background-color: #2a2d6a; opacity: 0; }
 .sky.night { background-color: #0b1030; opacity: 0; }
-.ready .sky.dusk { background-image: url(img/world/sky-dusk.webp); }
-.ready .sky.night { background-image: url(img/world/sky-night.webp); }
+.art .sky.dusk { background-image: url(img/world/sky-dusk.webp); }
+.art .sky.night { background-image: url(img/world/sky-night.webp); }
 /* the visitor's own sky (js/live-sky.js, where painting is cheap) over the golden one on the first screen; it gives
    way to the golden hour once the hero's words have gone. Where the world is not drawn, the hero carries it. */
 .sky.live canvas, .sky-hero > .live-sky { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -275,11 +275,11 @@ header.top {
 /* clouds: each one a picture moving from (x0, y0, s0) to (x1, y1, s1) over its stage, fading o0 -> om -> o1 */
 .cl { left: 0; top: 0; background: center / 100% 100% no-repeat; aspect-ratio: 860 / 580; transform-origin: 0 0; }
 .ready .cl.w-golden { background-image: url(img/sky/golden-whole.webp); }
-.ready .cl.w-dusk { background-image: url(img/sky/dusk-whole.webp); }
-.ready .cl.w-night { background-image: url(img/sky/night-moon-whole.webp); }
+.art .cl.w-dusk { background-image: url(img/sky/dusk-whole.webp); }
+.art .cl.w-night { background-image: url(img/sky/night-moon-whole.webp); }
 .ready .cl.soft.w-golden { background-image: url(img/world/cloud-golden-soft.webp); }
-.ready .cl.soft.w-dusk { background-image: url(img/world/cloud-dusk-soft.webp); }
-.ready .cl.soft.w-night { background-image: url(img/world/cloud-night-soft.webp); }
+.art .cl.soft.w-dusk { background-image: url(img/world/cloud-dusk-soft.webp); }
+.art .cl.soft.w-night { background-image: url(img/world/cloud-night-soft.webp); }
 .cl { width: 52vw; }
 .cl.hero-cloud { width: 720px; left: auto; right: -300px; top: -40px; }
 .cl.hero-far { width: 360px; left: -70px; top: 200px; }
@@ -296,10 +296,10 @@ header.top {
 .sea { inset: 0; }
 .sea-in { position: absolute; inset: 0; }
 .deck { background: center / 100% 100% no-repeat; aspect-ratio: 1280 / 864; }
-.ready .deck.back { background-image: url(img/world/deck-golden-back.webp); }
-.ready .deck.front { background-image: url(img/world/deck-golden-front.webp); }
-.ready .deck.fog { background-image: url(img/world/deck-fog-back.webp); }
-.ready .deck.fog-front { background-image: url(img/world/deck-fog-front.webp); }
+.art .deck.back { background-image: url(img/world/deck-golden-back.webp); }
+.art .deck.front { background-image: url(img/world/deck-golden-front.webp); }
+.art .deck.fog { background-image: url(img/world/deck-fog-back.webp); }
+.art .deck.fog-front { background-image: url(img/world/deck-fog-front.webp); }
 .deck.d1 { width: 90vw; left: -24vw; top: 0; }
 .deck.d2 { width: 70vw; left: 40vw; top: 14vh; }
 .deck.d3 { width: 86vw; left: 30vw; top: 30vh; }
@@ -316,10 +316,10 @@ header.top {
 .ground { left: var(--g-left); top: var(--g-top); width: var(--rw); height: calc(100vh + 0.2 * var(--rw)); }
 .ground-show, .ground-in { position: absolute; inset: 0; }
 .ground .city { left: 0; top: 0; width: 100%; height: 100%; background: linear-gradient(transparent calc(0.06 * var(--rw)), #06070f calc(0.06 * var(--rw))) 0 0 / 100% 100% no-repeat; }
-.ready .ground .city { background: url(img/world/city-desktop.webp) 0 0 / 100% auto no-repeat, linear-gradient(transparent calc(0.06 * var(--rw)), #06070f calc(0.06 * var(--rw))) 0 0 / 100% 100% no-repeat; }
+.art .ground .city { background: url(img/world/city-desktop.webp) 0 0 / 100% auto no-repeat, linear-gradient(transparent calc(0.06 * var(--rw)), #06070f calc(0.06 * var(--rw))) 0 0 / 100% 100% no-repeat; }
 .ground .dusk-tint { left: 0; right: 0; bottom: 0; top: calc(0.05 * var(--rw)); background: linear-gradient(rgba(150, 130, 190, 0.5), rgba(60, 64, 120, 0.42) 8vh, rgba(24, 28, 70, 0.3) 30vh); }
 .runway { left: var(--g-left); top: calc(var(--g-top) + 0.025 * var(--rw)); width: var(--rw); aspect-ratio: 2400 / 520; background: center / 100% 100% no-repeat; opacity: 0; }
-.ready .runway { background-image: url(img/world/runway-desktop.webp); }
+.art .runway { background-image: url(img/world/runway-desktop.webp); }
 /* the approach lights' sequenced flashers, running in to the threshold twice a second */
 .runway .rabbit { position: absolute; width: 0.42%; aspect-ratio: 1; border-radius: 50%; translate: -50% -50%; background: radial-gradient(#fff 0 22%, rgba(220, 235, 255, 0.6) 40%, transparent 70%); opacity: 0; }
 .runway .rabbit:nth-child(1) { left: 8.1%; top: 48.7%; }
@@ -338,8 +338,8 @@ header.top {
 }
 @media (max-width: 759px) {
   .sky.golden { background-image: url(img/sky/golden-p.webp); }
-  .ready .ground .city { background: url(img/world/city-phone.webp) 0 0 / 100% auto no-repeat, linear-gradient(transparent calc(0.06 * var(--rw)), #06070f calc(0.06 * var(--rw))) 0 0 / 100% 100% no-repeat; }
-  .ready .runway { background-image: url(img/world/runway-phone.webp); }
+  .art .ground .city { background: url(img/world/city-phone.webp) 0 0 / 100% auto no-repeat, linear-gradient(transparent calc(0.06 * var(--rw)), #06070f calc(0.06 * var(--rw))) 0 0 / 100% 100% no-repeat; }
+  .art .runway { background-image: url(img/world/runway-phone.webp); }
   .cl.hero-cloud { width: 420px; right: -230px; top: 130px; }
   .cl.hero-far, .cl.g-far2, .cl.d-high2, .cl.n-far2, .world .g-mid { display: none; }
   .cl { width: 110vw; }
@@ -497,7 +497,7 @@ footer .row { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: sp
 .runway .rabbit:nth-child(6) { --i: 5; }
 
 /* ---------- the motion: CSS scroll-driven animations (compositor only) ----------
-   Each moving element names its timeline and range in --tl, --r0, --r1 (js/c.js reads the same three where
+   Each moving element names its timeline and range in --tl, --r0, --r1 (js/home.js reads the same three where
    scroll-driven animations are missing). One animation per element; nested wrappers add up. */
 @media (prefers-reduced-motion: no-preference) {
   .sc, .cl, .sea, .sea-in, .veil, .ground, .ground-in, .ground .dusk-tint, .runway, .rig, .rig .descent, .rig :is(.att-a, .att-b, .att-c),
@@ -593,13 +593,18 @@ footer .row { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: sp
 }
 
 /* forced colours: the world goes, the words and controls take the system's colours */
+/* forced colours: the world and the scrims go, the words and controls take the system's colours; the plane stays in
+   the hero as one still picture, as with reduced motion, so its card can still be tried */
 @media (forced-colors: active) {
-  .world, .rig { display: none; }
+  .world, .sky-hero::before, .sky-hero::after { display: none; }
+  .rig { position: absolute; }
+  .rig, .rig *, .rig .rcard::after { animation: none !important; }
+  .rig .plane + .plane, .rig .beam { display: none; }
   .sign, .sign.light { background: Canvas; color: CanvasText; border: 1px solid CanvasText; }
   .sky-hero { color: CanvasText; }
 }
 
-/* where CSS scroll-driven animations are missing, js/c.js drives the same keyframes: 1 s long, paused, their
+/* where CSS scroll-driven animations are missing, js/home.js drives the same keyframes: 1 s long, paused, their
    currentTime set from the scroll position (and ?fallback forces it here, to check it) */
 .sda-fallback .rig .rcard::after { animation-timeline: auto !important; animation-range: normal !important; animation-duration: 1s !important; animation-delay: 0s !important; animation-play-state: paused !important; }
 .sda-fallback :is(.cl, .sea, .sea-in, .veil, .ground, .ground-show, .ground-in, .ground .dusk-tint, .runway, .rig, .rig .descent, .rig .att-a, .rig .att-b, .rig .att-c, .rig .plane + .plane, .rig .beam, .rig .reel, .count-strip, .sky.dusk, .sky.night, .sky.live, .sky-light, .sky-light > i, .dome) {
@@ -619,4 +624,6 @@ footer .row { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: sp
   }
   .sign { animation: none; }
   .rig .rcard::after { animation-duration: 1s; animation-delay: 0s; animation-play-state: paused; }
+  /* until js/home.js drives them (and without script) the plane stays in the hero and scrolls away with it */
+  html:not(.sda-fallback) .rig { position: absolute; }
 }
