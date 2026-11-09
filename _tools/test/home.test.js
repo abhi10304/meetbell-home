@@ -95,6 +95,17 @@ test('the first paint draws only the golden sky and the light from the world; th
   assert.match(read('js/home.js'), /function ready\(\) \{\s*html\.classList\.add\('ready'\);[\s\S]*?if \(fallback\) \{\s*collect\(\);\s*again\(\);/, 'the fallback then drives the layers that came');
 });
 
+test("the light the hero's words rise into: the whole sky's top, by the words' own place, never a band behind them", () => {
+  const css = read('home.css');
+  assert.doesNotMatch(css, /\.say::before/, 'no glow box behind the words (it read as a peach band)');
+  assert.match(css, /\.sky-hero \.say \{ view-timeline: --say block;/);
+  assert.match(css, /timeline-scope: [^;]*--say/);
+  assert.match(css, /\.sky-light > i \{ --tl: --say; --r0: cover 12%; --r1: cover 26%; \}/, 'full once the words are about 60 % up the screen, on any screen height');
+  assert.match(css, /\.sky-light \{ --tl: --golden; --r0: contain 0%; --r1: contain 10%; \}/, 'gone once the words have left');
+  assert.match(css, /\[data-ink='light'\] \.sky-light \{ display: none; \}/, 'none behind white words');
+  assert.match(read('js/home.js'), /'--say': '#hero \.say'/, 'the fallback knows the words\' timeline');
+});
+
 test('the gear really comes up: the first picture goes once the gear-up one is decoded, and a picture with no source draws nothing', () => {
   const css = read('home.css');
   assert.match(css, /\.plane\.p-golden \{ --tl: --hero; --r0: exit 45%; --r1: exit 52%; \}/, 'after the gear-up picture is in (exit 30-45 %)');

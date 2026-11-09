@@ -21,7 +21,7 @@
 html {
   background: #0b1030;
   /* the stages' view timelines, visible to the fixed world and the plane */
-  timeline-scope: --hero, --golden, --deck, --dusk, --night, --land;
+  timeline-scope: --hero, --say, --golden, --deck, --dusk, --night, --land;
 }
 body {
   margin: 0;
@@ -107,7 +107,7 @@ header.top {
 /* the live sky (js/live-sky.js, where painting is cheap) may choose white words */
 .sky-hero[data-ink='light'] { --sky-ink: #fff; --sky-ring-in: #12163a; }
 .sky-hero[data-ink='light'] .btn { background: #fff; color: #12163a; }
-.sky-hero .say { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 56px; align-items: end; }
+.sky-hero .say { view-timeline: --say block; position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 56px; align-items: end; }
 .sky-hero h1 {
   margin: 0;
   font-family: 'Segoe UI Variable Display', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
@@ -266,7 +266,7 @@ html:not(.ready) .world > :not(.golden, .sky-light), html:not(.ready) .world.fro
 .sky-light { inset: 0; }
 .sky-light > i {
   position: absolute; inset: 0; opacity: 0;
-  background: linear-gradient(rgb(var(--light) / 0.42), rgb(var(--light) / 0.36) 22%, rgb(var(--light) / 0.16) 44%, rgb(var(--light) / 0) 62%);
+  background: linear-gradient(rgb(var(--light) / 0.44), rgb(var(--light) / 0.4) 25%, rgb(var(--light) / 0.3) 45%, rgb(var(--light) / 0.14) 62%, rgb(var(--light) / 0) 76%);
 }
 .world { --light: 255 236 218; }
 [data-phase='day'] .world { --light: 238 245 255; }
@@ -489,7 +489,8 @@ footer .row { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: sp
 .plane.p-goldgu { --tl: --golden; --r0: contain 0%; --r1: contain 10%; }
 .sky.live { --tl: --golden; --r0: contain 0%; --r1: contain 10%; }
 .sky-light { --tl: --golden; --r0: contain 0%; --r1: contain 10%; }
-.sky-light > i { --tl: --hero; --r0: exit 4%; --r1: exit 18%; }
+/* (by the words' own place on screen, not the hero's: on a short screen they rise long before the hero leaves) */
+.sky-light > i { --tl: --say; --r0: cover 12%; --r1: cover 26%; }
 .rig .rcard::after { --tl: --hero; --r0: exit 0%; --r1: exit 18%; }
 .plane.p-dusk { --tl: --deck; --r0: cover 46%; --r1: cover 54%; }
 .plane.p-nightgu { --tl: --dusk; --r0: cover 70%; --r1: cover 95%; }

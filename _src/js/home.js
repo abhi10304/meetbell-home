@@ -84,7 +84,7 @@
     const CSS = root.CSS;
     const supported = CSS && CSS.supports && CSS.supports('animation-timeline: scroll()') && CSS.supports('timeline-scope: --a');
     const fallback = (!supported || /[?&]fallback\b/.test(query)) && !reduce.matches;
-    const SUBJECT = { '--hero': '#hero', '--golden': '#st-golden', '--deck': '#st-deck', '--dusk': '#st-dusk', '--night': '#st-night', '--land': '#st-land' };
+    const SUBJECT = { '--hero': '#hero', '--say': '#hero .say', '--golden': '#st-golden', '--deck': '#st-deck', '--dusk': '#st-dusk', '--night': '#st-night', '--land': '#st-land' };
     const items = [];
 
     // The world's pictures come in two steps, after the page has loaded: first (.ready) the first screen's clouds,
