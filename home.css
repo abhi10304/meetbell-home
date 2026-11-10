@@ -404,6 +404,15 @@ html:not(.ready) .world > :not(.golden, .sky-light), html:not(.ready) .world.fro
    behind it in every frame, three to five times the compositing work of the whole scroll. The glass is as opaque as
    the phone's instead, which reads the same: the world shows through at 8-14 %. */
 .stage > .col { padding-top: var(--gap); }
+/* The first paint lays out the hero and the sign just under it alone: every sign below is skipped (about a second of
+   layout on a slow phone, the gap between this home's phone LCP and seo-1's). js/home.js then lays them out in quiet
+   moments, top to bottom, for good (.laid); without script each is laid out as it comes near. The sign just under
+   the first screen is never skipped: it is always near, and skipped it was laid out in one long task right after the
+   first paint. A fixed guess, not "auto": remembering sizes made
+   Chrome lay every skipped sign out in one long task right after the first paint (as seo-1's own note found). The
+   landing's sign keeps its place exactly, for the runway's timing. */
+.stage:not(.land) .sign, .foot .sign { content-visibility: auto; contain-intrinsic-block-size: 320px; }
+.stage:not(.land) .sign.laid, .foot .sign.laid, #how > .sign:first-child { content-visibility: visible; }
 .sign {
   position: relative;
   padding: 30px 32px;

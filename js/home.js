@@ -11,6 +11,10 @@
 //   4. Where CSS scroll-driven animations are missing (Firefox; ?fallback forces it to check it), the same keyframes
 //      are paused and their currentTime set from the scroll position: one passive scroll listener, one
 //      requestAnimationFrame, the stages' positions measured only on load and resize (no layout reads per frame).
+//   5. The first paint lays out the hero and the sign under it alone: home.css skips every sign below (content-
+//      visibility). From here, in quiet moments, the signs are laid out for good (.laid), top to bottom, a few at a
+//      time, so that layout (about a second on a slow phone) is neither in front of the first paint nor one long task
+//      after it, and every size has settled before the visitor scrolls there.
 (function (root, factory) {
   const api = factory(root);
   if (typeof module === 'object' && module.exports) module.exports = api;
@@ -150,6 +154,8 @@
     }
     if (root.requestIdleCallback) root.requestIdleCallback(ready, { timeout: 1200 });
     else root.setTimeout(ready, 200);
+    // the signs the first paint skipped, laid out one a frame from now on (with reduced motion too)
+    layOut(doc.querySelectorAll('.stage:not(.land) .sign, .foot .sign'), idle);
 
     function measure() {
       const vh = root.innerHeight;
@@ -227,5 +233,23 @@
     if (swing || fallback) root.addEventListener('scroll', onScroll, { passive: true });
   }
 
-  return { timeText, point, progress, swingStep, SPRING, urlsOf, start };
+  // Lays the signs out for good in the page's order: the first at once (the next frame lays it out), then in each quiet
+  // moment `schedule` gives (requestIdleCallback's deadline) as many as fit: each laid out there and then, while more
+  // than 25 ms of the moment are left, at least one. So no task is long, and the frames between carry no layout of
+  // their own (a sign a frame added a frame's work for every sign). Without a deadline, one at a time.
+  function layOut(signs, schedule, done) {
+    let i = 0;
+    (function next(quiet) {
+      do {
+        if (i >= signs.length) return void (done && done());
+        const sign = signs[i++];
+        sign.classList.add('laid');
+        if (quiet) sign.getBoundingClientRect();
+      } while (quiet && quiet.timeRemaining() > 25);
+      if (i < signs.length) schedule(next);
+      else if (done) done();
+    })();
+  }
+
+  return { timeText, point, progress, swingStep, SPRING, urlsOf, layOut, start };
 });

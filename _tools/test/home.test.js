@@ -150,6 +150,35 @@ test('the home keeps every SEO part of the live home', () => {
   assert.equal((home.match(/<h2[\s>]/g) || []).length, 13, 'every section keeps its heading (and the footer\'s four)');
 });
 
+test('layOut: the skipped signs are laid out in the page\'s order, in quiet moments, as many as fit in each one', () => {
+  const laid = [];
+  const queue = [];
+  const sign = (n) => ({ classList: { add: (c) => laid.push(`${n}.${c}`) }, getBoundingClientRect: () => laid.push(`${n}:layout`) });
+  const quiet = (...left) => ({ timeRemaining: () => (left.length ? left.shift() : 0) });
+  let finished = false;
+  Home.layOut(['a', 'b', 'c', 'd', 'e'].map(sign), (fn) => queue.push(fn), () => (finished = true));
+  assert.deepEqual(laid, ['a.laid'], 'the first at once, with no layout forced (the next frame lays it out)');
+  queue.shift()(quiet(40, 12));
+  assert.deepEqual(laid.slice(1), ['b.laid', 'b:layout', 'c.laid', 'c:layout'], 'a quiet moment: laid out there and then, while more than 25 ms are left');
+  assert.equal(finished, false);
+  queue.shift()(quiet(0));
+  assert.deepEqual(laid.slice(5), ['d.laid', 'd:layout'], 'at least one each time, even with no time left');
+  queue.shift()();
+  assert.deepEqual(laid.slice(7), ['e.laid'], 'without a deadline (no requestIdleCallback): one, laid out by the next frame');
+  assert.equal(finished, true, 'done with the last one');
+  assert.equal(queue.length, 0, 'nothing scheduled after the last');
+  Home.layOut([], () => assert.fail('nothing to schedule'), () => (finished = 'empty'));
+  assert.equal(finished, 'empty');
+});
+
+test('the first paint lays out the hero and the sign under it alone: the signs below are skipped until js/home.js lays them out', () => {
+  const css = read('home.css');
+  assert.match(css, /\.stage:not\(\.land\) \.sign, \.foot \.sign \{ content-visibility: auto; contain-intrinsic-block-size: \d+px; \}/, 'a fixed guess: "auto" made Chrome lay every skipped sign out in one long task after the first paint');
+  assert.match(css, /\.stage:not\(\.land\) \.sign\.laid, \.foot \.sign\.laid, #how > \.sign:first-child \{ content-visibility: visible; \}/, 'laid out for good, and the one just under the first screen never skipped (it was laid out in one long task right after the first paint)');
+  const js = read('js/home.js');
+  assert.match(js, /layOut\(doc\.querySelectorAll\('\.stage:not\(\.land\) \.sign, \.foot \.sign'\), idle\)/);
+});
+
 test('on a desktop the plane climbs away first (shrinks where it is), then glides to its slot: the rising headline is hidden less', () => {
   // measured with the plane's own opaque mask and the card's box (1440 x 900): an h1 line more than 10 % hidden for
   // 552 px of scroll when it moved and shrank together, 368 px shrinking over the first 15 %; at 40 % the card sat
@@ -305,6 +334,32 @@ test('in Chrome: a short laptop\'s first screen shows the h1, the lead and the s
       })()`);
       for (const k of ['h1', 'lead', 'btn', 'card']) assert.ok(r[k] <= r.vh, `${view.width} x ${view.height}: the ${k} ends at ${Math.round(r[k])} of ${r.vh} px`);
       assert.deepEqual(r.over, [], `${view.width} x ${view.height}: no word under the plane or its card`);
+    });
+  }
+});
+
+test('in Chrome: every sign skipped on the first paint is laid out soon after, for good, at its real size', { skip: !CHROME, timeout: 240000 }, async () => {
+  for (const view of [{ width: 390, height: 844, deviceScaleFactor: 2, mobile: true }, { width: 1440, height: 900 }]) {
+    await withHome(view, async (tab) => {
+      const r = await tab.evaluate(`(async () => {
+        const signs = [...document.querySelectorAll('.stage:not(.land) .sign, .foot .sign')];
+        const t0 = Date.now();
+        while (signs.some((s) => !s.classList.contains('laid')) && Date.now() - t0 < 30000) await new Promise((r) => setTimeout(r, 200));
+        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+        const read = () => ({ h: document.documentElement.scrollHeight, boxes: signs.map((s) => Math.round(s.getBoundingClientRect().height)).join(',') });
+        const ms = Date.now() - t0;
+        const laid = read();
+        const count = signs.filter((s) => s.classList.contains('laid')).length;
+        // the same signs with nothing skipped at all: the page must be exactly as it was laid out
+        signs.forEach((s) => s.style.setProperty('content-visibility', 'visible'));
+        const plain = read();
+        return { n: signs.length, laid: count, ms, same: laid.h === plain.h && laid.boxes === plain.boxes, h: laid.h, plainH: plain.h };
+      })()`);
+      // every sign but the landing's gate
+      assert.equal(r.n, (home.match(/class="[^"]*\bsign\b[^"]*"/g) || []).length - 1, 'the signs below the first screen');
+      assert.equal(r.laid, r.n, `${view.width}: every sign laid out (${r.laid} of ${r.n} after ${r.ms} ms)`);
+      assert.ok(r.ms < 15000, `${view.width}: all of them within 15 s of the test's look (${r.ms} ms)`);
+      assert.ok(r.same, `${view.width}: laid out as if never skipped (${r.h} vs ${r.plainH} px)`);
     });
   }
 });
