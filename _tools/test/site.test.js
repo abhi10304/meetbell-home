@@ -111,6 +111,10 @@ test('llms.txt lists every indexable page and the key facts; llms-full.txt carri
   assert.ok(llms.includes(CONFIG.msStoreUrl) && llms.includes(CONFIG.macStoreUrl) && llms.includes(CONFIG.winget));
   const full = read('llms-full.txt');
   for (const p of indexable) assert.ok(full.includes(`Address: ${p === 'index.html' ? CONFIG.siteUrl : CONFIG.siteUrl + p}`), `llms-full.txt has ${p}`);
+  // the hero's demo card is decoration: an AI reader would quote a 4:30 PM "Design review" as a fact about Meetbell
+  assert.doesNotMatch(full, /^(Starting (in \d+ minutes?|now)|Teams meeting · \d{1,2}:\d\d [AP]M|Join now ?Snooze.*|Running late\?)$/m, 'no line of the demo card');
+  const home = full.slice(full.indexOf(`Address: ${CONFIG.siteUrl}\n`));
+  assert.match(home, /^Address: \S+\n\nMeetbell is a free meeting reminder/, "the home's text starts with its lead");
 });
 
 test('the 404 page is never indexed and its links work from any depth', () => {

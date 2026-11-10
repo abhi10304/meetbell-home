@@ -8,25 +8,6 @@ Windows 1.1.2, Mac 1.1.1; site updated 2026-11-08. The short guide is https://me
 
 Address: https://meetbell.accessisight.com/
 
-Design review
-
-Teams meeting · 4:30 PM
-
-Starting in 5 minutes
-
-Starting in 4 minutes
-
-Starting in 3 minutes
-
-Starting in 2 minutes
-
-Starting in 1 minute
-
-Starting now
-
-Join nowSnooze 2 min
-Running late?
-
 Meetbell is a free meeting reminder for Windows and Mac. Five minutes before every meeting, a little airliner flies across your screen towing your reminder. One click joins: Teams and Zoom open in their apps, Google Meet and Webex in your browser.
 
 Get it from the Microsoft Store

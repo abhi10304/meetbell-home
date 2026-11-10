@@ -213,10 +213,13 @@ function pageMeta(html, file, updated) {
   };
 }
 
-// A page's main content as plain text with its structure kept: what llms-full.txt carries.
+// A page's main content as plain text with its structure kept: what llms-full.txt carries. What a page wraps in
+// <!--llms-skip--> ... <!--/llms-skip--> is decoration and left out (the hero's demo card: its "Design review at 4:30 PM"
+// is not a fact about Meetbell; a pattern on aria-hidden alone would stop at the first nested </div>).
 function htmlToMarkdown(html) {
   return decode(
     html
+      .replace(/<!--llms-skip-->[\s\S]*?<!--\/llms-skip-->/g, '')
       .replace(/<(script|style|svg|picture|nav)[\s\S]*?<\/\1>/gi, '')
       .replace(/<h([1-4])[^>]*>([\s\S]*?)<\/h\1>/gi, (_, n, t) => `\n\n${'#'.repeat(Number(n))} ${t.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()}\n\n`)
       .replace(/<summary[^>]*>([\s\S]*?)<\/summary>/gi, (_, t) => `\n\n**${t.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()}**\n`)

@@ -114,6 +114,11 @@ test('sitemapXml lists every indexable page with its own date, and never a noind
   assert.doesNotMatch(xml, /404/);
 });
 
+test("htmlToMarkdown leaves out what a page marks as decoration (the hero's demo card), nested blocks and all", () => {
+  const md = B.htmlToMarkdown('<p>Before.</p><!--llms-skip--><div class="banner" aria-hidden="true"><div class="reel"><div>Design review</div><div><div>Starting in 5 minutes</div></div></div></div><!--/llms-skip--><p>After.</p><!--llms-skip--><span>Two</span><!--/llms-skip-->');
+  assert.equal(md, 'Before.\n\nAfter.');
+});
+
 test('htmlToMarkdown keeps headings, lists, definition lists and tables readable', () => {
   const md = B.htmlToMarkdown('<h2>Facts</h2><dl><dt>Price</dt><dd>Free</dd></dl><ul><li>One</li><li>Two</li></ul><table><tr><th>A</th><td>B</td></tr></table><p>Plain &amp; simple.</p>');
   assert.match(md, /## Facts/);
