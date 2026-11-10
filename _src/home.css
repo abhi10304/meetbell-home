@@ -617,12 +617,25 @@ footer .row { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: sp
 @media (prefers-reduced-motion: no-preference) and (min-width: 1100px), (prefers-reduced-motion: no-preference) and (min-width: 1024px) and (max-height: 699px) {
   .rig { animation-name: rig-climb; }
 }
+/* Tall desktops (from 1100 x 700; a short laptop's words stand beside the plane): the headline rises through the lane
+   the plane glides down into, so it hands over to the plane: the kicker and the h1 fade out just before the plane or
+   its card would reach them (the lead and the store buttons, on the right, never meet it and stay). The hero's box is
+   the screen's height (its words may hang below it, over the gap before the first sign), so the climb away starts
+   with the first scroll, before the kicker under the card has risen to it (956 px tall at 1440 x 900, the plane
+   waited 56 px and the kicker met the card at 24). */
+@media (prefers-reduced-motion: no-preference) and (min-width: 1100px) and (min-height: 700px) {
+  .sky-hero { max-height: 100svh; justify-content: safe flex-end; }
+  .sky-hero h1 { animation-name: hand-over; animation-timing-function: linear; animation-fill-mode: both; animation-duration: auto; animation-timeline: var(--tl); animation-range: var(--r0) var(--r1); }
+}
+.sky-hero h1 { --tl: --hero; --r0: exit 8%; --r1: exit 20%; }
+@keyframes hand-over { to { opacity: 0; } }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes beam-in { from { opacity: 0; visibility: hidden; } to { opacity: 1; visibility: visible; } }
 @keyframes shade { to { opacity: 0.35; } }
 @keyframes fade-out { from { opacity: 1; } to { opacity: 0; } }
 @keyframes rig-cruise { to { transform: translate(var(--dx), var(--dy)) scale(var(--s)); } }
-@keyframes rig-climb { 15% { transform: scale(var(--s)); } to { transform: translate(var(--dx), var(--dy)) scale(var(--s)); } }
+/* (the climb sets off at once, so the card is away before the kicker under it has risen; the glide keeps its ease) */
+@keyframes rig-climb { 0% { transform: none; animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1); } 15% { transform: scale(var(--s)); animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1); } to { transform: translate(var(--dx), var(--dy)) scale(var(--s)); } }
 @keyframes descend { to { transform: translateY(var(--land-y)); } }
 /* attitude, degrees (clockwise = nose down): a gentle turn after the hero, the nose down into the deck; level and a
    bank under it; the nose down on the approach, then the flare. Each stage ends where the next begins. */
@@ -691,7 +704,7 @@ footer .row { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: sp
 /* where CSS scroll-driven animations are missing, js/home.js drives the same keyframes: 1 s long, paused, their
    currentTime set from the scroll position (and ?fallback forces it here, to check it) */
 .sda-fallback .rig .rcard::after { animation-timeline: auto !important; animation-range: normal !important; animation-duration: 1s !important; animation-delay: 0s !important; animation-play-state: paused !important; }
-.sda-fallback :is(.cl, .sea, .sea-in, .veil, .deck-line, .ground, .ground-show, .ground-in, .ground .dusk-tint, .runway, .rig, .rig .descent, .rig .att-a, .rig .att-b, .rig .att-c, .rig .plane + .plane, .geared .rig .plane.p-golden, .rig .beam, .rig .reel, .count-strip, .sky.dusk, .sky.night, .sky.live, .sky-light, .sky-light > i, .dome) {
+.sda-fallback :is(.cl, .sea, .sea-in, .veil, .deck-line, .sky-hero h1, .ground, .ground-show, .ground-in, .ground .dusk-tint, .runway, .rig, .rig .descent, .rig .att-a, .rig .att-b, .rig .att-c, .rig .plane + .plane, .geared .rig .plane.p-golden, .rig .beam, .rig .reel, .count-strip, .sky.dusk, .sky.night, .sky.live, .sky-light, .sky-light > i, .dome) {
   animation-timeline: auto !important;
   animation-range: normal !important;
   animation-duration: 1s !important;
@@ -701,7 +714,7 @@ footer .row { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: sp
 .sda-fallback .sign { animation: none !important; }
 /* before the script runs there (and without it), hold every scroll animation at its start: the hero as it is */
 @supports not ((animation-timeline: scroll()) and (timeline-scope: --a)) {
-  :is(.cl, .sea, .sea-in, .veil, .deck-line, .ground, .ground-show, .ground-in, .ground .dusk-tint, .runway, .rig, .rig .descent, .rig .att-a, .rig .att-b, .rig .att-c, .rig .plane + .plane, .geared .rig .plane.p-golden, .rig .beam, .rig .reel, .count-strip, .sky.dusk, .sky.night, .sky.live, .sky-light, .sky-light > i, .dome) {
+  :is(.cl, .sea, .sea-in, .veil, .deck-line, .sky-hero h1, .ground, .ground-show, .ground-in, .ground .dusk-tint, .runway, .rig, .rig .descent, .rig .att-a, .rig .att-b, .rig .att-c, .rig .plane + .plane, .geared .rig .plane.p-golden, .rig .beam, .rig .reel, .count-strip, .sky.dusk, .sky.night, .sky.live, .sky-light, .sky-light > i, .dome) {
     animation-duration: 1s;
     animation-delay: 0s;
     animation-play-state: paused;

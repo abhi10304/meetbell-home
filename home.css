@@ -508,12 +508,18 @@ footer .row { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: sp
 @media (prefers-reduced-motion: no-preference) and (min-width: 1100px), (prefers-reduced-motion: no-preference) and (min-width: 1024px) and (max-height: 699px) {
   .rig { animation-name: rig-climb; }
 }
+@media (prefers-reduced-motion: no-preference) and (min-width: 1100px) and (min-height: 700px) {
+  .sky-hero { max-height: 100svh; justify-content: safe flex-end; }
+  .sky-hero h1 { animation-name: hand-over; animation-timing-function: linear; animation-fill-mode: both; animation-duration: auto; animation-timeline: var(--tl); animation-range: var(--r0) var(--r1); }
+}
+.sky-hero h1 { --tl: --hero; --r0: exit 8%; --r1: exit 20%; }
+@keyframes hand-over { to { opacity: 0; } }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes beam-in { from { opacity: 0; visibility: hidden; } to { opacity: 1; visibility: visible; } }
 @keyframes shade { to { opacity: 0.35; } }
 @keyframes fade-out { from { opacity: 1; } to { opacity: 0; } }
 @keyframes rig-cruise { to { transform: translate(var(--dx), var(--dy)) scale(var(--s)); } }
-@keyframes rig-climb { 15% { transform: scale(var(--s)); } to { transform: translate(var(--dx), var(--dy)) scale(var(--s)); } }
+@keyframes rig-climb { 0% { transform: none; animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1); } 15% { transform: scale(var(--s)); animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1); } to { transform: translate(var(--dx), var(--dy)) scale(var(--s)); } }
 @keyframes descend { to { transform: translateY(var(--land-y)); } }
 @keyframes att-golden { 0% { transform: none; } 22% { transform: rotate(-2.4deg); } 48% { transform: rotate(0deg); } 85%, 100% { transform: rotate(1.8deg); } }
 @keyframes att-dusk { 0% { transform: none; } 22% { transform: rotate(-1.8deg); } 52% { transform: rotate(-4.6deg); } 80%, 100% { transform: rotate(-1.8deg); } }
@@ -572,7 +578,7 @@ footer .row { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: sp
 }
 
 .sda-fallback .rig .rcard::after { animation-timeline: auto !important; animation-range: normal !important; animation-duration: 1s !important; animation-delay: 0s !important; animation-play-state: paused !important; }
-.sda-fallback :is(.cl, .sea, .sea-in, .veil, .deck-line, .ground, .ground-show, .ground-in, .ground .dusk-tint, .runway, .rig, .rig .descent, .rig .att-a, .rig .att-b, .rig .att-c, .rig .plane + .plane, .geared .rig .plane.p-golden, .rig .beam, .rig .reel, .count-strip, .sky.dusk, .sky.night, .sky.live, .sky-light, .sky-light > i, .dome) {
+.sda-fallback :is(.cl, .sea, .sea-in, .veil, .deck-line, .sky-hero h1, .ground, .ground-show, .ground-in, .ground .dusk-tint, .runway, .rig, .rig .descent, .rig .att-a, .rig .att-b, .rig .att-c, .rig .plane + .plane, .geared .rig .plane.p-golden, .rig .beam, .rig .reel, .count-strip, .sky.dusk, .sky.night, .sky.live, .sky-light, .sky-light > i, .dome) {
   animation-timeline: auto !important;
   animation-range: normal !important;
   animation-duration: 1s !important;
@@ -581,7 +587,7 @@ footer .row { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: sp
 }
 .sda-fallback .sign { animation: none !important; }
 @supports not ((animation-timeline: scroll()) and (timeline-scope: --a)) {
-  :is(.cl, .sea, .sea-in, .veil, .deck-line, .ground, .ground-show, .ground-in, .ground .dusk-tint, .runway, .rig, .rig .descent, .rig .att-a, .rig .att-b, .rig .att-c, .rig .plane + .plane, .geared .rig .plane.p-golden, .rig .beam, .rig .reel, .count-strip, .sky.dusk, .sky.night, .sky.live, .sky-light, .sky-light > i, .dome) {
+  :is(.cl, .sea, .sea-in, .veil, .deck-line, .sky-hero h1, .ground, .ground-show, .ground-in, .ground .dusk-tint, .runway, .rig, .rig .descent, .rig .att-a, .rig .att-b, .rig .att-c, .rig .plane + .plane, .geared .rig .plane.p-golden, .rig .beam, .rig .reel, .count-strip, .sky.dusk, .sky.night, .sky.live, .sky-light, .sky-light > i, .dome) {
     animation-duration: 1s;
     animation-delay: 0s;
     animation-play-state: paused;

@@ -185,8 +185,22 @@ test('on a desktop the plane climbs away first (shrinks where it is), then glide
   // over the words longer (600 px), moving down first was worse too (600 px); a phone gained nothing (400 px either way)
   const css = read('home.css');
   assert.match(css, /@keyframes rig-cruise \{ to \{ transform: translate\(var\(--dx\), var\(--dy\)\) scale\(var\(--s\)\); \} \}/, 'the one move, as before');
-  assert.match(css, /@keyframes rig-climb \{ 15% \{ transform: scale\(var\(--s\)\); \} to \{ transform: translate\(var\(--dx\), var\(--dy\)\) scale\(var\(--s\)\); \} \}/);
+  // (the climb then set off at once, ease-out, so the card is away before the kicker under it has risen)
+  assert.match(css, /@keyframes rig-climb \{ 0% \{ transform: none; animation-timing-function: cubic-bezier\(0\.2, 0\.6, 0\.4, 1\); \} 15% \{ transform: scale\(var\(--s\)\); animation-timing-function: cubic-bezier\(0\.45, 0, 0\.3, 1\); \} to \{ transform: translate\(var\(--dx\), var\(--dy\)\) scale\(var\(--s\)\); \} \}/);
   assert.match(css, /@media \(prefers-reduced-motion: no-preference\) and \(min-width: 1100px\), \(prefers-reduced-motion: no-preference\) and \(min-width: 1024px\) and \(max-height: 699px\) \{\n  \.rig \{ animation-name: rig-climb; \}\n\}/, 'on the desktop flight only, never with reduced motion');
+});
+
+test('on a tall desktop the headline hands over to the plane: the kicker and h1 fade out before the plane\'s lane reaches them, the climb starts with the first scroll', () => {
+  const css = read('home.css');
+  const block = (css.match(/@media \(prefers-reduced-motion: no-preference\) and \(min-width: 1100px\) and \(min-height: 700px\) \{([\s\S]*?)\n\}/) || [])[1];
+  assert.ok(block, 'tall desktops only, never with reduced motion (a short laptop\'s words stand beside the plane)');
+  assert.match(block, /\.sky-hero \{ max-height: 100svh; justify-content: safe flex-end; \}/, 'the hero\'s box is the screen\'s height, its words where they were (safe: overflowing below, not above)');
+  assert.match(block, /\.sky-hero h1 \{ animation-name: hand-over;[^}]*animation-timeline: var\(--tl\); animation-range: var\(--r0\) var\(--r1\); \}/);
+  assert.match(css, /\.sky-hero h1 \{ --tl: --hero; --r0: exit \d+%; --r1: exit \d+%; \}/);
+  assert.match(css, /@keyframes hand-over \{ to \{ opacity: 0; \} \}/);
+  assert.doesNotMatch(block, /\.lead|\.act|\.btn/, 'the lead and the store buttons stay');
+  assert.match(css, /\.sda-fallback :is\([^)]*\.sky-hero h1/, 'the Firefox fallback drives it');
+  assert.match(css, /@supports not \(\(animation-timeline: scroll\(\)\) and \(timeline-scope: --a\)\) \{\s*:is\([^)]*\.sky-hero h1/, 'held visible before the fallback runs');
 });
 
 test('the white-out inside the deck keeps its beat in less scroll: 80 % of a screen, 70 % on a phone (a full screen read as the page ending)', () => {
@@ -437,6 +451,41 @@ test('in Chrome: in the white-out the line is there to read at every size, clear
       assert.ok(r.top >= 0 && r.bottom <= r.vh && r.left >= 0 && r.right <= r.vw, `${v}: inside the screen`);
       assert.ok(r.clear, `${v}: clear of the plane and its card`);
       assert.ok(r.scan.length && r.scan.every((t) => t.ratio >= t.need), `${v}: contrast ${JSON.stringify(r.scan)}`);
+    });
+  }
+});
+
+test('in Chrome: on tall desktops no visible word is ever under the plane or its card as the hero leaves, and the lead and the store button stay', { skip: !CHROME, timeout: 600000 }, async () => {
+  for (const view of [{ width: 1440, height: 900 }, { width: 1536, height: 864 }, { width: 1920, height: 1080 }]) {
+    await withHome(view, async (tab) => {
+      const r = await tab.evaluate(`(async () => {
+        const vis = (el) => { let o = 1; for (let n = el; n && n.nodeType === 1; n = n.parentElement) o *= Number(getComputedStyle(n).opacity); return o; };
+        const at0 = { btn: document.querySelector('.sky-hero .btn').getBoundingClientRect().bottom, vh: innerHeight };
+        const over = [];
+        let faded = 1;
+        const end = document.querySelector('.sky-hero').getBoundingClientRect().height;
+        for (let y = 0; y <= end; y += 24) {
+          scrollTo(0, y);
+          await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+          const blockers = [...document.querySelectorAll('.rig img.plane')].filter((p) => vis(p) > 0.05).slice(0, 1).concat(document.querySelector('.rcard')).map((p) => p.getBoundingClientRect());
+          for (const s of ['.sky-hero h1', '.sky-hero .lead', '.sky-hero .act a']) for (const el of document.querySelectorAll(s)) {
+            if (vis(el) < 0.05) continue;
+            if (s !== '.sky-hero h1') faded = Math.min(faded, vis(el));
+            const range = document.createRange();
+            range.selectNodeContents(el);
+            for (const b of range.getClientRects()) for (const p of blockers) {
+              const ix = Math.min(b.right, p.right) - Math.max(b.left, p.left);
+              const iy = Math.min(b.bottom, p.bottom, innerHeight) - Math.max(b.top, p.top, 0);
+              if (ix > 1 && iy > 1) over.push(s + ' at ' + y);
+            }
+          }
+        }
+        return { ...at0, over: [...new Set(over)], faded };
+      })()`);
+      const v = `${view.width} x ${view.height}`;
+      assert.ok(r.btn <= r.vh, `${v}: the store button in the first screen`);
+      assert.deepEqual(r.over, [], `${v}: no visible word under the plane or its card`);
+      assert.equal(r.faded, 1, `${v}: the lead and the store buttons never fade`);
     });
   }
 });
