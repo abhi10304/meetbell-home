@@ -16,7 +16,8 @@
 //   %STYLESHEET%               the page's one stylesheet: style.css, or the file config.stylesheets names for it
 //                              (the home's scroll world is home.css, so no other page carries it)
 //   %SOCIAL%                   Open Graph and Twitter tags from the page's own title, description and canonical,
-//                              with img/og-<page>.jpg (img/og.jpg when a page has none)
+//                              with img/og-<page>.jpg (img/og.jpg when a page has none), described by the page's
+//                              og-alt, or for a card _tools/make-og.js made (config "og"), by its own headline
 //   %BREADCRUMB_JSONLD%        BreadcrumbList from the page's visible breadcrumb
 //   %ARTICLE_JSONLD%           Article from the page's h1, description and visible "Updated" date
 //   %FAQ_JSONLD%               FAQPage from the questions the page shows (<details class="qa">) and their answers
@@ -33,6 +34,7 @@
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
+const OG = require('./make-og.js');
 
 const ROOT = path.join(__dirname, '..');
 const SRC = path.join(ROOT, '_src');
@@ -368,7 +370,12 @@ function render(text, vars, ctx = {}) {
     if (!ctx.pages) throw new Error('build-site: %LLMS_PAGES% needs the page list');
     out = out.replace('%LLMS_PAGES%', () => llmsPages(ctx.pages));
   }
-  if (out.includes('%SOCIAL%')) out = out.replace('%SOCIAL%', () => socialTags(pageMeta(out, ctx.page || '', vars.UPDATED), vars.SITE_URL, ctx.ogImage || 'img/og.jpg'));
+  if (out.includes('%SOCIAL%')) {
+    const meta = pageMeta(out, ctx.page || '', vars.UPDATED);
+    // a card made by _tools/make-og.js (config "og": a sky) is described by what it shows: the page's own headline
+    if (!meta.ogAlt && OG.ART[ctx.ogArt]) meta.ogAlt = OG.ogAlt(OG.ogHeadline((out.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1] || ''), ctx.ogArt);
+    out = out.replace('%SOCIAL%', () => socialTags(meta, vars.SITE_URL, ctx.ogImage || 'img/og.jpg'));
+  }
   if (out.includes('%BREADCRUMB_JSONLD%')) out = out.replace('%BREADCRUMB_JSONLD%', () => breadcrumbJsonLd(out, vars.SITE_URL));
   if (out.includes('%ARTICLE_JSONLD%')) out = out.replace('%ARTICLE_JSONLD%', () => articleJsonLd(out, vars));
   if (out.includes('%FAQ_JSONLD%')) out = out.replace('%FAQ_JSONLD%', () => faqJsonLd(out));
@@ -402,7 +409,7 @@ function buildSite({ srcDir = SRC, outDir = ROOT, imgDir = path.join(ROOT, 'img'
       const base = path.basename(name, '.html');
       const ogImage = fs.existsSync(path.join(imgDir, `og-${base}.jpg`)) ? `img/og-${base}.jpg` : 'img/og.jpg';
       const pageVars = { ...vars, STYLESHEET: stylesheetFor(config, name) };
-      let html = markCurrent(render(toLf(fs.readFileSync(src, 'utf8')), pageVars, { partials, page: name, ogImage }), name);
+      let html = markCurrent(render(toLf(fs.readFileSync(src, 'utf8')), pageVars, { partials, page: name, ogImage, ogArt: (config.og || {})[name] }), name);
       if (name === '404.html') html = absoluteAddresses(html, vars.SITE_URL);
       html = allowInlineScripts(html);
       write(name, html);

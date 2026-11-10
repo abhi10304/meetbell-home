@@ -41,6 +41,29 @@
   "styles": [
     "home.css"
   ],
+  "og": {
+    "index.html": "page",
+    "about.html": "dusk",
+    "adhd-meeting-reminders.html": "golden",
+    "changelog.html": "golden",
+    "faq.html": "dusk",
+    "for-it.html": "night",
+    "google-calendar-reminders-windows.html": "golden",
+    "guide-caldav-calendars.html": "dusk",
+    "guide-icloud-calendar-windows.html": "night",
+    "guides.html": "golden",
+    "never-miss-a-zoom-meeting.html": "golden",
+    "outlook-reminders-not-showing.html": "dusk",
+    "privacy.html": "night",
+    "accessibility.html": "own",
+    "compare-windows-notifications.html": "own",
+    "download.html": "own",
+    "features.html": "own",
+    "festivals.html": "own",
+    "full-screen-meeting-reminder-windows.html": "own",
+    "guide-teams-meeting-reminder.html": "own",
+    "meetingbar-for-windows.html": "own"
+  },
   "bundles": {
     "js/live-sky.js": [
       "js/astro.js",
