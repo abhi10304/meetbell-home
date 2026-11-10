@@ -317,6 +317,12 @@ html:not(.ready) .world > :not(.golden, .sky-light), html:not(.ready) .world.fro
 .art .cl.soft.w-golden { background-image: url(img/world/cloud-golden-soft.webp); }
 .art .cl.soft.w-dusk { background-image: url(img/world/cloud-dusk-soft.webp); }
 .art .cl.soft.w-night { background-image: url(img/world/cloud-night-soft.webp); }
+/* a visitor after sunset (the live sky at twilight or night) starts the flight from dusk: the golden hour's sky
+   and its far and near clouds are dusk's, and so is the plane's light (p-goldgu's after-dark picture is the dusk
+   one), so the flight goes night, dusk, under the deck, night, never back to the golden hour */
+:is([data-phase='night'], [data-phase='twilight']).art .sky.golden { background-image: url(img/world/sky-dusk.webp); }
+:is([data-phase='night'], [data-phase='twilight']).art .cl.w-golden:is(.g-far1, .g-far2, .g-mid) { background-image: url(img/sky/dusk-whole.webp); }
+:is([data-phase='night'], [data-phase='twilight']).art .cl.soft.w-golden { background-image: url(img/world/cloud-dusk-soft.webp); }
 .cl { width: 52vw; }
 .cl.hero-cloud { width: 720px; left: auto; right: -300px; top: -40px; }
 .cl.hero-far { width: 360px; left: -70px; top: 200px; }

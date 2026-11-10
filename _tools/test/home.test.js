@@ -178,6 +178,20 @@ test('a light sign\'s lazy picture waits as a light box, not a dark one, on a sl
   assert.match(home, /<ol class="how">\s*<li class="sign light">/, 'the steps are light signs');
 });
 
+test('after sunset the flight starts from dusk: the golden hour\'s sky, clouds and the plane\'s light are dusk\'s, never back to golden', () => {
+  const css = read('home.css');
+  const after = ":is([data-phase='night'], [data-phase='twilight']).art";
+  const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  assert.match(css, new RegExp(`${esc(after)} \\.sky\\.golden \\{ background-image: url\\(img/world/sky-dusk\\.webp\\); \\}`));
+  assert.match(css, new RegExp(`${esc(after)} \\.cl\\.w-golden:is\\(\\.g-far1, \\.g-far2, \\.g-mid\\) \\{ background-image: url\\(img/sky/dusk-whole\\.webp\\); \\}`));
+  assert.match(css, new RegExp(`${esc(after)} \\.cl\\.soft\\.w-golden \\{ background-image: url\\(img/world/cloud-dusk-soft\\.webp\\); \\}`));
+  // js/live-sky.js gives every picture its data-night-srcset after dark (twilight too): the plane brought back over
+  // the live sky is then lit for dusk
+  const goldgu = home.match(/<img class="plane p-goldgu"[^>]*>/)[0];
+  assert.match(goldgu, /data-night-srcset="img\/sky\/plane-dusk-gearup-725\.webp 725w, img\/sky\/plane-dusk-gearup-1360\.webp 1360w"/);
+  assert.match(goldgu, /data-day-srcset="img\/sky\/plane-golden-gearup-725\.webp/, 'a day visitor still flies into the golden hour');
+});
+
 test('a short laptop (under 700 px tall) lays the first screen in two columns, and from 1024 px wide flies the desktop lane', () => {
   const css = read('home.css');
   const short = css.match(/@media \(max-height: 699px\) and \(min-width: 760px\) \{([\s\S]*?)\n\}/);
