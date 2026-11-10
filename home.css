@@ -459,8 +459,10 @@ figcaption { padding: 10px 2px 0; color: var(--muted); font-size: 14.5px; }
 .works { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; padding: 0; list-style: none; }
 .works li { padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.06); font-size: 14.5px; }
 @media (max-width: 759px) {
-  /* a little more opaque on a phone, where the card on its tow line passes right behind the signs */
-  .sign { padding: 22px 20px; border-radius: 18px; background: rgba(12, 16, 46, 0.92); }
+  /* solid on a phone, where the card on its tow line passes right behind the signs: through 92 % glass its words
+     still read (the white card 18 levels over the glass), through 97 % its shape (7 levels); the world showed through
+     at 3 % by then anyway. The edge and the inner highlight keep the glass. */
+  .sign { padding: 22px 20px; border-radius: 18px; background: rgb(12, 16, 46); }
   .how li { grid-template-columns: 1fr; gap: 14px; }
   .how { gap: 8svh; }
   .grid { grid-template-columns: 1fr; }

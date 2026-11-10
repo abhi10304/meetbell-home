@@ -167,7 +167,7 @@ test('on a phone the dark signs are a little more opaque, so the white card on i
   const css = read('home.css');
   const phone = css.match(/@media \(max-width: 759px\) \{\n  \/\*[^*]*\*\/\n  \.sign \{([^}]*)\}/);
   assert.ok(phone, 'the phone rule for the signs');
-  assert.match(phone[1], /background: rgba\(12, 16, 46, 0\.92\);/);
+  assert.match(phone[1], /background: rgb\(12, 16, 46\);/, 'solid: at 92 % the card\'s words read through, at 97 % its shape');
   assert.match(css, /\.sign\.light \{\s*background: rgba\(250, 247, 242, 0\.92\);/, 'the light signs keep their own glass');
 });
 
