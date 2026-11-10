@@ -195,6 +195,35 @@ test('the white-out inside the deck keeps its beat in less scroll: 80 % of a scr
   assert.match(css, /@media \(max-width: 759px\) \{ #st-deck \{ height: 70svh; \} \}/);
 });
 
+// the white-out's keyframes as [progress %, opacity] stops, and its opacity at any point of the deck
+const stops = (css, name) => {
+  const body = (css.match(new RegExp(`@keyframes ${name} \\{([^@]*?\\})\\s*\\}`)) || [])[1] || '';
+  return [...body.matchAll(/([\d.%,\s]+)\{\s*opacity:\s*([\d.]+);\s*\}/g)].flatMap((m) => m[1].split(',').map((p) => [parseFloat(p), Number(m[2])])).sort((a, b) => a[0] - b[0]);
+};
+const at = (s, p) => {
+  for (let i = 1; i < s.length; i++) if (p <= s[i][0]) return s[i - 1][1] + ((s[i][1] - s[i - 1][1]) * (p - s[i - 1][0])) / (s[i][0] - s[i - 1][0] || 1);
+  return s[s.length - 1][1];
+};
+
+test('the white-out has a line to read: it comes and goes inside the veil\'s bright middle, and never without the veil', () => {
+  const css = read('home.css');
+  const deck = pick(home, /(<div class="deck-gap" id="st-deck"[^>]*>[\s\S]*?<\/div>)/);
+  assert.ok(deck, 'the deck');
+  assert.doesNotMatch(deck, /aria-hidden/, 'the line is read too');
+  assert.match(deck, /<p class="col deck-line">Down through the clouds, to the rest of your day\.<\/p>/);
+  assert.match(css, /\.deck-line \{ --tl: --deck; --r0: cover 0%; --r1: cover 100%; \}/, 'on the deck\'s own timeline, as the veil');
+  assert.match(css, /\.veil \{ --tl: --deck; --r0: cover 0%; --r1: cover 100%; \}/);
+  const veil = stops(css, 'white-out');
+  const line = stops(css, 'deck-line');
+  assert.ok(veil.length >= 5 && line.length >= 4, 'both sets of keyframes read');
+  for (let p = 0; p <= 100; p += 0.5) if (at(line, p) > 0) assert.ok(at(veil, p) >= 0.6, `at ${p} % the line shows (${at(line, p).toFixed(2)}) over a veil of only ${at(veil, p).toFixed(2)}`);
+  assert.equal(Math.max(...line.map((s) => s[1])), 1, 'fully there at the veil\'s brightest');
+  assert.match(css, /#st-deck \{[^}]*background-color: rgb\(/, 'the white-out\'s own colour behind the line, for a check that reads the page\'s colours (the world always paints over it)');
+  for (const block of [/@media \(prefers-reduced-motion: reduce\) \{([\s\S]*?)\n\}/, /@media \(forced-colors: active\) \{([\s\S]*?)\n\}/]) assert.match(css.match(block)[1], /\.deck-line \{ display: none; \}/, 'no veil, no line');
+  assert.match(css, /\.sda-fallback :is\([^)]*\.deck-line/, 'the Firefox fallback drives it');
+  assert.match(css, /@supports not \(\(animation-timeline: scroll\(\)\) and \(timeline-scope: --a\)\) \{\s*:is\([^)]*\.deck-line/, 'held at its start before the fallback runs');
+});
+
 test('on a phone the dark signs are a little more opaque, so the white card on its tow line does not ghost through them', () => {
   const css = read('home.css');
   // (the published home.css has no comments: the phone block opens with the signs' rule)
@@ -382,6 +411,32 @@ test('in Chrome: with reduced motion nothing animates, and one still plane stays
       assert.equal(r.visible, 1, 'one plane picture');
       assert.equal(r.world, 'none', 'no moving world');
       assert.ok(r.rigTop < -2000, 'the plane stays in the hero, which has scrolled away');
+    });
+  }
+});
+
+test('in Chrome: in the white-out the line is there to read at every size, clear of the plane and its card, and passes the audit\'s contrast scan', { skip: !CHROME, timeout: 600000 }, async () => {
+  const INPAGE = fs.readFileSync(path.join(ROOT, '_tools', 'site-audit-inpage.js'), 'utf8');
+  for (const view of [{ width: 1440, height: 900 }, { width: 1280, height: 590, deviceScaleFactor: 1.5 }, { width: 1093, height: 614, deviceScaleFactor: 1.25 }, { width: 390, height: 844, deviceScaleFactor: 2, mobile: true }]) {
+    await withHome(view, async (tab) => {
+      await tab.evaluate(INPAGE + ';true');
+      const r = await tab.evaluate(`(async () => {
+        const deck = document.getElementById('st-deck');
+        const top = deck.getBoundingClientRect().top + scrollY;
+        // the deck's view timeline (cover): its middle, where the veil is brightest
+        scrollTo(0, top - innerHeight + (deck.offsetHeight + innerHeight) * 0.5);
+        await new Promise((r) => setTimeout(r, 700));
+        const line = document.querySelector('.deck-line');
+        const b = line.getBoundingClientRect();
+        const clear = ['.rig .pose', '.rcard'].map((s) => document.querySelector(s).getBoundingClientRect()).every((p) => Math.min(b.right, p.right) <= Math.max(b.left, p.left) || Math.min(b.bottom, p.bottom) <= Math.max(b.top, p.top));
+        const scan = __a11y.textScan().filter((t) => t.text.startsWith('Down through the clouds'));
+        return { op: Number(getComputedStyle(line).opacity), veil: Number(getComputedStyle(document.querySelector('.veil')).opacity), top: b.top, bottom: b.bottom, left: b.left, right: b.right, vw: innerWidth, vh: innerHeight, clear, scan };
+      })()`);
+      const v = `${view.width} x ${view.height}`;
+      assert.ok(r.op > 0.95 && r.veil > 0.8, `${v}: the line (${r.op}) over the bright veil (${r.veil})`);
+      assert.ok(r.top >= 0 && r.bottom <= r.vh && r.left >= 0 && r.right <= r.vw, `${v}: inside the screen`);
+      assert.ok(r.clear, `${v}: clear of the plane and its card`);
+      assert.ok(r.scan.length && r.scan.every((t) => t.ratio >= t.need), `${v}: contrast ${JSON.stringify(r.scan)}`);
     });
   }
 });
