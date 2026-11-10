@@ -385,11 +385,13 @@ html:not(.ready) .world > :not(.golden, .sky-light), html:not(.ready) .world.fro
 
 /* ---------- the stages: their view timelines drive the world ---------- */
 #st-golden { view-timeline: --golden block; }
-#st-deck { view-timeline: --deck block; height: 120vh; }
+/* the white-out: the deck's whole beat in 80 % of a screen's scroll (a full screen and more read as the page
+   having ended) */
+#st-deck { view-timeline: --deck block; height: 80vh; }
 #st-dusk { view-timeline: --dusk block; }
 #st-night { view-timeline: --night block; }
 #st-land { view-timeline: --land block; }
-@media (max-width: 759px) { #st-deck { height: 100svh; } }
+@media (max-width: 759px) { #st-deck { height: 70svh; } }
 
 /* ---------- the signs: the page's words on glass that rise past the plane ----------
    No backdrop blur (the prototype had one on a desktop): every sign's blur was a render pass of the moving world

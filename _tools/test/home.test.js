@@ -157,6 +157,12 @@ test('the plane climbs away first (shrinks where it is), then glides to its slot
   assert.match(css, /@keyframes rig-cruise \{ 40% \{ transform: scale\(var\(--s\)\); \} to \{ transform: translate\(var\(--dx\), var\(--dy\)\) scale\(var\(--s\)\); \} \}/);
 });
 
+test('the white-out inside the deck keeps its beat in less scroll: 80 % of a screen, 70 % on a phone (a full screen read as the page ending)', () => {
+  const css = read('home.css');
+  assert.match(css, /#st-deck \{ view-timeline: --deck block; height: 80vh; \}/);
+  assert.match(css, /@media \(max-width: 759px\) \{ #st-deck \{ height: 70svh; \} \}/);
+});
+
 test('a short laptop (under 700 px tall) lays the first screen in two columns, and from 1024 px wide flies the desktop lane', () => {
   const css = read('home.css');
   const short = css.match(/@media \(max-height: 699px\) and \(min-width: 760px\) \{([\s\S]*?)\n\}/);
