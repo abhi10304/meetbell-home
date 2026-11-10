@@ -150,11 +150,14 @@ test('the home keeps every SEO part of the live home', () => {
   assert.equal((home.match(/<h2[\s>]/g) || []).length, 13, 'every section keeps its heading (and the footer\'s four)');
 });
 
-test('the plane climbs away first (shrinks where it is), then glides to its slot: the rising headline spends less time under it', () => {
-  // measured with the plane's own opaque mask (1440 x 900): an h1 line more than 10 % covered for 224 px of scroll
-  // when it moved and shrank together, 160 px shrinking first; moving down first (280 px) was worse
+test('on a desktop the plane climbs away first (shrinks where it is), then glides to its slot: the rising headline is hidden less', () => {
+  // measured with the plane's own opaque mask and the card's box (1440 x 900): an h1 line more than 10 % hidden for
+  // 552 px of scroll when it moved and shrank together, 368 px shrinking over the first 15 %; at 40 % the card sat
+  // over the words longer (600 px), moving down first was worse too (600 px); a phone gained nothing (400 px either way)
   const css = read('home.css');
-  assert.match(css, /@keyframes rig-cruise \{ 40% \{ transform: scale\(var\(--s\)\); \} to \{ transform: translate\(var\(--dx\), var\(--dy\)\) scale\(var\(--s\)\); \} \}/);
+  assert.match(css, /@keyframes rig-cruise \{ to \{ transform: translate\(var\(--dx\), var\(--dy\)\) scale\(var\(--s\)\); \} \}/, 'the one move, as before');
+  assert.match(css, /@keyframes rig-climb \{ 15% \{ transform: scale\(var\(--s\)\); \} to \{ transform: translate\(var\(--dx\), var\(--dy\)\) scale\(var\(--s\)\); \} \}/);
+  assert.match(css, /@media \(prefers-reduced-motion: no-preference\) and \(min-width: 1100px\), \(prefers-reduced-motion: no-preference\) and \(min-width: 1024px\) and \(max-height: 699px\) \{\n  \.rig \{ animation-name: rig-climb; \}\n\}/, 'on the desktop flight only, never with reduced motion');
 });
 
 test('the white-out inside the deck keeps its beat in less scroll: 80 % of a screen, 70 % on a phone (a full screen read as the page ending)', () => {
