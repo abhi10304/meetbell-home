@@ -163,6 +163,14 @@ test('the white-out inside the deck keeps its beat in less scroll: 80 % of a scr
   assert.match(css, /@media \(max-width: 759px\) \{ #st-deck \{ height: 70svh; \} \}/);
 });
 
+test('on a phone the dark signs are a little more opaque, so the white card on its tow line does not ghost through them', () => {
+  const css = read('home.css');
+  const phone = css.match(/@media \(max-width: 759px\) \{\n  \/\*[^*]*\*\/\n  \.sign \{([^}]*)\}/);
+  assert.ok(phone, 'the phone rule for the signs');
+  assert.match(phone[1], /background: rgba\(12, 16, 46, 0\.92\);/);
+  assert.match(css, /\.sign\.light \{\s*background: rgba\(250, 247, 242, 0\.92\);/, 'the light signs keep their own glass');
+});
+
 test('a short laptop (under 700 px tall) lays the first screen in two columns, and from 1024 px wide flies the desktop lane', () => {
   const css = read('home.css');
   const short = css.match(/@media \(max-height: 699px\) and \(min-width: 760px\) \{([\s\S]*?)\n\}/);
