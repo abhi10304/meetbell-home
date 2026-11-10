@@ -163,13 +163,15 @@ test('every picture has its width, height and a text alternative (empty only whe
 test('the stylesheets: no fixed background (it repaints on every scroll on phones), and one file a page: the home its own', () => {
   for (const f of ['style.css', 'home.css']) assert.doesNotMatch(read(f), /background-attachment:\s*fixed/, f);
   for (const p of PAGES) {
-    const sheets = [...html[p].matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map((m) => m[1]);
+    // (the home's no-script stylesheet is inside <noscript>: a visitor with script never loads it)
+    const sheets = [...html[p].replace(/<noscript>[\s\S]*?<\/noscript>/g, '').matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map((m) => m[1]);
     assert.deepEqual(sheets.map((h) => h.replace(CONFIG.siteUrl, '')), [p === 'index.html' ? 'home.css' : 'style.css'], `${p}: one stylesheet`);
   }
+  assert.deepEqual(PAGES.filter((p) => /<noscript>/.test(html[p])), ['index.html'], 'only the home has a no-script stylesheet');
   assert.doesNotMatch(read('style.css'), /sky-hero|\.rcard|\.rig\b/, "the home's flight is in home.css only, so no other page carries it");
   // the home's first paint waits for home.css: it is published from _src/home.css without its comments (a third of
   // its bytes), so the only comment left is the line that says where its source is
-  assert.deepEqual(CONFIG.styles, ['home.css']);
+  assert.deepEqual(CONFIG.styles, ['home.css', 'home-nojs.css']);
   assert.deepEqual(read('home.css').match(/\/\*[\s\S]*?\*\//g), ['/* Built by _tools/build-site.js from _src/home.css, its comments left out: edit that, not this file. */']);
   assert.ok(fs.statSync(path.join(ROOT, 'home.css')).size < 0.8 * fs.statSync(path.join(ROOT, '_src', 'home.css')).size);
 });

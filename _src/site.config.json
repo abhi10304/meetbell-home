@@ -39,7 +39,8 @@
     "index.html": "home.css"
   },
   "styles": [
-    "home.css"
+    "home.css",
+    "home-nojs.css"
   ],
   "og": {
     "index.html": "page",

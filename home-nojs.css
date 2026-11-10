@@ -1,0 +1,32 @@
+/* Built by _tools/build-site.js from _src/home-nojs.css, its comments left out: edit that, not this file. */
+
+html:not(.ready) .world > :not(.golden, .sky-light), html:not(.ready) .world.front { display: block; }
+@media (max-width: 759px) {
+  html:not(.ready) .world > :is(.cl.hero-far, .cl.g-far2, .cl.d-high2, .cl.n-far2, .g-mid) { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  html:not(.ready) .deck-line { display: block; }
+}
+
+.cl.w-golden { background-image: url(img/sky/golden-whole.webp); }
+.cl.w-dusk { background-image: url(img/sky/dusk-whole.webp); }
+.cl.w-night { background-image: url(img/sky/night-moon-whole.webp); }
+.cl.soft.w-golden { background-image: url(img/world/cloud-golden-soft.webp); }
+.cl.soft.w-dusk { background-image: url(img/world/cloud-dusk-soft.webp); }
+.cl.soft.w-night { background-image: url(img/world/cloud-night-soft.webp); }
+.sky.dusk { background-image: url(img/world/sky-dusk.webp); }
+.sky.night { background-image: url(img/world/sky-night.webp); }
+.deck.back { background-image: url(img/world/deck-golden-back-960.webp); }
+.deck.front { background-image: url(img/world/deck-golden-front-960.webp); }
+.deck.fog { background-image: url(img/world/deck-fog-back-960.webp); }
+.deck.fog-front { background-image: url(img/world/deck-fog-front-960.webp); }
+.ground .city { background: url(img/world/city-desktop.webp) 0 0 / 100% auto no-repeat, linear-gradient(transparent calc(0.06 * var(--rw)), #06070f calc(0.06 * var(--rw))) 0 0 / 100% 100% no-repeat; }
+.runway { background-image: url(img/world/runway-desktop.webp); }
+@media (max-width: 759px) {
+  .ground .city { background: url(img/world/city-phone.webp) 0 0 / 100% auto no-repeat, linear-gradient(transparent calc(0.06 * var(--rw)), #06070f calc(0.06 * var(--rw))) 0 0 / 100% 100% no-repeat; }
+  .runway { background-image: url(img/world/runway-phone.webp); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rig .bob { animation: bob 7s ease-in-out infinite; }
+}
