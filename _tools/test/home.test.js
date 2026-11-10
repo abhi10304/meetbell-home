@@ -489,3 +489,47 @@ test('in Chrome: on tall desktops no visible word is ever under the plane or its
     });
   }
 });
+
+test('the headline keeps to two lines in its column (container units), the same size as before at the common sizes', () => {
+  const css = read('home.css');
+  assert.match(css, /\.sky-hero \.say \{[^}]*container-type: inline-size;[^}]*\}/);
+  const m = css.match(/font-size: clamp\(40px, min\(6\.1vw, 9\.6svh, \(100cqi - 56px\) \* 5 \/ 9 \/ ([\d.]+)\), 92px\);/);
+  assert.ok(m, 'the cap by the column, after the plain rule (a browser without container units keeps that one)');
+  const cap = (vw) => ((vw - 128 - 56) * 5) / 9 / Number(m[1]);
+  const was = (vw, vh) => Math.min(Math.max(40, Math.min(0.061 * vw, 0.096 * vh)), 92);
+  for (const [vw, vh] of [[1440, 900], [1366, 768], [1280, 720], [1536, 864], [1920, 1080]]) assert.ok(cap(vw) >= was(vw, vh), `${vw} x ${vh}: as it was (${was(vw, vh).toFixed(2)} px)`);
+  assert.ok(cap(1366) < was(1366, 900), '1366 x 900: smaller, so it keeps to two lines');
+});
+
+test('in Chrome: at load no word sits under the plane or its card at any common laptop or desktop size, nor on a phone', { skip: !CHROME, timeout: 600000 }, async () => {
+  const { launchChrome } = require('../shoot-pages.js');
+  const { startServer } = require('../site-audit.js');
+  const { server, base } = await startServer(ROOT);
+  const chrome = await launchChrome();
+  const bad = [];
+  try {
+    for (const view of [{ width: 1280, height: 720 }, { width: 1366, height: 768 }, { width: 1366, height: 900 }, { width: 1440, height: 900 }, { width: 1536, height: 864 }, { width: 1920, height: 1080 }, { width: 1280, height: 590, deviceScaleFactor: 1.5 }, { width: 390, height: 844, deviceScaleFactor: 2, mobile: true }]) {
+      const tab = await chrome.open(base + 'index.html?at=golden', { theme: 'dark', ...view });
+      const over = await tab.evaluate(`(() => {
+        const blockers = [document.querySelector('.rig img.plane.p-golden'), document.querySelector('.rcard')].map((p) => p.getBoundingClientRect());
+        const out = [];
+        for (const s of ['.sky-hero h1', '.sky-hero .lead', '.sky-hero .act a', '.sky-hero .hero-facts li']) for (const el of document.querySelectorAll(s)) {
+          const range = document.createRange();
+          range.selectNodeContents(el);
+          for (const b of range.getClientRects()) for (const p of blockers) {
+            const ix = Math.min(b.right, p.right) - Math.max(b.left, p.left);
+            const iy = Math.min(b.bottom, p.bottom) - Math.max(b.top, p.top);
+            if (ix > 1 && iy > 1) out.push(s + ' ' + Math.round(ix) + ' x ' + Math.round(iy));
+          }
+        }
+        return out;
+      })()`);
+      await tab.close();
+      if (over.length) bad.push(`${view.width} x ${view.height}: ${over.join(', ')}`);
+    }
+  } finally {
+    await chrome.close();
+    server.close();
+  }
+  assert.deepEqual(bad, []);
+});

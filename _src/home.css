@@ -111,11 +111,16 @@ header.top {
 /* the live sky (js/live-sky.js, where painting is cheap) may choose white words */
 .sky-hero[data-ink='light'] { --sky-ink: #fff; --sky-ring-in: #12163a; }
 .sky-hero[data-ink='light'] .btn { background: #fff; color: #12163a; }
-.sky-hero .say { view-timeline: --say block; position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 56px; align-items: end; }
+.sky-hero .say { view-timeline: --say block; position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 56px; align-items: end; container-type: inline-size; }
 .sky-hero h1 {
   margin: 0;
   font-family: 'Segoe UI Variable Display', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
   font-size: clamp(40px, min(6.1vw, 9.6svh), 92px); line-height: 0.98; letter-spacing: -0.035em; font-weight: 800; color: var(--sky-ink);
+  /* never wider than two lines in its column: the headline's column ((the words' width - the 56 px gap) x 5/9) holds
+     "Your next meeting" at 1 / 8.076 of its width, as at 1440 x 900, where this is exactly its size there (9.6svh,
+     86.4 px). Narrower (1366 x 900; any width with a scrollbar) it took three lines, its column became the taller
+     one and the kicker rose under the card. */
+  font-size: clamp(40px, min(6.1vw, 9.6svh, (100cqi - 56px) * 5 / 9 / 8.076), 92px);
 }
 .sky-hero h1 .kicker { display: block; margin-bottom: 14px; font-size: 17px; line-height: 1.3; letter-spacing: 0.01em; font-weight: 700; }
 .sky-hero .lead { margin: 0 0 22px; max-width: 34em; font-size: 19px; line-height: 1.5; color: var(--sky-ink); }
