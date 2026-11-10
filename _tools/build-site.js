@@ -19,6 +19,7 @@
 //                              with img/og-<page>.jpg (img/og.jpg when a page has none)
 //   %BREADCRUMB_JSONLD%        BreadcrumbList from the page's visible breadcrumb
 //   %ARTICLE_JSONLD%           Article from the page's h1, description and visible "Updated" date
+//   %FAQ_JSONLD%               FAQPage from the questions the page shows (<details class="qa">) and their answers
 //   %LLMS_PAGES%               (llms.txt) one line per indexable page
 // It also writes sitemap.xml (every indexable page) and llms-full.txt (every indexable page's text), the scripts
 // config.bundles joins, and the stylesheets config.styles lists, from _src without their comments (the home's
@@ -38,7 +39,7 @@ const SRC = path.join(ROOT, '_src');
 const LAYOUT_DIR = '_layout';
 const NOT_PUBLISHED = new Set(['site.config.json', 'README.md']);
 const TEXT_EXT = new Set(['.txt', '.xml']);
-const GENERATED = new Set(['SOCIAL', 'BREADCRUMB_JSONLD', 'ARTICLE_JSONLD', 'LLMS_PAGES']);
+const GENERATED = new Set(['SOCIAL', 'BREADCRUMB_JSONLD', 'ARTICLE_JSONLD', 'FAQ_JSONLD', 'LLMS_PAGES']);
 const TOKEN = /%[A-Z][A-Z0-9_]*%/g;
 const AUTHOR = 'Abhishek Johri';
 
@@ -112,6 +113,20 @@ function breadcrumbJsonLd(html, siteUrl) {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: c.href ? (c.href === './' ? siteUrl : siteUrl + c.href) : canonical }))
+  });
+}
+
+// A questions page's FAQPage data, from what it shows: each <details class="qa"><summary>question</summary>
+// <div>answer</div></details>, in order, the answer as its visible text (so the data never says what the page doesn't).
+function faqJsonLd(html) {
+  const qas = [...html.matchAll(/<details class="qa"[^>]*>\s*<summary>([\s\S]*?)<\/summary>\s*<div>([\s\S]*?)<\/div>\s*<\/details>/g)];
+  if (!qas.length) throw new Error('build-site: %FAQ_JSONLD% on a page with no visible questions');
+  const canonical = (html.match(/<link rel="canonical" href="([^"]+)"/) || [])[1];
+  return jsonLd({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    ...(canonical ? { url: canonical } : {}),
+    mainEntity: qas.map((m) => ({ '@type': 'Question', name: htmlToText(m[1]), acceptedAnswer: { '@type': 'Answer', text: htmlToText(m[2]) } }))
   });
 }
 
@@ -356,6 +371,7 @@ function render(text, vars, ctx = {}) {
   if (out.includes('%SOCIAL%')) out = out.replace('%SOCIAL%', () => socialTags(pageMeta(out, ctx.page || '', vars.UPDATED), vars.SITE_URL, ctx.ogImage || 'img/og.jpg'));
   if (out.includes('%BREADCRUMB_JSONLD%')) out = out.replace('%BREADCRUMB_JSONLD%', () => breadcrumbJsonLd(out, vars.SITE_URL));
   if (out.includes('%ARTICLE_JSONLD%')) out = out.replace('%ARTICLE_JSONLD%', () => articleJsonLd(out, vars));
+  if (out.includes('%FAQ_JSONLD%')) out = out.replace('%FAQ_JSONLD%', () => faqJsonLd(out));
   return out;
 }
 
@@ -454,6 +470,7 @@ module.exports = {
   socialTags,
   breadcrumbJsonLd,
   articleJsonLd,
+  faqJsonLd,
   extractCrumbs,
   absoluteAddresses,
   allowInlineScripts,

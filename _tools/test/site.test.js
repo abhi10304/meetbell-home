@@ -225,6 +225,20 @@ test('every article page has a visible breadcrumb and dateline, article data, an
   }
 });
 
+test('the questions page carries FAQPage data that parses and lists exactly the questions and answers it shows', () => {
+  const faq = html['faq.html'];
+  const blocks = [...faq.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+  const data = blocks.find((b) => b['@type'] === 'FAQPage');
+  assert.ok(data, 'a FAQPage block');
+  assert.equal(data.url, `${CONFIG.siteUrl}faq.html`);
+  const shown = [...faq.matchAll(/<details class="qa"[^>]*>\s*<summary>([\s\S]*?)<\/summary>\s*<div>([\s\S]*?)<\/div>\s*<\/details>/g)].map((m) => [B.htmlToText(m[1]), B.htmlToText(m[2])]);
+  assert.ok(shown.length >= 15, `${shown.length} questions on the page`);
+  assert.deepEqual(data.mainEntity.map((q) => [q.name, q.acceptedAnswer.text]), shown, 'the same questions, in order, with their visible answers');
+  for (const q of data.mainEntity) assert.ok(q.name.endsWith('?') && q.acceptedAnswer.text.length > 20, q.name);
+  assert.ok(!/%[A-Z_]+%/.test(JSON.stringify(data)), 'no token left');
+  assert.equal(indexable.filter((p) => /"@type": "FAQPage"/.test(html[p])).join(), 'faq.html', 'only the questions page says it is one');
+});
+
 test('the facts the site states match its config: both stores, versions, the winget line, free', () => {
   const home = html['index.html'];
   assert.ok(home.includes(`href="${CONFIG.msStoreUrl}"`) && home.includes(`href="${CONFIG.macStoreUrl}"`), 'the home links both stores');

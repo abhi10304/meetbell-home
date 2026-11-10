@@ -101,6 +101,20 @@ test('articleJsonLd takes its headline, description, address and date from the p
   assert.throws(() => B.articleJsonLd('<h1>x</h1>', B.siteVars(GOOD)), /dateline/);
 });
 
+test('faqJsonLd is made from the questions the page shows, each with its visible answer, in order', () => {
+  const html = '<link rel="canonical" href="https://x.org/faq.html" /><h2>Basics</h2><details class="qa" open><summary>Is it <em>free</em>?</summary><div><p>Yes &amp; always.</p><p>No ads.</p></div></details>\n<details class="qa"><summary>On a Mac?</summary><div><p>Yes, from the <a href="https://apps.apple.com/x">Mac App Store</a>.</p><ul><li>macOS 13</li></ul></div></details>';
+  const data = JSON.parse(B.faqJsonLd(html));
+  assert.equal(data['@context'], 'https://schema.org');
+  assert.equal(data['@type'], 'FAQPage');
+  assert.equal(data.url, 'https://x.org/faq.html');
+  assert.deepEqual(data.mainEntity.map((q) => [q['@type'], q.name, q.acceptedAnswer['@type'], q.acceptedAnswer.text]), [
+    ['Question', 'Is it free?', 'Answer', 'Yes & always. No ads.'],
+    ['Question', 'On a Mac?', 'Answer', 'Yes, from the Mac App Store. macOS 13']
+  ]);
+  assert.throws(() => B.faqJsonLd('<h1>none</h1>'), /no visible questions/);
+  assert.doesNotMatch(B.faqJsonLd('<details class="qa"><summary>a</summary><div><p>x</script>y</p></div></details>'), /<\/script/i, 'never closes its own script block');
+});
+
 test('the 404 page uses full addresses, since it is served at any missing path', () => {
   const out = B.absoluteAddresses('<a href="./">h</a><a href="faq.html">f</a><img src="img/a.png"><a href="#main">s</a><a href="https://o.org/">o</a>', 'https://x.org/');
   assert.equal(out, '<a href="https://x.org/">h</a><a href="https://x.org/faq.html">f</a><img src="https://x.org/img/a.png"><a href="#main">s</a><a href="https://o.org/">o</a>');
