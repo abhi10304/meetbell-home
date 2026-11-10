@@ -423,7 +423,7 @@ h2 { font-size: clamp(28px, 4.5vw, 40px); line-height: 1.1; letter-spacing: -0.0
 .desk img, .day-pics img, .gallery img { display: block; width: 100%; height: auto; }
 .how { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 12vh; }
 .how li { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 22px; align-items: center; padding: 18px; }
-.how img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 11; object-fit: cover; border-radius: 12px; background: #15161d; }
+.how img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 11; object-fit: cover; border-radius: 12px; background: #e9e6f2; } /* light, as the sign, until the picture comes */
 .how li:first-child img { object-position: 0 0; }
 .how li:last-child img { object-position: 50% 70%; }
 .how h3 { margin: 0 0 6px; font-size: 21px; letter-spacing: -0.02em; line-height: 1.2; }
