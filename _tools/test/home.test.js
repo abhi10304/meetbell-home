@@ -150,6 +150,13 @@ test('the home keeps every SEO part of the live home', () => {
   assert.equal((home.match(/<h2[\s>]/g) || []).length, 13, 'every section keeps its heading (and the footer\'s four)');
 });
 
+test('the plane climbs away first (shrinks where it is), then glides to its slot: the rising headline spends less time under it', () => {
+  // measured with the plane's own opaque mask (1440 x 900): an h1 line more than 10 % covered for 224 px of scroll
+  // when it moved and shrank together, 160 px shrinking first; moving down first (280 px) was worse
+  const css = read('home.css');
+  assert.match(css, /@keyframes rig-cruise \{ 40% \{ transform: scale\(var\(--s\)\); \} to \{ transform: translate\(var\(--dx\), var\(--dy\)\) scale\(var\(--s\)\); \} \}/);
+});
+
 test('a short laptop (under 700 px tall) lays the first screen in two columns, and from 1024 px wide flies the desktop lane', () => {
   const css = read('home.css');
   const short = css.match(/@media \(max-height: 699px\) and \(min-width: 760px\) \{([\s\S]*?)\n\}/);

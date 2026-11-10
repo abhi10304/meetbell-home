@@ -583,7 +583,10 @@ footer .row { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: sp
 @keyframes beam-in { from { opacity: 0; visibility: hidden; } to { opacity: 1; visibility: visible; } }
 @keyframes shade { to { opacity: 0.35; } }
 @keyframes fade-out { from { opacity: 1; } to { opacity: 0; } }
-@keyframes rig-cruise { to { transform: translate(var(--dx), var(--dy)) scale(var(--s)); } }
+/* the plane climbs away from the camera first (it shrinks where it is), then glides to its slot: the hero's words
+   rise past a smaller plane, under it for a third less of the scroll on a tall desktop (on a short laptop they
+   stand beside it) */
+@keyframes rig-cruise { 40% { transform: scale(var(--s)); } to { transform: translate(var(--dx), var(--dy)) scale(var(--s)); } }
 @keyframes descend { to { transform: translateY(var(--land-y)); } }
 /* attitude, degrees (clockwise = nose down): a gentle turn after the hero, the nose down into the deck; level and a
    bank under it; the nose down on the approach, then the flare. Each stage ends where the next begins. */
