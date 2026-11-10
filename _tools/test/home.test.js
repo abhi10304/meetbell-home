@@ -197,7 +197,8 @@ test('the white-out inside the deck keeps its beat in less scroll: 80 % of a scr
 
 test('on a phone the dark signs are a little more opaque, so the white card on its tow line does not ghost through them', () => {
   const css = read('home.css');
-  const phone = css.match(/@media \(max-width: 759px\) \{\n  \/\*[^*]*\*\/\n  \.sign \{([^}]*)\}/);
+  // (the published home.css has no comments: the phone block opens with the signs' rule)
+  const phone = css.match(/@media \(max-width: 759px\) \{\n  \.sign \{([^}]*)\}/);
   assert.ok(phone, 'the phone rule for the signs');
   assert.match(phone[1], /background: rgb\(12, 16, 46\);/, 'solid: at 92 % the card\'s words read through, at 97 % its shape');
   assert.match(css, /\.sign\.light \{\s*background: rgba\(250, 247, 242, 0\.92\);/, 'the light signs keep their own glass');

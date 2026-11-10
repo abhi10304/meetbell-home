@@ -167,6 +167,11 @@ test('the stylesheets: no fixed background (it repaints on every scroll on phone
     assert.deepEqual(sheets.map((h) => h.replace(CONFIG.siteUrl, '')), [p === 'index.html' ? 'home.css' : 'style.css'], `${p}: one stylesheet`);
   }
   assert.doesNotMatch(read('style.css'), /sky-hero|\.rcard|\.rig\b/, "the home's flight is in home.css only, so no other page carries it");
+  // the home's first paint waits for home.css: it is published from _src/home.css without its comments (a third of
+  // its bytes), so the only comment left is the line that says where its source is
+  assert.deepEqual(CONFIG.styles, ['home.css']);
+  assert.deepEqual(read('home.css').match(/\/\*[\s\S]*?\*\//g), ['/* Built by _tools/build-site.js from _src/home.css, its comments left out: edit that, not this file. */']);
+  assert.ok(fs.statSync(path.join(ROOT, 'home.css')).size < 0.8 * fs.statSync(path.join(ROOT, '_src', 'home.css')).size);
 });
 
 test('the IndexNow key is one file at the root whose content is its own name, and no page or sitemap lists it', () => {

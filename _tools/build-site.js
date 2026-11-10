@@ -20,7 +20,9 @@
 //   %BREADCRUMB_JSONLD%        BreadcrumbList from the page's visible breadcrumb
 //   %ARTICLE_JSONLD%           Article from the page's h1, description and visible "Updated" date
 //   %LLMS_PAGES%               (llms.txt) one line per indexable page
-// It also writes sitemap.xml (every indexable page) and llms-full.txt (every indexable page's text).
+// It also writes sitemap.xml (every indexable page) and llms-full.txt (every indexable page's text), the scripts
+// config.bundles joins, and the stylesheets config.styles lists, from _src without their comments (the home's
+// home.css: its comments were a third of the bytes its first paint waits for).
 // style.css, img/, CNAME and the search engines' key file live at the root and are not touched.
 //
 // Zero dependencies.
@@ -170,6 +172,42 @@ function allowInlineScripts(html) {
 // so a page makes one request for them.
 function bundleText(srcDir, parts) {
   return `// Built by _tools/build-site.js from ${parts.join(', ')}: edit those, not this file.\n` + parts.map((p) => toLf(fs.readFileSync(path.join(srcDir, p), 'utf8')).replace(/\n*$/, '\n')).join('\n');
+}
+
+// A stylesheet as published (config.styles: ["home.css"], from _src/home.css): its comments left out, its rules exactly
+// as written. A comment on a line of its own goes with its line; one after a rule leaves the rule. Quoted strings and
+// an unquoted url(…) are copied as they are, so "/*" inside them is not a comment.
+function cssText(text, name) {
+  const src = toLf(text);
+  const MARK = '\u0000';
+  let out = '';
+  for (let i = 0; i < src.length; ) {
+    const c = src[i];
+    if (c === '"' || c === "'") {
+      let j = i + 1;
+      while (j < src.length && src[j] !== c && src[j] !== '\n') j += src[j] === '\\' ? 2 : 1;
+      out += src.slice(i, j + 1);
+      i = j + 1;
+    } else if (/^url\(\s*[^\s"')]/i.test(src.slice(i, i + 6))) {
+      const j = src.indexOf(')', i);
+      const end = j < 0 ? src.length : j + 1;
+      out += src.slice(i, end);
+      i = end;
+    } else if (c === '/' && src[i + 1] === '*') {
+      const j = src.indexOf('*/', i + 2);
+      if (j < 0) throw new Error(`build-site: ${name} has a comment that is never closed`);
+      out += MARK;
+      i = j + 2;
+    } else {
+      out += c;
+      i++;
+    }
+  }
+  const lines = out
+    .split('\n')
+    .filter((l) => !(l.includes(MARK) && !l.split(MARK).join('').trim()))
+    .map((l) => (l.includes(MARK) ? l.split(MARK).join('').replace(/\s+$/, '') : l));
+  return `/* Built by _tools/build-site.js from _src/${name}, its comments left out: edit that, not this file. */\n` + lines.join('\n');
 }
 
 // The 404 page is served at any missing address, however deep, so its links and files are full addresses.
@@ -371,6 +409,11 @@ function buildSite({ srcDir = SRC, outDir = ROOT, imgDir = path.join(ROOT, 'img'
     fs.writeFileSync(path.join(outDir, name), bundleText(srcDir, parts));
     written.push(name);
   }
+  for (const name of config.styles || []) {
+    if (!/^[a-z0-9-]+\.css$/.test(name)) throw new Error(`build-site: styles: "${name}" must be a .css file in _src, published at the root`);
+    fs.writeFileSync(path.join(outDir, name), cssText(fs.readFileSync(path.join(srcDir, name), 'utf8'), name));
+    written.push(name);
+  }
   write('llms-full.txt', llmsFull(pages, vars, llmsTxt));
   return { outDir, files: written.sort(), vars, pages, config };
 }
@@ -405,6 +448,7 @@ module.exports = {
   readConfig,
   siteVars,
   stylesheetFor,
+  cssText,
   render,
   markCurrent,
   socialTags,

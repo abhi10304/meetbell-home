@@ -195,6 +195,30 @@ test('bundles: the build joins the listed sources into one published file, in or
   assert.deepEqual(B.checkBuilt({ srcDir: src, root: out }), ['js/ab.js differs from a fresh build']);
 });
 
+test('cssText: a stylesheet published without its comments (fewer bytes before the first paint), rules untouched', () => {
+  const src = '/* about the file\n   two lines */\n:root { --a: 1; }\n.a { color: red; } /* why red */\n\n/* a note */\n.b::after { content: \'/* not a comment */\'; }\n.c { background: url("x/*y.webp"); }\n';
+  const out = B.cssText(src, 'home.css');
+  assert.equal(out, '/* Built by _tools/build-site.js from _src/home.css, its comments left out: edit that, not this file. */\n:root { --a: 1; }\n.a { color: red; }\n\n.b::after { content: \'/* not a comment */\'; }\n.c { background: url("x/*y.webp"); }\n');
+  assert.equal(B.cssText('a { b: c; }\r\n/* x */\r\n', 'h.css').includes('\r'), false);
+  assert.throws(() => B.cssText('a { b: c; } /* never closed', 'h.css'), /comment/);
+});
+
+test('styles: the build publishes each listed stylesheet from _src without its comments, and checkBuilt guards it', () => {
+  const src = tmp();
+  const out = tmp();
+  fs.mkdirSync(path.join(src, '_layout'));
+  fs.writeFileSync(path.join(src, 'home.css'), '/* the home */\n.x { color: red; } /* red */\n');
+  fs.writeFileSync(path.join(src, 'site.config.json'), JSON.stringify({ ...GOOD, styles: ['home.css'] }));
+  fs.writeFileSync(path.join(src, 'index.html'), '<title>Home</title><meta name="description" content="d" /><link rel="canonical" href="%SITE_URL%" /><main><h1>Home</h1></main>');
+  const r = B.buildSite({ srcDir: src, outDir: out });
+  assert.ok(r.files.includes('home.css'));
+  assert.equal(fs.readFileSync(path.join(out, 'home.css'), 'utf8').split('\n').slice(1).join('\n'), '.x { color: red; }\n');
+  assert.deepEqual(B.checkBuilt({ srcDir: src, root: out }), []);
+  fs.appendFileSync(path.join(out, 'home.css'), '/* edited */');
+  assert.deepEqual(B.checkBuilt({ srcDir: src, root: out }), ['home.css differs from a fresh build']);
+  for (const bad of ['../x.css', 'css/x.css', 'x.js']) assert.throws(() => B.buildSite({ srcDir: src, outDir: out, config: { ...GOOD, styles: [bad] } }), /styles/);
+});
+
 test("stylesheetFor: style.css unless the config names a page's own; only a .css file at the root", () => {
   assert.equal(B.stylesheetFor({}, 'faq.html'), 'style.css');
   assert.equal(B.stylesheetFor({ stylesheets: { 'index.html': 'home.css' } }, 'index.html'), 'home.css');

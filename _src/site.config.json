@@ -38,6 +38,9 @@
   "stylesheets": {
     "index.html": "home.css"
   },
+  "styles": [
+    "home.css"
+  ],
   "bundles": {
     "js/live-sky.js": [
       "js/astro.js",
