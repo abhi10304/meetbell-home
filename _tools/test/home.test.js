@@ -150,6 +150,21 @@ test('the home keeps every SEO part of the live home', () => {
   assert.equal((home.match(/<h2[\s>]/g) || []).length, 13, 'every section keeps its heading (and the footer\'s four)');
 });
 
+test('a short laptop (under 700 px tall) lays the first screen in two columns, and from 1024 px wide flies the desktop lane', () => {
+  const css = read('home.css');
+  const short = css.match(/@media \(max-height: 699px\) and \(min-width: 760px\) \{([\s\S]*?)\n\}/);
+  assert.ok(short, 'the short-screen block');
+  assert.match(short[1], /\.sky-hero \{[^}]*padding-top: calc\(var\(--nav-solid\) \+ 24px\);/, 'the words begin under the navigation, not under the card');
+  assert.match(short[1], /\.sky-hero \.say \{[^}]*display: block;[^}]*margin-inline-start: calc\(50vw - var\(--m\)\);/, 'beside the plane, in the right half');
+  assert.match(short[1], /\.rig \{ left: 4vw;[^}]*--dx: calc\(var\(--lane-c\) - var\(--w\) \* var\(--s\) \/ 2 - 4vw\);/, 'the plane on the left half, its cruise slot where it always was');
+  assert.match(short[1], /body \{ --w: min\(460px, 44vw\); --cz: 0\.96;/);
+  assert.match(short[1], /\[data-ink='light'\] \.cl\.w-golden\.hero-cloud \{ --om: 0; \}/, 'behind white words the moonlit cloud fades out early');
+  assert.match(css, /@media \(max-height: 699px\) and \(min-width: 760px\) and \(max-width: 1023px\) \{[^@]*body \{ --wheel-x: calc\(4vw \+ 0\.59 \* var\(--w\) \* var\(--s\)\); \}\s*\.rig \{ --dx: 0px; \}/, 'narrower, the plane keeps to the left, the runway under its wheels');
+  // seo-1's breakpoint: a 1093 px wide laptop (1366 x 768 at 125 %) is a desktop, not a tablet
+  for (const m of css.matchAll(/@media ([^{]*1099px[^{]*)\{/g)) assert.equal(m[1].trim(), '(max-width: 1023px), (max-width: 1099px) and (min-height: 700px)', 'every tablet rule leaves out short screens from 1024 px');
+  assert.match(css, /@media \(min-width: 1100px\), \(min-width: 1024px\) and \(max-height: 699px\) \{\n  body \{ --col: min\(680px, 46vw\);/);
+});
+
 // ---------- in a real browser (skipped where there is no Chrome) ----------
 const CHROME = ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/chromium'].some((p) => fs.existsSync(p)) || !!process.env.CHROME_PATH;
 
@@ -215,6 +230,38 @@ test('in Chrome: at 320 px nothing reaches past the screen\'s edge once the flig
     assert.equal(r.at.top.beam, 'hidden', 'the beam is not there before night');
     assert.equal(r.at.landing.beam, 'visible', 'and lights the landing');
   });
+});
+
+test('in Chrome: a short laptop\'s first screen shows the h1, the lead and the store button beside the plane and its card, and the plane never crosses the words as the hero leaves', { skip: !CHROME, timeout: 420000 }, async () => {
+  // 1366 x 768 at 125 % and the owner's 1280 x 720 at 150 % (590 px of page under the browser's bars); stacked, the
+  // h1 began under the card at 595 of 614 px and the store button at 898
+  for (const view of [{ width: 1093, height: 614, deviceScaleFactor: 1.25 }, { width: 1280, height: 590, deviceScaleFactor: 1.5 }, { width: 800, height: 500 }]) {
+    await withHome(view, async (tab) => {
+      const r = await tab.evaluate(`(async () => {
+        const box = (s) => document.querySelector(s).getBoundingClientRect();
+        const at0 = { vh: innerHeight, h1: box('#hero-h').bottom, lead: box('.sky-hero .lead').bottom, btn: box('.sky-hero .btn').bottom, card: box('.rcard').bottom };
+        // the words' boxes on screen against the plane's box and the card's, at every 24 px of the hero's way out
+        const over = [];
+        const end = box('.sky-hero').height;
+        for (let y = 0; y <= end; y += 24) {
+          scrollTo(0, y);
+          await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+          for (const s of ['#hero-h', '.sky-hero .lead', '.sky-hero .act']) {
+            const w = box(s);
+            if (w.bottom <= 0 || w.top >= innerHeight) continue;
+            for (const p of [box('.rig .pose'), box('.rcard')]) {
+              const ix = Math.min(w.right, p.right) - Math.max(w.left, p.left);
+              const iy = Math.min(w.bottom, p.bottom, innerHeight) - Math.max(w.top, p.top, 0);
+              if (ix > 0 && iy > 0) over.push(s + ' at ' + y + ' px: ' + Math.round(ix) + ' x ' + Math.round(iy));
+            }
+          }
+        }
+        return { ...at0, over };
+      })()`);
+      for (const k of ['h1', 'lead', 'btn', 'card']) assert.ok(r[k] <= r.vh, `${view.width} x ${view.height}: the ${k} ends at ${Math.round(r[k])} of ${r.vh} px`);
+      assert.deepEqual(r.over, [], `${view.width} x ${view.height}: no word under the plane or its card`);
+    });
+  }
 });
 
 test('in Chrome: with reduced motion nothing animates, and one still plane stays in the hero', { skip: !CHROME, timeout: 120000 }, async () => {

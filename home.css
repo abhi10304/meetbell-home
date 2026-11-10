@@ -56,9 +56,9 @@ body {
   --touch-y: 76vh;
   --rw: 150vw;
 }
-@media (max-height: 879px) and (min-width: 1100px) { body { --w: 540px; --cz: 1.12; --top: 92px; } }
-@media (max-height: 779px) and (min-width: 1100px) { body { --w: 460px; --cz: 0.96; --top: 84px; } }
-@media (max-width: 1099px) { body { --w: 540px; --cz: 1.25; --top: 104px; --s: 0.6; --cruise-top: 64px; --wheel-x: calc(50vw + 0.09 * var(--w) * var(--s)); --touch-y: 34vh; --rw: 200vw; } }
+@media (max-height: 879px) and (min-width: 1100px), (max-height: 699px) and (min-width: 1024px) { body { --w: 540px; --cz: 1.12; --top: 92px; } }
+@media (max-height: 779px) and (min-width: 1100px), (max-height: 699px) and (min-width: 1024px) { body { --w: 460px; --cz: 0.96; --top: 84px; } }
+@media (max-width: 1023px), (max-width: 1099px) and (min-height: 700px) { body { --w: 540px; --cz: 1.25; --top: 104px; --s: 0.6; --cruise-top: 64px; --wheel-x: calc(50vw + 0.09 * var(--w) * var(--s)); --touch-y: 34vh; --rw: 200vw; } }
 @media (max-width: 759px) { body { --w: 318px; --cz: 1; --top: 116px; --s: 0.72; --cruise-top: 58px; --touch-y: 31svh; --rw: 300vw; } }
 @media (max-width: 380px) { body { --w: 272px; --cz: 0.8; } }
 .col { position: relative; z-index: 5; width: var(--col); margin-inline: auto; }
@@ -66,7 +66,7 @@ body {
    into place, and would take its links' clicks (and hide their focus from a check of what is under the pointer) */
 .col { pointer-events: none; }
 .col .sign { pointer-events: auto; }
-@media (min-width: 1100px) {
+@media (min-width: 1100px), (min-width: 1024px) and (max-height: 699px) {
   body { --col: min(680px, 46vw); --gap: 22vh; }
   .col { margin-inline: auto 4vw; }
 }
@@ -82,7 +82,7 @@ header.top {
 .site-nav { display: flex; flex-wrap: wrap; gap: 0 22px; }
 .site-nav a { display: inline-block; padding: 6px 0; color: #fff; text-decoration: none; font-size: 15px; }
 .site-nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
-@media (max-width: 1099px) { header.top { padding: 14px 16px; } }
+@media (max-width: 1023px), (max-width: 1099px) and (min-height: 700px) { header.top { padding: 14px 16px; } }
 
 /* ---------- the hero: look A (the plane, its card and the words on the golden-hour sky) ---------- */
 .sky-hero {
@@ -107,7 +107,7 @@ header.top {
   background: linear-gradient(rgba(11, 16, 48, var(--nav-scrim, 0.42)) 0 var(--nav-solid), rgba(11, 16, 48, 0));
 }
 /* (only once the live sky has chosen the words' ink: with none it would be a transparent layer the size of the hero) */
-.sky-hero[data-ink]::after { inset: 0; background: linear-gradient(rgba(11, 16, 48, 0) 32%, rgba(11, 16, 48, var(--scrim, 0)) 40%); }
+.sky-hero[data-ink]::after { inset: 0; background: linear-gradient(rgba(11, 16, 48, 0) calc(var(--band, 40%) - 8%), rgba(11, 16, 48, var(--scrim, 0)) var(--band, 40%)); }
 /* the live sky (js/live-sky.js, where painting is cheap) may choose white words */
 .sky-hero[data-ink='light'] { --sky-ink: #fff; --sky-ring-in: #12163a; }
 .sky-hero[data-ink='light'] .btn { background: #fff; color: #12163a; }
@@ -125,8 +125,8 @@ header.top {
 .sky-hero .alt { color: var(--sky-ink); font-size: 16px; font-weight: 600; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
 .sky-hero :is(.btn, .alt):focus-visible { outline: 3px solid var(--sky-ink); outline-offset: 3px; box-shadow: 0 0 0 3px var(--sky-ring-in); }
 .sky-hero .hero-facts { display: flex; flex-wrap: wrap; gap: 2px 18px; margin: 16px 0 0; padding: 0; list-style: none; font-size: 14.5px; font-weight: 600; color: var(--sky-ink); min-height: 3.2em; }
-@media (max-height: 779px) and (min-width: 1100px) { .sky-hero .lead { font-size: 17px; } }
-@media (max-width: 1099px) {
+@media (max-height: 779px) and (min-width: 1100px), (max-height: 699px) and (min-width: 1024px) { .sky-hero .lead { font-size: 17px; } }
+@media (max-width: 1023px), (max-width: 1099px) and (min-height: 700px) {
   .sky-hero { --m: 16px; --nav-solid: 112px; padding-bottom: 40px; }
   .sky-hero .say { display: block; max-width: 680px; }
   .sky-hero h1 { font-size: 64px; }
@@ -186,8 +186,30 @@ header.top {
 .rig .banner { position: absolute; top: calc(100% + 4px); left: 50%; translate: -50% 0; zoom: var(--cz); transform-origin: 50% 0; }
 .rig .reel { display: flex; flex-direction: column; align-items: center; transform-origin: 50% 0; }
 .rig .rope { width: 2px; height: 40px; border-radius: 1px; background: linear-gradient(color-mix(in srgb, var(--glow) 30%, transparent), var(--glow)); box-shadow: 0 0 8px var(--glow); }
-@media (max-width: 1099px) {
+@media (max-width: 1023px), (max-width: 1099px) and (min-height: 700px) {
   .rig { left: calc(50% - var(--w) / 2); transform-origin: 50% 0; --dx: 0px; }
+}
+/* Short laptop screens (under 700 px tall: 1366 x 768 at 125 %, 1280 x 720 at 150 %): the plane and its card stand on
+   the left half and the words beside them on the right, so the h1, the lead and the store button are in the first
+   screen (stacked, the words began under the card, past the fold). From 1024 px wide the flight then takes the
+   desktop's lane on the left, beside the signs; narrower, the plane keeps to the left. The words' scrim for
+   the live sky starts where they do (js/live-sky.js reads --band-floor). */
+@media (max-height: 699px) and (min-width: 760px) {
+  body { --w: min(460px, 44vw); --cz: 0.96; --top: 84px; }
+  .sky-hero { --nav-solid: 72px; --band-floor: 0.12; padding-top: calc(var(--nav-solid) + 24px); }
+  .sky-hero .say { display: block; max-width: 640px; margin-inline-start: calc(50vw - var(--m)); }
+  .sky-hero h1 { font-size: clamp(36px, min(4.6vw, 9.6svh), 64px); }
+  .sky-hero .lead { margin: 14px 0 20px; font-size: 17px; }
+  .rig { left: 4vw; transform-origin: 0 0; --dx: calc(var(--lane-c) - var(--w) * var(--s) / 2 - 4vw); }
+  /* the moonlit cloud at the top right drifts up and left over the words as they rise: behind white words it fades
+     out over the first half of the hero's way out, not the second (it took the lead to 2.6:1 at 1280 x 590) */
+  [data-ink='light'] .cl.w-golden.hero-cloud { --om: 0; }
+}
+@media (max-height: 699px) and (min-width: 760px) and (max-width: 1023px) {
+  /* narrower (a small window, a phone on its side), the signs take the middle and pass over the plane: it keeps to
+     the left all the way (sliding to the middle, it crossed the lead and the store button), the runway under it */
+  body { --wheel-x: calc(4vw + 0.59 * var(--w) * var(--s)); }
+  .rig { --dx: 0px; }
 }
 
 /* the real card (the app's, as the live site has it) */
@@ -343,7 +365,7 @@ html:not(.ready) .world > :not(.golden, .sky-light), html:not(.ready) .world.fro
 .runway .rabbit:nth-child(4) { left: 12.6%; top: 51.35%; }
 .runway .rabbit:nth-child(5) { left: 14.2%; top: 52.3%; }
 .runway .rabbit:nth-child(6) { left: 15.9%; top: 53.4%; }
-@media (max-width: 1099px) {
+@media (max-width: 1023px), (max-width: 1099px) and (min-height: 700px) {
   .cl { width: 80vw; }
   .cl.soft { width: 90vw; }
   .deck.d1 { width: 140vw; left: -50vw; }
@@ -455,7 +477,7 @@ figcaption { padding: 10px 2px 0; color: var(--muted); font-size: 14.5px; }
 .pill.ghost { background: transparent; color: var(--text); border: 1px solid rgba(255, 255, 255, 0.5); box-shadow: none; }
 .pill.ghost:hover { background: rgba(255, 255, 255, 0.08); }
 .small { margin-top: 14px; font-size: 14px; }
-@media (max-width: 1099px) { .closing { align-content: end; padding-bottom: 6svh; } }
+@media (max-width: 1023px), (max-width: 1099px) and (min-height: 700px) { .closing { align-content: end; padding-bottom: 6svh; } }
 
 /* the footer: the last sign, on the ground */
 .foot { padding: var(--gap) 0 40px; color: var(--muted); font-size: 14px; }

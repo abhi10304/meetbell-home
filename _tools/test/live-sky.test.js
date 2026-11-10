@@ -73,6 +73,20 @@ test('the band starts just above where the words stand, never above 0.4 of the h
   assert.equal(Live.bandStart(100, 0), 0.4, 'no height: the whole band');
 });
 
+test("a short laptop's words stand beside the plane, high in the hero: the band and the scrim start where they do", () => {
+  // (max-height: 699px): the words begin about a fifth of the way down, beside the plane, not under its card
+  assert.equal(Live.bandStart(130, 590, 0.12), 0.2, 'the words at 22 % of the hero: the band from 20 %');
+  assert.equal(Live.bandStart(40, 590, 0.12), 0.12, 'never above the floor the page gives');
+  assert.equal(Live.bandStart(130, 590), 0.4, 'without a floor, as before');
+  assert.equal(Live.bandStart(130, 590, NaN), 0.4, 'a floor that is not a number counts as none');
+  const css = fs.readFileSync(path.join(__dirname, '..', '..', 'home.css'), 'utf8').replace(/\r\n/g, '\n');
+  assert.match(css, /\.sky-hero\[data-ink\]::after \{[^}]*rgba\(11, 16, 48, 0\) calc\(var\(--band, 40%\) - 8%\), rgba\(11, 16, 48, var\(--scrim, 0\)\) var\(--band, 40%\)/, 'the scrim is full from the band on');
+  assert.match(css, /@media \(max-height: 699px\) and \(min-width: 760px\) \{[^@]*--band-floor: 0\.12;/);
+  const js = fs.readFileSync(path.join(__dirname, '..', '..', '_src', 'js', 'live-sky.js'), 'utf8');
+  assert.match(js, /getPropertyValue\('--band-floor'\)/, 'the script reads the floor from the page');
+  assert.match(js, /setProperty\('--band', /, 'and tells the scrim where the band starts');
+});
+
 test('the place comes from the time zone alone', () => {
   assert.deepEqual(Live.placeFor('Asia/Kolkata', 330), [28.6, 77.2]);
   assert.deepEqual(Live.placeFor('America/New_York', -300), [40.7, -74]);

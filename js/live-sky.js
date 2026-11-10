@@ -1317,11 +1317,13 @@ else root.Astro = api;
 
   const css = (c) => `rgb(${c.map(Math.round).join(', ')})`;
 
-  // Where the words' band starts, as a fraction of the hero: just above their top, never above BAND[0] (where the
-  // scrim is at full strength) and never below 0.9.
-  function bandStart(wordsTop, heroHeight) {
-    if (!(heroHeight > 0)) return BAND[0];
-    return Math.min(0.9, Math.max(BAND[0], Math.round((wordsTop / heroHeight - 0.02) * 100) / 100));
+  // Where the words' band starts, as a fraction of the hero: just above their top, never above the floor (BAND[0],
+  // where the scrim is at full strength; a short laptop's page gives a higher one, --band-floor, as its words stand
+  // beside the plane) and never below 0.9.
+  function bandStart(wordsTop, heroHeight, floor = BAND[0]) {
+    const top = Number.isFinite(floor) ? floor : BAND[0];
+    if (!(heroHeight > 0)) return top;
+    return Math.min(0.9, Math.max(top, Math.round((wordsTop / heroHeight - 0.02) * 100) / 100));
   }
 
   // The plane's pictures for this light: the golden ones the page starts with, the day ones, or after dark (twilight
@@ -1445,7 +1447,10 @@ else root.Astro = api;
     await yieldNow();
 
     const words = hero.querySelector('.say');
-    const pick = chooseInk(gridPixels(grid, bandStart(words ? words.offsetTop : 0, hero.clientHeight), BAND[1]));
+    const band = bandStart(words ? words.offsetTop : 0, hero.clientHeight, parseFloat(root.getComputedStyle(hero).getPropertyValue('--band-floor')));
+    const pick = chooseInk(gridPixels(grid, band, BAND[1]));
+    // the scrim (home.css .sky-hero[data-ink]::after) is full from here on: 40 % as it always was, higher on a short laptop
+    hero.style.setProperty('--band', `${Math.round(Math.min(BAND[0], band) * 100)}%`);
     hero.dataset.phase = phase;
     hero.dataset.sun = az < 180 ? 'east' : 'west';
     // the world's clouds (outside the hero) take the light from the page itself
