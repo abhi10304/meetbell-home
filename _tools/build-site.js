@@ -7,7 +7,11 @@
 // address search engines are told about. Sources write tokens instead of facts:
 //   %SITE_URL%       the site's address (ends in "/")
 //   %MS_STORE% %MAC_STORE% %WINGET%   the two store pages and the winget line
-//   %WIN_VERSION% %MAC_VERSION%       what each store has today
+//   %WIN_VERSION% %MAC_VERSION%       what each store has today (the Mac's: config.macVersion, or macNext.version once
+//                                     macNext.live is true: the one switch to flip when Apple publishes it)
+//   %MAC_SOON% %MAC_SOON_NOTE% %MAC_NEXT% %MAC_NEXT_STATUS%   while macNext.live is false: " (1.1.4 coming soon)",
+//                                     "; 1.1.4 is coming soon", "1.1.4", "coming soon to the Mac App Store"; once it is
+//                                     true: "", "", "1.1.4", "on the Mac App Store"
 //   %LANG_COUNT% %LANGUAGES_JSON%     the app's languages (count, and a JSON list of codes for inLanguage)
 //   %UPDATED% %UPDATED_LONG%          when the site was last updated (ISO, and in words): config.updated, or the
 //                                     newest page date if that is later
@@ -89,6 +93,10 @@ function checkConfig(config) {
   }
   for (const k of ['winVersion', 'macVersion']) {
     if (!VERSION.test(config[k] || '')) throw new Error(`build-site: ${k} must be a version like 1.2.3.`);
+  }
+  if (config.macNext !== undefined) {
+    const n = config.macNext;
+    if (!n || !VERSION.test(n.version || '') || typeof n.live !== 'boolean') throw new Error('build-site: macNext must be { "version": "1.2.3", "live": true | false }.');
   }
   if (!Array.isArray(config.languages) || !config.languages.length) throw new Error('build-site: languages must list the app\'s language codes.');
   if (typeof config.sentence !== 'string' || !/^Meetbell is .{20,}\.$/.test(config.sentence)) throw new Error('build-site: sentence must be the one sentence "Meetbell is …." that says what it is.');
@@ -358,7 +366,7 @@ function llmsPages(pages) {
 function llmsFull(pages, vars, order) {
   const rank = (p) => (p.file === 'changelog.html' ? 2e9 : order.indexOf(`](${p.canonical})`) >= 0 ? order.indexOf(`](${p.canonical})`) : 1e9);
   const list = pages.filter((p) => !p.noindex).map((p, i) => [p, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map(([p]) => p);
-  const head = `# Meetbell: the full text of every page\n\nWindows ${vars.WIN_VERSION}, Mac ${vars.MAC_VERSION}; site updated ${vars.UPDATED}. The short guide is ${vars.SITE_URL}llms.txt.\n`;
+  const head = `# Meetbell: the full text of every page\n\nWindows ${vars.WIN_VERSION}, Mac ${vars.MAC_VERSION}${vars.MAC_SOON || ''}; site updated ${vars.UPDATED}. The short guide is ${vars.SITE_URL}llms.txt.\n`;
   return head + list.map((p) => `\n---\n\n# ${p.h1}\n\nAddress: ${p.canonical}\n\n${htmlToMarkdown(p.main.replace(/<h1[\s>][\s\S]*?<\/h1>/i, ''))}\n`).join('');
 }
 
@@ -374,6 +382,20 @@ function stylesheetFor(config, page) {
   return sheet;
 }
 
+// What the Mac App Store has, and the version on its way there (config.macNext). Flipping macNext.live to true when
+// Apple publishes it is the one change: every page then names that version as the Mac's.
+function macFacts(config) {
+  const next = config.macNext;
+  const live = !!(next && next.live);
+  return {
+    MAC_VERSION: live ? next.version : config.macVersion,
+    MAC_NEXT: next ? next.version : config.macVersion,
+    MAC_SOON: next && !live ? ` (${next.version} coming soon)` : '',
+    MAC_SOON_NOTE: next && !live ? `; ${next.version} is coming soon` : '',
+    MAC_NEXT_STATUS: live || !next ? 'on the Mac App Store' : 'coming soon to the Mac App Store'
+  };
+}
+
 // The facts every page may use.
 function siteVars(config) {
   return {
@@ -384,7 +406,7 @@ function siteVars(config) {
     // The command with each word kept whole (a phone would otherwise break "-s" after its hyphen).
     WINGET_HTML: config.winget.split(' ').map((w) => `<span class="nw">${w}</span>`).join(' '),
     WIN_VERSION: config.winVersion,
-    MAC_VERSION: config.macVersion,
+    ...macFacts(config),
     LANG_COUNT: String(config.languages.length),
     LANGUAGES_JSON: JSON.stringify(config.languages),
     UPDATED: config.updated,
@@ -564,6 +586,7 @@ module.exports = {
   checkConfig,
   readConfig,
   organization,
+  macFacts,
   siteVars,
   stylesheetFor,
   cssText,

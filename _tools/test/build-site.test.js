@@ -51,6 +51,8 @@ test('checkConfig refuses an address that is not https, has no trailing slash or
   bad({ sentence: '' }, /sentence/);
   bad({ sentence: 'A free app.' }, /sentence/);
   bad({ profiles: {} }, /profiles/);
+  bad({ macNext: { version: '1.1', live: false } }, /macNext/);
+  bad({ macNext: { version: '1.1.4', live: 'yes' } }, /macNext/);
   bad({ profiles: { x: 'http://x.com/meetbell' } }, /profiles\.x/);
   bad({ profiles: { x: 'https://x.com/meetbell?ref=site' } }, /profiles\.x/);
 });
@@ -328,4 +330,11 @@ test('pageDate and textKey: the date follows the text, never the dateline', () =
   assert.deepEqual(B.pageDate({ 'a.html': { date: '2026-11-08', text: key } }, 'a.html', key, '2026-11-23'), { date: '2026-11-08', stale: false });
   assert.deepEqual(B.pageDate({ 'a.html': { date: '2026-11-08', text: '0000000000000000' } }, 'a.html', key, '2026-11-23'), { date: '2026-11-23', stale: true });
   assert.deepEqual(B.pageDate({}, 'a.html', key, '2026-11-23'), { date: '2026-11-23', stale: true }, 'a new page is dated the day it is first built');
+});
+
+test("macFacts: the Mac's version follows the one switch, macNext.live", () => {
+  assert.deepEqual(B.macFacts(GOOD), { MAC_VERSION: '1.1.1', MAC_NEXT: '1.1.1', MAC_SOON: '', MAC_SOON_NOTE: '', MAC_NEXT_STATUS: 'on the Mac App Store' }, 'no next version: the live one alone');
+  assert.deepEqual(B.macFacts({ ...GOOD, macNext: { version: '1.1.4', live: false } }), { MAC_VERSION: '1.1.1', MAC_NEXT: '1.1.4', MAC_SOON: ' (1.1.4 coming soon)', MAC_SOON_NOTE: '; 1.1.4 is coming soon', MAC_NEXT_STATUS: 'coming soon to the Mac App Store' });
+  assert.deepEqual(B.macFacts({ ...GOOD, macNext: { version: '1.1.4', live: true } }), { MAC_VERSION: '1.1.4', MAC_NEXT: '1.1.4', MAC_SOON: '', MAC_SOON_NOTE: '', MAC_NEXT_STATUS: 'on the Mac App Store' });
+  assert.equal(B.siteVars({ ...GOOD, macNext: { version: '1.1.4', live: true } }).MAC_VERSION, '1.1.4');
 });

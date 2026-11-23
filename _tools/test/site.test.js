@@ -144,7 +144,7 @@ test("sitemap lastmod is each page's own date (from _src/lastmod.json), shown in
 test('llms.txt lists every indexable page and the key facts; llms-full.txt carries their text', () => {
   const llms = read('llms.txt');
   for (const p of indexable) assert.ok(llms.includes(`](${p === 'index.html' ? CONFIG.siteUrl : CONFIG.siteUrl + p})`), `llms.txt lists ${p}`);
-  assert.match(llms, /^# Meetbell\n\n> Meetbell is a free desktop app for Windows and Mac/);
+  assert.ok(llms.startsWith(`# Meetbell\n\n> ${CONFIG.sentence} `), 'llms.txt opens with the one canonical sentence');
   assert.ok(llms.includes(CONFIG.msStoreUrl) && llms.includes(CONFIG.macStoreUrl) && llms.includes(CONFIG.winget));
   const full = read('llms-full.txt');
   for (const p of indexable) assert.ok(full.includes(`Address: ${p === 'index.html' ? CONFIG.siteUrl : CONFIG.siteUrl + p}`), `llms-full.txt has ${p}`);
@@ -282,7 +282,7 @@ test('the facts the site states match its config: both stores, versions, the win
   const home = html['index.html'];
   assert.ok(home.includes(`href="${CONFIG.msStoreUrl}"`) && home.includes(`href="${CONFIG.macStoreUrl}"`), 'the home links both stores');
   const dl = html['download.html'];
-  for (const s of [CONFIG.msStoreUrl, CONFIG.macStoreUrl, CONFIG.winVersion, CONFIG.macVersion]) assert.ok(dl.includes(s), `download.html says ${s}`);
+  for (const s of [CONFIG.msStoreUrl, CONFIG.macStoreUrl, CONFIG.winVersion, B.macFacts(CONFIG).MAC_VERSION]) assert.ok(dl.includes(s), `download.html says ${s}`);
   assert.ok(B.htmlToText(dl).includes(CONFIG.winget), 'download.html shows the winget line');
   assert.doesNotMatch(dl, /\.exe"/, 'no installer file is linked (the stores sign and update it)');
 });
@@ -349,4 +349,28 @@ test('the hero paints cheaply: one baked plane picture to start, no filter or bl
   assert.match(pics[0], /\ssrc="img\/sky\/plane-golden-725\.webp"[^>]*fetchpriority="high"/, 'the first is the golden plane, fetched first');
   for (const p of pics.slice(1)) assert.doesNotMatch(p, /\s(src|srcset)=/, 'the others have no source until the page has loaded');
   for (const sky of ['golden', 'day', 'night', 'golden-gearup', 'day-gearup', 'dusk-gearup', 'night-gearup']) for (const w of [725, 1360]) assert.ok(fs.existsSync(path.join(ROOT, 'img', 'sky', `plane-${sky}-${w}.webp`)), `plane-${sky}-${w}.webp`);
+});
+
+test("the Mac's version is one switch (macNext.live): until Apple publishes it, the site names the Mac's live version and says the next is coming; flipped, every page names the new one", () => {
+  const os = require('os');
+  const mac = B.macFacts(CONFIG);
+  const soon = CONFIG.macNext && !CONFIG.macNext.live;
+  const text = (f) => B.htmlToText(read(f));
+  assert.ok(text('download.html').includes(`version ${mac.MAC_VERSION}${soon ? `; ${CONFIG.macNext.version} is coming soon` : ''})`));
+  assert.ok(text('index.html').includes(`Windows ${CONFIG.winVersion} · Mac ${mac.MAC_VERSION}${soon ? ` (${CONFIG.macNext.version} coming soon)` : ''} · site updated`), 'the footer');
+  assert.ok(read('llms.txt').includes(`(version ${mac.MAC_VERSION}${soon ? `; ${CONFIG.macNext.version} is coming soon` : ''})`));
+  assert.ok(html['changelog.html'].includes(`id="v${CONFIG.winVersion.replace(/\./g, '-')}"`), 'the changelog has the Windows version');
+  // Flip the switch in a scratch build: no page says "coming soon" any more, and the Mac's version is the new one.
+  const out = fs.mkdtempSync(path.join(os.tmpdir(), 'mb-mac-live-'));
+  try {
+    const live = { ...CONFIG, macNext: { version: CONFIG.macNext.version, live: true } };
+    B.buildSite({ config: live, outDir: out });
+    for (const f of fs.readdirSync(out).filter((n) => /\.(html|txt)$/.test(n))) {
+      assert.doesNotMatch(fs.readFileSync(path.join(out, f), 'utf8'), /coming soon/i, `${f}: nothing "coming soon" once it is live`);
+    }
+    assert.ok(fs.readFileSync(path.join(out, 'download.html'), 'utf8').includes(`(version ${CONFIG.macNext.version})`));
+    assert.ok(fs.readFileSync(path.join(out, 'changelog.html'), 'utf8').includes('on the Mac App Store'));
+  } finally {
+    fs.rmSync(out, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+  }
 });

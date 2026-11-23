@@ -29,7 +29,9 @@ canonical. New pages go here only. The privacy policy's text must stay the same 
 3. Look at it: `node _tools/shoot-pages.js . all --widths 320,390,1440 --pattern "{page}-{width}.png" --serve --out <dir>`,
    and run `node _tools/site-audit.js`.
 4. When facts change (a new version on a store, a re-checked competitor), change `_src/site.config.json`
-   (`winVersion`, `macVersion`, `updated`, `competitorsChecked`). Claims about other products come only from their own
+   (`winVersion`, `macVersion`, `updated`, `competitorsChecked`). The Mac's next version waits behind one switch:
+   `macNext` (`{ "version": "1.1.4", "live": false }`) makes every page say "1.1.4 coming soon" beside the Mac's live
+   version; when Apple publishes it, set `live` to true and build (then, at leisure, `macVersion` to it). Claims about other products come only from their own
    pages, checked on the day, with the date shown and the page linked under "Sources".
 
 A literal percent word in a page (like `%APPDATA%`) is written `&#37;APPDATA&#37;`, since the build refuses unknown

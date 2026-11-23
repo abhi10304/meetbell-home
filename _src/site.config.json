@@ -11,9 +11,13 @@
     "x": "https://x.com/meetbell10304",
     "youtube": "https://www.youtube.com/@meetbell"
   },
-  "winVersion": "1.1.2",
+  "winVersion": "1.1.4",
   "macVersion": "1.1.1",
-  "updated": "2026-11-08",
+  "macNext": {
+    "version": "1.1.4",
+    "live": false
+  },
+  "updated": "2026-11-23",
   "competitorsChecked": "2026-11-08",
   "languages": [
     "en",

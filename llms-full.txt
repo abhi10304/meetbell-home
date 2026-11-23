@@ -1,6 +1,6 @@
 # Meetbell: the full text of every page
 
-Windows 1.1.2, Mac 1.1.1; site updated 2026-11-23. The short guide is https://meetbell.accessisight.com/llms.txt.
+Windows 1.1.4, Mac 1.1.1 (1.1.4 coming soon); site updated 2026-11-23. The short guide is https://meetbell.accessisight.com/llms.txt.
 
 ---
 
@@ -99,9 +99,9 @@ Festivals all year: on Diwali the plane flies in its own livery.
 
 - Price: Free. No in-app purchases, no subscription, no account.
 
-- Windows: Windows 10 (version 1809) or later and Windows 11, x64 and Arm64, from the Microsoft Store (version 1.1.2), or in a terminal: winget install 9P13SJFZP6DD -s msstore
+- Windows: Windows 10 (version 1809) or later and Windows 11, x64 and Arm64, from the Microsoft Store (version 1.1.4), or in a terminal: winget install 9P13SJFZP6DD -s msstore
 
-- Mac: macOS 13 or later, from the Mac App Store (version 1.1.1).
+- Mac: macOS 13 or later, from the Mac App Store (version 1.1.1; 1.1.4 is coming soon).
 
 - Meeting apps: Teams, Zoom, Google Meet, Webex, Slack and 14 other services; in-person meetings show the room.
 
@@ -223,7 +223,7 @@ Get it from the Mac App Store
 
 ## Windows
 
-- Store: Meetbell on the Microsoft Store (version 1.1.2)
+- Store: Meetbell on the Microsoft Store (version 1.1.4)
 
 - Needs: Windows 10 version 1809 (build 17763) or later, or Windows 11; x64 or Arm64
 
@@ -240,7 +240,7 @@ page for IT administrators explains what Meetbell reads and asks for.
 
 ## Mac
 
-- Store: Meetbell on the Mac App Store (version 1.1.1)
+- Store: Meetbell on the Mac App Store (version 1.1.1; 1.1.4 is coming soon)
 
 - Needs: macOS 13 or later
 
@@ -1608,8 +1608,50 @@ Questions about Meetbell
 
 Address: https://meetbell.accessisight.com/changelog.html
 
-The Microsoft Store has Meetbell 1.1.2 and the Mac App Store has 1.1.1. Store copies update
-themselves. Newest first:
+The Microsoft Store has Meetbell 1.1.4 and the Mac App Store has 1.1.1; 1.1.4 is coming soon. Store
+copies update themselves. Newest first:
+
+## 1.1.4 · Microsoft Store, 17 November 2026; coming soon to the Mac App Store
+
+- Your own meeting sites: add your company's meeting address in Settings › Joining and its links get a Join button, like Zoom or Teams.
+
+- Join by itself: a new switch opens the link of a meeting you accepted at its start, never while you present, are on a call (Windows) or your screen is locked.
+
+- Only meetings you accepted: a new choice skips meetings you have not answered; the card marks "Tentative".
+
+- One meeting, one plane: the same meeting from two calendars is one reminder, and joining it once stops them all.
+
+- Snooze "until 1 minute before the start" is a choice now.
+
+- Calls (Windows): Settings › Reminders shows which app uses your microphone or camera and lets you say "not a call" for an app.
+
+- A note if Meetbell was not running: it tells you which meetings started meanwhile, and Quit asks first while one is still ahead today.
+
+- Cleaner links: links wrapped by Outlook's Safe Links, Proofpoint and others open the real meeting; more meeting sites are known; a link typed without https:// still joins.
+
+- Gentler on your calendars: Google accounts rest while you are away, and a service that says "slow down" is left alone.
+
+- Dates and times in your country's style (on Windows, also its 12 or 24-hour clock and first day of the week).
+
+- The boarding pass waits for a call to end before it opens by itself (Windows), and hides from screen sharing like the planes.
+
+- Settings › General › About lists the open-source licences of the parts Meetbell is built with.
+
+- For IT teams: new policies for meeting sites, "Open link" and apps that are not calls.
+
+## 1.1.3 · 10 November 2026
+
+- See how long you have: the minutes to your next meeting show on the tray icon (beside the menu-bar icon on a Mac), with a gold dot once it has started. Turn it off in Settings › General.
+
+- Hear your reminder: turn on "Read each reminder aloud" in Settings › Accessibility & keyboard and each card is read once as it arrives, in a voice already on your computer. Nothing is sent anywhere.
+
+- Share your screen without sharing your meeting: a new choice, "Show the plane, hide the meeting", keeps the plane in screen shares but its card says only "Meeting", the app and the time.
+
+- Flight log year card: in December and January the share window offers your year in flights, once you have 10 or more.
+
+- For IT teams: set Meetbell's defaults for everyone with a policy (Group Policy templates on Windows, a configuration profile on a Mac). Settings an organization sets show "Set by your organization".
+
+- Tidier cards at small text sizes; the pass and Settings fit their text in every language.
 
 ## 1.1.2 · Microsoft Store, 26 October 2026
 
@@ -1621,7 +1663,7 @@ themselves. Newest first:
 
 - Clearer privacy: the tip that shows the plane in screen shares now says the card's meeting title shows too.
 
-## 1.1.1 · 15 October 2026; the Mac App Store's current version
+## 1.1.1 · 15 October 2026
 
 The first public 1.1, so these notes cover all of 1.1:
 
