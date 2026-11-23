@@ -21,7 +21,9 @@ canonical. New pages go here only. The privacy policy's text must stay the same 
 
 ## Change a page
 
-1. Edit `_src/<page>.html` (or the layout), then `node _tools/build-site.js`.
+1. Edit `_src/<page>.html` (or the layout), then `node _tools/build-site.js`. A page whose text (title, description,
+   main) changed is dated today in `_src/lastmod.json`: that date is its sitemap `lastmod` and its dateline; the other
+   pages keep theirs (`--check` names a page whose text changed but was not built). Commit `lastmod.json` with it.
 2. `node --test _tools/test/*.test.js` (fails if a published file differs from a fresh build, a title is 60 characters
    or more, a description 155 or more, a link is broken, a picture has no size, JSON-LD doesn't parse…).
 3. Look at it: `node _tools/shoot-pages.js . all --widths 320,390,1440 --pattern "{page}-{width}.png" --serve --out <dir>`,

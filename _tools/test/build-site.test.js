@@ -183,7 +183,7 @@ test('checkBuilt names a published file that differs from a fresh build, and a p
   fs.writeFileSync(path.join(src, 'site.config.json'), JSON.stringify(GOOD));
   fs.writeFileSync(path.join(src, 'index.html'), '<title>Home</title><meta name="description" content="d" /><link rel="canonical" href="%SITE_URL%" /><main><h1>Home</h1></main>');
   fs.writeFileSync(path.join(src, 'robots.txt'), 'User-agent: *\nAllow: /\nSitemap: %SITE_URL%sitemap.xml\n');
-  B.buildSite({ srcDir: src, outDir: out });
+  B.buildSite({ srcDir: src, outDir: out, record: true });
   assert.deepEqual(B.checkBuilt({ srcDir: src, root: out }), []);
   fs.appendFileSync(path.join(out, 'index.html'), '<!-- edited by hand -->');
   fs.writeFileSync(path.join(out, 'orphan.html'), '<p>no source</p>');
@@ -225,7 +225,7 @@ test('bundles: the build joins the listed sources into one published file, in or
   fs.writeFileSync(path.join(src, 'js', 'b.js'), 'var b = 2;\r\n');
   fs.writeFileSync(path.join(src, 'site.config.json'), JSON.stringify({ ...GOOD, bundles: { 'js/ab.js': ['js/a.js', 'js/b.js'] } }));
   fs.writeFileSync(path.join(src, 'index.html'), '<title>Home</title><meta name="description" content="d" /><link rel="canonical" href="%SITE_URL%" /><main><h1>Home</h1></main>');
-  const r = B.buildSite({ srcDir: src, outDir: out });
+  const r = B.buildSite({ srcDir: src, outDir: out, record: true });
   const text = fs.readFileSync(path.join(out, 'js', 'ab.js'), 'utf8');
   assert.match(text, /^\/\/ Built by _tools\/build-site\.js from js\/a\.js, js\/b\.js/);
   assert.ok(text.indexOf('var a = 1;') < text.indexOf('var b = 2;') && !text.includes('\r'));
@@ -250,7 +250,7 @@ test('styles: the build publishes each listed stylesheet from _src without its c
   fs.writeFileSync(path.join(src, 'home.css'), '/* the home */\n.x { color: red; } /* red */\n');
   fs.writeFileSync(path.join(src, 'site.config.json'), JSON.stringify({ ...GOOD, styles: ['home.css'] }));
   fs.writeFileSync(path.join(src, 'index.html'), '<title>Home</title><meta name="description" content="d" /><link rel="canonical" href="%SITE_URL%" /><main><h1>Home</h1></main>');
-  const r = B.buildSite({ srcDir: src, outDir: out });
+  const r = B.buildSite({ srcDir: src, outDir: out, record: true });
   assert.ok(r.files.includes('home.css'));
   assert.equal(fs.readFileSync(path.join(out, 'home.css'), 'utf8').split('\n').slice(1).join('\n'), '.x { color: red; }\n');
   assert.deepEqual(B.checkBuilt({ srcDir: src, root: out }), []);
@@ -281,4 +281,51 @@ test('the build gives each page its own stylesheet through %STYLESHEET% in the s
     fs.rmSync(src, { recursive: true, force: true });
     fs.rmSync(out, { recursive: true, force: true });
   }
+});
+
+test('lastmod: a page keeps its date while its text is the same; a page whose text changed gets today, and only it', () => {
+  const src = tmp();
+  const out = tmp();
+  fs.mkdirSync(path.join(src, '_layout'));
+  fs.writeFileSync(path.join(src, '_layout', 'footer.html'), '<footer>site updated %UPDATED%</footer>');
+  fs.writeFileSync(path.join(src, 'site.config.json'), JSON.stringify(GOOD));
+  const page = (name, text) => fs.writeFileSync(path.join(src, name), `<title>${name}</title><meta name="description" content="d" /><link rel="canonical" href="%SITE_URL%${name === 'index.html' ? '' : name}" /><main><h1>${name}</h1><p class="dateline">Updated <time datetime="%MODIFIED%">%MODIFIED_LONG%</time></p><p>${text}</p></main>%FOOTER%`);
+  page('index.html', 'Home.');
+  page('a.html', 'First words.');
+  page('b.html', 'Other words.');
+  B.buildSite({ srcDir: src, outDir: out, record: true, today: '2026-11-20' });
+  const rec = JSON.parse(fs.readFileSync(path.join(src, 'lastmod.json'), 'utf8'));
+  assert.deepEqual(Object.keys(rec).sort(), ['a.html', 'b.html', 'index.html']);
+  assert.ok(Object.values(rec).every((r) => r.date === '2026-11-20' && /^[0-9a-f]{16}$/.test(r.text)));
+  assert.ok(!fs.existsSync(path.join(out, 'lastmod.json')), 'the record is not published');
+  // A later build with nothing changed keeps every date.
+  let r = B.buildSite({ srcDir: src, outDir: out, record: true, today: '2026-11-23' });
+  assert.deepEqual(r.stale, []);
+  assert.deepEqual(B.checkBuilt({ srcDir: src, root: out }).filter((p) => !p.includes('differs')), []);
+  // One page's text changes: until the build dates it, the check says so; then only that page is dated today.
+  page('a.html', 'New words.');
+  assert.ok(B.checkBuilt({ srcDir: src, root: out }).some((p) => /^a\.html: its text changed since its date/.test(p)));
+  r = B.buildSite({ srcDir: src, outDir: out, record: true, today: '2026-11-23' });
+  assert.deepEqual(r.stale, ['a.html']);
+  const xml = fs.readFileSync(path.join(out, 'sitemap.xml'), 'utf8');
+  assert.match(xml, /a\.html<\/loc>\s*<lastmod>2026-11-23</);
+  assert.match(xml, /b\.html<\/loc>\s*<lastmod>2026-11-20</);
+  assert.match(fs.readFileSync(path.join(out, 'a.html'), 'utf8'), /Updated <time datetime="2026-11-23">23 November 2026<\/time>/, "the dateline shows the page's own date");
+  assert.match(fs.readFileSync(path.join(out, 'b.html'), 'utf8'), /Updated <time datetime="2026-11-20">20 November 2026<\/time>/);
+  assert.match(fs.readFileSync(path.join(out, 'b.html'), 'utf8'), /site updated 2026-11-23/, "the site's date is the newest page's when that is later than config.updated");
+  assert.deepEqual(B.checkBuilt({ srcDir: src, root: out }), []);
+  // Building again on a later day changes nothing: dating a page does not change its fingerprint.
+  r = B.buildSite({ srcDir: src, outDir: out, record: true, today: '2026-12-01' });
+  assert.deepEqual(r.stale, []);
+  assert.equal(JSON.parse(fs.readFileSync(path.join(src, 'lastmod.json'), 'utf8'))['a.html'].date, '2026-11-23');
+});
+
+test('pageDate and textKey: the date follows the text, never the dateline', () => {
+  const html = (d, words) => `<title>T</title><meta name="description" content="D" /><main><p class="dateline"><time datetime="${d}">x</time></p><p>${words}</p></main>`;
+  assert.equal(B.textKey(html('1970-01-01', 'A')), B.textKey(html('1970-01-01', 'A')));
+  assert.notEqual(B.textKey(html('1970-01-01', 'A')), B.textKey(html('1970-01-01', 'B')));
+  const key = B.textKey(html('1970-01-01', 'A'));
+  assert.deepEqual(B.pageDate({ 'a.html': { date: '2026-11-08', text: key } }, 'a.html', key, '2026-11-23'), { date: '2026-11-08', stale: false });
+  assert.deepEqual(B.pageDate({ 'a.html': { date: '2026-11-08', text: '0000000000000000' } }, 'a.html', key, '2026-11-23'), { date: '2026-11-23', stale: true });
+  assert.deepEqual(B.pageDate({}, 'a.html', key, '2026-11-23'), { date: '2026-11-23', stale: true }, 'a new page is dated the day it is first built');
 });

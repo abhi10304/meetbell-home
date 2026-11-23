@@ -123,6 +123,24 @@ test('sitemap.xml lists exactly the indexable pages; robots.txt allows all and n
   assert.doesNotMatch(robots, /Disallow: \/\s*$/m);
 });
 
+test("sitemap lastmod is each page's own date (from _src/lastmod.json), shown in its dateline; not one date for all", () => {
+  const record = JSON.parse(fs.readFileSync(path.join(ROOT, '_src', 'lastmod.json'), 'utf8'));
+  const xml = read('sitemap.xml');
+  const dates = {};
+  for (const m of xml.matchAll(/<loc>([^<]+)<\/loc>\s*<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/g)) dates[m[1].replace(CONFIG.siteUrl, '') || 'index.html'] = m[2];
+  assert.deepEqual(Object.keys(dates).sort(), indexable.slice().sort());
+  const today = new Date(Date.now() + 14 * 3600e3).toISOString().slice(0, 10);
+  for (const p of indexable) {
+    assert.equal(dates[p], record[p].date, `${p}: lastmod is its recorded date`);
+    assert.ok(dates[p] <= today, `${p}: ${dates[p]} is not in the future`);
+    const shown = pick(html[p], /<p class="dateline">[\s\S]*?<time datetime="(\d{4}-\d{2}-\d{2})"/);
+    if (shown) assert.equal(shown, dates[p], `${p}: its dateline shows the same date`);
+  }
+  assert.ok(new Set(Object.values(dates)).size >= 2, 'the pages do not all share one date');
+  const newest = Object.values(dates).sort().pop();
+  assert.ok(html['index.html'].includes(`site updated <time datetime="${newest > CONFIG.updated ? newest : CONFIG.updated}">`), "the footer's date is the newest page's, or config.updated");
+});
+
 test('llms.txt lists every indexable page and the key facts; llms-full.txt carries their text', () => {
   const llms = read('llms.txt');
   for (const p of indexable) assert.ok(llms.includes(`](${p === 'index.html' ? CONFIG.siteUrl : CONFIG.siteUrl + p})`), `llms.txt lists ${p}`);

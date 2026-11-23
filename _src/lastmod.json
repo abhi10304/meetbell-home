@@ -1,0 +1,86 @@
+{
+  "about.html": {
+    "date": "2026-11-23",
+    "text": "3a3125dcd2c10bc7"
+  },
+  "accessibility.html": {
+    "date": "2026-11-08",
+    "text": "34a49df1a176b0bb"
+  },
+  "adhd-meeting-reminders.html": {
+    "date": "2026-11-08",
+    "text": "fdeb56c35bbe9157"
+  },
+  "changelog.html": {
+    "date": "2026-11-08",
+    "text": "63c45116920bded8"
+  },
+  "compare-windows-notifications.html": {
+    "date": "2026-11-08",
+    "text": "de79b4397832af65"
+  },
+  "download.html": {
+    "date": "2026-11-08",
+    "text": "e87366466efe904a"
+  },
+  "faq.html": {
+    "date": "2026-11-08",
+    "text": "8e739464166782a8"
+  },
+  "features.html": {
+    "date": "2026-11-08",
+    "text": "ab6a99e32a62b857"
+  },
+  "festivals.html": {
+    "date": "2026-11-08",
+    "text": "3370f843e9e34841"
+  },
+  "for-it.html": {
+    "date": "2026-11-08",
+    "text": "c3260e77b41678be"
+  },
+  "full-screen-meeting-reminder-windows.html": {
+    "date": "2026-11-08",
+    "text": "224a5200c8e06c17"
+  },
+  "google-calendar-reminders-windows.html": {
+    "date": "2026-11-08",
+    "text": "d3654038a23d6593"
+  },
+  "guide-caldav-calendars.html": {
+    "date": "2026-11-08",
+    "text": "12a9a12a9bb0fd98"
+  },
+  "guide-icloud-calendar-windows.html": {
+    "date": "2026-11-08",
+    "text": "520c3bc02e056c40"
+  },
+  "guide-teams-meeting-reminder.html": {
+    "date": "2026-11-08",
+    "text": "c44de2ae8183b748"
+  },
+  "guides.html": {
+    "date": "2026-11-08",
+    "text": "a9140269a544306e"
+  },
+  "index.html": {
+    "date": "2026-11-10",
+    "text": "a85c93292ccc7167"
+  },
+  "meetingbar-for-windows.html": {
+    "date": "2026-11-08",
+    "text": "63b3b684ae3ecc60"
+  },
+  "never-miss-a-zoom-meeting.html": {
+    "date": "2026-11-08",
+    "text": "8a17e6000f1e2502"
+  },
+  "outlook-reminders-not-showing.html": {
+    "date": "2026-11-08",
+    "text": "f0c10ebc56bb21b8"
+  },
+  "privacy.html": {
+    "date": "2026-11-08",
+    "text": "3229b062109be39f"
+  }
+}

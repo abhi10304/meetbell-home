@@ -9,7 +9,9 @@
 //   %MS_STORE% %MAC_STORE% %WINGET%   the two store pages and the winget line
 //   %WIN_VERSION% %MAC_VERSION%       what each store has today
 //   %LANG_COUNT% %LANGUAGES_JSON%     the app's languages (count, and a JSON list of codes for inLanguage)
-//   %UPDATED% %UPDATED_LONG%          when the site was last updated (ISO, and in words)
+//   %UPDATED% %UPDATED_LONG%          when the site was last updated (ISO, and in words): config.updated, or the
+//                                     newest page date if that is later
+//   %MODIFIED% %MODIFIED_LONG%        when THIS page's text last changed (its dateline, its sitemap lastmod)
 //   %CHECKED% %CHECKED_LONG%          when other products' facts were last checked on their own pages
 //   %SENTENCE%       the one sentence that says what Meetbell is (llms.txt, About, the Organization data, listings)
 //   %ORG_JSONLD%     the Organization (Meetbell, #org): its logo, that sentence, the maker as founder, and sameAs the
@@ -25,6 +27,10 @@
 //   %ARTICLE_JSONLD%           Article from the page's h1, description and visible "Updated" date
 //   %FAQ_JSONLD%               FAQPage from the questions the page shows (<details class="qa">) and their answers
 //   %LLMS_PAGES%               (llms.txt) one line per indexable page
+// Each indexable page's date is kept in _src/lastmod.json with a fingerprint of the text it shows (title, description,
+// main): a page whose text is the same keeps its date, a page whose text changed gets today's, so the sitemap's
+// lastmod (and the dateline) moves only for pages that really changed. `node _tools/build-site.js` writes the record;
+// --check names a page whose text changed since it was dated.
 // It also writes sitemap.xml (every indexable page) and llms-full.txt (every indexable page's text), the scripts
 // config.bundles joins, and the stylesheets config.styles lists, from _src without their comments (the home's
 // home.css: its comments were a third of the bytes its first paint waits for).
@@ -42,7 +48,8 @@ const OG = require('./make-og.js');
 const ROOT = path.join(__dirname, '..');
 const SRC = path.join(ROOT, '_src');
 const LAYOUT_DIR = '_layout';
-const NOT_PUBLISHED = new Set(['site.config.json', 'README.md']);
+const LASTMOD = 'lastmod.json';
+const NOT_PUBLISHED = new Set(['site.config.json', 'README.md', LASTMOD]);
 const TEXT_EXT = new Set(['.txt', '.xml']);
 const GENERATED = new Set(['SOCIAL', 'BREADCRUMB_JSONLD', 'ARTICLE_JSONLD', 'FAQ_JSONLD', 'LLMS_PAGES']);
 const TOKEN = /%[A-Z][A-Z0-9_]*%/g;
@@ -416,10 +423,43 @@ function render(text, vars, ctx = {}) {
   return out;
 }
 
-function buildSite({ srcDir = SRC, outDir = ROOT, imgDir = path.join(ROOT, 'img'), config } = {}) {
+// Today in the builder's own time zone (SITE_TODAY=YYYY-MM-DD pins it), the date a changed page gets.
+function localToday() {
+  if (ISO_DATE.test(process.env.SITE_TODAY || '')) return process.env.SITE_TODAY;
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+// The fingerprint of what a page shows a reader: its title, description and main content (the dateline's own date is
+// a placeholder when this is taken, so dating a page never changes it).
+function textKey(html) {
+  const m = pageMeta(html, '', '');
+  return require('crypto').createHash('sha256').update(`${m.title}\n${m.description}\n${m.main}`, 'utf8').digest('hex').slice(0, 16);
+}
+
+function readLastmod(srcDir) {
+  const f = path.join(srcDir, LASTMOD);
+  if (!fs.existsSync(f)) return {};
+  const data = JSON.parse(fs.readFileSync(f, 'utf8'));
+  for (const [page, r] of Object.entries(data)) {
+    if (!r || !ISO_DATE.test(r.date || '') || !/^[0-9a-f]{16}$/.test(r.text || '')) throw new Error(`build-site: ${LASTMOD}: ${page} needs { "date": "YYYY-MM-DD", "text": "<16 hex>" }`);
+  }
+  return data;
+}
+
+// A page's date: the recorded one while its text is the same, else today.
+function pageDate(record, name, key, today) {
+  const r = record[name];
+  return r && r.text === key ? { date: r.date, stale: false } : { date: today, stale: true };
+}
+
+const PLACEHOLDER_DATE = { MODIFIED: '1970-01-01', MODIFIED_LONG: '1 January 1970' };
+
+function buildSite({ srcDir = SRC, outDir = ROOT, imgDir = path.join(ROOT, 'img'), config, record: keepRecord = false, today = localToday() } = {}) {
   config = config || readConfig(srcDir);
   checkConfig(config);
   const vars = siteVars(config);
+  const record = readLastmod(srcDir);
   const partials = {};
   for (const name of ['HEAD', 'HEADER', 'FOOTER']) {
     const f = path.join(srcDir, LAYOUT_DIR, name.toLowerCase() + '.html');
@@ -435,6 +475,8 @@ function buildSite({ srcDir = SRC, outDir = ROOT, imgDir = path.join(ROOT, 'img'
     fs.writeFileSync(path.join(outDir, name), text);
     written.push(name);
   };
+  // First the pages' text with a placeholder date, to know which changed; then the site's date is the newest of them.
+  const drafts = [];
   for (const name of fs.readdirSync(srcDir).sort()) {
     const src = path.join(srcDir, name);
     if (NOT_PUBLISHED.has(name) || !fs.statSync(src).isFile()) continue;
@@ -442,15 +484,33 @@ function buildSite({ srcDir = SRC, outDir = ROOT, imgDir = path.join(ROOT, 'img'
     if (ext === '.html') {
       const base = path.basename(name, '.html');
       const ogImage = fs.existsSync(path.join(imgDir, `og-${base}.jpg`)) ? `img/og-${base}.jpg` : 'img/og.jpg';
+      const source = toLf(fs.readFileSync(src, 'utf8'));
+      const ctx = { partials, page: name, ogImage, ogArt: (config.og || {})[name] };
       const pageVars = { ...vars, STYLESHEET: stylesheetFor(config, name) };
-      let html = markCurrent(render(toLf(fs.readFileSync(src, 'utf8')), pageVars, { partials, page: name, ogImage, ogArt: (config.og || {})[name] }), name);
-      if (name === '404.html') html = absoluteAddresses(html, vars.SITE_URL);
-      html = allowInlineScripts(html);
-      write(name, html);
-      pages.push(pageMeta(html, name, vars.UPDATED));
+      const draft = render(source, { ...pageVars, ...PLACEHOLDER_DATE }, ctx);
+      const noindex = pageMeta(draft, name, vars.UPDATED).noindex;
+      const dated = noindex ? { date: null, stale: false } : pageDate(record, name, textKey(draft), today);
+      drafts.push({ name, source, ctx, pageVars, noindex, key: noindex ? null : textKey(draft), ...dated });
     } else if (TEXT_EXT.has(ext)) {
       later.push(name);
     }
+  }
+  const newest = drafts.map((d) => d.date).filter(Boolean).sort().pop();
+  if (newest && newest > vars.UPDATED) Object.assign(vars, { UPDATED: newest, UPDATED_LONG: longDate(newest) });
+  const stale = [];
+  const nextRecord = {};
+  for (const d of drafts) {
+    const date = d.date || vars.UPDATED;
+    let html = markCurrent(render(d.source, { ...d.pageVars, UPDATED: vars.UPDATED, UPDATED_LONG: vars.UPDATED_LONG, MODIFIED: date, MODIFIED_LONG: longDate(date) }, d.ctx), d.name);
+    if (d.name === '404.html') html = absoluteAddresses(html, vars.SITE_URL);
+    html = allowInlineScripts(html);
+    write(d.name, html);
+    pages.push({ ...pageMeta(html, d.name, vars.UPDATED), lastmod: date });
+    if (d.stale) stale.push(d.name);
+    if (!d.noindex) nextRecord[d.name] = { date, text: d.key };
+  }
+  if (keepRecord && JSON.stringify(nextRecord) !== JSON.stringify(record)) {
+    fs.writeFileSync(path.join(srcDir, LASTMOD), JSON.stringify(nextRecord, null, 2) + '\n');
   }
   // The home page first, then the rest by name: the order of the sitemap and the llms files.
   pages.sort((a, b) => (a.file === 'index.html' ? -1 : b.file === 'index.html' ? 1 : a.file.localeCompare(b.file)));
@@ -472,7 +532,7 @@ function buildSite({ srcDir = SRC, outDir = ROOT, imgDir = path.join(ROOT, 'img'
     written.push(name);
   }
   write('llms-full.txt', llmsFull(pages, vars, llmsTxt));
-  return { outDir, files: written.sort(), vars, pages, config };
+  return { outDir, files: written.sort(), vars, pages, config, stale };
 }
 
 // What differs between the published files at `root` and a fresh build of `srcDir`: a generated file changed by
@@ -482,7 +542,7 @@ function checkBuilt({ srcDir = SRC, root = ROOT } = {}) {
   const out = fs.mkdtempSync(path.join(os.tmpdir(), 'meetbell-check-'));
   try {
     const built = buildSite({ srcDir, outDir: out, imgDir: path.join(root, 'img') });
-    const problems = [];
+    const problems = built.stale.map((f) => `${f}: its text changed since its date in _src/${LASTMOD}; run node _tools/build-site.js`);
     for (const f of built.files) {
       const mine = path.join(root, f);
       if (!fs.existsSync(mine)) problems.push(`${f} is missing; run node _tools/build-site.js`);
@@ -523,6 +583,8 @@ module.exports = {
   htmlToText,
   htmlToMarkdown,
   longDate,
+  textKey,
+  pageDate,
   ROOT,
   SRC,
   TOKEN
@@ -538,7 +600,8 @@ if (require.main === module) {
       process.exit(problems.length ? 1 : 0);
     }
     const outIdx = args.indexOf('--out');
-    const r = buildSite(outIdx >= 0 ? { outDir: path.resolve(args[outIdx + 1]) } : {});
+    const r = buildSite(outIdx >= 0 ? { outDir: path.resolve(args[outIdx + 1]) } : { record: true });
+    if (r.stale.length) console.log(`Dated today (their text changed): ${r.stale.join(', ')}`);
     console.log(`Built ${r.files.length} files (${r.pages.length} pages) in ${r.outDir} for ${r.vars.SITE_URL}`);
   } catch (e) {
     console.error(e.message);

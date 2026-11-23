@@ -1,6 +1,6 @@
 # Meetbell: the full text of every page
 
-Windows 1.1.2, Mac 1.1.1; site updated 2026-11-08. The short guide is https://meetbell.accessisight.com/llms.txt.
+Windows 1.1.2, Mac 1.1.1; site updated 2026-11-23. The short guide is https://meetbell.accessisight.com/llms.txt.
 
 ---
 
