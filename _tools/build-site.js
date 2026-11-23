@@ -351,7 +351,7 @@ function htmlToMarkdown(html) {
 // llms.txt's page list, grouped by what a reader wants, most useful first ("Optional" is the llms.txt convention
 // for what can be skipped).
 const LLMS_GROUPS = [
-  ['Product', /^(index|features|download|faq|changelog|about|festivals)\.html$/],
+  ['Product', /^(index|features|meeting-reminder-app-windows|meeting-reminder-app-mac|download|faq|changelog|about|festivals)\.html$/],
   ['Guides and fixes', /^(guides|guide-|outlook-|new-outlook-|google-|never-|adhd-)/],
   ['Comparisons', /^(compare-|meetingbar-|full-screen-)/],
   ['Optional', /./]

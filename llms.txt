@@ -28,6 +28,8 @@
 - [Meetbell questions: price, calendars, privacy, Mac](https://meetbell.accessisight.com/faq.html): Is Meetbell free? Which calendars and meeting apps does it work with? Does my data leave my computer? Answers to what people ask about Meetbell.
 - [Meetbell features: meeting reminders you can't miss](https://meetbell.accessisight.com/features.html): Everything Meetbell does: the plane before each meeting, one-click Join for Teams and Zoom, quiet on calls, snooze, running late, widget, 24 languages.
 - [Festival planes: Diwali, Holi, Eid and more · Meetbell](https://meetbell.accessisight.com/festivals.html): On Diwali, Holi, Eid, Christmas, Lunar New Year and 20 more festivals, Meetbell's reminder plane dresses up with its own livery, animation and sound.
+- [Meeting reminder app for Mac, free · Meetbell](https://meetbell.accessisight.com/meeting-reminder-app-mac.html): A free meeting reminder app for Mac: a small plane flies across your screen before each meeting. Lives in the menu bar, reads Apple's Calendar app.
+- [Meeting reminder app for Windows 10 and 11 · Meetbell](https://meetbell.accessisight.com/meeting-reminder-app-windows.html): A free meeting reminder app for Windows 10 and 11: a small plane flies across your screen before each meeting. Reads classic Outlook with no sign-in.
 
 ## Guides and fixes
 

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Meeting reminder app for Mac, free · Meetbell</title>
+    <meta name="description" content="A free meeting reminder app for Mac: a small plane flies across your screen before each meeting. Lives in the menu bar, reads Apple's Calendar app." />
+    <link rel="canonical" href="%SITE_URL%meeting-reminder-app-mac.html" />
+%HEAD%
+    <script type="application/ld+json">
+%BREADCRUMB_JSONLD%
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": "%SITE_URL%#app",
+  "name": "Meetbell",
+  "alternateName": "Meetbell: Meeting Reminders",
+  "description": "%SENTENCE%",
+  "applicationCategory": "BusinessApplication",
+  "applicationSubCategory": "Meeting reminder",
+  "operatingSystem": "macOS 13 or later",
+  "softwareVersion": "%MAC_VERSION%",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "downloadUrl": "%MAC_STORE%",
+  "installUrl": "%MAC_STORE%",
+  "author": { "@id": "%SITE_URL%about.html#abhishek" },
+  "publisher": { "@id": "%SITE_URL%#org" }
+}
+    </script>
+  </head>
+  <body>
+    <div class="wrap">
+%HEADER%
+
+      <main id="main" class="doc">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Home</a></li><li><span aria-current="page">For Mac</span></li></ol></nav>
+        <h1>Meetbell, a free meeting reminder app for Mac</h1>
+        <p class="lead">
+          %SENTENCE% On a Mac it lives in the menu bar and reads the calendars already in Apple's Calendar app, with no
+          sign-in.
+        </p>
+        <div class="cta">
+          <a class="pill" href="%MAC_STORE%" rel="noopener">Get it from the Mac App Store</a>
+          <a class="pill ghost" href="features.html">See every feature</a>
+        </div>
+        <dl class="facts">
+          <dt>Version</dt><dd>%MAC_VERSION%%MAC_SOON_NOTE% on the <a href="%MAC_STORE%" rel="noopener">Mac App Store</a> ("Meetbell: Meeting Reminders"), which keeps it updated</dd>
+          <dt>Needs</dt><dd>macOS 13 or later</dd>
+          <dt>Price</dt><dd>Free: no in-app purchases, no Pro version, no account, no ads, no tracking</dd>
+          <dt>Languages</dt><dd>%LANG_COUNT%, among them Hindi, Japanese, German, Arabic and Urdu</dd>
+        </dl>
+
+        <figure class="figure"><img src="img/1-sky.webp" srcset="img/1-sky-800.webp 800w, img/1-sky.webp 1600w" sizes="(max-width: 852px) calc(100vw - 32px), 820px" width="1600" height="900" alt="A little airliner painted Teams flies over a document towing a reminder card: Design review, a Teams meeting at 10:30 AM, starting in 5 minutes, with Join now, Snooze 2 min and Running late?" loading="lazy" decoding="async" /><figcaption>The plane and its card: the meeting, its start, Join now, Snooze and Running late.</figcaption></figure>
+
+        <h2 id="reads">What it reads on a Mac</h2>
+        <p>Meetbell reads the calendars you already use; it is not a calendar itself, and it never writes to them.</p>
+        <div class="table">
+          <table>
+            <thead><tr><th>Calendar</th><th>How Meetbell reads it</th><th>What you need</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" data-th="Calendar">Calendars on this Mac</th><td data-th="How Meetbell reads it">The calendars in Apple's Calendar app (iCloud and the accounts you added there), read-only</td><td data-th="What you need">Allow access once when macOS asks; no sign-in in Meetbell. Birthdays and holidays start switched off</td></tr>
+              <tr><th scope="row" data-th="Calendar">Microsoft 365, Outlook.com</th><td data-th="How Meetbell reads it">Sign in with Microsoft, read-only</td><td data-th="What you need">Your account; at many companies IT approves the app once for everyone (<a href="for-it.html">for IT</a>)</td></tr>
+              <tr><th scope="row" data-th="Calendar">Google Calendar</th><td data-th="How Meetbell reads it">Through the Calendar app on this Mac, or Google's secret address in iCal format</td><td data-th="What you need">Your Google account added to the Calendar app, or the address from Google Calendar's settings (Google sign-in comes once Google finishes verifying the app)</td></tr>
+              <tr><th scope="row" data-th="Calendar">iCloud without the Calendar app</th><td data-th="How Meetbell reads it">CalDAV</td><td data-th="What you need">An app-specific password from your Apple Account</td></tr>
+              <tr><th scope="row" data-th="Calendar">Fastmail, Yahoo, Zoho, GMX, WEB.DE, Nextcloud, Synology, any CalDAV</th><td data-th="How Meetbell reads it">CalDAV</td><td data-th="What you need">An app password from that service (<a href="guide-caldav-calendars.html">where each makes one</a>)</td></tr>
+              <tr><th scope="row" data-th="Calendar">Any calendar link (.ics)</th><td data-th="How Meetbell reads it">Reads the link, checks it first</td><td data-th="What you need">The calendar's .ics or webcal:// link, such as a published Outlook or Proton calendar</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Not sure which? In Calendars &amp; sign-in, type your calendar's e-mail address, and Meetbell opens the easiest way in.</p>
+
+        <h2 id="mac">In the menu bar</h2>
+        <ul>
+          <li><strong>Click the bell</strong> for today's boarding pass; <strong>Control-click</strong> for the menu: add a reminder, focus time, pause, Calendars &amp; sign-in, Settings.</li>
+          <li><strong>The minutes to your next meeting</strong> show beside the bell.</li>
+          <li><strong>Presenting?</strong> Switch on <em>I'm presenting</em> in the menu, or start focus time, and the plane comes small and quiet in a corner. When it matters, or when you have stepped away, it flies in big.</li>
+          <li><strong>Join in one click:</strong> Teams and Zoom open in their apps; Google Meet, Webex, Slack and other services, and your company's own meeting sites, in your browser. <strong>⌃⌥⌘N</strong> joins your next meeting from any app, and every button on the card has a shortcut (⌥⌘J joins, ⌥⌘S snoozes).</li>
+          <li><strong>Join by itself</strong> (off by default): opens the link of a meeting you accepted at its start, never while your screen is locked or <em>I'm presenting</em> is on.</li>
+          <li><strong>Less noise:</strong> remind only for meetings you accepted, skip free events, mute a recurring series.</li>
+          <li><strong>Hear it:</strong> each reminder can be read aloud in a voice already on your Mac (off by default).</li>
+        </ul>
+        <p>
+          And everything else Meetbell does: planes lit by your real sky, 25 festivals with their own planes, the evening
+          landing report, VIP meetings and a widget with the weather. <a href="features.html">All the features</a>.
+        </p>
+
+        <h2 id="not">What it doesn't do on a Mac</h2>
+        <ul>
+          <li>It doesn't promise to notice your calls: switch on <em>I'm presenting</em> before you share your screen or join a call, and the plane stays small and quiet.</li>
+          <li>It doesn't read Outlook for Mac itself: connect the same account with Microsoft sign-in instead.</li>
+          <li>It doesn't take over the whole screen: the plane flies across and its card stays a few seconds (the final call stays until you answer it).</li>
+          <li>No iPhone or iPad app: apps there aren't allowed to draw over other apps, which is what the plane does.</li>
+        </ul>
+
+        <h2 id="more">More</h2>
+        <p>
+          On Windows too: <a href="meeting-reminder-app-windows.html">Meetbell for Windows</a>. Looking at other reminder
+          apps? <a href="meetingbar-for-windows.html">MeetingBar and the apps people compare it with</a>. Questions: <a href="faq.html">the FAQ</a>.
+        </p>
+
+        <div class="cta">
+          <a class="pill" href="%MAC_STORE%" rel="noopener">Get it from the Mac App Store</a>
+          <a class="pill ghost" href="download.html">All downloads</a>
+        </div>
+      </main>
+
+%FOOTER%
+    </div>
+  </body>
+</html>

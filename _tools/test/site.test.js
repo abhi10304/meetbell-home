@@ -425,3 +425,38 @@ test('no page says what Meetbell must never claim (SEO-STRATEGY §2 "Never say")
   }
   for (const re of NEVER) assert.doesNotMatch(read('llms.txt'), re, `llms.txt: ${re}`);
 });
+
+test('the Windows and Mac landings: the canonical sentence, the store, a six-row "what it reads" table, what it does not do, one app entity', () => {
+  const home = [...html['index.html'].matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1])).find((b) => b['@type'] === 'SoftwareApplication');
+  for (const [p, os, store, version] of [
+    ['meeting-reminder-app-windows.html', /Windows 10.*Windows 11/, CONFIG.msStoreUrl, CONFIG.winVersion],
+    ['meeting-reminder-app-mac.html', /macOS 13/, CONFIG.macStoreUrl, B.macFacts(CONFIG).MAC_VERSION]
+  ]) {
+    const h = html[p];
+    const main = pick(h, /<main[^>]*>([\s\S]*?)<\/main>/);
+    assert.ok(B.htmlToText(pick(main, /<p class="lead">([\s\S]*?)<\/p>/)).startsWith(CONFIG.sentence), `${p}: opens with the canonical sentence`);
+    const app = [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1])).find((b) => b['@type'] === 'SoftwareApplication');
+    assert.equal(app['@id'], home['@id'], `${p}: the same app as the home`);
+    assert.match(app.operatingSystem, os);
+    assert.equal(app.downloadUrl, store);
+    assert.equal(app.softwareVersion, version);
+    assert.equal(app.offers.price, '0');
+    assert.equal(app.publisher['@id'], `${CONFIG.siteUrl}#org`);
+    const reads = pick(main, /<h2 id="reads">[\s\S]*?<tbody>([\s\S]*?)<\/tbody>/);
+    assert.equal((reads.match(/<tr>/g) || []).length, 6, `${p}: six calendars in "what it reads"`);
+    assert.match(main, /<h2 id="not">What it doesn't do/, `${p}: what it does not do`);
+    for (const other of ['index.html', 'download.html']) assert.ok(html[other].includes(`href="${p}"`), `${other} links ${p}`);
+    assert.ok(pick(html['faq.html'], /<footer>([\s\S]*?)<\/footer>/).includes(`href="${p}"`), `the footer links ${p}`);
+  }
+  const win = html['meeting-reminder-app-windows.html'];
+  assert.ok(win.includes(`href="${MS_LINK}"`) && B.htmlToText(win).includes(CONFIG.winget), 'Windows: the Store (with the campaign ID) and winget');
+  assert.ok(html['meeting-reminder-app-mac.html'].includes(`href="${CONFIG.macStoreUrl}"`), 'Mac: the Mac App Store');
+});
+
+test('the Mac landing never says a Mac notices calls: every sentence about a call is a "doesn\'t" (or the final call)', () => {
+  const text = B.htmlToText(pick(html['meeting-reminder-app-mac.html'], /<main[^>]*>([\s\S]*?)<\/main>/));
+  const sentences = [...text.matchAll(/[^.?!:]*\bcalls?\b[^.?!]*[.?!]/gi)].map((m) => m[0].trim()).filter((s) => !/final call/i.test(s));
+  assert.ok(sentences.length >= 1);
+  for (const s of sentences) assert.match(s, /doesn't|can't|never|not /, `"${s}"`);
+  assert.doesNotMatch(text, /hidden from screen shares|microphone|camera/i, 'no screen-share or microphone claim for the Mac');
+});
