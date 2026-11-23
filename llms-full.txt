@@ -403,8 +403,9 @@ The card: the meeting, its start, Join now, Snooze and Running late.
 
 Join now opens Teams and Zoom meetings straight in their desktop apps (no "Open Microsoft
 Teams?" browser step) when they are installed, and Google Meet, Webex, Slack and other links in your browser.
-Meetbell recognises 14 other services too, from GoTo Meeting and Jitsi to Whereby and Zoho Meeting. A meeting
-without a link shows its room instead. You can also join from the morning boarding pass, the widget or the tray.
+Meetbell 1.1.4 recognises 24 other services too, from GoTo Meeting and Jitsi to Whereby, Zoho Meeting and
+JioMeet, plus your company's own meeting sites (Settings › Joining), and it opens the real meeting behind a link
+wrapped by Outlook's Safe Links or Proofpoint. A meeting without a link shows its room instead. You can also join from the morning boarding pass, the widget or the tray.
 
 On Windows, Alt+Shift+N joins your next meeting from any app (version 1.1.2): the one with a
 link that is under way or starts within 15 minutes; dropped out of a call, the same keys take you back in.
