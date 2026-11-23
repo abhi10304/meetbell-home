@@ -228,7 +228,12 @@ const OTHERS = {
   'NextUp Alert': 'nextupalert.com',
   'Meeting Ringer': 'meetingringer-site.pages.dev',
   MeetingBar: 'github.com/leits/MeetingBar',
-  Dato: 'sindresorhus.com/dato'
+  Dato: 'sindresorhus.com/dato',
+  QuakPit: 'quakpit.app',
+  Slapss: 'apps.apple.com/app/id6767488326',
+  Aligrio: 'time-blind-web.pages.dev',
+  // its Microsoft Store page could not be read on 23 Nov 2026; its AlternativeTo listing is cited and named as such
+  'Meeting On Time': 'alternativeto.net/software/meeting-on-time'
 };
 
 test('a page that describes another product links that product\'s own page as its source and says when it was checked', () => {
@@ -240,7 +245,7 @@ test('a page that describes another product links that product\'s own page as it
     if (!named.length) continue;
     const sources = pick(main, /<h2 id="sources">Sources<\/h2>([\s\S]*?)(?:<h2|$)/);
     assert.ok(sources, `${p} names ${named.join(', ')} and needs a Sources section`);
-    assert.ok(sources.includes(`<time datetime="${CONFIG.competitorsChecked}">`), `${p}: the sources say when they were checked`);
+    assert.ok(sources.includes(`<time datetime="${B.checkedFor(CONFIG, p)}">`), `${p}: the sources say when they were checked`);
     for (const n of named) assert.ok(sources.includes(`https://${OTHERS[n]}`) || sources.includes(`https://www.${OTHERS[n]}`), `${p}: ${n}'s own page is a source`);
   }
 });
@@ -249,7 +254,7 @@ test('the content pages: the nav offers Features, Guides, FAQ and Download; the 
   for (const p of ['features.html', 'download.html', 'faq.html', 'guides.html', 'changelog.html', 'about.html']) assert.ok(PAGES.includes(p), `${p} exists`);
   assert.match(html['index.html'], /<nav class="site-nav" aria-label="Site"><a href="features.html">Features<\/a><a href="guides.html"[^>]*>Guides<\/a><a href="faq.html">FAQ<\/a><a href="download.html">Download<\/a><\/nav>/);
   const hub = html['guides.html'];
-  for (const p of indexable.filter((f) => /^(guide-|compare-|meetingbar-|outlook-|new-outlook-|full-screen-|google-|never-|adhd-)/.test(f))) {
+  for (const p of indexable.filter((f) => /^(guide-|best-|compare-|meetingbar-|outlook-|new-outlook-|full-screen-|google-|never-|adhd-)/.test(f))) {
     assert.ok(hub.includes(`href="${p}"`), `guides.html links ${p}`);
   }
 });
@@ -361,7 +366,8 @@ test("the Mac's version is one switch (macNext.live): until Apple publishes it, 
   assert.ok(text('index.html').includes(`Windows ${CONFIG.winVersion} · Mac ${mac.MAC_VERSION}${soon ? ` (${CONFIG.macNext.version} coming soon)` : ''} · site updated`), 'the footer');
   assert.ok(read('llms.txt').includes(`(version ${mac.MAC_VERSION}${soon ? `; ${CONFIG.macNext.version} is coming soon` : ''})`));
   assert.ok(html['changelog.html'].includes(`id="v${CONFIG.winVersion.replace(/\./g, '-')}"`), 'the changelog has the Windows version');
-  if (!soon) for (const p of PAGES) assert.doesNotMatch(html[p], /coming soon/i, `${p}: nothing "coming soon" while the switch is on`);
+  // (a version "coming soon": another product's own words, such as QuakPit's Windows build, are not the switch's)
+  if (!soon) for (const p of PAGES) assert.doesNotMatch(html[p], /\d+\.\d+\.\d+ (is )?coming soon/i, `${p}: no Mac version "coming soon" while the switch is on`);
   // Both positions of the switch in scratch builds, whatever the config says today: off, the next version is
   // "coming soon" beside the live one; on, no page says "coming soon" and the Mac's version is the new one.
   const build = (live) => {
@@ -377,7 +383,7 @@ test("the Mac's version is one switch (macNext.live): until Apple publishes it, 
   assert.ok(B.htmlToText(off['download.html']).includes('(version 9.9.8; 9.9.9 is coming soon)'));
   assert.ok(B.htmlToText(off['faq.html']).includes('Mac 9.9.8 (9.9.9 coming soon) · site updated'), 'the footer, off');
   const on = build(true);
-  for (const [f, t] of Object.entries(on)) assert.doesNotMatch(t, /coming soon/i, `${f}: nothing "coming soon" once it is live`);
+  for (const [f, t] of Object.entries(on)) assert.doesNotMatch(t, /\d+\.\d+\.\d+ (is )?coming soon/i, `${f}: no version "coming soon" once it is live`);
   assert.ok(on['download.html'].includes('(version 9.9.9)'));
   assert.ok(B.htmlToText(on['faq.html']).includes('Mac 9.9.9 · site updated'), 'the footer, on');
 });
@@ -459,4 +465,19 @@ test('the Mac landing never says a Mac notices calls: every sentence about a cal
   assert.ok(sentences.length >= 1);
   for (const s of sentences) assert.match(s, /doesn't|can't|never|not /, `"${s}"`);
   assert.doesNotMatch(text, /hidden from screen shares|microphone|camera/i, 'no screen-share or microphone claim for the Mac');
+});
+
+test('the roundup: the disclosure comes first, every row is dated the day its page was read, other apps get their wins, and it links the landings and comparisons', () => {
+  const p = 'best-meeting-reminder-apps.html';
+  const main = pick(html[p], /<main[^>]*>([\s\S]*?)<\/main>/);
+  const disclosure = main.indexOf('We make Meetbell');
+  assert.ok(disclosure > 0 && disclosure < main.indexOf('<p class="lead">') && disclosure < main.indexOf('<h2'), 'the disclosure before the lead and the first section');
+  const rows = [...pick(main, /<h2 id="table">[\s\S]*?<tbody>([\s\S]*?)<\/tbody>/).matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map((m) => m[1]);
+  assert.ok(rows.length >= 10, `${rows.length} apps`);
+  for (const r of rows) assert.ok(r.includes(`<td data-th="Checked"><time datetime="${B.checkedFor(CONFIG, p)}">`), `every row is dated: ${B.htmlToText(r).slice(0, 40)}`);
+  assert.match(main, /<h2 id="where-others-win">/, 'where other apps do better');
+  for (const w of ['whole screen', 'iPhone', 'open', 'ratings', 'Linux']) assert.ok(B.htmlToText(pick(main, /<h2 id="where-others-win">[\s\S]*?<ul>([\s\S]*?)<\/ul>/)).includes(w), `others win on: ${w}`);
+  for (const link of ['meeting-reminder-app-windows.html', 'meeting-reminder-app-mac.html', 'meetingbar-for-windows.html', 'full-screen-meeting-reminder-windows.html']) assert.ok(main.includes(`href="${link}"`), `links ${link}`);
+  for (const back of ['meetingbar-for-windows.html', 'full-screen-meeting-reminder-windows.html', 'guides.html']) assert.ok(html[back].includes(`href="${p}"`), `${back} links the roundup`);
+  assert.doesNotMatch(B.htmlToText(main), /only (app|one) (that|to) read/i, 'never "the only app that reads classic Outlook"');
 });

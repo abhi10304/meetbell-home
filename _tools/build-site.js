@@ -20,7 +20,8 @@
 //   %UPDATED% %UPDATED_LONG%          when the site was last updated (ISO, and in words): config.updated, or the
 //                                     newest page date if that is later
 //   %MODIFIED% %MODIFIED_LONG%        when THIS page's text last changed (its dateline, its sitemap lastmod)
-//   %CHECKED% %CHECKED_LONG%          when other products' facts were last checked on their own pages
+//   %CHECKED% %CHECKED_LONG%          when other products' facts were last checked on their own pages: this page's
+//                                     date in config.competitorsCheckedOn, else config.competitorsChecked
 //   %SENTENCE%       the one sentence that says what Meetbell is (llms.txt, About, the Organization data, listings)
 //   %ORG_JSONLD%     the Organization (Meetbell, #org): its logo, that sentence, the maker as founder, and sameAs the
 //                    brand's own profiles (config.profiles) and both store pages; the app's and every article's publisher
@@ -95,6 +96,9 @@ function checkConfig(config) {
   if (!/^winget install \S+/.test(config.winget || '')) throw new Error('build-site: winget must be a "winget install …" line.');
   for (const k of ['updated', 'competitorsChecked']) {
     if (!ISO_DATE.test(config[k] || '')) throw new Error(`build-site: ${k} must be a YYYY-MM-DD date.`);
+  }
+  for (const [page, d] of Object.entries(config.competitorsCheckedOn || {})) {
+    if (!/^[a-z0-9-]+\.html$/.test(page) || !ISO_DATE.test(d || '')) throw new Error(`build-site: competitorsCheckedOn: "${page}" needs a YYYY-MM-DD date.`);
   }
   for (const k of ['winVersion', 'macVersion']) {
     if (!VERSION.test(config[k] || '')) throw new Error(`build-site: ${k} must be a version like 1.2.3.`);
@@ -353,7 +357,7 @@ function htmlToMarkdown(html) {
 const LLMS_GROUPS = [
   ['Product', /^(index|features|meeting-reminder-app-windows|meeting-reminder-app-mac|download|faq|changelog|about|festivals)\.html$/],
   ['Guides and fixes', /^(guides|guide-|outlook-|new-outlook-|google-|never-|adhd-)/],
-  ['Comparisons', /^(compare-|meetingbar-|full-screen-)/],
+  ['Comparisons', /^(best-|compare-|meetingbar-|full-screen-)/],
   ['Optional', /./]
 ];
 function llmsPages(pages) {
@@ -406,6 +410,12 @@ function macFacts(config) {
 function msStoreLink(config) {
   if (!config.msStoreCampaign) return config.msStoreUrl;
   return `${config.msStoreUrl}${config.msStoreUrl.includes('?') ? '&' : '?'}cid=${encodeURIComponent(config.msStoreCampaign)}`;
+}
+
+// When a page's facts about other products were checked: a page re-checked on its own day says so; the others share
+// competitorsChecked (so re-checking one page never dates the others' facts).
+function checkedFor(config, page) {
+  return (config.competitorsCheckedOn || {})[page] || config.competitorsChecked;
 }
 
 // The facts every page may use.
@@ -522,7 +532,8 @@ function buildSite({ srcDir = SRC, outDir = ROOT, imgDir = path.join(ROOT, 'img'
       const ogImage = fs.existsSync(path.join(imgDir, `og-${base}.jpg`)) ? `img/og-${base}.jpg` : 'img/og.jpg';
       const source = toLf(fs.readFileSync(src, 'utf8'));
       const ctx = { partials, page: name, ogImage, ogArt: (config.og || {})[name] };
-      const pageVars = { ...vars, STYLESHEET: stylesheetFor(config, name) };
+      const checked = checkedFor(config, name);
+      const pageVars = { ...vars, STYLESHEET: stylesheetFor(config, name), CHECKED: checked, CHECKED_LONG: longDate(checked) };
       const draft = render(source, { ...pageVars, ...PLACEHOLDER_DATE }, ctx);
       const noindex = pageMeta(draft, name, vars.UPDATED).noindex;
       const dated = noindex ? { date: null, stale: false } : pageDate(record, name, textKey(draft), today);
@@ -602,6 +613,7 @@ module.exports = {
   organization,
   macFacts,
   msStoreLink,
+  checkedFor,
   siteVars,
   stylesheetFor,
   cssText,

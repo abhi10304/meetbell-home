@@ -20,6 +20,11 @@
   },
   "updated": "2026-11-23",
   "competitorsChecked": "2026-11-08",
+  "competitorsCheckedOn": {
+    "best-meeting-reminder-apps.html": "2026-11-23",
+    "full-screen-meeting-reminder-windows.html": "2026-11-23",
+    "meetingbar-for-windows.html": "2026-11-23"
+  },
   "languages": [
     "en",
     "hi",
@@ -78,7 +83,8 @@
     "meetingbar-for-windows.html": "own",
     "new-outlook-reminders-not-working.html": "night",
     "meeting-reminder-app-windows.html": "golden",
-    "meeting-reminder-app-mac.html": "dusk"
+    "meeting-reminder-app-mac.html": "dusk",
+    "best-meeting-reminder-apps.html": "golden"
   },
   "bundles": {
     "js/live-sky.js": [

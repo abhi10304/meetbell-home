@@ -347,3 +347,11 @@ test('msStoreLink: the Microsoft Store page with ?cid=<campaign> (the form Partn
   assert.throws(() => B.checkConfig({ ...GOOD, msStoreCampaign: 'a b' }), /msStoreCampaign/);
   assert.throws(() => B.checkConfig({ ...GOOD, msStoreCampaign: 'x'.repeat(101) }), /msStoreCampaign/);
 });
+
+test('checkedFor: a page re-checked on its own day keeps its date; the others share competitorsChecked', () => {
+  const c = { ...GOOD, competitorsCheckedOn: { 'a.html': '2026-11-23' } };
+  assert.equal(B.checkedFor(c, 'a.html'), '2026-11-23');
+  assert.equal(B.checkedFor(c, 'b.html'), GOOD.competitorsChecked);
+  assert.throws(() => B.checkConfig({ ...GOOD, competitorsCheckedOn: { 'a.html': '23 Nov' } }), /competitorsCheckedOn/);
+  assert.throws(() => B.checkConfig({ ...GOOD, competitorsCheckedOn: { '../a.html': '2026-11-23' } }), /competitorsCheckedOn/);
+});
