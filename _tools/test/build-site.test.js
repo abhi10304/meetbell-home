@@ -338,3 +338,12 @@ test("macFacts: the Mac's version follows the one switch, macNext.live", () => {
   assert.deepEqual(B.macFacts({ ...GOOD, macNext: { version: '1.1.4', live: true } }), { MAC_VERSION: '1.1.4', MAC_NEXT: '1.1.4', MAC_SOON: '', MAC_SOON_NOTE: '', MAC_NEXT_STATUS: 'on the Mac App Store' });
   assert.equal(B.siteVars({ ...GOOD, macNext: { version: '1.1.4', live: true } }).MAC_VERSION, '1.1.4');
 });
+
+test('msStoreLink: the Microsoft Store page with ?cid=<campaign> (the form Partner Center documents), plain without one', () => {
+  assert.equal(B.msStoreLink(GOOD), GOOD.msStoreUrl);
+  assert.equal(B.msStoreLink({ ...GOOD, msStoreCampaign: 'site' }), 'https://apps.microsoft.com/detail/9P13SJFZP6DD?cid=site');
+  assert.equal(B.siteVars({ ...GOOD, msStoreCampaign: 'site' }).MS_STORE_LINK, 'https://apps.microsoft.com/detail/9P13SJFZP6DD?cid=site');
+  assert.equal(B.siteVars({ ...GOOD, msStoreCampaign: 'site' }).MS_STORE, GOOD.msStoreUrl, 'the plain address stays for the data');
+  assert.throws(() => B.checkConfig({ ...GOOD, msStoreCampaign: 'a b' }), /msStoreCampaign/);
+  assert.throws(() => B.checkConfig({ ...GOOD, msStoreCampaign: 'x'.repeat(101) }), /msStoreCampaign/);
+});

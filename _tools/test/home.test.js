@@ -134,7 +134,7 @@ test('the home keeps every SEO part of the live home', () => {
   for (const tag of ['og:type', 'og:site_name', 'og:title', 'og:description', 'og:url', 'og:image', 'og:image:alt']) assert.match(home, new RegExp(`<meta property="${tag}" content="[^"]+" />`), tag);
   for (const tag of ['twitter:card', 'twitter:title', 'twitter:description', 'twitter:image']) assert.match(home, new RegExp(`<meta name="${tag}" content="[^"]+" />`), tag);
   const types = [...home.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1])['@type']);
-  assert.deepEqual(types, ['SoftwareApplication', 'Person', 'WebSite']);
+  assert.deepEqual(types, ['SoftwareApplication', 'Person', 'WebSite', 'Organization']);
   const main = pick(home, /<main[^>]*>([\s\S]*?)<\/main>/);
   const footer = pick(home, /<footer>([\s\S]*?)<\/footer>/);
   const nav = pick(home, /<header class="top">([\s\S]*?)<\/header>/);
@@ -143,7 +143,7 @@ test('the home keeps every SEO part of the live home', () => {
   assert.ok(footer.includes('href="accessibility.html"'), 'the accessibility statement');
   const hero = pick(home, /<section class="sky-hero"[^>]*>([\s\S]*?)<\/section>/);
   const links = [...hero.matchAll(/<a [^>]*href="([^"]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(links, [CONFIG.msStoreUrl, CONFIG.macStoreUrl], 'the hero\'s first and only links are the two stores');
+  assert.deepEqual(links, [B.msStoreLink(CONFIG), CONFIG.macStoreUrl], 'the hero\'s first and only links are the two stores');
   const works = [...pick(main, /<ul class="works">([\s\S]*?)<\/ul>/).matchAll(/<li>/g)].length;
   assert.equal(works, 15, 'the works-with row');
   assert.doesNotMatch(home, /hreflang/, 'one language, no hreflang (as the live home)');

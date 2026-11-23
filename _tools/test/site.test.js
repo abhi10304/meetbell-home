@@ -14,6 +14,7 @@ const B = require('../build-site.js');
 
 const ROOT = B.ROOT;
 const CONFIG = B.readConfig();
+const MS_LINK = B.msStoreLink(CONFIG);
 // A Windows checkout may have CRLF line endings (core.autocrlf); the files are compared as LF.
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/\r\n/g, '\n');
 const PAGES = fs.readdirSync(ROOT).filter((f) => f.endsWith('.html')).sort();
@@ -280,9 +281,9 @@ test('the questions page carries FAQPage data that parses and lists exactly the 
 
 test('the facts the site states match its config: both stores, versions, the winget line, free', () => {
   const home = html['index.html'];
-  assert.ok(home.includes(`href="${CONFIG.msStoreUrl}"`) && home.includes(`href="${CONFIG.macStoreUrl}"`), 'the home links both stores');
+  assert.ok(home.includes(`href="${MS_LINK}"`) && home.includes(`href="${CONFIG.macStoreUrl}"`), 'the home links both stores');
   const dl = html['download.html'];
-  for (const s of [CONFIG.msStoreUrl, CONFIG.macStoreUrl, CONFIG.winVersion, B.macFacts(CONFIG).MAC_VERSION]) assert.ok(dl.includes(s), `download.html says ${s}`);
+  for (const s of [MS_LINK, CONFIG.macStoreUrl, CONFIG.winVersion, B.macFacts(CONFIG).MAC_VERSION]) assert.ok(dl.includes(s), `download.html says ${s}`);
   assert.ok(B.htmlToText(dl).includes(CONFIG.winget), 'download.html shows the winget line');
   assert.doesNotMatch(dl, /\.exe"/, 'no installer file is linked (the stores sign and update it)');
 });
@@ -327,10 +328,10 @@ test('the home and features say which platform notices calls and presentations (
 test('the home ends with a way to get Meetbell, and the download page shows both store buttons before its details', () => {
   const main = pick(html['index.html'], /<main[^>]*>([\s\S]*?)<\/main>/);
   const last = main.slice(main.lastIndexOf('<section'));
-  assert.ok(last.includes(`href="${CONFIG.msStoreUrl}"`) && last.includes(`href="${CONFIG.macStoreUrl}"`), 'the last section offers both stores');
+  assert.ok(last.includes(`href="${MS_LINK}"`) && last.includes(`href="${CONFIG.macStoreUrl}"`), 'the last section offers both stores');
   const dl = pick(html['download.html'], /<main[^>]*>([\s\S]*?)<\/main>/);
   const firstDl = dl.indexOf('<dl');
-  assert.ok(dl.indexOf(`href="${CONFIG.msStoreUrl}"`) < firstDl && dl.indexOf(`href="${CONFIG.macStoreUrl}"`) < firstDl, 'both store buttons come before the details');
+  assert.ok(dl.indexOf(`href="${MS_LINK}"`) < firstDl && dl.indexOf(`href="${CONFIG.macStoreUrl}"`) < firstDl, 'both store buttons come before the details');
 });
 
 test('the hero paints cheaply: one baked plane picture to start, no filter or blend layer, the bob and the world only after load', () => {
@@ -373,4 +374,22 @@ test("the Mac's version is one switch (macNext.live): until Apple publishes it, 
   } finally {
     fs.rmSync(out, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
   }
+});
+
+test("every link a visitor clicks to Meetbell's Microsoft Store page carries the site's campaign ID; the Mac's link and the data stay plain", () => {
+  assert.equal(MS_LINK, `${CONFIG.msStoreUrl}?cid=site`);
+  const id = CONFIG.msStoreUrl.split('/').pop();
+  let links = 0;
+  for (const p of PAGES) {
+    for (const m of html[p].matchAll(/<a [^>]*href="(https:\/\/apps\.microsoft\.com\/detail\/[^"]+)"/g)) {
+      if (!m[1].includes(id)) continue;
+      links++;
+      assert.equal(m[1], MS_LINK, `${p}: ${m[1]} carries ?cid=site`);
+    }
+    for (const m of html[p].matchAll(/href="(https:\/\/apps\.apple\.com\/[^"]+)"/g)) assert.doesNotMatch(m[1], /[?&](ct|pt|cid)=/, `${p}: the Mac App Store link is plain`);
+  }
+  assert.ok(links >= 5, `${links} links to the Microsoft Store`);
+  const app = [...html['index.html'].matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1])).find((b) => b['@type'] === 'SoftwareApplication');
+  assert.ok(!JSON.stringify(app).includes('cid='), 'the structured data names the plain store page');
+  assert.ok(!read('llms.txt').includes('cid='), 'llms.txt names the plain store page (an AI answer is not a click on the site)');
 });

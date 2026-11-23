@@ -2,6 +2,7 @@
   "siteUrl": "https://meetbell.accessisight.com/",
   "legacyUrl": "https://abhi10304.github.io/meetbell-site/",
   "msStoreUrl": "https://apps.microsoft.com/detail/9P13SJFZP6DD",
+  "msStoreCampaign": "site",
   "macStoreUrl": "https://apps.apple.com/app/meetbell-meeting-reminders/id6820375345",
   "winget": "winget install 9P13SJFZP6DD -s msstore",
   "sentence": "Meetbell is a free meeting reminder app for Windows and Mac: before each meeting a small airliner flies across your screen, towing a card with Join, Snooze and Running late.",

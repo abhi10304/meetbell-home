@@ -6,7 +6,11 @@
 // llms.txt, JSON-LD) comes from ONE value, `siteUrl` in _src/site.config.json, so the home domain is the only
 // address search engines are told about. Sources write tokens instead of facts:
 //   %SITE_URL%       the site's address (ends in "/")
-//   %MS_STORE% %MAC_STORE% %WINGET%   the two store pages and the winget line
+//   %MS_STORE% %MAC_STORE% %WINGET%   the two store pages and the winget line (the plain addresses: structured data,
+//                                     llms.txt)
+//   %MS_STORE_LINK%   the Microsoft Store page with the site's campaign ID (?cid=site, config.msStoreCampaign), for every
+//                     link a visitor clicks, so Partner Center counts the site's page views and installs; the Mac's link
+//                     stays plain (Apple's campaign links are made in App Store Connect)
 //   %WIN_VERSION% %MAC_VERSION%       what each store has today (the Mac's: config.macVersion, or macNext.version once
 //                                     macNext.live is true: the one switch to flip when Apple publishes it)
 //   %MAC_SOON% %MAC_SOON_NOTE% %MAC_NEXT% %MAC_NEXT_STATUS%   while macNext.live is false: " (1.1.4 coming soon)",
@@ -87,6 +91,7 @@ function checkConfig(config) {
   for (const k of ['msStoreUrl', 'macStoreUrl']) {
     if (!/^https:\/\/[^\s"<>]+$/.test(config[k] || '')) throw new Error(`build-site: ${k} must be an https address.`);
   }
+  if (config.msStoreCampaign !== undefined && !/^[A-Za-z0-9_-]{1,100}$/.test(config.msStoreCampaign)) throw new Error('build-site: msStoreCampaign must be a campaign ID of up to 100 letters, digits, - or _.');
   if (!/^winget install \S+/.test(config.winget || '')) throw new Error('build-site: winget must be a "winget install …" line.');
   for (const k of ['updated', 'competitorsChecked']) {
     if (!ISO_DATE.test(config[k] || '')) throw new Error(`build-site: ${k} must be a YYYY-MM-DD date.`);
@@ -396,11 +401,19 @@ function macFacts(config) {
   };
 }
 
+// The Microsoft Store page with a campaign ID: Microsoft's documented form is the listing's https address followed by
+// ?cid=<campaign> (learn.microsoft.com/en-us/windows/apps/publish/create-a-custom-app-promotion-campaign, read 23 Nov 2026).
+function msStoreLink(config) {
+  if (!config.msStoreCampaign) return config.msStoreUrl;
+  return `${config.msStoreUrl}${config.msStoreUrl.includes('?') ? '&' : '?'}cid=${encodeURIComponent(config.msStoreCampaign)}`;
+}
+
 // The facts every page may use.
 function siteVars(config) {
   return {
     SITE_URL: config.siteUrl,
     MS_STORE: config.msStoreUrl,
+    MS_STORE_LINK: msStoreLink(config),
     MAC_STORE: config.macStoreUrl,
     WINGET: config.winget,
     // The command with each word kept whole (a phone would otherwise break "-s" after its hyphen).
@@ -452,11 +465,12 @@ function localToday() {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 
-// The fingerprint of what a page shows a reader: its title, description and main content (the dateline's own date is
-// a placeholder when this is taken, so dating a page never changes it).
+// The fingerprint of what a page says to a reader: its title, description and the words of its main content, so a new
+// link address or class name is not a new date and a changed sentence is (the dateline's own date is a placeholder
+// when this is taken, so dating a page never changes it).
 function textKey(html) {
   const m = pageMeta(html, '', '');
-  return require('crypto').createHash('sha256').update(`${m.title}\n${m.description}\n${m.main}`, 'utf8').digest('hex').slice(0, 16);
+  return require('crypto').createHash('sha256').update(`${m.title}\n${m.description}\n${htmlToText(m.main)}`, 'utf8').digest('hex').slice(0, 16);
 }
 
 function readLastmod(srcDir) {
@@ -587,6 +601,7 @@ module.exports = {
   readConfig,
   organization,
   macFacts,
+  msStoreLink,
   siteVars,
   stylesheetFor,
   cssText,
