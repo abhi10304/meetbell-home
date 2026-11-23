@@ -13,7 +13,7 @@
   },
   "changelog.html": {
     "date": "2026-11-23",
-    "text": "178f6734c916330d"
+    "text": "da473654fc75c7f1"
   },
   "compare-windows-notifications.html": {
     "date": "2026-11-08",
@@ -56,12 +56,12 @@
     "text": "544f48a23e7fac4d"
   },
   "guide-teams-meeting-reminder.html": {
-    "date": "2026-11-08",
-    "text": "bcd68244618deb9b"
+    "date": "2026-11-23",
+    "text": "377874f1d5453c03"
   },
   "guides.html": {
-    "date": "2026-11-08",
-    "text": "64196f54b84f3c09"
+    "date": "2026-11-23",
+    "text": "14851d9dfbeede6b"
   },
   "index.html": {
     "date": "2026-11-23",
@@ -75,9 +75,13 @@
     "date": "2026-11-08",
     "text": "2803eb05ac44d4c3"
   },
+  "new-outlook-reminders-not-working.html": {
+    "date": "2026-11-23",
+    "text": "ce555a0449b4edba"
+  },
   "outlook-reminders-not-showing.html": {
-    "date": "2026-11-08",
-    "text": "ef51127edfba1e11"
+    "date": "2026-11-23",
+    "text": "40a981981563a966"
   },
   "privacy.html": {
     "date": "2026-11-08",

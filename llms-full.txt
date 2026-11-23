@@ -844,7 +844,7 @@ More guides
 
 Address: https://meetbell.accessisight.com/guide-teams-meeting-reminder.html
 
-Updated 8 November 2026 · by Abhishek Johri
+Updated 23 November 2026 · by Abhishek Johri
 
 Install Meetbell (free), let it read your Teams meetings from Outlook (classic) on the same PC with no sign-in,
 or from your Microsoft 365 calendar, and a plane flies across your screen 5 and 1 minutes before each meeting.
@@ -858,7 +858,7 @@ From the Microsoft Store, or winget install 9P13SJFZP6DD -s msstore in a termina
 
 ### Connect your Teams calendar
 
-In the Calendars window, type your work e-mail address and press Continue. With Outlook (classic) on this PC, choose Outlook (classic): it reads Outlook's calendar directly, no sign-in, no IT approval. Otherwise choose Continue with Microsoft and sign in with your work account.
+In the Calendars window, type your work e-mail address and press Continue. With Outlook (classic) on this PC, choose Outlook (classic): it reads Outlook's calendar directly, with no sign-in. Otherwise choose Continue with Microsoft and sign in with your work account.
 
 ### Check it worked
 
@@ -913,9 +913,13 @@ app you use, then compare the apps that make reminders hard to miss.
 
 ## Fixes and how-tos
 
-### Outlook and Teams reminders not showing on top
+### Outlook reminder not popping up
 
-The settings in classic Outlook, new Outlook, Teams and Windows that hide reminders, and how to fix each.
+Not at all, behind other windows, silent, missing for a recurring meeting, or old ones that keep coming back: the fix for each.
+
+### New Outlook meeting reminders not working
+
+Calendar notifications, the Reminder style, reminders while new Outlook is closed, and banners that vanish.
 
 ### A reminder before every Teams meeting
 
@@ -1020,19 +1024,162 @@ What Meetbell does
 
 ---
 
-# Outlook or Teams reminders not showing on top? How to fix it
+# New Outlook meeting reminders not working? How to fix them
+
+Address: https://meetbell.accessisight.com/new-outlook-reminders-not-working.html
+
+Updated 23 November 2026 · by Abhishek Johri, who makes Meetbell
+
+Short answer: in the new Outlook for Windows, open Settings › General ›
+Notifications, turn Calendar on and choose the Reminder style if you
+want a reminder window rather than a banner. For reminders while Outlook is closed, turn on Send
+notifications when Outlook is closed and let it run in the background in Windows 11. Then check
+Windows' Do not disturb.
+
+This page is about the new Outlook for Windows. Using classic Outlook (the one with File › Options)? See
+Outlook reminder not popping up.
+
+## 1. Turn on calendar notifications
+
+- In the new Outlook, go to Settings › General › Notifications.
+
+- Under Notify me about, set Calendar to On.
+
+- Expand Calendar to choose how reminders appear and whether they play a notification sound.
+
+A meeting set to Don't remind me never notifies you: open it and, in the Options
+group, pick a time from Reminder. For meetings you create, the default is in Settings ›
+Calendar › Events and invitations, under Events you create › Default reminder.
+
+## 2. A reminder window, or a Windows notification
+
+Under Calendar, the notification style decides what you see:
+
+- Reminder: Outlook's own reminder window, which Microsoft describes as one "that opens on top of other programs you're working in". With this style you can also turn on Automatically dismiss reminders for past events, so old reminders stop piling up.
+
+- Desktop: a Windows notification, a banner at the corner of the screen. Windows decides how long it stays and whether it shows at all (below). It is also the style that can reach you while Outlook is closed.
+
+## 3. Get reminders while the new Outlook is closed
+
+Microsoft added calendar notifications for a closed new Outlook in 2025. On Windows 11 they need four switches:
+
+- In the new Outlook: Settings › General › Notifications, expand Notifications in Outlook and turn on Send notifications when Outlook is closed.
+
+- Under Notify me about, expand Calendar, select Desktop and save.
+
+- In Windows: Settings › System › Notifications, select Outlook (new) and turn on Show notification banners.
+
+- In Windows: Settings › Apps › Installed apps, open the Advanced options of Outlook (new) and set Let this app run in background to Always.
+
+Optional: turn on Show notifications on the lock screen for Outlook (new) to see them there too.
+
+## 4. Reminders that vanish after a few seconds
+
+A Desktop-style reminder is a Windows banner, and Windows takes banners away after a few seconds. Either keep
+them up longer in Settings › Accessibility › Visual effects › Dismiss notifications after this amount of
+time, or switch Outlook's Calendar notifications to the Reminder style, Outlook's own
+window. A banner you missed waits in the notification center.
+
+## 5. Windows' Do not disturb holds them back
+
+With Do not disturb on, Windows 11 shows banners only for alarms, reminders and the apps you choose; the rest go
+straight to the notification center. Windows can turn it on by itself at set times, when you duplicate your
+display, play a game or use an app full screen, and for the first hour after a feature update.
+
+- Settings › System › Notifications › Turn on do not disturb automatically: check which conditions are on.
+
+- Set priority notifications: allow reminders, and use Add apps to add Outlook (new).
+
+## 6. Teams on Do not disturb
+
+Microsoft notes that a Teams status of Do not disturb can stop Outlook's notifications too. Set
+Teams back to Available when you want reminders, or turn on Teams' own Meeting start
+notifications (Teams meeting reminders).
+
+## 7. Outlook on the web
+
+Outlook on the web notifies you only while it is open in your browser, from the same Settings › General
+› Notifications. Close the tab, and the reminders wait until you open it again.
+
+## Still missing meetings? A reminder that doesn't depend on Outlook's notifications
+
+If banners still slip by, a reminder that crosses your screen is harder to miss. Meetbell (free, Windows and Mac)
+flies a small plane across the top of your screen a few minutes before each meeting, towing its name and a
+Join now button that opens Teams or Zoom straight in their apps. It is not a Windows
+notification, so banner settings don't hide it: while Do not disturb is on, or you are on a call or presenting,
+it comes small and silent in a corner instead.
+
+How it reads your calendar with the new Outlook: it doesn't read the new Outlook app itself. It reads your
+Microsoft 365 or Outlook.com calendar after you sign in with Microsoft (some companies ask IT to approve that
+first), or a calendar link you publish from Outlook on the web. If classic Outlook is also set up on the same PC,
+it reads that with no sign-in. What it doesn't do: change Outlook's settings, take over the whole screen, or
+remind you on your phone. More: Meetbell for Windows.
+
+## Sources
+
+Each Microsoft page checked on 23 November 2026:
+
+- Microsoft Support, Add or delete notifications or reminders in Outlook (new Outlook and web)
+
+- Microsoft Support, What's new in new Outlook for Windows (calendar notifications when Outlook is closed, March and May 2025)
+
+- Microsoft Support, Notifications and Do Not Disturb in Windows
+
+- Microsoft Support, Make Windows easier to hear (how long notifications stay)
+
+- Microsoft Support, Manage notifications in Microsoft Teams
+
+Get Meetbell, free
+More guides
+
+---
+
+# Outlook reminder not popping up? How to fix it
 
 Address: https://meetbell.accessisight.com/outlook-reminders-not-showing.html
 
-Updated 8 November 2026 · by Abhishek Johri
+Updated 23 November 2026 · by Abhishek Johri, who makes Meetbell
 
-In classic Outlook, turn on File › Options › Advanced › Reminders › Show reminders on top of other
-windows (Microsoft 365, version 1804 or later). In the new Outlook, choose a popup reminder under
-Settings › General › Notifications › Calendar. Then check that Windows' Do not
-disturb or a Teams status of Do not disturb isn't holding the reminder back. The details for each are
-below.
+Short answer: first check the meeting has a reminder. In classic Outlook, turn on
+File › Options › Advanced › Show reminders on top of other windows. In the new Outlook, turn
+on Settings › General › Notifications › Calendar and pick how reminders appear. Then make sure
+Do not disturb, in Windows or in Teams, isn't holding them back.
 
-## 1. Classic Outlook: show reminders on top
+Find your problem below; each part has the steps for classic Outlook, the new Outlook and Windows.
+
+- The reminder doesn't pop up at all
+
+- It pops up behind other windows
+
+- It makes no sound
+
+- It doesn't pop up for a recurring meeting
+
+- Old reminders keep popping up
+
+- Windows' Do not disturb holds it back, or Teams does
+
+## 1. The Outlook reminder doesn't pop up at all
+
+Start with the meeting itself, then the app's switch for reminders.
+
+- Does the meeting have a reminder? Open it. If Outlook asks, choose The entire series for a repeating meeting. Look at Reminder on the Appointment or Meeting tab (the Recurring Event tab for a series): None means no pop-up. Choose a time, such as 5 minutes. In the new Outlook the same dropdown is in the Options group, and Don't remind me means none.
+
+- Classic Outlook, for new meetings: File › Options › Calendar, then under Calendar options select Default reminders and a time.
+
+- New Outlook: Settings › General › Notifications. Under Notify me about, set Calendar to On and expand it.
+
+- Outlook on the web notifies you only while it is open in your browser.
+
+- Is the meeting in your own calendar? If it is only in a calendar someone shared with you, accept the invitation (or copy the meeting) into your own calendar and give it a reminder there.
+
+Classic Outlook's Reminders window is part of Outlook, so keep Outlook open (minimised is fine). The new Outlook
+can notify you while it is closed; the steps are in
+new Outlook meeting reminders not working.
+
+## 2. The reminder pops up behind other windows
+
+Classic Outlook can bring its Reminders window to the front:
 
 - Select File › Options › Advanced.
 
@@ -1043,57 +1190,81 @@ below.
 Microsoft says this option is only for Microsoft 365 subscribers on version 1804 (build 9226.2114) or later; it
 isn't in Outlook 2021 or older.
 
-## 2. New Outlook: turn on the reminder window
+In the new Outlook, open Settings › General › Notifications, expand Calendar
+and choose how reminders appear. The Reminder style is a reminder window, which Microsoft
+describes as one "that opens on top of other programs you're working in"; a Windows notification is a banner at
+the corner of the screen instead.
 
-- Go to Settings › General › Notifications.
+## 3. The reminder makes no sound
 
-- Under Notify me about, set Calendar to On and expand it.
+- Classic Outlook: File › Options › Advanced, then under Reminders select Play reminders sound. Browse picks another sound file.
 
-- Choose how reminders appear, for example a popup reminder, and whether they play a sound.
+- New Outlook: in Settings › General › Notifications › Calendar, choose whether reminders play a notification sound.
 
-Microsoft describes this window as one "that opens on top of other programs you're working in". Outlook on the
-web is different: its notifications only appear while it is open in your browser.
+- Windows: Outlook's sounds play at the volume your Windows sound settings give it. With Do not disturb on, most notifications go quietly to the notification center (below).
 
-## 3. Windows: Do not disturb and app notifications
+## 4. No reminder for a recurring meeting
 
-With Do not disturb on, Windows only shows banners for alarms, reminders and the apps you choose; everything
-else goes straight to the notification center. Windows can turn it on by itself: at certain times, when you
+A repeating meeting has one reminder for the series, and a single meeting you changed can have its own. Open the
+meeting and choose The entire series, then set Reminder on the Recurring Event
+tab. If only one date stays silent, open that one, choose Just this one, and check its
+Reminder isn't None.
+
+## 5. Old reminders keep popping up, or won't go away
+
+- In the Reminders window, select Dismiss All for the ones that are over.
+
+- Classic Outlook can clear and rebuild its reminders: close Outlook, press Windows + R, type outlook.exe /cleanreminders and press Enter. Microsoft lists /cleanreminders as "Clears and regenerates reminders".
+
+- New Outlook: with the Reminder notification style, turn on Automatically dismiss reminders for past events (Settings › General › Notifications › Calendar).
+
+## 6. Windows: Do not disturb and Outlook's notifications
+
+With Do not disturb on, Windows 11 shows banners only for alarms, reminders and the apps you choose; everything
+else goes straight to the notification center. Windows can turn it on by itself: at set times, when you
 duplicate your display, play a game or use an app full screen, and for the first hour after a feature update.
 
-- Start › Settings › System › Notifications: make sure notifications are on and Outlook (or Teams) is allowed to show banners.
+- Start › Settings › System › Notifications: select Outlook (or Outlook (new)), turn its notifications on and turn on Show notification banners.
 
 - Under Turn on do not disturb automatically, check which conditions are on.
 
-- Under Set priority notifications, allow reminders, and add Outlook or Teams to the apps that may notify you while Do not disturb is on.
+- Under Set priority notifications, allow reminders, and use Add apps to let Outlook notify you while Do not disturb is on.
 
-Microsoft also notes that a Teams status of Do not disturb can stop Outlook's notifications.
+- Banners gone too fast? Settings › Accessibility › Visual effects › Dismiss notifications after this amount of time keeps them up longer.
 
-## 4. Teams: meeting start notifications
+## 7. Teams: a status of Do not disturb
 
-Teams has its own setting for meetings about to start: Settings › Notifications and activity ›
-Meetings. Turn on Meeting start notifications, and choose whether to
-Show meeting join bar.
+Microsoft notes that a Teams status of Do not disturb can stop Outlook's notifications, so set
+Teams back to Available when you want reminders. Teams also has its own notice for meetings about to start:
+Settings › Notifications and activity › Meetings › Meeting start notifications. More in
+a reminder before every Teams meeting.
 
-## Still missing meetings?
+## Still not showing? A reminder that doesn't depend on Outlook's pop-up
 
-A notification banner is small by design, and a reminder window can still end up behind the app you are
-working in. If that is your problem, a reminder that crosses your screen is harder to miss. That's what
-Meetbell (free, Windows and Mac) does: a few minutes before each meeting a small plane flies across your screen
-towing the meeting's name and a Join now button that opens Teams straight in its app. It reads
-Outlook (classic) on the same PC with no sign-in, or your Microsoft 365 calendar, and while you are on a call
-or presenting it comes small and silent in a corner instead.
+If the pop-up still ends up behind your work or goes by unseen, a reminder that crosses your screen is harder to
+miss. That's what Meetbell does (free, Windows and Mac): a few minutes before each meeting a small plane flies
+across the top of your screen towing the meeting's name and a Join now button that opens Teams
+straight in its app. It reads Outlook (classic) on the same PC with no sign-in, or your Microsoft 365 calendar
+after you sign in (some companies ask IT to approve that first).
 
-How to set it up for Teams: a reminder before every Teams meeting.
-How it compares with the built-in reminders: Meetbell vs Windows,
-Outlook and Teams notifications.
+What it doesn't do: it doesn't change Outlook's own reminders, it never takes over the whole screen, and it is a
+desktop app (no phone app). While you are on a call or presenting on Windows it comes small and silent in a
+corner instead. More: Meetbell for Windows, and how it compares with Windows, Outlook and Teams
+notifications.
 
 ## Sources
 
-Checked on 8 November 2026:
+Each Microsoft page checked on 23 November 2026:
 
-- Microsoft Support, Add or delete notifications or reminders in Outlook
+- Microsoft Support, Add or delete notifications or reminders in Outlook (classic, new and web)
+
+- Microsoft Support, Turn sound effects on or off in Outlook
+
+- Microsoft Support, Command-line switches for Microsoft Office products (/cleanreminders)
 
 - Microsoft Support, Notifications and Do Not Disturb in Windows
+
+- Microsoft Support, Make Windows easier to hear (how long notifications stay)
 
 - Microsoft Support, Manage notifications in Microsoft Teams
 
@@ -1691,7 +1862,7 @@ The first public 1.1, so these notes cover all of 1.1:
 
 - Sign in with Microsoft: Outlook, Teams and Microsoft 365 calendars connect in one click.
 
-- Work calendar without IT approval: with Outlook (classic) on the same Windows PC, Meetbell reads your meetings from it, no sign-in needed.
+- Work calendar with no sign-in: with Outlook (classic) on the same Windows PC, Meetbell reads your meetings from it, no sign-in needed.
 
 - If your company needs an administrator to approve the app, Meetbell writes the request to IT for you (one approval covers everyone).
 

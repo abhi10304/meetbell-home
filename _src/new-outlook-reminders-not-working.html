@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>New Outlook meeting reminders not working? Fixes</title>
+    <meta name="description" content="New Outlook reminders missing, vanishing in seconds or only there while it's open? The settings in new Outlook, Windows 11 and Teams behind each, fixed." />
+    <link rel="canonical" href="%SITE_URL%new-outlook-reminders-not-working.html" />
+%HEAD%
+    <script type="application/ld+json">
+%BREADCRUMB_JSONLD%
+    </script>
+    <script type="application/ld+json">
+%ARTICLE_JSONLD%
+    </script>
+  </head>
+  <body>
+    <div class="wrap">
+%HEADER%
+
+      <main id="main" class="doc">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Home</a></li><li><a href="guides.html">Guides</a></li><li><span aria-current="page">New Outlook reminders not working</span></li></ol></nav>
+        <h1>New Outlook meeting reminders not working? How to fix them</h1>
+        <p class="dateline">Updated <time datetime="%MODIFIED%">%MODIFIED_LONG%</time> · by <a href="about.html">Abhishek Johri</a>, who makes Meetbell</p>
+        <p class="lead">
+          <strong>Short answer:</strong> in the new Outlook for Windows, open <strong>Settings › General ›
+          Notifications</strong>, turn <strong>Calendar</strong> on and choose the <strong>Reminder</strong> style if you
+          want a reminder window rather than a banner. For reminders while Outlook is closed, turn on <strong>Send
+          notifications when Outlook is closed</strong> and let it run in the background in Windows 11. Then check
+          Windows' Do not disturb.
+        </p>
+        <p>
+          This page is about the new Outlook for Windows. Using classic Outlook (the one with File › Options)? See
+          <a href="outlook-reminders-not-showing.html">Outlook reminder not popping up</a>.
+        </p>
+
+        <h2 id="calendar-on">1. Turn on calendar notifications</h2>
+        <ol>
+          <li>In the new Outlook, go to <strong>Settings › General › Notifications</strong>.</li>
+          <li>Under <strong>Notify me about</strong>, set <strong>Calendar</strong> to On.</li>
+          <li>Expand <strong>Calendar</strong> to choose how reminders appear and whether they play a notification sound.</li>
+        </ol>
+        <p>
+          A meeting set to <em>Don't remind me</em> never notifies you: open it and, in the <strong>Options</strong>
+          group, pick a time from <strong>Reminder</strong>. For meetings you create, the default is in <strong>Settings ›
+          Calendar › Events and invitations</strong>, under <strong>Events you create › Default reminder</strong>.
+        </p>
+
+        <h2 id="style">2. A reminder window, or a Windows notification</h2>
+        <p>Under <strong>Calendar</strong>, the notification style decides what you see:</p>
+        <ul>
+          <li><strong>Reminder</strong>: Outlook's own reminder window, which Microsoft describes as one "that opens on top of other programs you're working in". With this style you can also turn on <strong>Automatically dismiss reminders for past events</strong>, so old reminders stop piling up.</li>
+          <li><strong>Desktop</strong>: a Windows notification, a banner at the corner of the screen. Windows decides how long it stays and whether it shows at all (<a href="#vanish">below</a>). It is also the style that can reach you while Outlook is closed.</li>
+        </ul>
+
+        <h2 id="closed">3. Get reminders while the new Outlook is closed</h2>
+        <p>Microsoft added calendar notifications for a closed new Outlook in 2025. On Windows 11 they need four switches:</p>
+        <ol>
+          <li>In the new Outlook: <strong>Settings › General › Notifications</strong>, expand <strong>Notifications in Outlook</strong> and turn on <strong>Send notifications when Outlook is closed</strong>.</li>
+          <li>Under <strong>Notify me about</strong>, expand <strong>Calendar</strong>, select <strong>Desktop</strong> and save.</li>
+          <li>In Windows: <strong>Settings › System › Notifications</strong>, select <strong>Outlook (new)</strong> and turn on <strong>Show notification banners</strong>.</li>
+          <li>In Windows: <strong>Settings › Apps › Installed apps</strong>, open the <strong>Advanced options</strong> of Outlook (new) and set <strong>Let this app run in background</strong> to <strong>Always</strong>.</li>
+        </ol>
+        <p>Optional: turn on <strong>Show notifications on the lock screen</strong> for Outlook (new) to see them there too.</p>
+
+        <h2 id="vanish">4. Reminders that vanish after a few seconds</h2>
+        <p>
+          A Desktop-style reminder is a Windows banner, and Windows takes banners away after a few seconds. Either keep
+          them up longer in <strong>Settings › Accessibility › Visual effects › Dismiss notifications after this amount of
+          time</strong>, or switch Outlook's Calendar notifications to the <strong>Reminder</strong> style, Outlook's own
+          window. A banner you missed waits in the notification center.
+        </p>
+
+        <h2 id="windows">5. Windows' Do not disturb holds them back</h2>
+        <p>
+          With Do not disturb on, Windows 11 shows banners only for alarms, reminders and the apps you choose; the rest go
+          straight to the notification center. Windows can turn it on by itself at set times, when you duplicate your
+          display, play a game or use an app full screen, and for the first hour after a feature update.
+        </p>
+        <ul>
+          <li><strong>Settings › System › Notifications › Turn on do not disturb automatically</strong>: check which conditions are on.</li>
+          <li><strong>Set priority notifications</strong>: allow reminders, and use <strong>Add apps</strong> to add Outlook (new).</li>
+        </ul>
+
+        <h2 id="teams">6. Teams on Do not disturb</h2>
+        <p>
+          Microsoft notes that a Teams status of <strong>Do not disturb</strong> can stop Outlook's notifications too. Set
+          Teams back to Available when you want reminders, or turn on Teams' own <strong>Meeting start
+          notifications</strong> (<a href="guide-teams-meeting-reminder.html">Teams meeting reminders</a>).
+        </p>
+
+        <h2 id="web">7. Outlook on the web</h2>
+        <p>
+          Outlook on the web notifies you only while it is open in your browser, from the same <strong>Settings › General
+          › Notifications</strong>. Close the tab, and the reminders wait until you open it again.
+        </p>
+
+        <h2 id="still-missing">Still missing meetings? A reminder that doesn't depend on Outlook's notifications</h2>
+        <p>
+          If banners still slip by, a reminder that crosses your screen is harder to miss. Meetbell (free, Windows and Mac)
+          flies a small plane across the top of your screen a few minutes before each meeting, towing its name and a
+          <strong>Join now</strong> button that opens Teams or Zoom straight in their apps. It is not a Windows
+          notification, so banner settings don't hide it: while Do not disturb is on, or you are on a call or presenting,
+          it comes small and silent in a corner instead.
+        </p>
+        <p>
+          How it reads your calendar with the new Outlook: it doesn't read the new Outlook app itself. It reads your
+          Microsoft 365 or Outlook.com calendar after you sign in with Microsoft (some companies ask IT to approve that
+          first), or a calendar link you publish from Outlook on the web. If classic Outlook is also set up on the same PC,
+          it reads that with no sign-in. What it doesn't do: change Outlook's settings, take over the whole screen, or
+          remind you on your phone. More: <a href="download.html#windows">Meetbell for Windows</a>.
+        </p>
+
+        <h2 id="sources">Sources</h2>
+        <p class="sources">Each Microsoft page checked on <time datetime="2026-11-23">23 November 2026</time>:</p>
+        <ul class="sources">
+          <li>Microsoft Support, <a href="https://support.microsoft.com/en-us/outlook/calendar/add-or-delete-notifications-or-reminders-in-outlook" rel="noopener">Add or delete notifications or reminders in Outlook</a> (new Outlook and web)</li>
+          <li>Microsoft Support, <a href="https://support.microsoft.com/en-us/office/what-s-new-in-new-outlook-for-windows-c4c33813-1e9a-4304-8499-90fe7f164bd1" rel="noopener">What's new in new Outlook for Windows</a> (calendar notifications when Outlook is closed, March and May 2025)</li>
+          <li>Microsoft Support, <a href="https://support.microsoft.com/en-us/windows/experience/notifications-and-do-not-disturb-in-windows" rel="noopener">Notifications and Do Not Disturb in Windows</a></li>
+          <li>Microsoft Support, <a href="https://support.microsoft.com/help/27933" rel="noopener">Make Windows easier to hear</a> (how long notifications stay)</li>
+          <li>Microsoft Support, <a href="https://support.microsoft.com/en-us/teams/notifications-settings/manage-notifications-in-microsoft-teams" rel="noopener">Manage notifications in Microsoft Teams</a></li>
+        </ul>
+
+        <div class="cta">
+          <a class="pill" href="download.html">Get Meetbell, free</a>
+          <a class="pill ghost" href="guides.html">More guides</a>
+        </div>
+      </main>
+
+%FOOTER%
+    </div>
+  </body>
+</html>

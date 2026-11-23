@@ -249,7 +249,7 @@ test('the content pages: the nav offers Features, Guides, FAQ and Download; the 
   for (const p of ['features.html', 'download.html', 'faq.html', 'guides.html', 'changelog.html', 'about.html']) assert.ok(PAGES.includes(p), `${p} exists`);
   assert.match(html['index.html'], /<nav class="site-nav" aria-label="Site"><a href="features.html">Features<\/a><a href="guides.html"[^>]*>Guides<\/a><a href="faq.html">FAQ<\/a><a href="download.html">Download<\/a><\/nav>/);
   const hub = html['guides.html'];
-  for (const p of indexable.filter((f) => /^(guide-|compare-|meetingbar-|outlook-|full-screen-|google-|never-|adhd-)/.test(f))) {
+  for (const p of indexable.filter((f) => /^(guide-|compare-|meetingbar-|outlook-|new-outlook-|full-screen-|google-|never-|adhd-)/.test(f))) {
     assert.ok(hub.includes(`href="${p}"`), `guides.html links ${p}`);
   }
 });
@@ -392,4 +392,30 @@ test("every link a visitor clicks to Meetbell's Microsoft Store page carries the
   const app = [...html['index.html'].matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1])).find((b) => b['@type'] === 'SoftwareApplication');
   assert.ok(!JSON.stringify(app).includes('cid='), 'the structured data names the plain store page');
   assert.ok(!read('llms.txt').includes('cid='), 'llms.txt names the plain store page (an AI answer is not a click on the site)');
+});
+
+test('fix guides follow the template: a 40-60 word short answer under the h1, the fixes first, Meetbell only in the last section, sources dated', () => {
+  const guides = indexable.filter((p) => /<p class="lead">\s*<strong>Short answer:<\/strong>/.test(html[p]));
+  for (const p of ['outlook-reminders-not-showing.html', 'new-outlook-reminders-not-working.html']) assert.ok(guides.includes(p), `${p} is a fix guide`);
+  for (const p of guides) {
+    const main = pick(html[p], /<main[^>]*>([\s\S]*?)<\/main>/);
+    const short = B.htmlToText(pick(main, /<p class="lead">([\s\S]*?)<\/p>/)).replace(/^Short answer:\s*/, '');
+    const words = short.split(/\s+/).length;
+    assert.ok(words >= 40 && words <= 60, `${p}: the short answer is ${words} words`);
+    const h2s = [...main.matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)].map((m) => [m[1], B.htmlToText(m[2])]);
+    const last = h2s.filter(([id]) => id !== 'sources').pop();
+    assert.match(last[1], /^Still /, `${p}: the last section before the sources is "Still ...": ${last[1]}`);
+    const before = main.slice(0, main.indexOf(`id="${last[0]}"`));
+    assert.doesNotMatch(B.htmlToText(before.replace(/<p class="dateline">[\s\S]*?<\/p>/, '')), /Meetbell/, `${p}: Meetbell appears only in the last section`);
+    assert.match(pick(main, /<h2 id="sources">Sources<\/h2>([\s\S]*)$/), /checked on <time datetime="\d{4}-\d{2}-\d{2}">/i, `${p}: its sources say when they were checked`);
+  }
+});
+
+test('no page says what Meetbell must never claim (SEO-STRATEGY §2 "Never say")', () => {
+  const NEVER = [/no IT approval/i, /without (IT|admin(istrator)?) approval/i, /bypass(es|ing)? (IT|your IT|admin)/i, /\bthe (only|first) (plane|meeting reminder|reminder app)/i, /impossible to miss/i, /Mac (detects|notices|sees|knows about) (your )?calls/i];
+  for (const p of PAGES) {
+    const text = B.htmlToText(pick(html[p], /<main[^>]*>([\s\S]*?)<\/main>/) || '');
+    for (const re of NEVER) assert.doesNotMatch(text, re, `${p}: ${re}`);
+  }
+  for (const re of NEVER) assert.doesNotMatch(read('llms.txt'), re, `llms.txt: ${re}`);
 });

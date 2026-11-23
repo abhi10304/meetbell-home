@@ -352,7 +352,7 @@ function htmlToMarkdown(html) {
 // for what can be skipped).
 const LLMS_GROUPS = [
   ['Product', /^(index|features|download|faq|changelog|about|festivals)\.html$/],
-  ['Guides and fixes', /^(guides|guide-|outlook-|google-|never-|adhd-)/],
+  ['Guides and fixes', /^(guides|guide-|outlook-|new-outlook-|google-|never-|adhd-)/],
   ['Comparisons', /^(compare-|meetingbar-|full-screen-)/],
   ['Optional', /./]
 ];

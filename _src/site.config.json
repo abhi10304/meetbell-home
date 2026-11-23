@@ -75,7 +75,8 @@
     "festivals.html": "own",
     "full-screen-meeting-reminder-windows.html": "own",
     "guide-teams-meeting-reminder.html": "own",
-    "meetingbar-for-windows.html": "own"
+    "meetingbar-for-windows.html": "own",
+    "new-outlook-reminders-not-working.html": "night"
   },
   "bundles": {
     "js/live-sky.js": [
