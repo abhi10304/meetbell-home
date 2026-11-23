@@ -361,19 +361,25 @@ test("the Mac's version is one switch (macNext.live): until Apple publishes it, 
   assert.ok(text('index.html').includes(`Windows ${CONFIG.winVersion} · Mac ${mac.MAC_VERSION}${soon ? ` (${CONFIG.macNext.version} coming soon)` : ''} · site updated`), 'the footer');
   assert.ok(read('llms.txt').includes(`(version ${mac.MAC_VERSION}${soon ? `; ${CONFIG.macNext.version} is coming soon` : ''})`));
   assert.ok(html['changelog.html'].includes(`id="v${CONFIG.winVersion.replace(/\./g, '-')}"`), 'the changelog has the Windows version');
-  // Flip the switch in a scratch build: no page says "coming soon" any more, and the Mac's version is the new one.
-  const out = fs.mkdtempSync(path.join(os.tmpdir(), 'mb-mac-live-'));
-  try {
-    const live = { ...CONFIG, macNext: { version: CONFIG.macNext.version, live: true } };
-    B.buildSite({ config: live, outDir: out });
-    for (const f of fs.readdirSync(out).filter((n) => /\.(html|txt)$/.test(n))) {
-      assert.doesNotMatch(fs.readFileSync(path.join(out, f), 'utf8'), /coming soon/i, `${f}: nothing "coming soon" once it is live`);
+  if (!soon) for (const p of PAGES) assert.doesNotMatch(html[p], /coming soon/i, `${p}: nothing "coming soon" while the switch is on`);
+  // Both positions of the switch in scratch builds, whatever the config says today: off, the next version is
+  // "coming soon" beside the live one; on, no page says "coming soon" and the Mac's version is the new one.
+  const build = (live) => {
+    const out = fs.mkdtempSync(path.join(os.tmpdir(), 'mb-mac-switch-'));
+    try {
+      B.buildSite({ config: { ...CONFIG, macVersion: '9.9.8', macNext: { version: '9.9.9', live } }, outDir: out });
+      return Object.fromEntries(fs.readdirSync(out).filter((n) => /\.(html|txt)$/.test(n)).map((n) => [n, fs.readFileSync(path.join(out, n), 'utf8')]));
+    } finally {
+      fs.rmSync(out, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
     }
-    assert.ok(fs.readFileSync(path.join(out, 'download.html'), 'utf8').includes(`(version ${CONFIG.macNext.version})`));
-    assert.ok(fs.readFileSync(path.join(out, 'changelog.html'), 'utf8').includes('on the Mac App Store'));
-  } finally {
-    fs.rmSync(out, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
-  }
+  };
+  const off = build(false);
+  assert.ok(B.htmlToText(off['download.html']).includes('(version 9.9.8; 9.9.9 is coming soon)'));
+  assert.ok(B.htmlToText(off['faq.html']).includes('Mac 9.9.8 (9.9.9 coming soon) · site updated'), 'the footer, off');
+  const on = build(true);
+  for (const [f, t] of Object.entries(on)) assert.doesNotMatch(t, /coming soon/i, `${f}: nothing "coming soon" once it is live`);
+  assert.ok(on['download.html'].includes('(version 9.9.9)'));
+  assert.ok(B.htmlToText(on['faq.html']).includes('Mac 9.9.9 · site updated'), 'the footer, on');
 });
 
 test("every link a visitor clicks to Meetbell's Microsoft Store page carries the site's campaign ID; the Mac's link and the data stay plain", () => {

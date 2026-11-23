@@ -1,6 +1,6 @@
 # Meetbell: the full text of every page
 
-Windows 1.1.4, Mac 1.1.1 (1.1.4 coming soon); site updated 2026-11-23. The short guide is https://meetbell.accessisight.com/llms.txt.
+Windows 1.1.4, Mac 1.1.4; site updated 2026-11-23. The short guide is https://meetbell.accessisight.com/llms.txt.
 
 ---
 
@@ -101,7 +101,7 @@ Festivals all year: on Diwali the plane flies in its own livery.
 
 - Windows: Windows 10 (version 1809) or later and Windows 11, x64 and Arm64, from the Microsoft Store (version 1.1.4), or in a terminal: winget install 9P13SJFZP6DD -s msstore
 
-- Mac: macOS 13 or later, from the Mac App Store (version 1.1.1; 1.1.4 is coming soon).
+- Mac: macOS 13 or later, from the Mac App Store (version 1.1.4).
 
 - Meeting apps: Teams, Zoom, Google Meet, Webex, Slack and 14 other services; in-person meetings show the room.
 
@@ -240,7 +240,7 @@ page for IT administrators explains what Meetbell reads and asks for.
 
 ## Mac
 
-- Store: Meetbell on the Mac App Store (version 1.1.1; 1.1.4 is coming soon)
+- Store: Meetbell on the Mac App Store (version 1.1.4)
 
 - Needs: macOS 13 or later
 
@@ -1107,8 +1107,8 @@ Outlook on the web notifies you only while it is open in your browser, from the 
 If banners still slip by, a reminder that crosses your screen is harder to miss. Meetbell (free, Windows and Mac)
 flies a small plane across the top of your screen a few minutes before each meeting, towing its name and a
 Join now button that opens Teams or Zoom straight in their apps. It is not a Windows
-notification, so banner settings don't hide it: while Do not disturb is on, or you are on a call or presenting,
-it comes small and silent in a corner instead.
+notification, so banner settings don't hide it. While Do not disturb is on it comes small and quiet in a corner
+(the final call and VIP meetings still fly big), and on a call or while presenting it comes small and silent.
 
 How it reads your calendar with the new Outlook: it doesn't read the new Outlook app itself. It reads your
 Microsoft 365 or Outlook.com calendar after you sign in with Microsoft (some companies ask IT to approve that
@@ -1780,10 +1780,10 @@ Questions about Meetbell
 
 Address: https://meetbell.accessisight.com/changelog.html
 
-The Microsoft Store has Meetbell 1.1.4 and the Mac App Store has 1.1.1; 1.1.4 is coming soon. Store
+The Microsoft Store has Meetbell 1.1.4 and the Mac App Store has 1.1.4. Store
 copies update themselves. Newest first:
 
-## 1.1.4 · Microsoft Store, 17 November 2026; coming soon to the Mac App Store
+## 1.1.4 · Microsoft Store, 17 November 2026; Mac App Store by 23 November 2026
 
 - Your own meeting sites: add your company's meeting address in Settings › Joining and its links get a Join button, like Zoom or Teams.
 
