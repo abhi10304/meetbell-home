@@ -569,6 +569,8 @@ sign-in.
 Get it from the Mac App Store
 See every feature
 
+## At a glance
+
 - Version: 1.1.4 on the Mac App Store ("Meetbell: Meeting Reminders"), which keeps it updated
 
 - Needs: macOS 13 or later
@@ -652,9 +654,7 @@ its Join opens Teams and Zoom straight in their apps.
 Get it from the Microsoft Store
 See every feature
 
-Or in a terminal, with Windows' own package manager (it installs the same Store package):
-
-winget install 9P13SJFZP6DD -s msstore
+## At a glance
 
 - Version: 1.1.4 on the Microsoft Store, which signs it and keeps it updated
 
@@ -663,6 +663,10 @@ winget install 9P13SJFZP6DD -s msstore
 - Price: Free: no in-app purchases, no Pro version, no account, no ads, no tracking
 
 - Languages: 24, among them Hindi, Tamil, Bengali, Arabic and Urdu
+
+Or install it in a terminal, with Windows' own package manager (it installs the same Store package):
+
+winget install 9P13SJFZP6DD -s msstore
 
 [Picture: A Windows desktop with a week calendar open. Over it a little airliner painted Teams flies in towing a reminder card: Design review, Teams meeting at 9:30 AM, starting in 5 minutes, with Join now, Snooze 2 min and Running late?]
 
