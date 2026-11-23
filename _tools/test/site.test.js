@@ -73,7 +73,7 @@ test('the social pictures named are real 1200 x 630 JPEGs', () => {
   }
 });
 
-test('JSON-LD parses on every page; the home names the app, its publisher and the site, and claims no rating', () => {
+test('JSON-LD parses on every page; the home names the app, its publisher (Meetbell, an organization), its maker and the site, and claims no rating', () => {
   for (const p of PAGES) {
     for (const m of html[p].matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
       assert.doesNotThrow(() => JSON.parse(m[1]), `${p}: JSON-LD parses`);
@@ -83,7 +83,26 @@ test('JSON-LD parses on every page; the home names the app, its publisher and th
   const app = blocks.find((b) => b['@type'] === 'SoftwareApplication');
   const maker = `${CONFIG.siteUrl}about.html#abhishek`;
   assert.ok(app && blocks.some((b) => b['@type'] === 'Person' && b['@id'] === maker) && blocks.some((b) => b['@type'] === 'WebSite'), 'the app, its maker (a person, as both stores name him) and the site');
-  assert.equal(app.publisher['@id'], maker);
+  const org = blocks.find((b) => b['@type'] === 'Organization');
+  assert.ok(org, 'an Organization block');
+  assert.equal(org['@id'], `${CONFIG.siteUrl}#org`);
+  assert.equal(org.name, 'Meetbell');
+  assert.equal(org.description, CONFIG.sentence, 'the one canonical sentence');
+  assert.deepEqual(org.sameAs, [...Object.values(CONFIG.profiles), CONFIG.msStoreUrl, CONFIG.macStoreUrl], "the brand's own profiles and both stores");
+  assert.ok(org.sameAs.every((u) => !/alternativeto|saashub|producthunt/i.test(u)), 'no directory listing');
+  assert.equal(org.founder['@id'], maker);
+  assert.ok(fs.existsSync(path.join(ROOT, org.logo.url.replace(CONFIG.siteUrl, ''))), 'the logo is a file of the site');
+  assert.equal(app.publisher['@id'], org['@id'], 'the app is published by Meetbell, the organization');
+  assert.equal(app.author['@id'], maker, 'and made by a person');
+  assert.equal(blocks.find((b) => b['@type'] === 'WebSite').publisher['@id'], org['@id']);
+  assert.equal(app.alternateName, 'Meetbell: Meeting Reminders', "the stores' own name, not a third one");
+  assert.equal(app.description, CONFIG.sentence);
+  for (const p of indexable) {
+    for (const m of html[p].matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+      const b = JSON.parse(m[1]);
+      if (b['@type'] === 'Article') assert.equal(b.publisher['@id'], org['@id'], `${p}: the article's publisher is Meetbell`);
+    }
+  }
   assert.equal(app.offers.price, '0');
   assert.match(app.operatingSystem, /Windows/);
   assert.match(app.operatingSystem, /macOS/);

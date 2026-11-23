@@ -31,7 +31,9 @@ const GOOD = {
   macVersion: '1.1.1',
   updated: '2026-11-08',
   competitorsChecked: '2026-11-08',
-  languages: ['en', 'hi']
+  languages: ['en', 'hi'],
+  sentence: 'Meetbell is a free meeting reminder app for Windows and Mac: a plane flies across your screen.',
+  profiles: { linkedin: 'https://www.linkedin.com/company/1/', x: 'https://x.com/meetbell' }
 };
 
 test('checkConfig refuses an address that is not https, has no trailing slash or a query, and bad dates or versions', () => {
@@ -46,6 +48,26 @@ test('checkConfig refuses an address that is not https, has no trailing slash or
   bad({ competitorsChecked: '' }, /competitorsChecked/);
   bad({ winVersion: '1.1' }, /winVersion/);
   bad({ languages: [] }, /languages/);
+  bad({ sentence: '' }, /sentence/);
+  bad({ sentence: 'A free app.' }, /sentence/);
+  bad({ profiles: {} }, /profiles/);
+  bad({ profiles: { x: 'http://x.com/meetbell' } }, /profiles\.x/);
+  bad({ profiles: { x: 'https://x.com/meetbell?ref=site' } }, /profiles\.x/);
+});
+
+test('organization: Meetbell with its logo and sentence, the maker as founder, sameAs its own profiles then both stores', () => {
+  const org = B.organization(GOOD);
+  assert.equal(org['@type'], 'Organization');
+  assert.equal(org['@id'], 'https://meetbell.accessisight.com/#org');
+  assert.equal(org.description, GOOD.sentence);
+  assert.equal(org.logo.url, 'https://meetbell.accessisight.com/img/icon.png');
+  assert.equal(org.founder['@id'], 'https://meetbell.accessisight.com/about.html#abhishek');
+  assert.deepEqual(org.sameAs, ['https://www.linkedin.com/company/1/', 'https://x.com/meetbell', GOOD.msStoreUrl, GOOD.macStoreUrl]);
+  const vars = B.siteVars(GOOD);
+  assert.deepEqual(JSON.parse(vars.ORG_JSONLD), org, 'the %ORG_JSONLD% token is that data');
+  assert.equal(vars.PROFILE_LINKEDIN, 'https://www.linkedin.com/company/1/');
+  assert.equal(vars.PROFILE_X, 'https://x.com/meetbell');
+  assert.equal(vars.SENTENCE, GOOD.sentence);
 });
 
 test('longDate writes an ISO date in words', () => {
@@ -98,6 +120,10 @@ test('articleJsonLd takes its headline, description, address and date from the p
   assert.equal(data.dateModified, '2026-11-08');
   assert.equal(data.author['@type'], 'Person');
   assert.equal(data.author.name, 'Abhishek Johri');
+  assert.equal(data.publisher['@type'], 'Organization', 'the publisher is Meetbell, the organization');
+  assert.equal(data.publisher['@id'], 'https://x.org/#org');
+  assert.equal(data.publisher.name, 'Meetbell');
+  assert.equal(data.publisher.logo.url, 'https://x.org/img/icon.png', 'with its logo, so it stands on its own');
   assert.throws(() => B.articleJsonLd('<h1>x</h1>', B.siteVars(GOOD)), /dateline/);
 });
 

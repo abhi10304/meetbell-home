@@ -11,6 +11,9 @@
 //   %LANG_COUNT% %LANGUAGES_JSON%     the app's languages (count, and a JSON list of codes for inLanguage)
 //   %UPDATED% %UPDATED_LONG%          when the site was last updated (ISO, and in words)
 //   %CHECKED% %CHECKED_LONG%          when other products' facts were last checked on their own pages
+//   %SENTENCE%       the one sentence that says what Meetbell is (llms.txt, About, the Organization data, listings)
+//   %ORG_JSONLD%     the Organization (Meetbell, #org): its logo, that sentence, the maker as founder, and sameAs the
+//                    brand's own profiles (config.profiles) and both store pages; the app's and every article's publisher
 // and the parts every page shares, or that must equal what the page shows, are made, never typed twice:
 //   %HEAD% %HEADER% %FOOTER%   _src/_layout/{head,header,footer}.html (the header marks the page you are on)
 //   %STYLESHEET%               the page's one stylesheet: style.css, or the file config.stylesheets names for it
@@ -81,7 +84,34 @@ function checkConfig(config) {
     if (!VERSION.test(config[k] || '')) throw new Error(`build-site: ${k} must be a version like 1.2.3.`);
   }
   if (!Array.isArray(config.languages) || !config.languages.length) throw new Error('build-site: languages must list the app\'s language codes.');
+  if (typeof config.sentence !== 'string' || !/^Meetbell is .{20,}\.$/.test(config.sentence)) throw new Error('build-site: sentence must be the one sentence "Meetbell is …." that says what it is.');
+  const profiles = config.profiles || {};
+  if (!Object.keys(profiles).length) throw new Error('build-site: profiles must name the brand\'s own pages (LinkedIn, Instagram, X…).');
+  for (const [k, v] of Object.entries(profiles)) {
+    if (!/^https:\/\/[^\s"<>?#]+$/.test(v || '')) throw new Error(`build-site: profiles.${k} must be a plain https address.`);
+  }
 }
+
+// Meetbell as an organization: the publisher of the app, the site and every article. One definition, here, so the
+// home's data and each article's publisher can't drift apart. Its sameAs are the brand's own profiles and the two
+// store pages (never a directory listing or the maker's personal profile).
+const LOGO = (site) => ({ '@type': 'ImageObject', url: `${site}img/icon.png`, width: 256, height: 256 });
+function organization(config) {
+  const site = config.siteUrl;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': `${site}#org`,
+    name: 'Meetbell',
+    url: site,
+    logo: LOGO(site),
+    description: config.sentence,
+    founder: { '@id': `${site}about.html#abhishek` },
+    sameAs: [...Object.values(config.profiles), config.msStoreUrl, config.macStoreUrl]
+  };
+}
+// How an article names its publisher: the organization's id, with enough to stand on its own on a page without it.
+const publisherRef = (site) => ({ '@type': 'Organization', '@id': `${site}#org`, name: 'Meetbell', url: site, logo: LOGO(site) });
 
 const ENTITIES = { '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'", '&nbsp;': ' ', '&rsquo;': '’', '&lsquo;': '‘', '&ldquo;': '“', '&rdquo;': '”', '&mdash;': '—', '&ndash;': '–', '&hellip;': '…', '&rarr;': '→', '&times;': '×', '&middot;': '·', '&rsaquo;': '›' };
 const decode = (s) => s.replace(/&[a-z#0-9]+;/gi, (e) => ENTITIES[e] ?? e);
@@ -149,7 +179,7 @@ function articleJsonLd(html, vars) {
     dateModified: date,
     inLanguage: 'en',
     author: person,
-    publisher: { '@id': `${vars.SITE_URL}about.html#abhishek` },
+    publisher: publisherRef(vars.SITE_URL),
     about: { '@id': `${vars.SITE_URL}#app` }
   });
 }
@@ -353,7 +383,11 @@ function siteVars(config) {
     UPDATED: config.updated,
     UPDATED_LONG: longDate(config.updated),
     CHECKED: config.competitorsChecked,
-    CHECKED_LONG: longDate(config.competitorsChecked)
+    CHECKED_LONG: longDate(config.competitorsChecked),
+    SENTENCE: config.sentence,
+    ORG_JSONLD: jsonLd(organization(config)),
+    // each of the brand's own pages: %PROFILE_LINKEDIN%, %PROFILE_INSTAGRAM%, %PROFILE_X%, %PROFILE_YOUTUBE%
+    ...Object.fromEntries(Object.entries(config.profiles || {}).map(([k, v]) => [`PROFILE_${k.toUpperCase()}`, v]))
   };
 }
 
@@ -469,6 +503,7 @@ module.exports = {
   checkBuilt,
   checkConfig,
   readConfig,
+  organization,
   siteVars,
   stylesheetFor,
   cssText,

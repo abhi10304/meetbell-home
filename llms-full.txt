@@ -174,7 +174,7 @@ Free · No account, no ads · Windows 10 and 11 · macOS 13 or later · 24 langu
 
 Address: https://meetbell.accessisight.com/about.html
 
-Meetbell is made by Abhishek Johri, an independent developer in India. It is published under his name on the
+Meetbell is a free meeting reminder app for Windows and Mac: before each meeting a small airliner flies across your screen, towing a card with Join, Snooze and Running late. It is made by Abhishek Johri, an independent developer in India, published under his name on the
 Microsoft Store and the Mac App Store, and it is free.
 
 ## The idea
@@ -195,6 +195,12 @@ when it matters it comes big.
 - For everyone. 24 languages, keyboard shortcuts for every button, screen-reader notifications, contrast themes and reduced motion.
 
 - Festivals that need no updates. Diwali, Holi, Eid and the others are worked out every year from the Sun and the Moon and each calendar's rules, so the planes dress up on the right day without anyone typing in dates (all 25 festivals).
+
+## Meetbell elsewhere
+
+- Microsoft Store and Mac App Store
+
+- LinkedIn, Instagram, X and YouTube: new planes, festival flights and what changed
 
 ## Contact
 

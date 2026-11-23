@@ -15,6 +15,7 @@
   "@context": "https://schema.org",
   "@type": "AboutPage",
   "url": "%SITE_URL%about.html",
+  "about": { "@id": "%SITE_URL%#org" },
   "mainEntity": {
     "@type": "Person",
     "@id": "%SITE_URL%about.html#abhishek",
@@ -35,7 +36,7 @@
         <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Home</a></li><li><span aria-current="page">About</span></li></ol></nav>
         <h1 id="abhishek">About Meetbell</h1>
         <p class="lead">
-          Meetbell is made by Abhishek Johri, an independent developer in India. It is published under his name on the
+          %SENTENCE% It is made by Abhishek Johri, an independent developer in India, published under his name on the
           Microsoft Store and the Mac App Store, and it is free.
         </p>
 
@@ -54,6 +55,12 @@
           <li><strong>Its own artwork.</strong> The planes, their liveries and the bell on the tail are Meetbell's own; meeting services appear only as plain names.</li>
           <li><strong>For everyone.</strong> 24 languages, keyboard shortcuts for every button, screen-reader notifications, contrast themes and reduced motion.</li>
           <li><strong>Festivals that need no updates.</strong> Diwali, Holi, Eid and the others are worked out every year from the Sun and the Moon and each calendar's rules, so the planes dress up on the right day without anyone typing in dates (<a href="festivals.html">all 25 festivals</a>).</li>
+        </ul>
+
+        <h2 id="elsewhere">Meetbell elsewhere</h2>
+        <ul>
+          <li><a href="%MS_STORE%" rel="noopener">Microsoft Store</a> and <a href="%MAC_STORE%" rel="noopener">Mac App Store</a></li>
+          <li><a href="%PROFILE_LINKEDIN%" rel="noopener">LinkedIn</a>, <a href="%PROFILE_INSTAGRAM%" rel="noopener">Instagram</a>, <a href="%PROFILE_X%" rel="noopener">X</a> and <a href="%PROFILE_YOUTUBE%" rel="noopener">YouTube</a>: new planes, festival flights and what changed</li>
         </ul>
 
         <h2 id="contact">Contact</h2>
