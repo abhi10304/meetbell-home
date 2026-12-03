@@ -236,7 +236,8 @@
     "new-outlook-reminders-not-working.html": "night",
     "meeting-reminder-app-windows.html": "golden",
     "meeting-reminder-app-mac.html": "dusk",
-    "best-meeting-reminder-apps.html": "golden"
+    "best-meeting-reminder-apps.html": "golden",
+    "press.html": "dusk"
   },
   "bundles": {
     "js/live-sky.js": [

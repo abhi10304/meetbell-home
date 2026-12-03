@@ -1,6 +1,6 @@
 # Meetbell: the full text of every page
 
-Windows 1.1.4 (1.2.0 coming soon), Mac 1.1.4 (1.2.0 coming soon); site updated 2026-12-03. The short guide is https://meetbell.accessisight.com/llms.txt.
+Windows 1.1.4 (1.2.0 coming soon), Mac 1.1.4 (1.2.0 coming soon); site updated 2026-12-04. The short guide is https://meetbell.accessisight.com/llms.txt.
 
 ---
 
@@ -174,8 +174,8 @@ Windows 10 and 11 · macOS 13 or later · 24 languages
 
 Address: https://meetbell.accessisight.com/about.html
 
-Meetbell is a free meeting reminder app for Windows and Mac: before each meeting a small airliner flies across your screen, towing a card with Join, Snooze and Running late. It is made by Abhishek Johri, an independent developer in India, published under his name on the
-Microsoft Store and the Mac App Store, and it is free.
+Meetbell is a free meeting reminder app for Windows and Mac: before each meeting a small airliner flies across your screen, towing a card with Join, Snooze and Running late. I'm Abhishek Johri, an independent developer in India. I make Meetbell and publish it under my
+own name on the Microsoft Store and the Mac App Store, and it is free.
 
 ## The idea
 
@@ -2066,6 +2066,89 @@ Abhishek Johri, elyxaj@gmail.com
 
 Read the privacy policy
 Get Meetbell
+
+---
+
+# Meetbell press kit
+
+Address: https://meetbell.accessisight.com/press.html
+
+Meetbell is a free meeting reminder app for Windows and Mac: before each meeting a small airliner flies across your screen, towing a card with Join, Snooze and Running late.
+
+For articles, award entries and directory listings: the facts, the logo, the plane and screenshots from the app. Questions: elyxaj@gmail.com.
+
+## Facts
+
+- Name: Meetbell (on the Mac App Store: "Meetbell: Meeting Reminders")
+
+- Price: Free: no in-app purchases, no subscription, no account
+
+- Windows: Windows 10 (version 1809) or later and Windows 11, x64 and Arm64, from the Microsoft Store (version 1.1.4; 1.2.0 is coming soon)
+
+- Mac: macOS 13 or later, from the Mac App Store (version 1.1.4; 1.2.0 is coming soon)
+
+- Languages: 24, among them Hindi and eight more Indian languages, Arabic and Urdu
+
+- Calendars: Microsoft 365, Outlook (classic) on the PC with no sign-in, Google Calendar, iCloud, CalDAV services, calendar links (.ics) and the Mac's Calendar app
+
+- Meeting apps: Teams, Zoom, Google Meet, Webex, Slack and 24 other services
+
+- Festivals: 25, each with its own animation and sound
+
+- Your data: Read on the user's computer and kept there; there is no Meetbell server (privacy policy)
+
+- Made by: Abhishek Johri, an independent developer in India
+
+- Contact: elyxaj@gmail.com
+
+## The logo and the plane
+
+Meetbell's own artwork: the bell on the plane's tail, and the plane itself. Meeting services appear in the app only as plain names.
+
+[Picture: The Meetbell app icon: a bell in a ring on a night-indigo tile with an orange-gold wave]
+
+App icon, PNG, 1024 × 1024
+
+[Picture: Meetbell's plane: a white airliner with a navy tail, an orange-gold wave and the bell on its tail]
+
+The plane, PNG with a transparent background, 1200 × 501
+
+## Screenshots
+
+Taken from the app. Each opens at full size.
+
+[Picture: A plane flies across a document towing a reminder for a Teams meeting, with Join now, Snooze and Running late]
+
+The reminder: the meeting, its start, Join now, Snooze and Running late.
+
+[Picture: A plane at golden hour, lit warm by the setting sun, towing a reminder for a Zoom client call]
+
+Lit by the real sky: golden at sunset.
+
+[Picture: A computer desktop with a week calendar open; a plane painted Teams flies in towing a reminder card]
+
+Over a desktop, a few minutes before a meeting.
+
+[Picture: Three planes over a week calendar, one for each of three meetings at the same time]
+
+Meetings at the same time fly in together.
+
+[Picture: The plane in its Diwali livery at night, with diyas on its card and fireworks on both sides]
+
+On Diwali the plane flies in its own livery.
+
+[Picture: The widget: a city under the live sky, the weather, air quality, CPU, memory and storage, and the next meeting]
+
+The widget, under the real sky.
+
+## More
+
+- Every feature, what's new and the questions people ask.
+
+- Meetbell on LinkedIn, Instagram, X and YouTube.
+
+Get Meetbell, free
+About Meetbell
 
 ---
 
