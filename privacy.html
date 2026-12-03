@@ -40,7 +40,7 @@
 
       <main id="main" class="doc">
         <h1>Privacy policy</h1>
-        <p class="muted"><em>Last updated: 28 October 2026</em></p>
+        <p class="muted"><em>Last updated: 3 December 2026</em></p>
         <p>Meetbell is a desktop app that reminds you of your meetings. It is built so that <strong>nothing about you leaves your computer except what is needed to show your calendar and the weather</strong>, and none of it reaches us: the app has no servers, no accounts, no analytics and no advertising. Meetbell is made by Abhishek Johri, an independent developer in India.</p>
 
         <h2>What the app reads, and where it goes</h2>
@@ -51,12 +51,12 @@
             </thead>
             <tbody>
               <tr>
-                <td data-th="What">Your calendar events (title, time, meeting link, location, organizer and attendee addresses)</td>
-                <td data-th="Why">To fly a reminder before each meeting, open the meeting, mark VIP meetings and write the "running late" message</td>
+                <td data-th="What">Your calendar events (title, time, meeting link, location, organizer and attendee addresses, your answer to the invitation, and the reminder times set in the calendar)</td>
+                <td data-th="Why">To fly a reminder before each meeting, open the meeting, mark VIP meetings and write the "running late" message; with "Also use my calendar's own reminders" on, to fly at the times the calendar sets too</td>
                 <td data-th="Where it goes">Read directly from Microsoft 365 / Outlook.com, Google Calendar, iCloud or another CalDAV calendar (Fastmail, Yahoo, Zoho, GMX, WEB.DE, Nextcloud, Synology…), a calendar (.ics) link you add, classic Outlook on this computer, or (on a Mac) the calendars in Apple's Calendar app. Meetbell only reads them: Microsoft and Google grant read-only access, and an app password or calendar link is used only to read. Right after you connect a calendar, its next 7 days are read once, to show you its next meeting. Never sent anywhere else.</td>
               </tr>
               <tr>
-                <td data-th="What">The last meetings read from each calendar (title, time, meeting link, location, organizer and attendees; not the invitation text)</td>
+                <td data-th="What">The last meetings read from each calendar (title, time, meeting link, location, organizer and attendees, your answer and the calendar's reminder times; not the invitation text)</td>
                 <td data-th="Why">So reminders still come right after the computer starts, while you're offline, or while a calendar can't be reached</td>
                 <td data-th="Where it goes">Kept on your computer in <code>cache.json</code> in the app's folder, for 24 hours at most; a calendar you remove is taken out of it. Never sent anywhere.</td>
               </tr>
@@ -116,14 +116,39 @@
                 <td data-th="Where it goes">Read on your computer only when you press Paste, and on the Google calendar-link steps when you come back to the window (only a shortened hint of the address is shown). Not stored and never sent anywhere; a link goes to its calendar only if you add it.</td>
               </tr>
               <tr>
+                <td data-th="What">A document link in a meeting's invitation, such as its agenda on Google Docs, OneDrive or Notion</td>
+                <td data-th="Why">To offer "Agenda" on the reminder card and the boarding pass</td>
+                <td data-th="Where it goes">Found in the invitation on your computer and kept in memory only, never in a file or the log; the card and the pass show only the site's name. The link opens in your browser only when you press Agenda. Nothing is sent.</td>
+              </tr>
+              <tr>
                 <td data-th="What">The city you choose for the weather (its name and map position)</td>
                 <td data-th="Why">To show weather and air quality in the widget</td>
                 <td data-th="Where it goes">While you search for a city, what you type (and the app's language, for the place names) is sent to <a href="https://open-meteo.com" rel="noopener">Open-Meteo</a>'s place search; afterwards only the city's map position (latitude and longitude) is sent to Open-Meteo, a free weather service, from your computer. No account and nothing about you is sent; like any website, Open-Meteo sees your internet (IP) address.</td>
               </tr>
               <tr>
-                <td data-th="What">Whether an app is using your microphone or camera right now, whether a full-screen app is running, and whether Windows' "Do not disturb" is on (Windows)</td>
-                <td data-th="Why">To make reminders small and silent while you're on a call, sharing your screen, presenting or not to be disturbed, and to notice that you joined a meeting from another app</td>
-                <td data-th="Where it goes">Checked on your computer when a reminder is about to fly and, while "Notice when I join from another app" is on (the default), a few times from 2 minutes before to 10 minutes after the start of each online meeting you didn't join from Meetbell. Only whether the microphone or camera is in use is read: Meetbell never hears or sees anything. If it was in use, today's meeting log marks that meeting as joined. Nothing is sent.</td>
+                <td data-th="What">Which apps are using your microphone or camera right now, and since when; whether a full-screen app or slide show is running; and whether Windows' "Do not disturb" is on. On a Mac: which apps are using the microphone or camera, whether a slide-show or video app fills a display, and whether a display is mirrored</td>
+                <td data-th="Why">To make reminders small and silent while you're on a call, sharing your screen, presenting or not to be disturbed; to notice that you joined a meeting from another app; and to tell you which app counted as a call (Settings › Reminders, and the reminder card), so you can mark one as "Not a call"</td>
+                <td data-th="Where it goes">Read on your computer when a reminder is about to fly and, while "Notice when I join from another app" is on (the default), a few times around the start of each online meeting you didn't join from Meetbell. On Windows it comes from the list Windows keeps of the apps using the microphone and camera (read from the registry, without changing it); on a Mac from macOS's lists of audio and camera devices and of the windows that fill a display (their size and app only). Meetbell never hears, sees or records anything, and asks for no microphone, camera or screen-recording permission. The apps' names are kept in memory only; the apps you mark as "Not a call" are kept in your settings. If one began around a meeting's start, today's meeting log marks that meeting as joined. Nothing is sent.</td>
+              </tr>
+              <tr>
+                <td data-th="What">The web browsers installed on your computer (only when you open Settings › Joining, or join with a browser chosen there)</td>
+                <td data-th="Why">To offer "Open web meetings in", so a meeting can open in the browser you are signed in to</td>
+                <td data-th="Where it goes">Read on your computer: on Windows the list of browsers Windows keeps (read from the registry, without changing it), on a Mac the apps macOS lists for web links. Only the browser you choose is kept, in your settings. Nothing is sent.</td>
+              </tr>
+              <tr>
+                <td data-th="What">Whether Meetbell starts when you log in, and for "Check my setup" whether Meetbell's notifications are on and whether its icon shows on the taskbar (Windows)</td>
+                <td data-th="Why">To warn you if Meetbell won't start tomorrow, with a way to turn it back on, and to list what may stop a reminder from reaching you</td>
+                <td data-th="Where it goes">Read on your computer from the operating system's own settings (on Windows from the registry, without changing it): the login setting about once an hour and when Settings opens, the others only when you open "Check my setup". Nothing is changed unless you press a button there. Nothing is sent.</td>
+              </tr>
+              <tr>
+                <td data-th="What">A voice installed on your computer (only if you turn on "Read each reminder aloud", or press Listen on the boarding pass)</td>
+                <td data-th="Why">To read the reminder, or your day, aloud</td>
+                <td data-th="Where it goes">Spoken on your computer, only with a voice that runs on it: a voice that would send the words to an online service is never used. Nothing is sent or recorded.</td>
+              </tr>
+              <tr>
+                <td data-th="What">Settings your organisation chose for Meetbell (only if your IT department sets any)</td>
+                <td data-th="Why">To follow them: a setting your organisation set shows "Set by your organization" in Settings</td>
+                <td data-th="Where it goes">Read on your computer: on Windows from <code>HKLM\SOFTWARE\Policies\Meetbell</code> in the registry, without changing it, when Meetbell starts and when Settings opens; on a Mac from the app's managed preferences (a configuration profile). The last ones read are kept in the app's folder. Nothing is sent.</td>
               </tr>
               <tr>
                 <td data-th="What">Your settings, frequent-flyer miles, the reminders you add, today's meeting log, a count-only summary of past days (how many meetings, how many on time; no titles or people) and the recurring series you mute</td>
@@ -133,7 +158,7 @@
               <tr>
                 <td data-th="What">A request for the latest version number (only in the versions downloaded from Meetbell's website, not the Microsoft Store or Mac App Store ones)</td>
                 <td data-th="Why">To tell you when a new version is out: the stores update their copies, but a downloaded copy doesn't update itself</td>
-                <td data-th="Where it goes">Once a day, <code>https://abhi10304.github.io/meetbell-site/version.json</code> is asked, with no cookies and nothing about you or your computer: no ID, no settings, no app or system version. The answer is a version number and a link. The website has no analytics; like any website, its host, GitHub, sees your internet (IP) address. Turn it off in Settings › General.</td>
+                <td data-th="Where it goes">Once a day, <code>https://abhi10304.github.io/meetbell-site/version.json</code> is asked, with no cookies and nothing about you or your computer: no ID, no settings, no app or system version. The answer is a version number, a link and sometimes one line about what's new. The website has no analytics; like any website, its host, GitHub, sees your internet (IP) address. Turn it off in Settings › General.</td>
               </tr>
               <tr>
                 <td data-th="What">A log of what the app did and crash reports</td>

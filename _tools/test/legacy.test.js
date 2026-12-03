@@ -36,3 +36,29 @@ test('what the installed apps and Microsoft use is where it was, as it was', { s
   assert.match(forIt, /redirect_uri=https%3A%2F%2Fabhi10304\.github\.io%2Fmeetbell-site%2Fapproved\.html/, 'the approval link still returns to github.io');
   assert.ok(!fs.existsSync(path.join(GH, 'robots.txt')) || !/Disallow: \/\s*$/m.test(read('robots.txt')), 'nothing blocks crawlers from reading the canonicals');
 });
+
+// The privacy policy is the same text in both repositories: the stores, Google's verification and installed apps point
+// at one or the other. Compared as the words a reader sees, from its heading to its contact line.
+const policyText = (h) => {
+  const B = require('../build-site.js');
+  const from = h.indexOf('<h1>Privacy policy</h1>');
+  const mark = '<p>Questions: <a href="mailto:elyxaj@gmail.com">elyxaj@gmail.com</a></p>';
+  assert.ok(from >= 0 && h.indexOf(mark) > from, 'the policy has its heading and its contact line');
+  return B.htmlToText(h.slice(from, h.indexOf(mark) + mark.length).replace(/&#37;/g, '%'));
+};
+test('the privacy policy says the same words in both repositories', { skip: !HAVE && 'no meetbell-site checkout beside this one' }, () => {
+  const mine = policyText(fs.readFileSync(path.join(ROOT, 'privacy.html'), 'utf8').replace(/\r\n/g, '\n'));
+  assert.equal(policyText(read('privacy.html')), mine);
+});
+
+// Google's verification read these paragraphs: they change only on purpose, word for word, in both copies.
+test("the privacy policy keeps Google's Limited Use words exactly", () => {
+  const B = require('../build-site.js');
+  const text = B.htmlToText(fs.readFileSync(path.join(ROOT, 'privacy.html'), 'utf8'));
+  for (const s of [
+    "Meetbell's use and transfer of information received from Google APIs adheres to the Google API Services User Data Policy, including the Limited Use requirements. Google Calendar data is used only on your computer: to show your reminders, the widget, your boarding pass and landing report, and to address a “running late” message that you choose to send. It is not stored on any server, not used for advertising, not sold, not used to train AI models, and not read by people. It is protected as described in How your data is protected.",
+    "Meetbell treats your calendar events, sign-in tokens, app passwords and calendar links as sensitive data, including all Google user data, and protects them with these mechanisms:",
+    "Least access. Meetbell asks Google only for your name and e-mail address and for read-only access to your calendar events and list of calendars (calendar.events.readonly and calendar.calendarlist.readonly), and Microsoft only for read-only calendar access (Calendars.Read). It can't change, send or delete anything. If you untick calendar access on Google's consent page, Meetbell gives the sign-in back to Google at once.",
+    'No human access. No person, including the developer, reads your Google user data. It is never sold, shared, or used for advertising or to train AI models.'
+  ]) assert.ok(text.includes(s), s.slice(0, 60));
+});
