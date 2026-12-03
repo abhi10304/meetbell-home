@@ -46,8 +46,8 @@
 
 ## Comparisons
 
-- [Best meeting reminder apps for Windows and Mac (2026)](https://meetbell.accessisight.com/best-meeting-reminder-apps.html): An honest roundup from the maker of Meetbell: 11 meeting reminder apps for Windows and Mac, their prices, calendars and who each one suits.
-- [Meetbell vs Windows, Outlook and Teams reminders](https://meetbell.accessisight.com/compare-windows-notifications.html): What Windows notifications, Outlook reminders and Teams alerts do when you are busy or in Do not disturb, next to Meetbell. An honest table.
+- [Best meeting reminder apps for Windows and Mac (2026)](https://meetbell.accessisight.com/best-meeting-reminder-apps.html): Eleven meeting reminder apps for Windows and Mac: price, calendars, and who each suits. Written by the maker of Meetbell.
+- [Meetbell vs Windows, Outlook and Teams reminders](https://meetbell.accessisight.com/compare-windows-notifications.html): What Windows notifications, Outlook reminders and Teams alerts do when you are busy or in Do not disturb, next to Meetbell.
 - [Full-screen meeting reminder apps for Windows (2026)](https://meetbell.accessisight.com/full-screen-meeting-reminder-windows.html): Seven Windows meeting reminder apps compared, from In Your Face and Ahem! to Meetbell: how each reminds you, its price, calendars and platforms.
 - [MeetingBar for Windows? What to use instead (2026)](https://meetbell.accessisight.com/meetingbar-for-windows.html): MeetingBar, Dato and QuakPit are Mac apps. These Windows apps show your next meeting and join it in one click: Meetbell, NextUp Alert, Ahem! and more.
 

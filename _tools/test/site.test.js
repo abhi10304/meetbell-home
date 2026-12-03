@@ -429,7 +429,7 @@ test('fix guides follow the template: a 40-60 word short answer under the h1, th
     assert.ok(words >= 40 && words <= 60, `${p}: the short answer is ${words} words`);
     const h2s = [...main.matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)].map((m) => [m[1], B.htmlToText(m[2])]);
     const last = h2s.filter(([id]) => id !== 'sources').pop();
-    assert.match(last[1], /^Still /, `${p}: the last section before the sources is "Still ...": ${last[1]}`);
+    assert.match(last[1], /^(Still |If (it|banners) still )/, `${p}: the last section before the sources is the "if it still ..." one: ${last[1]}`);
     const before = main.slice(0, main.indexOf(`id="${last[0]}"`));
     assert.doesNotMatch(B.htmlToText(before.replace(/<p class="dateline">[\s\S]*?<\/p>/, '')), /Meetbell/, `${p}: Meetbell appears only in the last section`);
     assert.match(pick(main, /<h2 id="sources">Sources<\/h2>([\s\S]*)$/), /checked on <time datetime="\d{4}-\d{2}-\d{2}">/i, `${p}: its sources say when they were checked`);
@@ -483,7 +483,7 @@ test('the Mac landing never says a Mac notices calls: every sentence about a cal
 test('the roundup: the disclosure comes first, every row is dated the day its page was read, other apps get their wins, and it links the landings and comparisons', () => {
   const p = 'best-meeting-reminder-apps.html';
   const main = pick(html[p], /<main[^>]*>([\s\S]*?)<\/main>/);
-  const disclosure = main.indexOf('We make Meetbell');
+  const disclosure = main.indexOf('I make Meetbell');
   assert.ok(disclosure > 0 && disclosure < main.indexOf('<p class="lead">') && disclosure < main.indexOf('<h2'), 'the disclosure before the lead and the first section');
   const rows = [...pick(main, /<h2 id="table">[\s\S]*?<tbody>([\s\S]*?)<\/tbody>/).matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map((m) => m[1]);
   assert.ok(rows.length >= 10, `${rows.length} apps`);
@@ -544,4 +544,13 @@ test("every count of Meetbell's languages, festivals and meeting services comes 
     }
   }
   assert.ok(seen >= 15, `${seen} counts checked`);
+});
+
+test('the privacy line ("no account, no ads") is said once a page at most, and no page calls itself honest', () => {
+  for (const p of indexable) {
+    const main = pick(html[p], /<main[^>]*>([\s\S]*?)<\/main>/) || '';
+    const lines = main.split(/<\/(?:p|li|td|dd|h[1-6]|summary)>/).map((b) => B.htmlToText(b)).filter((t) => /no account/i.test(t) && /no ads/i.test(t));
+    assert.ok(lines.length <= 1, `${p}: ${lines.length} privacy lines: ${lines.join(' | ')}`);
+    assert.doesNotMatch(B.htmlToText(html[p]), /\ban honest (table|roundup)\b/i, `${p}: says what it is, not that it is honest`);
+  }
 });

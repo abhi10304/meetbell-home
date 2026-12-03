@@ -14,12 +14,12 @@ Get it from the Microsoft Store
 Mac App Store
 
 - Free
-- No account, no ads
+- No account
 - Windows 10 and 11
 - macOS 13 or later
 - 24 languages
 
-## What it looks like on your screen
+## How a reminder looks
 
 Five minutes before Design review, over whatever you are working on, the plane flies in towing its card. Answer it, and it climbs away into a cloud.
 
@@ -35,7 +35,7 @@ Microsoft 365, Outlook on your PC with no sign-in, Google Calendar, iCloud, Fast
 
 ### A plane flies in, five minutes before
 
-And again at one minute. Meetings at the same time arrive together. Presenting on Windows? It comes small and silent in a corner.
+And again at one minute. Meetings at the same time arrive together. On Windows, while you present, it comes small and silent in a corner.
 
 - [Picture: The reminder card with Join now, Snooze 2 min and Running late?]
 
@@ -51,7 +51,7 @@ The meeting's name, when it starts, and a Join now button. It flies in your real
 
 ### Quiet on calls
 
-On a call, presenting or sharing your screen on Windows? It comes small and silent in a corner, and people watching your screen don't see it. When it matters, it flies in big.
+On Windows, when you are on a call or presenting, it comes small and silent in a corner, and people watching your screen don't see it. A final call or a VIP meeting still flies big.
 
 ### Fly where you like
 
@@ -67,7 +67,7 @@ A widget with your next meeting, the weather and the air quality, plus a boardin
 
 ### 25 festivals
 
-Each with its own animation and sound; Diwali, Holi, Eid, Christmas, Lunar New Year, Halloween and India's national days fly in their own liveries. In 24 languages.
+Each has its own animation and sound. On Diwali, Holi, Eid, Christmas, Lunar New Year, Halloween and India's national days the plane wears its own colours.
 
 Everything Meetbell does
 
@@ -107,7 +107,7 @@ Festivals all year: on Diwali the plane flies in its own livery.
 
 - Languages: 24, including Hindi and eight more Indian languages, Arabic and Urdu.
 
-- Your data: Read on your computer and kept there. No server, no analytics, no ads.
+- Your data: Read on your computer and kept there. No analytics.
 
 - Made by: Abhishek Johri, an independent developer in India.
 
@@ -127,9 +127,9 @@ Those are small notifications or a reminder window, which Do not disturb can hol
 
 All questions · Guides and comparisons
 
-## Private by design
+## Where your calendar goes
 
-No account, no ads, no tracking. Your calendar is read on your computer and stays there. Read the privacy policy.
+Your calendar is read on your computer and stays there. There is no Meetbell server, no account and no ads. Read the privacy policy.
 
 ### Works with
 
@@ -159,14 +159,14 @@ Questions, ideas or a problem? Write to elyxaj@gmail.com.
 
 Arrival gate
 
-## Land Meetbell on your desktop.
+## Get Meetbell
 
-Your next meeting can arrive by air.
+Free for Windows and Mac. No account, nothing to pay.
 
 Get it from the Microsoft Store
 Get it from the Mac App Store
 
-Free · No account, no ads · Windows 10 and 11 · macOS 13 or later · 24 languages
+Windows 10 and 11 · macOS 13 or later · 24 languages
 
 ---
 
@@ -179,20 +179,19 @@ Microsoft Store and the Mac App Store, and it is free.
 
 ## The idea
 
-A meeting reminder that is easy to dismiss is easy to miss. Meetbell turns the reminder into something you
-notice and don't mind seeing: a small airliner that flies across your screen, towing the meeting's name, its
-start time and a Join button, then climbs into a cloud and is gone. When you are busy it comes small and quiet;
-when it matters it comes big.
+A reminder that is easy to dismiss is easy to miss. So Meetbell sends a small airliner across the screen with
+the meeting's name, start time and a Join button. Then it climbs into a cloud and is gone. While you are on a
+call or presenting it comes small and quiet; a final call or a VIP meeting still comes big.
 
-## What it promises
+## What Meetbell does and doesn't do
 
-- No server of ours. Your calendar is read on your computer and stays there. No account, no analytics, no ads (privacy policy).
+- No Meetbell server. Your calendar is read on your computer and stays there. No account, no analytics, no ads (privacy policy).
 
 - Read-only. It asks Microsoft and Google only to read calendars, and never writes to them.
 
 - Its own artwork. The planes, their liveries and the bell on the tail are Meetbell's own; meeting services appear only as plain names.
 
-- For everyone. 24 languages, keyboard shortcuts for every button, screen-reader notifications, contrast themes and reduced motion.
+- Usable by more people. 24 languages, a keyboard shortcut for each button on the card, screen-reader notifications, contrast themes, reduced motion.
 
 - Festivals that need no updates. Diwali, Holi, Eid and the others are worked out every year from the Sun and the Moon and each calendar's rules, so the planes dress up on the right day without anyone typing in dates (all 25 festivals).
 
@@ -289,7 +288,7 @@ a reminder with a Join button. These are the questions people ask most.
 
 **Is Meetbell free?**
 
-Yes. It is free on the Microsoft Store and the Mac App Store, with no in-app purchases, no subscription, no ads and no account.
+Yes, on both stores. There are no in-app purchases, no subscription and no account.
 
 **Does it work on a Mac?**
 
@@ -345,7 +344,7 @@ Not while you are on a call or presenting: Meetbell hides its planes from screen
 
 **Does it get in the way of my work?**
 
-No. The plane window lets clicks through everywhere except the card, never takes your keyboard, and is gone after its card. Nothing animates between reminders.
+The plane window lets clicks through everywhere except the card, never takes your keyboard, and is gone after its card. Nothing animates between reminders.
 
 **What if my computer was asleep or offline?**
 
@@ -382,7 +381,7 @@ Address: https://meetbell.accessisight.com/features.html
 
 Meetbell is a free Windows and Mac app that makes meeting reminders hard to miss. A few minutes before each
 meeting in your calendar, a small airliner flies across your screen towing a card with the meeting's name, its
-start time and Join now. Here is everything it does, and how.
+start time and Join now.
 
 ## A plane before every meeting
 
@@ -398,7 +397,7 @@ The card: the meeting, its start, Join now, Snooze and Running late.
 
 - In your real sky: golden at sunset, cabin lights at night, into a cloud that matches the weather. Each meeting service has its own plane with its name painted on the side.
 
-- Missed nothing while asleep: reminders keep working offline and through sleep; one due while your screen is locked waits and flies when you are back, and none flies for a meeting that is already over.
+- Offline and asleep: reminders keep working offline and through sleep; one due while your screen is locked waits and flies when you are back, and none flies for a meeting that is already over.
 
 ## Join in one click
 
@@ -482,7 +481,7 @@ CalDAV services.
 
 25 festivals switch on by themselves on the day, each with its own animation and sound; on Diwali, Holi, Eid,
 Christmas, Lunar New Year, Halloween and India's national days the plane flies in its own livery
-(all 25). Every sound is made by the app as it plays, measured and balanced. You
+(all 25). The app makes its sounds as it plays them; there are no sound files. You
 can also fly your company's own picture.
 
 ## Accessible and in your language
@@ -490,9 +489,9 @@ can also fly your company's own picture.
 24 languages, Arabic and Urdu right to left. Screen readers hear each reminder as a notification with Join,
 Snooze and Running late; the cards follow contrast themes and reduce motion when your system asks. More in the accessibility statement.
 
-## Private by design
+## Where your calendar goes
 
-No account, no ads, no tracking, no server of ours. Your calendar is read on your computer and stays there.
+Your calendar is read on your computer and stays there. There is no Meetbell server, no account and no ads.
 The privacy policy lists everything the app reads and where it goes.
 
 Get Meetbell, free
@@ -504,9 +503,9 @@ Read the questions
 
 Address: https://meetbell.accessisight.com/festivals.html
 
-On 25 festivals a year, Meetbell's meeting reminder dresses up for the day: a greeting on the card, decorations,
-its own animation and sound, and on the biggest days a plane in its own livery. It switches on by itself, and
-the dates are worked out for every year, so nothing ever needs updating.
+Meetbell dresses up for 25 festivals: a greeting on the card, decorations, its own animation and sound,
+and on the biggest days a plane in its own livery. It switches on by itself, and the dates are worked out for
+each year.
 
 [Picture: The plane in its Diwali livery at night, with diyas on its card and fireworks on both sides]
 
@@ -550,7 +549,7 @@ month (adhik maas included) on your computer. Eid, Lunar New Year and Hanukkah c
 Hebrew calendars; Sankranti and Baisakhi from the Sun entering Makara and Mesha; Easter and Thanksgiving by
 their rules. Where local calendars disagree by a day, the theme covers both days.
 
-## Never in the way
+## When festival effects stay off
 
 The festive effects play only while a reminder is on screen, stay quiet while you are on a call or presenting,
 and turn off with the effects switch or reduced motion. Meetbell's festival planes are its own artwork.
@@ -614,7 +613,7 @@ Not sure which? In the Calendars window (the menu's Calendars & sign-in), type y
 
 - The minutes to your next meeting show beside the bell.
 
-- Presenting? Switch on I'm presenting in the menu, or start focus time, and the plane comes small and quiet in a corner. When it matters, or when you have stepped away, it flies in big.
+- Presenting? Switch on I'm presenting in the menu, or start focus time, and the plane comes small and quiet in a corner. For the final call, or if you have stepped away, it flies in big.
 
 - Join in one click: Teams and Zoom open in their apps; Google Meet, Webex, Slack and other services, and your company's own meeting sites, in your browser. ⌃⌥⌘N joins your next meeting from any app, and every button on the card has a shortcut (⌥⌘J joins, ⌥⌘S snoozes).
 
@@ -624,8 +623,7 @@ Not sure which? In the Calendars window (the menu's Calendars & sign-in), type y
 
 - Hear it: each reminder can be read aloud in a voice already on your Mac (off by default).
 
-And everything else Meetbell does: planes lit by your real sky, 25 festivals with their own planes, the evening
-landing report, VIP meetings and a widget with the weather. All the features.
+The rest is on the features page.
 
 ## What it doesn't do on a Mac
 
@@ -750,9 +748,9 @@ Address: https://meetbell.accessisight.com/adhd-meeting-reminders.html
 
 Updated 3 December 2026 · by Abhishek Johri, who makes Meetbell
 
-If you lose track of time when you are focused, a small notification in the corner is easy to miss. What helps
-many people is a reminder that is impossible to overlook, early enough to finish a thought, with the join
-button right there. Meetbell (free, Windows and Mac) is one way to get that; NextUp Alert, Ahem! and In Your
+If you lose track of time when you are focused, a small notification in the corner is easy to miss. A reminder
+that crosses the screen, comes early enough to finish a thought, and has the Join button on it is harder to
+miss. Meetbell (free, Windows and Mac) is one way to get that; NextUp Alert, Ahem! and In Your
 Face are others built with ADHD in mind.
 
 This page is about software, not health. It is not medical advice, and no app treats ADHD.
@@ -763,7 +761,7 @@ This page is about software, not health. It is not medical advice, and no app tr
 
 - It comes more than once. An early heads-up to wrap up, then a final call.
 
-- It stays until you answer. A reminder that vanishes after a few seconds can vanish unseen.
+- It stays until you answer. A reminder that is gone after a few seconds is easy to miss.
 
 - Joining is one click. No hunting through the invite for the link.
 
@@ -781,7 +779,7 @@ This page is about software, not health. It is not medical advice, and no app tr
 
 - Snooze brings it back in 2 minutes by default; Running late? drafts a note to the organizer in one click.
 
-- It doesn't nag: one reminder per moment, quiet while you are on a call, and it respects reduced motion.
+- One reminder per moment. On a call (Windows) it comes small and silent. With reduced motion on, the planes fade instead of flying.
 
 ## Other apps built for this
 
@@ -972,7 +970,7 @@ More guides
 
 Address: https://meetbell.accessisight.com/guide-icloud-calendar-windows.html
 
-Updated 8 November 2026 · by Abhishek Johri
+Updated 3 December 2026 · by Abhishek Johri
 
 To get reminders for your iCloud Calendar on a Windows PC, create an app-specific password for your Apple
 Account and give it to Meetbell (free). It reads your iCloud calendars privately over CalDAV, read-only, and
@@ -996,7 +994,7 @@ Your Apple Account e-mail and the app-specific password (never your usual Apple 
 
 Switch on the calendars that should get planes and press Save. Meetbell names your next meeting so you know it worked.
 
-Safe to undo. The password is kept encrypted on your computer and sent only to Apple's calendar server. You can revoke it any time on account.apple.com, which disconnects Meetbell without touching your main password.
+You can undo it. The password is kept encrypted on your computer and sent only to Apple's calendar server. You can revoke it any time on account.apple.com, which disconnects Meetbell without touching your main password.
 
 ## Why not a public calendar link?
 
@@ -1095,8 +1093,8 @@ More guides
 
 Address: https://meetbell.accessisight.com/guides.html
 
-Missed a meeting because the reminder was too small, behind a window or silenced? Start with the fix for the
-app you use, then compare the apps that make reminders hard to miss.
+If your reminder was too small, behind a window or silenced, start with the fix for the app you use. Then
+compare the apps that make reminders harder to miss.
 
 ## Fixes and how-tos
 
@@ -1136,7 +1134,7 @@ What makes a reminder hard to miss, and the apps that do it.
 
 ### The best meeting reminder apps for Windows and Mac
 
-Eleven apps, from full-screen blockers to menu-bar apps: price, calendars and who each suits. We make Meetbell, and say so.
+Eleven apps, from full-screen blockers to menu-bar apps: price, calendars and who each suits. I make Meetbell, and say so.
 
 ### Full-screen meeting reminder apps for Windows
 
@@ -1215,11 +1213,11 @@ What Meetbell does
 
 ---
 
-# New Outlook meeting reminders not working? How to fix them
+# New Outlook reminders not showing? What to check
 
 Address: https://meetbell.accessisight.com/new-outlook-reminders-not-working.html
 
-Updated 23 November 2026 · by Abhishek Johri, who makes Meetbell
+Updated 3 December 2026 · by Abhishek Johri, who makes Meetbell
 
 Short answer: in the new Outlook for Windows, open Settings › General ›
 Notifications, turn Calendar on and choose the Reminder style if you
@@ -1292,7 +1290,7 @@ notifications (Teams meeting reminders).
 Outlook on the web notifies you only while it is open in your browser, from the same Settings › General
 › Notifications. Close the tab, and the reminders wait until you open it again.
 
-## Still missing meetings? A reminder that doesn't depend on Outlook's notifications
+## If banners still slip by
 
 If banners still slip by, a reminder that crosses your screen is harder to miss. Meetbell (free, Windows and Mac)
 flies a small plane across the top of your screen a few minutes before each meeting, towing its name and a
@@ -1325,11 +1323,11 @@ More guides
 
 ---
 
-# Outlook reminder not popping up? How to fix it
+# Outlook reminder doesn't pop up? What to check
 
 Address: https://meetbell.accessisight.com/outlook-reminders-not-showing.html
 
-Updated 23 November 2026 · by Abhishek Johri, who makes Meetbell
+Updated 3 December 2026 · by Abhishek Johri, who makes Meetbell
 
 Short answer: first check the meeting has a reminder. In classic Outlook, turn on
 File › Options › Advanced › Show reminders on top of other windows. In the new Outlook, turn
@@ -1430,7 +1428,7 @@ Teams back to Available when you want reminders. Teams also has its own notice f
 Settings › Notifications and activity › Meetings › Meeting start notifications. More in
 a reminder before every Teams meeting.
 
-## Still not showing? A reminder that doesn't depend on Outlook's pop-up
+## If it still doesn't show
 
 If the pop-up still ends up behind your work or goes by unseen, a reminder that crosses your screen is harder to
 miss. That's what Meetbell does (free, Windows and Mac): a few minutes before each meeting a small plane flies
@@ -1468,9 +1466,9 @@ More guides
 
 Address: https://meetbell.accessisight.com/best-meeting-reminder-apps.html
 
-Updated 23 November 2026 · by Abhishek Johri, who makes Meetbell
+Updated 3 December 2026 · by Abhishek Johri, who makes Meetbell
 
-We make Meetbell, one of the apps below, so read its entry with that in mind. Every other entry comes only from that app's own page (or its store listing), read on 23 November 2026; the links are under Sources. Where another app does something better, we say so.
+I make Meetbell, one of the apps below, so read its entry with that in mind. Every other entry comes only from that app's own page (or its store listing), read on 23 November 2026; the links are under Sources. Where another app does something better, I say so.
 
 If your Outlook or Teams pop-up keeps slipping by, these apps make a meeting harder to miss. The short version:
 for a reminder that takes over the whole screen, Ahem! (Windows and Mac) or In Your
@@ -1478,11 +1476,11 @@ Face (Mac, Windows, iPhone); for a free Mac menu-bar app, MeetingBar; for a remi
 that rings like a phone call, Meeting Ringer; for a free reminder that flies across your screen and reads classic
 Outlook, Microsoft 365, Google and iCloud on Windows and Mac, Meetbell.
 
-## How we chose
+## How I chose
 
-Apps that read your calendar and remind you on your computer before each meeting, with a page we could read on
+Apps that read your calendar and remind you on your computer before each meeting, with a page I could read on
 the day: eleven in all, Windows and Mac. Prices are in US dollars as each page shows them, unless it gives
-another currency. We read the pages; we did not run every app for a week, and we don't rate them with stars.
+another currency. I read the pages; I did not run every app for a week, and I don't rate them with stars.
 
 ## At a glance
 
@@ -1609,7 +1607,7 @@ Best for: a full-screen reminder that also reads classic Outlook.
 
 What it is: full-screen reminders for Microsoft Outlook meetings. Price: $5 once.
 Platforms: Windows, from the Microsoft Store. Best for: Outlook users on Windows
-who want a full-screen reminder. We could not read its Microsoft Store page on the day, so these facts come from
+who want a full-screen reminder. I could not read its Microsoft Store page on the day, so these facts come from
 its AlternativeTo listing.
 
 ## And the reminders you already have
@@ -1653,12 +1651,12 @@ More guides
 
 Address: https://meetbell.accessisight.com/compare-windows-notifications.html
 
-Updated 8 November 2026 · by Abhishek Johri, who makes Meetbell
+Updated 3 December 2026 · by Abhishek Johri, who makes Meetbell
 
 Windows, Outlook and Teams already remind you of meetings, for free. Their reminders are notification banners
 or a reminder window, which Windows' Do not disturb can send straight to the notification center and other
-windows can cover. Meetbell adds a reminder you see wherever you are looking: a plane that crosses the screen
-with a Join button, quiet only when you are on a call or presenting.
+windows can cover. Meetbell adds a plane that crosses the screen with a Join button, quiet only when you are on a
+call or presenting.
 
 ## Side by side
 
@@ -1680,19 +1678,19 @@ The built-in rows come only from Microsoft's own help pages (links under Sources
 
 ## Keep the built-in ones too
 
-Meetbell doesn't replace your calendar or switch anything off. Many people keep Outlook's reminders and let
-Meetbell be the one they can't miss. If Outlook's reminder window hides behind other apps, first try
+Meetbell doesn't replace your calendar or switch anything off. You can keep Outlook's reminders on and let
+Meetbell be the second one. If Outlook's reminder window hides behind other apps, first try
 the fixes for reminders that don't show on top.
 
 ## What Meetbell adds
 
 - One-click Join straight into the Teams or Zoom app, from the plane, the widget or a keyboard shortcut.
 
-- Running late? drafts a note to the organizer; Snooze brings it back in two minutes.
+- Running late? drafts a note to the organizer; Snooze brings it back in 2 minutes by default.
 
 - Every calendar in one place: Outlook, Microsoft 365, Google, iCloud, CalDAV and .ics links.
 
-- It knows when to be quiet: small during calls and presentations, big for the final call or when you have stepped away.
+- Small on calls: it comes small during calls and presentations, and big for the final call or when you have stepped away.
 
 Compared with other reminder apps instead: full-screen meeting reminder apps for Windows.
 
@@ -1799,7 +1797,7 @@ Compare with Windows' own reminders
 
 Address: https://meetbell.accessisight.com/meetingbar-for-windows.html
 
-Updated 23 November 2026 · by Abhishek Johri, who makes Meetbell
+Updated 3 December 2026 · by Abhishek Johri, who makes Meetbell
 
 There is no Windows version of MeetingBar. Its own page describes it as a macOS menu-bar app; Dato, the
 other favourite, is Mac-only too, and QuakPit, whose plane flies across a Mac's screen, says its Windows version
@@ -1818,7 +1816,7 @@ QuakPit flies "a little duck in a plane" across your screen with your meeting on
 free, with a $4.99 Pro; it reads an .ics link or iCloud (one calendar on the free plan), and its page says
 Windows 10 and 11 are "coming soon".
 
-So the job people want on Windows is: see what is next, get a reminder you notice, and join in one click.
+On Windows that means three things: see what is next, get a reminder you notice, join in one click.
 
 ## Windows apps that do that job
 
@@ -1886,8 +1884,8 @@ Address: https://meetbell.accessisight.com/accessibility.html
 Updated 3 December 2026 · by Abhishek Johri
 
 Meetbell, the app and this site, aims to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA.
-A reminder you can't miss has to be one everyone can use: with a screen reader, with the keyboard alone, in a
-contrast theme, without motion, and in their own language.
+A reminder is no use if you can't use it. Meetbell works with a screen reader, with the keyboard alone, in a
+Windows contrast theme, with motion off, and in 24 languages.
 
 ## In the app (Windows and Mac)
 
@@ -1921,7 +1919,7 @@ contrast theme, without motion, and in their own language.
 
 - In Urdu, the Nastaliq script's tall lines are checked by eye, and a few may still be cut.
 
-- We check the accessibility tree each window exposes, but have not yet run full tests with every screen reader (Narrator, NVDA, JAWS, VoiceOver). Reports are very welcome.
+- The accessibility tree each window exposes is checked, but full tests with every screen reader (Narrator, NVDA, JAWS, VoiceOver) have not been run yet. Reports are very welcome.
 
 ## Report a problem
 
@@ -2308,7 +2306,7 @@ The first public 1.1, so these notes cover all of 1.1:
 
 - A new Welcome under your real sky: watch your first flight, then your first boarding pass prints, stamped Connected.
 
-- Never miss a meeting: reminders work offline and through sleep, wait while your screen is locked, and never fly for a meeting that's over.
+- Reminders that survive sleep: they work offline and through sleep, wait while your screen is locked, and never fly for a meeting that's over.
 
 - Smart size: a small, quiet plane in the corner while you present or are on a call; the big one when it matters.
 
@@ -2316,7 +2314,7 @@ The first public 1.1, so these notes cover all of 1.1:
 
 - More calendars: iCloud, Fastmail, Yahoo, Zoho, GMX, WEB.DE, Nextcloud, Synology or any CalDAV calendar; on a Mac, the calendars in Apple's Calendar app.
 
-- Photoreal planes lit by your real sky, all-new engine sound, and a calm, see-through cloud to leave into.
+- Photoreal planes lit by the sun where you are, new engine sounds, and a cloud for the plane to fly into.
 
 - Festival planes in their own liveries: Diwali, Holi, Eid, Christmas, Lunar New Year and more.
 
