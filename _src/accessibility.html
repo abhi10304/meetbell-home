@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Meetbell accessibility statement</title>
-    <meta name="description" content="How Meetbell and this site work with screen readers, keyboards, contrast themes, reduced motion and 24 languages; known limits; how to report a problem." />
+    <meta name="description" content="How Meetbell and this site work with screen readers, keyboards, contrast themes, reduced motion and %LANG_COUNT% languages; known limits; how to report a problem." />
     <meta name="og-alt" content="Meetbell's plane in its Diwali livery at night among fireworks, towing a reminder card: Team Diwali party, a Teams meeting starting in 5 minutes, with Join now, Snooze 2 min and Running late?" />
     <link rel="canonical" href="%SITE_URL%accessibility.html" />
 %HEAD%
@@ -32,12 +32,12 @@
         <h2 id="app">In the app (Windows and Mac)</h2>
         <ul>
           <li><strong>Screen readers.</strong> Each reminder card is a dialog named by the meeting's title and described by its time, its countdown and its keyboard shortcuts; it is announced once when it arrives. With a screen reader on, every reminder is also a system notification with Join, Snooze and Running late (Settings › Accessibility &amp; keyboard › notifications), so the plane is never the only way to hear about a meeting.</li>
-          <li><strong>Keyboard.</strong> Every button on the card has a shortcut: Alt+Shift+J, S, L and X on Windows, ⌥⌘J, S, L and X on a Mac; Alt+Shift+M (⌥⌘M) moves the keyboard to the card, Tab goes between its buttons and Esc gives the keyboard back to your app. You can change or turn off each shortcut. Every window works with the keyboard alone and shows where the focus is.</li>
+          <li><strong>Keyboard.</strong> Every button on the card has a shortcut: Alt+Shift+J, S, L and X on Windows, ⌥⌘J, S, L and X on a Mac; Alt+Shift+N (⌃⌥⌘N) joins your next meeting from any app; Alt+Shift+M (⌥⌘M) moves the keyboard to the card, Tab goes between its buttons and Esc gives the keyboard back to your app. You can change or turn off each shortcut. Every window works with the keyboard alone and shows where the focus is.</li>
           <li><strong>Contrast themes.</strong> With a Windows contrast theme (forced colours) the windows and the card use the theme's own colours and real borders.</li>
           <li><strong>Reduced motion and transparency.</strong> The app follows the system's settings: with reduced motion the planes fade in and out instead of flying, with no confetti, swinging or blinking lights; with reduced transparency the glass becomes solid.</li>
           <li><strong>Text size.</strong> The card's text comes in four sizes (Settings › Accessibility &amp; keyboard); windows zoom with Ctrl and + or −.</li>
           <li><strong>Colour.</strong> Text is at least 4.5:1 against its background, and meaning never rests on colour or sound alone.</li>
-          <li><strong>Languages.</strong> 24 languages, Arabic and Urdu laid out right to left.</li>
+          <li><strong>Languages.</strong> %LANG_COUNT% languages, Arabic and Urdu laid out right to left.</li>
           <li><strong>Never in the way.</strong> The plane lets clicks through everywhere but its card and never takes the keyboard by itself.</li>
         </ul>
 
@@ -50,7 +50,7 @@
 
         <h2 id="limits">Known limits</h2>
         <ul>
-          <li>On a Mac the app can't tell that you are on a call; use the menu bar's <em>I'm presenting</em> switch for a quiet plane.</li>
+          <li>On a Mac, Meetbell does not claim to notice your calls; use the menu bar's <em>I'm presenting</em> switch for a quiet plane.</li>
           <li>In Urdu, the Nastaliq script's tall lines are checked by eye, and a few may still be cut.</li>
           <li>We check the accessibility tree each window exposes, but have not yet run full tests with every screen reader (Narrator, NVDA, JAWS, VoiceOver). Reports are very welcome.</li>
         </ul>

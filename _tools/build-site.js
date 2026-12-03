@@ -17,6 +17,11 @@
 //                                     "; 1.1.4 is coming soon", "1.1.4", "coming soon to the Mac App Store"; once it is
 //                                     true: "", "", "1.1.4", "on the Mac App Store"
 //   %LANG_COUNT% %LANGUAGES_JSON%     the app's languages (count, and a JSON list of codes for inLanguage)
+//   %FESTIVALS%      how many festivals the app dresses up for (config.festivals; app/backend/logic/themes.js, New Year's
+//                    Eve and Day counted once, Makar Sankranti, Pongal and Lohri one)
+//   %SERVICES% %SERVICE_NAMES%        the meeting services the app recognises besides Teams, Zoom, Meet, Webex and
+//                                     Slack, in the Windows version the site names (config.services[version]: the
+//                                     names from app/backend/logic/platforms.js; their count, and the names in a line)
 //   %UPDATED% %UPDATED_LONG%          when the site was last updated (ISO, and in words): config.updated, or the
 //                                     newest page date if that is later
 //   %MODIFIED% %MODIFIED_LONG%        when THIS page's text last changed (its dateline, its sitemap lastmod)
@@ -109,6 +114,10 @@ function checkConfig(config) {
     const n = config.macNext;
     if (!n || !VERSION.test(n.version || '') || typeof n.live !== 'boolean') throw new Error('build-site: macNext must be { "version": "1.2.3", "live": true | false }.');
   }
+  if (!Number.isInteger(config.festivals) || config.festivals < 1) throw new Error('build-site: festivals must be how many festivals the app has.');
+  const services = config.services || {};
+  if (!Object.keys(services).length || Object.entries(services).some(([v, names]) => !VERSION.test(v) || !Array.isArray(names) || !names.length || names.some((n) => typeof n !== 'string' || !n.trim()))) throw new Error('build-site: services must map each version to the names of the meeting services it recognises.');
+  if (!services[config.winVersion]) throw new Error(`build-site: services has no list for ${config.winVersion}.`);
   if (!Array.isArray(config.languages) || !config.languages.length) throw new Error('build-site: languages must list the app\'s language codes.');
   if (typeof config.sentence !== 'string' || !/^Meetbell is .{20,}\.$/.test(config.sentence)) throw new Error('build-site: sentence must be the one sentence "Meetbell is …." that says what it is.');
   if (typeof config.macShare !== 'string' || !/^On a Mac, .{20,}\.$/.test(config.macShare)) throw new Error('build-site: macShare must be the sentence "On a Mac, …." about what screen shares show.');
@@ -435,6 +444,9 @@ function siteVars(config) {
     ...macFacts(config),
     LANG_COUNT: String(config.languages.length),
     LANGUAGES_JSON: JSON.stringify(config.languages),
+    FESTIVALS: String(config.festivals),
+    SERVICES: String(config.services[config.winVersion].length),
+    SERVICE_NAMES: config.services[config.winVersion].join(', '),
     UPDATED: config.updated,
     UPDATED_LONG: longDate(config.updated),
     CHECKED: config.competitorsChecked,

@@ -32,6 +32,8 @@ const GOOD = {
   updated: '2026-11-08',
   competitorsChecked: '2026-11-08',
   languages: ['en', 'hi'],
+  festivals: 25,
+  services: { '1.1.2': ['Jitsi', 'Whereby'], '1.2.0': ['Jitsi', 'Whereby', 'Lifesize'] },
   sentence: 'Meetbell is a free meeting reminder app for Windows and Mac: a plane flies across your screen.',
   macShare: "On a Mac, screenshots don't show the planes, but newer sharing apps do.",
   profiles: { linkedin: 'https://www.linkedin.com/company/1/', x: 'https://x.com/meetbell' }
@@ -49,6 +51,10 @@ test('checkConfig refuses an address that is not https, has no trailing slash or
   bad({ competitorsChecked: '' }, /competitorsChecked/);
   bad({ winVersion: '1.1' }, /winVersion/);
   bad({ languages: [] }, /languages/);
+  bad({ festivals: 0 }, /festivals/);
+  bad({ services: {} }, /services/);
+  bad({ services: { '1.1.2': [] } }, /services/);
+  bad({ services: { '1.0.0': ['Jitsi'] } }, /no list for 1\.1\.2/);
   bad({ sentence: '' }, /sentence/);
   bad({ sentence: 'A free app.' }, /sentence/);
   bad({ profiles: {} }, /profiles/);
@@ -73,6 +79,9 @@ test('organization: Meetbell with its logo and sentence, the maker as founder, s
   assert.equal(vars.PROFILE_LINKEDIN, 'https://www.linkedin.com/company/1/');
   assert.equal(vars.PROFILE_X, 'https://x.com/meetbell');
   assert.equal(vars.SENTENCE, GOOD.sentence);
+  assert.equal(vars.FESTIVALS, '25');
+  assert.equal(vars.SERVICES, '2', 'the services of the Windows version the site names');
+  assert.equal(vars.SERVICE_NAMES, 'Jitsi, Whereby');
   assert.equal(vars.MAC_SHARE, GOOD.macShare, 'one wording of what screen shares show on a Mac');
 });
 

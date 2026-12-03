@@ -508,3 +508,27 @@ test("the IT page offers the policy templates it names, and its table lists exac
   for (const n of inAdmx) assert.ok(mobile.includes(`<key>${n}</key>`), `the Mac profile has ${n}`);
   for (const p of ['changelog.html', 'meeting-reminder-app-windows.html']) assert.ok(html[p].includes('href="for-it.html#policy"'), `${p} points IT at the templates`);
 });
+
+test("every count of Meetbell's languages, festivals and meeting services comes from the config", () => {
+  const want = { languages: String(CONFIG.languages.length), festivals: String(CONFIG.festivals), services: B.siteVars(CONFIG).SERVICES };
+  // a sentence about another product keeps that product's own numbers ("17 languages" is Ahem!'s)
+  const OTHER = /Ahem|In Your Face|MeetingBar|QuakPit|Meeting Ringer|Dato|Slapss|Aligrio|Meeting On Time|NextUp|Fantastical|Calendly|Zoom's|Outlook's|Teams'/i;
+  // each paragraph, list item, cell or line on its own: a section about another app says so in its own words
+  const blocks = (h) => h.split(/<\/(?:p|li|td|dd|h[1-6]|summary)>/).map((b) => B.htmlToText(b));
+  const texts = Object.fromEntries([...indexable.map((p) => [p, blocks(pick(html[p], /<main[^>]*>([\s\S]*?)<\/main>/) || '')]), ['llms.txt', read('llms.txt').split(/\n/)]]);
+  // (llms-full.txt is these pages' own text)
+  let seen = 0;
+  for (const [f, list] of Object.entries(texts)) {
+    for (const sentence of list) {
+      if (OTHER.test(sentence)) continue;
+      // on a page that compares apps, a block that doesn't name Meetbell is about one of the others
+      if (/^(best-|full-screen-|meetingbar-|adhd-|compare-)/.test(f) && !/Meetbell/.test(sentence)) continue;
+      for (const m of sentence.matchAll(/\b(\d+)(?:,| other)? (languages|festivals)\b|\b(\d+) (?:other (?:meeting )?services|others \()/g)) {
+        const kind = m[2] || 'services';
+        seen++;
+        assert.equal(m[1] || m[3], want[kind], `${f}: "${m[0]}" in "${sentence.slice(0, 120)}"`);
+      }
+    }
+  }
+  assert.ok(seen >= 15, `${seen} counts checked`);
+});

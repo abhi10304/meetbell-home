@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Meetbell features: meeting reminders you can't miss</title>
-    <meta name="description" content="Everything Meetbell does: the plane before each meeting, one-click Join for Teams and Zoom, quiet on calls, snooze, running late, widget, 24 languages." />
+    <meta name="description" content="Everything Meetbell does: the plane before each meeting, one-click Join for Teams and Zoom, quiet on calls, snooze, running late, widget, %LANG_COUNT% languages." />
     <meta name="og-alt" content="Meetbell's widget: a city under the live sky, the weather and air quality, and the next meeting with a Join button." />
     <link rel="canonical" href="%SITE_URL%features.html" />
 %HEAD%
@@ -39,13 +39,14 @@
         <p>
           <strong>Join now</strong> opens Teams and Zoom meetings straight in their desktop apps (no "Open Microsoft
           Teams?" browser step) when they are installed, and Google Meet, Webex, Slack and other links in your browser.
-          Meetbell %WIN_VERSION% recognises 24 other services too, from GoTo Meeting and Jitsi to Whereby, Zoho Meeting and
+          Meetbell %WIN_VERSION% recognises %SERVICES% other services too, from GoTo Meeting and Jitsi to Whereby, Zoho Meeting and
           JioMeet, plus your company's own meeting sites (Settings › Joining), and it opens the real meeting behind a link
           wrapped by Outlook's Safe Links or Proofpoint. A meeting without a link shows its room instead. You can also join from the morning boarding pass, the widget or the tray.
         </p>
         <p>
-          On Windows, <strong>Alt+Shift+N</strong> joins your next meeting from any app (version 1.1.2): the one with a
-          link that is under way or starts within 15 minutes; dropped out of a call, the same keys take you back in.
+          <strong>Alt+Shift+J</strong> answers the card on screen; <strong>Alt+Shift+N</strong> joins your next meeting
+          from any app, with no card showing (on a Mac, ⌥⌘J and ⌃⌥⌘N): the one with a link that is under way or starts
+          within 15 minutes. Dropped out of a call? The same keys take you back in.
         </p>
 
         <h2 id="quiet">Quiet on calls, hidden from screen shares</h2>
@@ -53,8 +54,8 @@
           On Windows, Meetbell notices when another app has your microphone or camera open, a full-screen app or slide show
           is running, or you tick <em>I'm presenting</em> in the tray. Then the plane comes small and silent in a corner
           instead of across the screen, or waits until you are free, as you choose. People watching your shared screen
-          don't see the planes. On a Mac, use the menu-bar <em>I'm presenting</em> switch (a Mac can't tell that a call is
-          on). %MAC_SHARE%
+          don't see the planes. On a Mac, use the menu-bar <em>I'm presenting</em> switch (on a Mac, Meetbell does not claim to notice
+          your calls). %MAC_SHARE%
         </p>
         <p>
           <strong>Smart size</strong> picks the plane for the moment: small for an early heads-up (10 minutes or more
@@ -63,7 +64,7 @@
 
         <h2 id="answer">Snooze, running late, dismiss</h2>
         <p>
-          <strong>Snooze</strong> brings the plane back in a couple of minutes. <strong>Running late?</strong> copies a
+          <strong>Snooze</strong> brings the plane back in 2 minutes by default. <strong>Running late?</strong> copies a
           "running 5 minutes late" message in your language and opens a Teams chat with the organizer for Teams meetings,
           or an e-mail draft for the others: you press Send. Every button has a keyboard shortcut:
         </p>
@@ -71,7 +72,7 @@
           <table>
             <thead><tr><th>Windows</th><th>Mac</th><th>Does</th></tr></thead>
             <tbody>
-              <tr><td data-th="Windows"><code>Alt+Shift+J</code></td><td data-th="Mac"><code>⌥⌘J</code></td><td data-th="Does">Join the most urgent meeting</td></tr>
+              <tr><td data-th="Windows"><code>Alt+Shift+J</code></td><td data-th="Mac"><code>⌥⌘J</code></td><td data-th="Does">Join the meeting on the card</td></tr>
               <tr><td data-th="Windows"><code>Alt+Shift+S</code></td><td data-th="Mac"><code>⌥⌘S</code></td><td data-th="Does">Snooze it</td></tr>
               <tr><td data-th="Windows"><code>Alt+Shift+L</code></td><td data-th="Mac"><code>⌥⌘L</code></td><td data-th="Does">Running late: draft a note to the organizer</td></tr>
               <tr><td data-th="Windows"><code>Alt+Shift+X</code></td><td data-th="Mac"><code>⌥⌘X</code></td><td data-th="Does">Dismiss it</td></tr>
@@ -111,15 +112,15 @@
 
         <h2 id="festivals">Festivals, sound and your own plane</h2>
         <p>
-          25 festivals switch on by themselves on the day, each with its own animation and sound; on Diwali, Holi, Eid,
+          %FESTIVALS% festivals switch on by themselves on the day, each with its own animation and sound; on Diwali, Holi, Eid,
           Christmas, Lunar New Year, Halloween and India's national days the plane flies in its own livery
-          (<a href="festivals.html">all 25</a>). Every sound is made by the app as it plays, measured and balanced. You
+          (<a href="festivals.html">all %FESTIVALS%</a>). Every sound is made by the app as it plays, measured and balanced. You
           can also fly your company's own picture.
         </p>
 
         <h2 id="access">Accessible and in your language</h2>
         <p>
-          24 languages, Arabic and Urdu right to left. Screen readers hear each reminder as a notification with Join,
+          %LANG_COUNT% languages, Arabic and Urdu right to left. Screen readers hear each reminder as a notification with Join,
           Snooze and Running late; the cards follow contrast themes and reduce motion when your system asks. More in the <a href="accessibility.html">accessibility statement</a>.
         </p>
 

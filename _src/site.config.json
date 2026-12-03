@@ -26,6 +26,11 @@
     "full-screen-meeting-reminder-windows.html": "2026-11-23",
     "meetingbar-for-windows.html": "2026-11-23"
   },
+  "festivals": 25,
+  "services": {
+    "1.1.4": ["GoTo Meeting", "GoToWebinar", "Jitsi", "Whereby", "Skype", "Discord", "Amazon Chime", "RingCentral", "Zoho Meeting", "Gather", "BlueJeans", "Lark", "Dialpad", "Livestorm", "WhatsApp", "Pexip", "FaceTime", "Proton Meet", "kMeet", "Brave Talk", "JioMeet", "Tencent Meeting", "VooV Meeting", "Telemost"],
+    "1.2.0": ["GoTo Meeting", "GoToWebinar", "Jitsi", "Whereby", "Skype", "Discord", "Amazon Chime", "RingCentral", "Zoho Meeting", "Gather", "BlueJeans", "Lark", "Dialpad", "Livestorm", "WhatsApp", "Pexip", "FaceTime", "Proton Meet", "kMeet", "Brave Talk", "JioMeet", "Tencent Meeting", "VooV Meeting", "Telemost", "Lifesize", "Daily.co", "TeamViewer Meeting", "Kumospace", "DingTalk", "Huawei WeLink", "Skype for Business", "BigBlueButton"]
+  },
   "languages": [
     "en",
     "hi",

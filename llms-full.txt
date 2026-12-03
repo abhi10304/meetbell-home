@@ -8,7 +8,7 @@ Windows 1.1.4, Mac 1.1.4; site updated 2026-12-03. The short guide is https://me
 
 Address: https://meetbell.accessisight.com/
 
-Meetbell is a free meeting reminder for Windows and Mac. Five minutes before every meeting, a little airliner flies across your screen towing your reminder. One click joins: Teams and Zoom open in their apps, Google Meet and Webex in your browser.
+Meetbell is a free meeting reminder for Windows and Mac. Before each meeting (5 and 1 minutes before, by default), a little airliner flies across your screen towing your reminder. One click joins: Teams and Zoom open in their apps, Google Meet and Webex in your browser.
 
 Get it from the Microsoft Store
 Mac App Store
@@ -250,7 +250,7 @@ page for IT administrators explains what Meetbell reads and asks for.
 Get it from the Mac App Store
 
 More: the meeting reminder app for Mac. On a Mac, Meetbell lives in the menu bar and reads the calendars already in Apple's Calendar app, with no
-sign-in. It can't see calls there, so use the menu bar's I'm presenting switch for a quiet plane.
+sign-in. On a Mac, Meetbell does not claim to notice your calls, so use the menu bar's I'm presenting switch for a quiet plane.
 
 ## After installing
 
@@ -293,7 +293,7 @@ Yes. It is free on the Microsoft Store and the Mac App Store, with no in-app pur
 
 **Does it work on a Mac?**
 
-Yes, on macOS 13 or later, from the Mac App Store. It lives in the menu bar and can read the calendars already in Apple's Calendar app. A Mac can't tell that you are on a call, so use the menu bar's I'm presenting switch for a quiet plane.
+Yes, on macOS 13 or later, from the Mac App Store. It lives in the menu bar and can read the calendars already in Apple's Calendar app. On a Mac, Meetbell does not claim to notice your calls, so use the menu bar's I'm presenting switch for a quiet plane.
 
 **Linux, iPhone or Android?**
 
@@ -319,7 +319,7 @@ Yes, through Google Calendar's private address in iCal format today: no sign-in,
 
 **Does it work with Teams, Zoom and Google Meet?**
 
-Yes. Meetbell finds the meeting link in your calendar event. Join now opens Teams and Zoom in their desktop apps when they are installed, and Google Meet, Webex, Slack and 14 other services in your browser. See Teams and Zoom.
+Yes. Meetbell finds the meeting link in your calendar event. Join now opens Teams and Zoom in their desktop apps when they are installed, and Google Meet, Webex, Slack and 24 other services in your browser. See Teams and Zoom.
 
 **My company's Outlook says "Need admin approval". Now what?**
 
@@ -408,23 +408,24 @@ Meetbell 1.1.4 recognises 24 other services too, from GoTo Meeting and Jitsi to 
 JioMeet, plus your company's own meeting sites (Settings › Joining), and it opens the real meeting behind a link
 wrapped by Outlook's Safe Links or Proofpoint. A meeting without a link shows its room instead. You can also join from the morning boarding pass, the widget or the tray.
 
-On Windows, Alt+Shift+N joins your next meeting from any app (version 1.1.2): the one with a
-link that is under way or starts within 15 minutes; dropped out of a call, the same keys take you back in.
+Alt+Shift+J answers the card on screen; Alt+Shift+N joins your next meeting
+from any app, with no card showing (on a Mac, ⌥⌘J and ⌃⌥⌘N): the one with a link that is under way or starts
+within 15 minutes. Dropped out of a call? The same keys take you back in.
 
 ## Quiet on calls, hidden from screen shares
 
 On Windows, Meetbell notices when another app has your microphone or camera open, a full-screen app or slide show
 is running, or you tick I'm presenting in the tray. Then the plane comes small and silent in a corner
 instead of across the screen, or waits until you are free, as you choose. People watching your shared screen
-don't see the planes. On a Mac, use the menu-bar I'm presenting switch (a Mac can't tell that a call is
-on). On a Mac, screenshots and older sharing apps don't show the planes. On macOS 15 or later, Zoom, Teams and Meet do show them, so choose "Show the plane, hide the meeting" and the card says only "Meeting".
+don't see the planes. On a Mac, use the menu-bar I'm presenting switch (on a Mac, Meetbell does not claim to notice
+your calls). On a Mac, screenshots and older sharing apps don't show the planes. On macOS 15 or later, Zoom, Teams and Meet do show them, so choose "Show the plane, hide the meeting" and the card says only "Meeting".
 
 Smart size picks the plane for the moment: small for an early heads-up (10 minutes or more
 before) or while you are typing, the big one for the final call or when you have stepped away.
 
 ## Snooze, running late, dismiss
 
-Snooze brings the plane back in a couple of minutes. Running late? copies a
+Snooze brings the plane back in 2 minutes by default. Running late? copies a
 "running 5 minutes late" message in your language and opens a Teams chat with the organizer for Teams meetings,
 or an e-mail draft for the others: you press Send. Every button has a keyboard shortcut:
 
@@ -432,7 +433,7 @@ or an e-mail draft for the others: you press Send. Every button has a keyboard s
 
 | Windows | Mac | Does
 
-| Alt+Shift+J | ⌥⌘J | Join the most urgent meeting
+| Alt+Shift+J | ⌥⌘J | Join the meeting on the card
 
 | Alt+Shift+S | ⌥⌘S | Snooze it
 
@@ -529,6 +530,8 @@ Diwali: maroon and marigold, diyas along the windows that glow at night, firewor
 
 ## Every festival
 
+That makes 25: Makar Sankranti, Pongal and Lohri share one, and New Year's Eve and New Year's Day are one.
+
 ### Indian festivals
 
 Diwali, Holi, Makar Sankranti, Pongal and Lohri (kites), Navratri, Durga Puja, Dussehra, Ganesh Chaturthi, Raksha Bandhan, Janmashtami, Onam (petals), Baisakhi, Guru Nanak Jayanti, Republic Day and Independence Day.
@@ -603,7 +606,7 @@ Meetbell reads the calendars you already use; it is not a calendar itself, and i
 
 | Any calendar link (.ics) | Reads the link, checks it first | The calendar's .ics or webcal:// link, such as a published Outlook or Proton calendar
 
-Not sure which? In Calendars & sign-in, type your calendar's e-mail address, and Meetbell opens the easiest way in.
+Not sure which? In the Calendars window (the menu's Calendars & sign-in), type your calendar's e-mail address, and Meetbell opens the easiest way in.
 
 ## In the menu bar
 
@@ -626,7 +629,7 @@ landing report, VIP meetings and a widget with the weather. All the features.
 
 ## What it doesn't do on a Mac
 
-- It doesn't promise to notice your calls: switch on I'm presenting before you share your screen or join a call, and the plane stays small and quiet.
+- Meetbell does not claim to notice your calls on a Mac: switch on I'm presenting before you share your screen or join a call, and the plane stays small and quiet.
 
 - It doesn't read Outlook for Mac itself: connect the same account with Microsoft sign-in instead.
 
@@ -745,7 +748,7 @@ All downloads
 
 Address: https://meetbell.accessisight.com/adhd-meeting-reminders.html
 
-Updated 8 November 2026 · by Abhishek Johri, who makes Meetbell
+Updated 3 December 2026 · by Abhishek Johri, who makes Meetbell
 
 If you lose track of time when you are focused, a small notification in the corner is easy to miss. What helps
 many people is a reminder that is impossible to overlook, early enough to finish a thought, with the join
@@ -776,7 +779,7 @@ This page is about software, not health. It is not medical advice, and no app tr
 
 - The widget always shows your next meeting with a countdown; the morning boarding pass lists the day.
 
-- Snooze brings it back in two minutes; Running late? drafts a note to the organizer in one click.
+- Snooze brings it back in 2 minutes by default; Running late? drafts a note to the organizer in one click.
 
 - It doesn't nag: one reminder per moment, quiet while you are on a call, and it respects reduced motion.
 
@@ -1880,7 +1883,7 @@ What Meetbell does
 
 Address: https://meetbell.accessisight.com/accessibility.html
 
-Updated 8 November 2026 · by Abhishek Johri
+Updated 3 December 2026 · by Abhishek Johri
 
 Meetbell, the app and this site, aims to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA.
 A reminder you can't miss has to be one everyone can use: with a screen reader, with the keyboard alone, in a
@@ -1890,7 +1893,7 @@ contrast theme, without motion, and in their own language.
 
 - Screen readers. Each reminder card is a dialog named by the meeting's title and described by its time, its countdown and its keyboard shortcuts; it is announced once when it arrives. With a screen reader on, every reminder is also a system notification with Join, Snooze and Running late (Settings › Accessibility & keyboard › notifications), so the plane is never the only way to hear about a meeting.
 
-- Keyboard. Every button on the card has a shortcut: Alt+Shift+J, S, L and X on Windows, ⌥⌘J, S, L and X on a Mac; Alt+Shift+M (⌥⌘M) moves the keyboard to the card, Tab goes between its buttons and Esc gives the keyboard back to your app. You can change or turn off each shortcut. Every window works with the keyboard alone and shows where the focus is.
+- Keyboard. Every button on the card has a shortcut: Alt+Shift+J, S, L and X on Windows, ⌥⌘J, S, L and X on a Mac; Alt+Shift+N (⌃⌥⌘N) joins your next meeting from any app; Alt+Shift+M (⌥⌘M) moves the keyboard to the card, Tab goes between its buttons and Esc gives the keyboard back to your app. You can change or turn off each shortcut. Every window works with the keyboard alone and shows where the focus is.
 
 - Contrast themes. With a Windows contrast theme (forced colours) the windows and the card use the theme's own colours and real borders.
 
@@ -1914,7 +1917,7 @@ contrast theme, without motion, and in their own language.
 
 ## Known limits
 
-- On a Mac the app can't tell that you are on a call; use the menu bar's I'm presenting switch for a quiet plane.
+- On a Mac, Meetbell does not claim to notice your calls; use the menu bar's I'm presenting switch for a quiet plane.
 
 - In Urdu, the Nastaliq script's tall lines are checked by eye, and a few may still be cut.
 
@@ -2245,7 +2248,7 @@ Address: https://meetbell.accessisight.com/changelog.html
 The Microsoft Store has Meetbell 1.1.4 and the Mac App Store has 1.1.4. Store
 copies update themselves. Newest first:
 
-## 1.1.4 · Microsoft Store, 17 November 2026; Mac App Store by 23 November 2026
+## 1.1.4 · Microsoft Store, 17 November 2026; Mac App Store, live on 23 November 2026
 
 - Your own meeting sites: add your company's meeting address in Settings › Joining and its links get a Join button, like Zoom or Teams.
 
