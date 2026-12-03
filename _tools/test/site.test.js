@@ -490,3 +490,21 @@ test('a Mac and screen shares: every page says it in the one wording from the co
   for (const p of PAGES) assert.doesNotMatch(B.htmlToText(pick(html[p], /<main[^>]*>([\s\S]*?)<\/main>/) || ''), PROMISE, `${p}: no Mac screen-share promise`);
   assert.doesNotMatch(read('llms.txt'), PROMISE);
 });
+
+test("the IT page offers the policy templates it names, and its table lists exactly the ADMX's policies", () => {
+  const h = html['for-it.html'];
+  const files = ['policy/Meetbell.admx', 'policy/en-US/Meetbell.adml', 'policy/mac/Meetbell.mobileconfig'];
+  for (const f of files) {
+    assert.ok(h.includes(`href="${f}" download`), `for-it.html links ${f}`);
+    assert.ok(fs.statSync(path.join(ROOT, f)).size > 500, `${f} is there`);
+  }
+  const admx = read('policy/Meetbell.admx');
+  const inAdmx = [...admx.matchAll(/<policy [^>]*name="([A-Za-z]+)"/g)].map((m) => m[1]).sort();
+  const section = h.slice(h.indexOf('id="policy"'));
+  const onPage = [...section.matchAll(/<th scope="row" data-th="Policy"><code>([A-Za-z]+)<\/code><\/th>/g)].map((m) => m[1]).sort();
+  assert.ok(inAdmx.length >= 10, `${inAdmx.length} policies in the ADMX`);
+  assert.deepEqual(onPage, inAdmx);
+  const mobile = read('policy/mac/Meetbell.mobileconfig');
+  for (const n of inAdmx) assert.ok(mobile.includes(`<key>${n}</key>`), `the Mac profile has ${n}`);
+  for (const p of ['changelog.html', 'meeting-reminder-app-windows.html']) assert.ok(html[p].includes('href="for-it.html#policy"'), `${p} points IT at the templates`);
+});

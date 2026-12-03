@@ -710,7 +710,7 @@ Not sure which? In the Calendars window type your calendar's e-mail address, and
 
 - A normal notification too while a screen reader is on, or when the plane can't be seen (the screen locked, or you stepped away).
 
-- For IT: Group Policy templates let a company set Meetbell's defaults for everyone (Meetbell for IT administrators).
+- For IT: Group Policy templates let a company set Meetbell's defaults for everyone (the templates and what each policy sets).
 
 The rest is the same on every computer: the boarding pass of your day, the evening landing report, VIP meetings,
 focus time, 25 festivals with their own planes, and a widget with the weather. All the
@@ -1935,7 +1935,7 @@ See every feature
 
 Address: https://meetbell.accessisight.com/for-it.html
 
-Last updated: 8 November 2026
+Last updated: 3 December 2026
 
 Someone at your organisation asked to use Meetbell, a free desktop app for Windows and Mac (Microsoft Store and Mac App
 Store) that flies a small animated reminder across the screen before each meeting,
@@ -2003,6 +2003,54 @@ to you; it never tries to work around a policy.
 On Windows, Meetbell can read classic Outlook on the same PC with no sign-in. For work calendars it doesn't
 suggest publishing a calendar link: a published link is an address anyone can open, with the meetings' join
 links in it, so it's offered only behind "Other ways", with a note to check with you first.
+
+## Policy templates
+
+From Meetbell 1.1.3 you can set its defaults for everyone. Meetbell only reads these settings and never writes
+to them; a setting you set shows "Set by your organization" in Meetbell's Settings, and the person can't change
+it. The same files ship inside the app, in its resources\policy folder.
+
+- Windows (Group Policy, or Intune's Import ADMX): Meetbell.admx and
+en-US/Meetbell.adml. Copy the first to
+&#37;SystemRoot&#37;\PolicyDefinitions (or your Central Store) and the second to its en-US
+folder; the policies are under Computer Configuration › Administrative Templates › Meetbell. Meetbell reads
+HKLM\SOFTWARE\Policies\Meetbell when it starts and when its Settings window opens.
+
+- Mac (Jamf, Intune, Kandji, Mosyle, Workspace ONE): Meetbell.mobileconfig,
+a sample configuration profile for com.meetbell.app with every policy. Change its two
+identifiers and your organisation's name before you upload it. Key names are case-sensitive.
+
+|
+
+| Policy | What it sets
+
+| MicrosoftClientId | Microsoft sign-in uses your own app registration instead of Meetbell's
+
+| MicrosoftTenant | Microsoft sign-in only for your organisation (a tenant ID, one of your domains, or organizations)
+
+| Sources | Which ways to connect a calendar are offered: microsoft, outlook, google, icloud, caldav, link, mac
+
+| HideFromScreenShare | The planes in screen shares: auto (hidden during calls and presentations), always, private (the plane shows, its card names no meeting) or never. On a Mac, to keep meeting titles out of every share, use private
+
+| NeverMiss | Never-miss mode, which dims the screen for a meeting's last call: off, vip or all (1.2.0 and later)
+
+| Widget | The desktop widget on or off
+
+| Weather | The widget's weather on or off (off: no weather requests)
+
+| CheckUpdates | The daily version check of copies downloaded from the website (store copies never check)
+
+| StartWithWindows | Start at login on or off (on a Mac, only for copies not from the Mac App Store)
+
+| FeedbackLink | The landing report's "Tell me what to improve" link shown or hidden
+
+| MeetingSites | Your own meeting servers (up to 50 host names), whose links get the card's Join button
+
+| SiteLinks | The card's "Open link" for a meeting whose room is a link to a site Meetbell doesn't know
+
+| CallIgnore | Apps whose microphone or camera is never a call, such as a dictation tool or a virtual camera (up to 20; 1.1.4 and later)
+
+A value Meetbell can't use is ignored. When you remove a policy, the person's own choice comes back.
 
 ## Contact
 
