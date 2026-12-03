@@ -13,6 +13,7 @@
 - Reminders: 5 and 1 minutes before by default (any of 15, 10, 5, 2, 1 minutes and at the start). Snooze, Running late (drafts a note to the organizer; you press Send) and Dismiss on the card, with keyboard shortcuts.
 - In version %WIN_VERSION%: the minutes to the next meeting on the tray icon (beside the menu-bar icon on a Mac); and, if you turn them on, Join by itself (opens the link of a meeting you accepted at its start; never while you present, are on a call on Windows, or your screen is locked), reminders only for meetings you accepted, each reminder read aloud, and "Show the plane, hide the meeting" in screen shares. IT teams can set defaults with Group Policy (Windows) or a configuration profile (Mac).
 - While you are on a call, presenting or sharing your screen (Windows), the plane comes small and silent in a corner and is hidden from screen shares.
+- %MAC_SHARE%
 - Also: a widget with the next meeting, weather and air quality; a morning boarding pass and an evening landing report; 25 festivals with their own animation and sound; frequent-flyer miles for joining on time.
 - Languages: %LANG_COUNT% (English, Hindi, Bengali, Tamil, Telugu, Marathi, Gujarati, Kannada, Malayalam, Punjabi, Urdu, Spanish, French, German, Portuguese (Brazil), Italian, Russian, Arabic, Chinese (Simplified), Japanese, Korean, Turkish, Indonesian, Vietnamese).
 - Privacy: no server of its own. Calendars are read directly from your computer and the meetings stay on it. Nothing is sent to the maker. Weather (if you pick a city) comes from Open-Meteo.

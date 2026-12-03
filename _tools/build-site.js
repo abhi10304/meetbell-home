@@ -23,6 +23,8 @@
 //   %CHECKED% %CHECKED_LONG%          when other products' facts were last checked on their own pages: this page's
 //                                     date in config.competitorsCheckedOn, else config.competitorsChecked
 //   %SENTENCE%       the one sentence that says what Meetbell is (llms.txt, About, the Organization data, listings)
+//   %MAC_SHARE%      what a Mac's screen shares show of the planes (config.macShare): one wording for every page, since
+//                    macOS 15's sharing apps show them whatever the app asks
 //   %ORG_JSONLD%     the Organization (Meetbell, #org): its logo, that sentence, the maker as founder, and sameAs the
 //                    brand's own profiles (config.profiles) and both store pages; the app's and every article's publisher
 // and the parts every page shares, or that must equal what the page shows, are made, never typed twice:
@@ -109,6 +111,7 @@ function checkConfig(config) {
   }
   if (!Array.isArray(config.languages) || !config.languages.length) throw new Error('build-site: languages must list the app\'s language codes.');
   if (typeof config.sentence !== 'string' || !/^Meetbell is .{20,}\.$/.test(config.sentence)) throw new Error('build-site: sentence must be the one sentence "Meetbell is …." that says what it is.');
+  if (typeof config.macShare !== 'string' || !/^On a Mac, .{20,}\.$/.test(config.macShare)) throw new Error('build-site: macShare must be the sentence "On a Mac, …." about what screen shares show.');
   const profiles = config.profiles || {};
   if (!Object.keys(profiles).length) throw new Error('build-site: profiles must name the brand\'s own pages (LinkedIn, Instagram, X…).');
   for (const [k, v] of Object.entries(profiles)) {
@@ -437,6 +440,7 @@ function siteVars(config) {
     CHECKED: config.competitorsChecked,
     CHECKED_LONG: longDate(config.competitorsChecked),
     SENTENCE: config.sentence,
+    MAC_SHARE: config.macShare,
     ORG_JSONLD: jsonLd(organization(config)),
     // each of the brand's own pages: %PROFILE_LINKEDIN%, %PROFILE_INSTAGRAM%, %PROFILE_X%, %PROFILE_YOUTUBE%
     ...Object.fromEntries(Object.entries(config.profiles || {}).map(([k, v]) => [`PROFILE_${k.toUpperCase()}`, v]))

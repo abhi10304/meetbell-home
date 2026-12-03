@@ -33,6 +33,7 @@ const GOOD = {
   competitorsChecked: '2026-11-08',
   languages: ['en', 'hi'],
   sentence: 'Meetbell is a free meeting reminder app for Windows and Mac: a plane flies across your screen.',
+  macShare: "On a Mac, screenshots don't show the planes, but newer sharing apps do.",
   profiles: { linkedin: 'https://www.linkedin.com/company/1/', x: 'https://x.com/meetbell' }
 };
 
@@ -51,6 +52,8 @@ test('checkConfig refuses an address that is not https, has no trailing slash or
   bad({ sentence: '' }, /sentence/);
   bad({ sentence: 'A free app.' }, /sentence/);
   bad({ profiles: {} }, /profiles/);
+  bad({ macShare: undefined }, /macShare/);
+  bad({ macShare: 'Hidden from shares.' }, /macShare/);
   bad({ macNext: { version: '1.1', live: false } }, /macNext/);
   bad({ macNext: { version: '1.1.4', live: 'yes' } }, /macNext/);
   bad({ profiles: { x: 'http://x.com/meetbell' } }, /profiles\.x/);
@@ -70,6 +73,7 @@ test('organization: Meetbell with its logo and sentence, the maker as founder, s
   assert.equal(vars.PROFILE_LINKEDIN, 'https://www.linkedin.com/company/1/');
   assert.equal(vars.PROFILE_X, 'https://x.com/meetbell');
   assert.equal(vars.SENTENCE, GOOD.sentence);
+  assert.equal(vars.MAC_SHARE, GOOD.macShare, 'one wording of what screen shares show on a Mac');
 });
 
 test('longDate writes an ISO date in words', () => {

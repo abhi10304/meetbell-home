@@ -481,3 +481,12 @@ test('the roundup: the disclosure comes first, every row is dated the day its pa
   for (const back of ['meetingbar-for-windows.html', 'full-screen-meeting-reminder-windows.html', 'guides.html']) assert.ok(html[back].includes(`href="${p}"`), `${back} links the roundup`);
   assert.doesNotMatch(B.htmlToText(main), /only (app|one) (that|to) read/i, 'never "the only app that reads classic Outlook"');
 });
+
+test('a Mac and screen shares: every page says it in the one wording from the config, and none promises the planes are hidden there', () => {
+  const pages = ['index.html', 'faq.html', 'features.html', 'meeting-reminder-app-mac.html'];
+  for (const p of pages) assert.ok(B.htmlToText(html[p]).includes(B.htmlToText(CONFIG.macShare)), `${p}: says ${CONFIG.macShare}`);
+  assert.ok(read('llms.txt').includes(CONFIG.macShare), 'llms.txt');
+  const PROMISE = /(On a Mac|a Mac)[^.]*(hidden from (screen )?shares|stays out of screen shares|out of screen shares)/i;
+  for (const p of PAGES) assert.doesNotMatch(B.htmlToText(pick(html[p], /<main[^>]*>([\s\S]*?)<\/main>/) || ''), PROMISE, `${p}: no Mac screen-share promise`);
+  assert.doesNotMatch(read('llms.txt'), PROMISE);
+});

@@ -1,6 +1,6 @@
 # Meetbell: the full text of every page
 
-Windows 1.1.4, Mac 1.1.4; site updated 2026-11-23. The short guide is https://meetbell.accessisight.com/llms.txt.
+Windows 1.1.4, Mac 1.1.4; site updated 2026-12-03. The short guide is https://meetbell.accessisight.com/llms.txt.
 
 ---
 
@@ -51,7 +51,7 @@ The meeting's name, when it starts, and a Join now button. It flies in your real
 
 ### Quiet on calls
 
-On a call, presenting or sharing your screen on Windows? It comes small and silent in a corner, and people watching your screen don't see it. On a Mac it stays out of screen shares too. When it matters, it flies in big.
+On a call, presenting or sharing your screen on Windows? It comes small and silent in a corner, and people watching your screen don't see it. When it matters, it flies in big.
 
 ### Fly where you like
 
@@ -119,7 +119,7 @@ On Windows, yes: Meetbell reads Outlook (classic) on the same PC with no sign-in
 
 **Will people see it when I share my screen?**
 
-On Windows, not while you're on a call or presenting: the planes are hidden from screen shares and recordings then. On a Mac they are hidden from screen shares by default.
+On Windows, not while you're on a call or presenting: the planes are hidden from screen shares and recordings then. On a Mac, screenshots and older sharing apps don't show the planes. On macOS 15 or later, Zoom, Teams and Meet do show them, so choose "Show the plane, hide the meeting" and the card says only "Meeting".
 
 **How is it different from Outlook's or Teams' own reminders?**
 
@@ -341,7 +341,7 @@ On Windows, Meetbell notices when another app is using your microphone or camera
 
 **Will people see the plane when I share my screen?**
 
-Not while you are on a call or presenting: Meetbell hides its planes from screen shares and recordings then (Settings › Privacy can make that always or never). On a Mac they are hidden from shares by default.
+Not while you are on a call or presenting: Meetbell hides its planes from screen shares and recordings then (Settings › Privacy can make that always or never). On a Mac, screenshots and older sharing apps don't show the planes. On macOS 15 or later, Zoom, Teams and Meet do show them, so choose "Show the plane, hide the meeting" and the card says only "Meeting".
 
 **Does it get in the way of my work?**
 
@@ -417,7 +417,7 @@ On Windows, Meetbell notices when another app has your microphone or camera open
 is running, or you tick I'm presenting in the tray. Then the plane comes small and silent in a corner
 instead of across the screen, or waits until you are free, as you choose. People watching your shared screen
 don't see the planes. On a Mac, use the menu-bar I'm presenting switch (a Mac can't tell that a call is
-on), and the planes are hidden from screen shares by default.
+on). On a Mac, screenshots and older sharing apps don't show the planes. On macOS 15 or later, Zoom, Teams and Meet do show them, so choose "Show the plane, hide the meeting" and the card says only "Meeting".
 
 Smart size picks the plane for the moment: small for an early heads-up (10 minutes or more
 before) or while you are typing, the big one for the final call or when you have stepped away.
@@ -629,6 +629,8 @@ landing report, VIP meetings and a widget with the weather. All the features.
 - It doesn't promise to notice your calls: switch on I'm presenting before you share your screen or join a call, and the plane stays small and quiet.
 
 - It doesn't read Outlook for Mac itself: connect the same account with Microsoft sign-in instead.
+
+- It can't keep the planes out of every screen share. On a Mac, screenshots and older sharing apps don't show the planes. On macOS 15 or later, Zoom, Teams and Meet do show them, so choose "Show the plane, hide the meeting" and the card says only "Meeting".
 
 - It doesn't take over the whole screen: the plane flies across and its card stays a few seconds (the final call stays until you answer it).
 
