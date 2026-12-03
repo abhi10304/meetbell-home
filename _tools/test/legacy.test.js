@@ -62,3 +62,20 @@ test("the privacy policy keeps Google's Limited Use words exactly", () => {
     'No human access. No person, including the developer, reads your Google user data. It is never sold, shared, or used for advertising or to train AI models.'
   ]) assert.ok(text.includes(s), s.slice(0, 60));
 });
+
+test("the github.io copy: its home sends people to the new site, and its IT page says what the new site's says", { skip: !HAVE && 'no meetbell-site checkout beside this one' }, () => {
+  const B = require('../build-site.js');
+  const index = read('index.html');
+  assert.match(index, new RegExp(`<a class="pill" href="${CONFIG.siteUrl}">`), 'one button to the new home');
+  assert.doesNotMatch(B.htmlToText(index), /Free for Windows 10 and 11|on its way/, 'no Windows-only or "Mac on its way" words');
+  const itText = (h) => {
+    const from = h.indexOf('<h1>Meetbell for IT administrators</h1>');
+    const mark = '<p>Abhishek Johri, <a href="mailto:elyxaj@gmail.com">elyxaj@gmail.com</a></p>';
+    return B.htmlToText(h.slice(from, h.indexOf(mark) + mark.length).replace(/&#37;/g, '%'));
+  };
+  assert.equal(itText(read('for-it.html')), itText(fs.readFileSync(path.join(ROOT, 'for-it.html'), 'utf8')));
+  for (const f of ['policy/Meetbell.admx', 'policy/en-US/Meetbell.adml', 'policy/mac/Meetbell.mobileconfig']) {
+    assert.equal(read(f), fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/\r\n/g, '\n'), `${f}: the same template in both copies`);
+  }
+  for (const m of read('for-it.html').matchAll(/href="(?!https?:|mailto:|#)([^"#]+)/g)) assert.ok(fs.existsSync(path.join(GH, m[1])), `for-it.html links ${m[1]}, which is there`);
+});
