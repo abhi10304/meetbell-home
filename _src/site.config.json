@@ -26,14 +26,156 @@
   "updated": "2026-11-23",
   "competitorsChecked": "2026-11-08",
   "competitorsCheckedOn": {
-    "best-meeting-reminder-apps.html": "2026-11-23",
-    "full-screen-meeting-reminder-windows.html": "2026-11-23",
-    "meetingbar-for-windows.html": "2026-11-23"
+    "best-meeting-reminder-apps.html": "2026-12-03",
+    "full-screen-meeting-reminder-windows.html": "2026-12-03",
+    "meetingbar-for-windows.html": "2026-12-03",
+    "adhd-meeting-reminders.html": "2026-12-03"
+  },
+  "rivals": {
+    "ahem": {
+      "name": "Ahem!",
+      "source": "https://www.ahemapp.com/",
+      "price": "$12.99 once (bought on its site, Windows and Mac)",
+      "platforms": "Windows, Mac; iPhone, iPad and Watch (a separate app)",
+      "calendars": "Google Calendar, Outlook / Microsoft 365, iCloud",
+      "checked": "2026-12-03"
+    },
+    "inyourface": {
+      "name": "In Your Face",
+      "source": "https://www.inyourface.app/pricing/",
+      "price": "$3.99 a month, $24.99 a year or $69 once; free trial",
+      "platforms": "Mac (macOS 14 or later), Windows (Microsoft Store), iPhone, iPad, Watch",
+      "calendars": "Google and Microsoft accounts; Apple Calendar on Apple devices",
+      "ratings": "4.5 stars from 98 ratings on the Mac App Store and an Editors' Choice badge",
+      "checked": "2026-12-03"
+    },
+    "meetingbar": {
+      "name": "MeetingBar",
+      "source": "https://github.com/leits/MeetingBar",
+      "price": "Free, open source; optional tips",
+      "platforms": "macOS 12 or later",
+      "calendars": "Google sign-in, Apple's Calendar app",
+      "checked": "2026-12-03"
+    },
+    "quakpit": {
+      "name": "QuakPit",
+      "source": "https://quakpit.app",
+      "price": "Free; Pro $4.99 once",
+      "platforms": "Mac; Windows 10 and 11 planned",
+      "calendars": "An .ics link or iCloud (one calendar free)",
+      "checked": "2026-12-03"
+    },
+    "meetingringer": {
+      "name": "Meeting Ringer",
+      "source": "https://meetingringer-site.pages.dev/",
+      "price": "Free for personal addresses; $1 a month, billed $12 a year, for work domains",
+      "platforms": "Mac, Windows, Linux, iPhone, Android",
+      "calendars": "Google Calendar; Outlook and iCloud \"in active development\"",
+      "checked": "2026-12-03"
+    },
+    "dato": {
+      "name": "Dato",
+      "source": "https://sindresorhus.com/dato",
+      "price": "$18 once",
+      "platforms": "Mac (version 5.8.4 needs macOS 26)",
+      "calendars": "Apple's Calendar app",
+      "checked": "2026-12-03"
+    },
+    "nextup": {
+      "name": "NextUp Alert",
+      "source": "https://nextupalert.com/",
+      "price": "Free; paid AI extras",
+      "platforms": "Windows 10 and 11, Arm64 too",
+      "calendars": "Google, Outlook / Microsoft 365",
+      "checked": "2026-12-03"
+    },
+    "slapss": {
+      "name": "Slapss",
+      "source": "https://apps.apple.com/app/id6767488326",
+      "price": "Free",
+      "platforms": "macOS 15 or later",
+      "calendars": "Apple's Calendar app; Google and Microsoft 365 directly",
+      "checked": "2026-12-03"
+    },
+    "aligrio": {
+      "name": "Aligrio",
+      "source": "https://time-blind-web.pages.dev/",
+      "price": "A$10 once after a 30-day trial; one computer per licence",
+      "platforms": "macOS 13 or later, Windows 10 (1903) and 11",
+      "calendars": "Google, Outlook.com, Microsoft 365, classic Outlook for Windows, Apple Calendar",
+      "checked": "2026-12-03"
+    },
+    "meetingontime": {
+      "name": "Meeting On Time",
+      "source": "https://alternativeto.net/software/meeting-on-time/about/",
+      "price": "$5 once",
+      "platforms": "Windows (Microsoft Store)",
+      "calendars": "Microsoft Outlook",
+      "checked": "2026-12-03"
+    }
   },
   "festivals": 25,
   "services": {
-    "1.1.4": ["GoTo Meeting", "GoToWebinar", "Jitsi", "Whereby", "Skype", "Discord", "Amazon Chime", "RingCentral", "Zoho Meeting", "Gather", "BlueJeans", "Lark", "Dialpad", "Livestorm", "WhatsApp", "Pexip", "FaceTime", "Proton Meet", "kMeet", "Brave Talk", "JioMeet", "Tencent Meeting", "VooV Meeting", "Telemost"],
-    "1.2.0": ["GoTo Meeting", "GoToWebinar", "Jitsi", "Whereby", "Skype", "Discord", "Amazon Chime", "RingCentral", "Zoho Meeting", "Gather", "BlueJeans", "Lark", "Dialpad", "Livestorm", "WhatsApp", "Pexip", "FaceTime", "Proton Meet", "kMeet", "Brave Talk", "JioMeet", "Tencent Meeting", "VooV Meeting", "Telemost", "Lifesize", "Daily.co", "TeamViewer Meeting", "Kumospace", "DingTalk", "Huawei WeLink", "Skype for Business", "BigBlueButton"]
+    "1.1.4": [
+      "GoTo Meeting",
+      "GoToWebinar",
+      "Jitsi",
+      "Whereby",
+      "Skype",
+      "Discord",
+      "Amazon Chime",
+      "RingCentral",
+      "Zoho Meeting",
+      "Gather",
+      "BlueJeans",
+      "Lark",
+      "Dialpad",
+      "Livestorm",
+      "WhatsApp",
+      "Pexip",
+      "FaceTime",
+      "Proton Meet",
+      "kMeet",
+      "Brave Talk",
+      "JioMeet",
+      "Tencent Meeting",
+      "VooV Meeting",
+      "Telemost"
+    ],
+    "1.2.0": [
+      "GoTo Meeting",
+      "GoToWebinar",
+      "Jitsi",
+      "Whereby",
+      "Skype",
+      "Discord",
+      "Amazon Chime",
+      "RingCentral",
+      "Zoho Meeting",
+      "Gather",
+      "BlueJeans",
+      "Lark",
+      "Dialpad",
+      "Livestorm",
+      "WhatsApp",
+      "Pexip",
+      "FaceTime",
+      "Proton Meet",
+      "kMeet",
+      "Brave Talk",
+      "JioMeet",
+      "Tencent Meeting",
+      "VooV Meeting",
+      "Telemost",
+      "Lifesize",
+      "Daily.co",
+      "TeamViewer Meeting",
+      "Kumospace",
+      "DingTalk",
+      "Huawei WeLink",
+      "Skype for Business",
+      "BigBlueButton"
+    ]
   },
   "languages": [
     "en",

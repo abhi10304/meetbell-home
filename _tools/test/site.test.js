@@ -554,3 +554,32 @@ test('the privacy line ("no account, no ads") is said once a page at most, and n
     assert.doesNotMatch(B.htmlToText(html[p]), /\ban honest (table|roundup)\b/i, `${p}: says what it is, not that it is honest`);
   }
 });
+
+test("other apps' facts come from the one rivals list: each table row says its price, platforms and calendars, dated the day its page was read, and links that page", () => {
+  const rivals = CONFIG.rivals;
+  assert.ok(Object.keys(rivals).length >= 10, 'every app the comparisons name');
+  const pages = ['best-meeting-reminder-apps.html', 'full-screen-meeting-reminder-windows.html', 'meetingbar-for-windows.html', 'adhd-meeting-reminders.html'];
+  let cells = 0;
+  for (const p of pages) {
+    const main = pick(html[p], /<main[^>]*>([\s\S]*?)<\/main>/);
+    for (const [id, r] of Object.entries(rivals)) {
+      const head = `<tr><th scope="row" data-th="App">${r.name}</th>`;
+      if (!main.includes(`<strong>${r.name}</strong>`) && !main.includes(head)) continue;
+      const site = new URL(r.source);
+      assert.ok(main.includes(`href="${r.source}"`) || main.includes(`href="${site.origin}/`), `${p}: links ${r.name}'s own page, ${r.source}`);
+      const at = main.indexOf(head);
+      if (at < 0) continue;
+      const row = main.slice(at, main.indexOf('</tr>', at));
+      for (const [th, f] of [['Price', 'price'], ['Platforms', 'platforms'], ['Calendars', 'calendars']]) {
+        const from = row.indexOf(`<td data-th="${th}">`);
+        if (from < 0) continue;
+        const cell = row.slice(from, row.indexOf('</td>', from));
+        cells++;
+        assert.equal(B.htmlToText(cell), r[f], `${p}: ${r.name}'s ${f} is the list's (${id})`);
+      }
+      const checked = (row.match(/<td data-th="Checked"><time datetime="([^"]+)"/) || [])[1];
+      if (checked) assert.equal(checked, r.checked, `${p}: ${r.name}'s row is dated the day its page was read`);
+    }
+  }
+  assert.ok(cells >= 40, `${cells} cells from the list`);
+});

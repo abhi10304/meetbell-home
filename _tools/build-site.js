@@ -29,6 +29,9 @@
 //   %CHECKED% %CHECKED_LONG%          when other products' facts were last checked on their own pages: this page's
 //                                     date in config.competitorsCheckedOn, else config.competitorsChecked
 //   %SENTENCE%       the one sentence that says what Meetbell is (llms.txt, About, the Organization data, listings)
+//   %RIVAL_<ID>_<FIELD>%   other products' facts, typed once (config.rivals: name, price, platforms, calendars, any
+//                    other text, the page they come from and the day it was read; CHECKED_LONG in words), so a price
+//                    that changes is changed in one place for every comparison page
 //   %MAC_SHARE%      what a Mac's screen shares show of the planes (config.macShare): one wording for every page, since
 //                    macOS 15's sharing apps show them whatever the app asks
 //   %ORG_JSONLD%     the Organization (Meetbell, #org): its logo, that sentence, the maker as founder, and sameAs the
@@ -119,6 +122,12 @@ function checkConfig(config) {
     const n = config[k];
     if (!n || !VERSION.test(n.version || '') || typeof n.live !== 'boolean') throw new Error(`build-site: ${k} must be { "version": "1.2.3", "live": true | false }.`);
     if (n.date !== undefined && !ISO_DATE.test(n.date)) throw new Error(`build-site: ${k}.date must be a YYYY-MM-DD date.`);
+  }
+  for (const [id, r] of Object.entries(config.rivals || {})) {
+    if (!/^[a-z0-9]+$/.test(id)) throw new Error(`build-site: rivals: "${id}" must be lower-case letters and digits.`);
+    for (const f of ['name', 'price', 'platforms', 'calendars']) if (typeof r[f] !== 'string' || !r[f].trim() || /[<>%]/.test(r[f])) throw new Error(`build-site: rivals.${id}.${f} must be plain text.`);
+    if (!/^https:\/\/[^\s"<>]+$/.test(r.source || '')) throw new Error(`build-site: rivals.${id}.source must be the https page its facts come from.`);
+    if (!ISO_DATE.test(r.checked || '')) throw new Error(`build-site: rivals.${id}.checked must be the YYYY-MM-DD it was read.`);
   }
   if (!Number.isInteger(config.festivals) || config.festivals < 1) throw new Error('build-site: festivals must be how many festivals the app has.');
   const services = config.services || {};
@@ -425,6 +434,17 @@ function macFacts(config) {
   };
 }
 
+// Other products' facts as tokens: every text field of config.rivals.<id>, upper-cased (RIVAL_AHEM_PRICE), and the day
+// it was read in words (RIVAL_AHEM_CHECKED_LONG). Entities for the text, since it goes into pages as it is.
+function rivalVars(config) {
+  const out = {};
+  for (const [id, r] of Object.entries(config.rivals || {})) {
+    for (const [f, v] of Object.entries(r)) if (typeof v === 'string') out[`RIVAL_${id.toUpperCase()}_${f.toUpperCase()}`] = f === 'source' ? v : v.replace(/&/g, '&amp;');
+    out[`RIVAL_${id.toUpperCase()}_CHECKED_LONG`] = longDate(r.checked);
+  }
+  return out;
+}
+
 // The Microsoft Store's version and the one on its way there (config.winNext), as macFacts.
 function winFacts(config) {
   const next = config.winNext;
@@ -494,6 +514,7 @@ function siteVars(config) {
     // each of the brand's own pages: %PROFILE_LINKEDIN%, %PROFILE_INSTAGRAM%, %PROFILE_X%, %PROFILE_YOUTUBE%
     ...Object.fromEntries(Object.entries(config.profiles || {}).map(([k, v]) => [`PROFILE_${k.toUpperCase()}`, v])),
     // not a token: which written-ahead words show (releaseBlocks)
+    ...rivalVars(config),
     RELEASE: releaseFlags(config)
   };
 }
@@ -668,6 +689,7 @@ module.exports = {
   readConfig,
   organization,
   macFacts,
+  rivalVars,
   winFacts,
   releaseFlags,
   releaseBlocks,

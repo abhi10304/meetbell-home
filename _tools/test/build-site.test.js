@@ -393,3 +393,17 @@ test("winFacts: the Windows version follows winNext.live, and the changelog's da
   assert.throws(() => B.checkConfig({ ...GOOD, winNext: { version: '1.3.0', live: false } }), /no list for 1\.3\.0/);
   assert.equal(B.siteVars({ ...GOOD, winNext: { version: '1.2.0', live: true } }).SERVICES, '3', 'the services of the version live on the store');
 });
+
+test('rivalVars: each text field of a rival as a token, its date in words; checkConfig refuses a rival without its source or date', () => {
+  const rivals = { ahem: { name: 'Ahem!', price: '$12.99 once', platforms: 'Windows & Mac', calendars: 'Google', source: 'https://www.ahemapp.com/', checked: '2026-12-03' } };
+  const v = B.rivalVars({ rivals });
+  assert.equal(v.RIVAL_AHEM_PRICE, '$12.99 once');
+  assert.equal(v.RIVAL_AHEM_PLATFORMS, 'Windows &amp; Mac');
+  assert.equal(v.RIVAL_AHEM_SOURCE, 'https://www.ahemapp.com/');
+  assert.equal(v.RIVAL_AHEM_CHECKED_LONG, '3 December 2026');
+  assert.doesNotThrow(() => B.checkConfig({ ...GOOD, rivals }));
+  assert.throws(() => B.checkConfig({ ...GOOD, rivals: { ahem: { ...rivals.ahem, source: 'http://x.com' } } }), /source/);
+  assert.throws(() => B.checkConfig({ ...GOOD, rivals: { ahem: { ...rivals.ahem, checked: '' } } }), /checked/);
+  assert.throws(() => B.checkConfig({ ...GOOD, rivals: { ahem: { ...rivals.ahem, price: '<b>1</b>' } } }), /price/);
+  assert.throws(() => B.checkConfig({ ...GOOD, rivals: { 'Ahem!': rivals.ahem } }), /lower-case/);
+});
