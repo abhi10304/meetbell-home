@@ -592,3 +592,16 @@ test('every content page ends with a next step: a pair of buttons after its text
   }
   assert.doesNotMatch(B.htmlToText(html['accessibility.html']), /The pages need no script/, 'the home page has a script');
 });
+
+test('the four comparison pages: the first paragraph says which question each answers and links the other three; the app data names its version', () => {
+  const pages = ['best-meeting-reminder-apps.html', 'full-screen-meeting-reminder-windows.html', 'meetingbar-for-windows.html', 'compare-windows-notifications.html'];
+  for (const p of pages) {
+    const main = pick(html[p], /<main[^>]*>([\s\S]*?)<\/main>/);
+    const first = pick(main.slice(main.indexOf('</h1>')), /<p(?! class="dateline")[^>]*>([\s\S]*?)<\/p>/);
+    assert.match(B.htmlToText(first), /^The question here: .+\? The other comparisons: /, `${p}: its first paragraph`);
+    for (const o of pages.filter((x) => x !== p)) assert.ok(first.includes(`href="${o}"`), `${p} links ${o} there`);
+  }
+  const app = [...html['index.html'].matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1])).find((b) => b['@type'] === 'SoftwareApplication');
+  assert.equal(app.softwareVersion, B.winFacts(CONFIG).WIN_VERSION);
+  assert.equal(app.featureList.some((f) => /Never miss a meeting/.test(f)), B.releaseFlags(CONFIG).win, 'never-miss mode in the feature list once 1.2.0 is out');
+});
