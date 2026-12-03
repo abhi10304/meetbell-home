@@ -224,7 +224,8 @@ test('the white-out has a line to read: it comes and goes inside the veil\'s bri
   const deck = pick(home, /(<div class="deck-gap" id="st-deck"[^>]*>[\s\S]*?<\/div>)/);
   assert.ok(deck, 'the deck');
   assert.doesNotMatch(deck, /aria-hidden/, 'the line is read too');
-  assert.match(deck, /<p class="col deck-line">Down through the clouds, to the rest of your day\.<\/p>/);
+  // the next chapter's plain name (the Fable review: a decorative sentence there said nothing)
+  assert.match(deck, /<p class="col deck-line">Your day<\/p>/);
   assert.match(css, /\.deck-line \{ --tl: --deck; --r0: cover 0%; --r1: cover 100%; \}/, 'on the deck\'s own timeline, as the veil');
   assert.match(css, /\.veil \{ --tl: --deck; --r0: cover 0%; --r1: cover 100%; \}/);
   const veil = stops(css, 'white-out');
@@ -443,7 +444,7 @@ test('in Chrome: in the white-out the line is there to read at every size, clear
         const line = document.querySelector('.deck-line');
         const b = line.getBoundingClientRect();
         const clear = ['.rig .pose', '.rcard'].map((s) => document.querySelector(s).getBoundingClientRect()).every((p) => Math.min(b.right, p.right) <= Math.max(b.left, p.left) || Math.min(b.bottom, p.bottom) <= Math.max(b.top, p.top));
-        const scan = __a11y.textScan().filter((t) => t.text.startsWith('Down through the clouds'));
+        const scan = __a11y.textScan().filter((t) => t.text === 'Your day');
         return { op: Number(getComputedStyle(line).opacity), veil: Number(getComputedStyle(document.querySelector('.veil')).opacity), top: b.top, bottom: b.bottom, left: b.left, right: b.right, vw: innerWidth, vh: innerHeight, clear, scan };
       })()`);
       const v = `${view.width} x ${view.height}`;
