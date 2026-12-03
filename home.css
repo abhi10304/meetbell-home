@@ -455,6 +455,7 @@ footer .row { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: sp
 .sky-light { --tl: --golden; --r0: contain 0%; --r1: contain 10%; }
 .sky-light > i { --tl: --say; --r0: cover 12%; --r1: cover 26%; }
 .rig .rcard::after { --tl: --hero; --r0: exit 0%; --r1: exit 18%; }
+.rig .banner { --tl: --hero; --r0: exit 30%; --r1: exit 50%; }
 .plane.p-dusk { --tl: --deck; --r0: cover 46%; --r1: cover 54%; }
 .plane.p-nightgu { --tl: --dusk; --r0: cover 70%; --r1: cover 95%; }
 .plane.p-night { --tl: --land; --r0: cover 30%; --r1: cover 40%; }
@@ -470,7 +471,7 @@ footer .row { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: sp
 
 @media (prefers-reduced-motion: no-preference) {
   .sc, .cl, .sea, .sea-in, .veil, .ground, .ground-in, .ground .dusk-tint, .runway, .rig, .rig .descent, .rig :is(.att-a, .att-b, .att-c),
-  .rig .plane + .plane, .geared .rig .plane.p-golden, .rig .beam, .rig .reel, .count-strip, .sky.dusk, .sky.night, .sky.live, .sky-light, .sky-light > i, .dome, .ground-show, .deck-line {
+  .rig .plane + .plane, .geared .rig .plane.p-golden, .rig .beam, .rig .reel, .count-strip, .sky.dusk, .sky.night, .sky.live, .sky-light, .sky-light > i, .dome, .ground-show, .deck-line, .rig .banner {
     animation-timing-function: linear;
     animation-fill-mode: both;
     animation-duration: auto;
@@ -514,6 +515,10 @@ footer .row { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: sp
   .sky-hero h1 { animation-name: hand-over; animation-timing-function: linear; animation-fill-mode: both; animation-duration: auto; animation-timeline: var(--tl); animation-range: var(--r0) var(--r1); }
 }
 .sky-hero h1 { --tl: --hero; --r0: exit 8%; --r1: exit 20%; }
+@media (prefers-reduced-motion: no-preference) and (max-width: 759px) {
+  .rig .banner { animation-name: card-away; }
+}
+@keyframes card-away { to { opacity: 0; visibility: hidden; } }
 @keyframes hand-over { to { opacity: 0; } }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes beam-in { from { opacity: 0; visibility: hidden; } to { opacity: 1; visibility: visible; } }
@@ -579,7 +584,7 @@ footer .row { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: sp
 }
 
 .sda-fallback .rig .rcard::after { animation-timeline: auto !important; animation-range: normal !important; animation-duration: 1s !important; animation-delay: 0s !important; animation-play-state: paused !important; }
-.sda-fallback :is(.cl, .sea, .sea-in, .veil, .deck-line, .sky-hero h1, .ground, .ground-show, .ground-in, .ground .dusk-tint, .runway, .rig, .rig .descent, .rig .att-a, .rig .att-b, .rig .att-c, .rig .plane + .plane, .geared .rig .plane.p-golden, .rig .beam, .rig .reel, .count-strip, .sky.dusk, .sky.night, .sky.live, .sky-light, .sky-light > i, .dome) {
+.sda-fallback :is(.cl, .sea, .sea-in, .veil, .deck-line, .rig .banner, .sky-hero h1, .ground, .ground-show, .ground-in, .ground .dusk-tint, .runway, .rig, .rig .descent, .rig .att-a, .rig .att-b, .rig .att-c, .rig .plane + .plane, .geared .rig .plane.p-golden, .rig .beam, .rig .reel, .count-strip, .sky.dusk, .sky.night, .sky.live, .sky-light, .sky-light > i, .dome) {
   animation-timeline: auto !important;
   animation-range: normal !important;
   animation-duration: 1s !important;
@@ -588,7 +593,7 @@ footer .row { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: sp
 }
 .sda-fallback .sign { animation: none !important; }
 @supports not ((animation-timeline: scroll()) and (timeline-scope: --a)) {
-  :is(.cl, .sea, .sea-in, .veil, .deck-line, .sky-hero h1, .ground, .ground-show, .ground-in, .ground .dusk-tint, .runway, .rig, .rig .descent, .rig .att-a, .rig .att-b, .rig .att-c, .rig .plane + .plane, .geared .rig .plane.p-golden, .rig .beam, .rig .reel, .count-strip, .sky.dusk, .sky.night, .sky.live, .sky-light, .sky-light > i, .dome) {
+  :is(.cl, .sea, .sea-in, .veil, .deck-line, .rig .banner, .sky-hero h1, .ground, .ground-show, .ground-in, .ground .dusk-tint, .runway, .rig, .rig .descent, .rig .att-a, .rig .att-b, .rig .att-c, .rig .plane + .plane, .geared .rig .plane.p-golden, .rig .beam, .rig .reel, .count-strip, .sky.dusk, .sky.night, .sky.live, .sky-light, .sky-light > i, .dome) {
     animation-duration: 1s;
     animation-delay: 0s;
     animation-play-state: paused;

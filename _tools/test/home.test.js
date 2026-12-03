@@ -248,6 +248,15 @@ test('on a phone the dark signs are a little more opaque, so the white card on i
   assert.match(css, /\.sign\.light \{\s*background: rgba\(250, 247, 242, 0\.92\);/, 'the light signs keep their own glass');
 });
 
+test('on a phone the card on its tow line goes once the hero has gone, so it never shows between or through the signs (WEB-8)', () => {
+  const css = read('home.css');
+  assert.match(css, /\.rig \.banner \{ --tl: --hero; --r0: exit 30%; --r1: exit 50%; \}/, "on the hero's way out");
+  const phone = css.match(/@media \(prefers-reduced-motion: no-preference\) and \(max-width: 759px\) \{([^}]*\})\s*\}/);
+  assert.ok(phone && /\.rig \.banner \{ animation-name: card-away; \}/.test(phone[1]), 'phones only, and never with reduced motion');
+  assert.match(css, /@keyframes card-away \{ to \{ opacity: 0; visibility: hidden; \} \}/, 'hidden at the end, so its buttons leave the Tab order too');
+  assert.match(css, /\.sda-fallback :is\([^)]*\.rig \.banner/, 'the Firefox fallback drives it');
+});
+
 test('a light sign\'s lazy picture waits as a light box, not a dark one, on a slow line', () => {
   const css = read('home.css');
   assert.match(css, /\.how img \{[^}]*background: #e9e6f2;/);
