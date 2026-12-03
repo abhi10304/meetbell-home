@@ -109,7 +109,7 @@ test('JSON-LD parses on every page; the home names the app, its publisher (Meetb
   assert.match(app.operatingSystem, /macOS/);
   assert.deepEqual(app.downloadUrl, [CONFIG.msStoreUrl, CONFIG.macStoreUrl]);
   assert.equal(app.inLanguage.length, 24);
-  assert.equal(app.softwareVersion, CONFIG.winVersion);
+  assert.equal(app.softwareVersion, B.winFacts(CONFIG).WIN_VERSION);
   for (const p of PAGES) assert.doesNotMatch(html[p], /aggregateRating|ratingValue|reviewCount/, `${p}: no rating in the structured data`);
 });
 
@@ -288,7 +288,7 @@ test('the facts the site states match its config: both stores, versions, the win
   const home = html['index.html'];
   assert.ok(home.includes(`href="${MS_LINK}"`) && home.includes(`href="${CONFIG.macStoreUrl}"`), 'the home links both stores');
   const dl = html['download.html'];
-  for (const s of [MS_LINK, CONFIG.macStoreUrl, CONFIG.winVersion, B.macFacts(CONFIG).MAC_VERSION]) assert.ok(dl.includes(s), `download.html says ${s}`);
+  for (const s of [MS_LINK, CONFIG.macStoreUrl, B.winFacts(CONFIG).WIN_VERSION, B.macFacts(CONFIG).MAC_VERSION]) assert.ok(dl.includes(s), `download.html says ${s}`);
   assert.ok(B.htmlToText(dl).includes(CONFIG.winget), 'download.html shows the winget line');
   assert.doesNotMatch(dl, /\.exe"/, 'no installer file is linked (the stores sign and update it)');
 });
@@ -357,23 +357,26 @@ test('the hero paints cheaply: one baked plane picture to start, no filter or bl
   for (const sky of ['golden', 'day', 'night', 'golden-gearup', 'day-gearup', 'dusk-gearup', 'night-gearup']) for (const w of [725, 1360]) assert.ok(fs.existsSync(path.join(ROOT, 'img', 'sky', `plane-${sky}-${w}.webp`)), `plane-${sky}-${w}.webp`);
 });
 
-test("the Mac's version is one switch (macNext.live): until Apple publishes it, the site names the Mac's live version and says the next is coming; flipped, every page names the new one", () => {
+test("each store's version is one switch (winNext.live, macNext.live): until the store publishes it, the site names its live version and says the next is coming; flipped, every page names the new one and its features", () => {
   const os = require('os');
   const mac = B.macFacts(CONFIG);
+  const win = B.winFacts(CONFIG);
   const soon = CONFIG.macNext && !CONFIG.macNext.live;
+  const winSoon = CONFIG.winNext && !CONFIG.winNext.live;
   const text = (f) => B.htmlToText(read(f));
   assert.ok(text('download.html').includes(`version ${mac.MAC_VERSION}${soon ? `; ${CONFIG.macNext.version} is coming soon` : ''})`));
-  assert.ok(text('index.html').includes(`Windows ${CONFIG.winVersion} · Mac ${mac.MAC_VERSION}${soon ? ` (${CONFIG.macNext.version} coming soon)` : ''} · site updated`), 'the footer');
+  assert.ok(text('download.html').includes(`version ${win.WIN_VERSION}${winSoon ? `; ${CONFIG.winNext.version} is coming soon` : ''})`));
+  assert.ok(text('index.html').includes(`Windows ${win.WIN_VERSION}${winSoon ? ` (${CONFIG.winNext.version} coming soon)` : ''} · Mac ${mac.MAC_VERSION}${soon ? ` (${CONFIG.macNext.version} coming soon)` : ''} · site updated`), 'the footer');
   assert.ok(read('llms.txt').includes(`(version ${mac.MAC_VERSION}${soon ? `; ${CONFIG.macNext.version} is coming soon` : ''})`));
-  assert.ok(html['changelog.html'].includes(`id="v${CONFIG.winVersion.replace(/\./g, '-')}"`), 'the changelog has the Windows version');
+  assert.ok(html['changelog.html'].includes(`id="v${win.WIN_VERSION.replace(/\./g, '-')}"`), 'the changelog has the Windows version');
   // (a version "coming soon": another product's own words, such as QuakPit's Windows build, are not the switch's)
-  if (!soon) for (const p of PAGES) assert.doesNotMatch(html[p], /\d+\.\d+\.\d+ (is )?coming soon/i, `${p}: no Mac version "coming soon" while the switch is on`);
-  // Both positions of the switch in scratch builds, whatever the config says today: off, the next version is
-  // "coming soon" beside the live one; on, no page says "coming soon" and the Mac's version is the new one.
+  if (!soon && !winSoon) for (const p of PAGES) assert.doesNotMatch(html[p], /\d+\.\d+\.\d+ (is )?coming soon/i, `${p}: no version "coming soon" while the switches are on`);
+  for (const p of PAGES) assert.doesNotMatch(html[p], /<!--\/?(mac-)?(next|now)-->/, `${p}: no release block left in the page`);
+  // Both positions of the switches in scratch builds, whatever the config says today.
   const build = (live) => {
-    const out = fs.mkdtempSync(path.join(os.tmpdir(), 'mb-mac-switch-'));
+    const out = fs.mkdtempSync(path.join(os.tmpdir(), 'mb-switch-'));
     try {
-      B.buildSite({ config: { ...CONFIG, macVersion: '9.9.8', macNext: { version: '9.9.9', live } }, outDir: out });
+      B.buildSite({ config: { ...CONFIG, winVersion: '1.1.4', winNext: { version: '1.2.0', live }, macVersion: '9.9.8', macNext: { version: '9.9.9', live } }, outDir: out });
       return Object.fromEntries(fs.readdirSync(out).filter((n) => /\.(html|txt)$/.test(n)).map((n) => [n, fs.readFileSync(path.join(out, n), 'utf8')]));
     } finally {
       fs.rmSync(out, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
@@ -381,11 +384,21 @@ test("the Mac's version is one switch (macNext.live): until Apple publishes it, 
   };
   const off = build(false);
   assert.ok(B.htmlToText(off['download.html']).includes('(version 9.9.8; 9.9.9 is coming soon)'));
-  assert.ok(B.htmlToText(off['faq.html']).includes('Mac 9.9.8 (9.9.9 coming soon) · site updated'), 'the footer, off');
+  assert.ok(B.htmlToText(off['download.html']).includes('(version 1.1.4; 1.2.0 is coming soon)'));
+  assert.ok(B.htmlToText(off['faq.html']).includes('Windows 1.1.4 (1.2.0 coming soon) · Mac 9.9.8 (9.9.9 coming soon) · site updated'), 'the footer, off');
+  assert.ok(!off['changelog.html'].includes('id="v1-2-0"') && !off['features.html'].includes('id="never-miss"'), "off: no 1.2.0 entry or feature yet");
+  assert.ok(B.htmlToText(off['features.html']).includes('Meetbell 1.1.4 recognises 24 other services'), 'off: the services of the live version');
+  assert.match(B.htmlToText(off['meeting-reminder-app-mac.html']), /It doesn't take over the whole screen/);
   const on = build(true);
   for (const [f, t] of Object.entries(on)) assert.doesNotMatch(t, /\d+\.\d+\.\d+ (is )?coming soon/i, `${f}: no version "coming soon" once it is live`);
-  assert.ok(on['download.html'].includes('(version 9.9.9)'));
-  assert.ok(B.htmlToText(on['faq.html']).includes('Mac 9.9.9 · site updated'), 'the footer, on');
+  assert.ok(on['download.html'].includes('(version 9.9.9)') && on['download.html'].includes('(version 1.2.0)'));
+  assert.ok(B.htmlToText(on['faq.html']).includes('Windows 1.2.0 · Mac 9.9.9 · site updated'), 'the footer, on');
+  assert.ok(on['changelog.html'].includes('id="v1-2-0"') && on['changelog.html'].includes('id="v1-1-4"'), 'on: the 1.2.0 entry above 1.1.4');
+  assert.ok(on['features.html'].includes('id="never-miss"'), 'on: never-miss mode on the features page');
+  assert.ok(B.htmlToText(on['features.html']).includes('Meetbell 1.2.0 recognises 32 other services'), 'on: the services of 1.2.0');
+  assert.match(B.htmlToText(on['index.html']), /Never miss a meeting/);
+  assert.match(B.htmlToText(on['meeting-reminder-app-mac.html']), /Return joins/);
+  for (const [f, t] of Object.entries(on)) assert.doesNotMatch(t, /whole screen: the plane|Fly where you like/, `${f}: the words of 1.1.4 are gone`);
 });
 
 test("every link a visitor clicks to Meetbell's Microsoft Store page carries the site's campaign ID; the Mac's link and the data stay plain", () => {
@@ -435,7 +448,7 @@ test('no page says what Meetbell must never claim (SEO-STRATEGY §2 "Never say")
 test('the Windows and Mac landings: the canonical sentence, the store, a six-row "what it reads" table, what it does not do, one app entity', () => {
   const home = [...html['index.html'].matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1])).find((b) => b['@type'] === 'SoftwareApplication');
   for (const [p, os, store, version] of [
-    ['meeting-reminder-app-windows.html', /Windows 10.*Windows 11/, CONFIG.msStoreUrl, CONFIG.winVersion],
+    ['meeting-reminder-app-windows.html', /Windows 10.*Windows 11/, CONFIG.msStoreUrl, B.winFacts(CONFIG).WIN_VERSION],
     ['meeting-reminder-app-mac.html', /macOS 13/, CONFIG.macStoreUrl, B.macFacts(CONFIG).MAC_VERSION]
   ]) {
     const h = html[p];

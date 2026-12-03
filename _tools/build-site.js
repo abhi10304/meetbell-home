@@ -11,8 +11,9 @@
 //   %MS_STORE_LINK%   the Microsoft Store page with the site's campaign ID (?cid=site, config.msStoreCampaign), for every
 //                     link a visitor clicks, so Partner Center counts the site's page views and installs; the Mac's link
 //                     stays plain (Apple's campaign links are made in App Store Connect)
-//   %WIN_VERSION% %MAC_VERSION%       what each store has today (the Mac's: config.macVersion, or macNext.version once
-//                                     macNext.live is true: the one switch to flip when Apple publishes it)
+//   %WIN_VERSION% %MAC_VERSION%       what each store has today (config.winVersion / macVersion, or winNext / macNext's
+//                                     version once its live is true: the switch to flip when the store publishes it)
+//   %WIN_SOON% %WIN_SOON_NOTE%        as %MAC_SOON% %MAC_SOON_NOTE% below, for the Microsoft Store (config.winNext)
 //   %MAC_SOON% %MAC_SOON_NOTE% %MAC_NEXT% %MAC_NEXT_STATUS%   while macNext.live is false: " (1.1.4 coming soon)",
 //                                     "; 1.1.4 is coming soon", "1.1.4", "coming soon to the Mac App Store"; once it is
 //                                     true: "", "", "1.1.4", "on the Mac App Store"
@@ -32,7 +33,10 @@
 //                    macOS 15's sharing apps show them whatever the app asks
 //   %ORG_JSONLD%     the Organization (Meetbell, #org): its logo, that sentence, the maker as founder, and sameAs the
 //                    brand's own profiles (config.profiles) and both store pages; the app's and every article's publisher
-// and the parts every page shares, or that must equal what the page shows, are made, never typed twice:
+// A version's new features are written ahead, between <!--next--> and <!--/next--> (shown once winNext.live is true; what
+// they replace between <!--now--> and <!--/now-->), and the Mac's between <!--mac-next--> / <!--mac-now--> (macNext.live),
+// so the day a store publishes a version, one config change makes every page say it.
+// The parts every page shares, or that must equal what the page shows, are made, never typed twice:
 //   %HEAD% %HEADER% %FOOTER%   _src/_layout/{head,header,footer}.html (the header marks the page you are on)
 //   %STYLESHEET%               the page's one stylesheet: style.css, or the file config.stylesheets names for it
 //                              (the home's scroll world is home.css, so no other page carries it)
@@ -110,14 +114,18 @@ function checkConfig(config) {
   for (const k of ['winVersion', 'macVersion']) {
     if (!VERSION.test(config[k] || '')) throw new Error(`build-site: ${k} must be a version like 1.2.3.`);
   }
-  if (config.macNext !== undefined) {
-    const n = config.macNext;
-    if (!n || !VERSION.test(n.version || '') || typeof n.live !== 'boolean') throw new Error('build-site: macNext must be { "version": "1.2.3", "live": true | false }.');
+  for (const k of ['winNext', 'macNext']) {
+    if (config[k] === undefined) continue;
+    const n = config[k];
+    if (!n || !VERSION.test(n.version || '') || typeof n.live !== 'boolean') throw new Error(`build-site: ${k} must be { "version": "1.2.3", "live": true | false }.`);
+    if (n.date !== undefined && !ISO_DATE.test(n.date)) throw new Error(`build-site: ${k}.date must be a YYYY-MM-DD date.`);
   }
   if (!Number.isInteger(config.festivals) || config.festivals < 1) throw new Error('build-site: festivals must be how many festivals the app has.');
   const services = config.services || {};
   if (!Object.keys(services).length || Object.entries(services).some(([v, names]) => !VERSION.test(v) || !Array.isArray(names) || !names.length || names.some((n) => typeof n !== 'string' || !n.trim()))) throw new Error('build-site: services must map each version to the names of the meeting services it recognises.');
-  if (!services[config.winVersion]) throw new Error(`build-site: services has no list for ${config.winVersion}.`);
+  for (const v of [config.winVersion, config.winNext && config.winNext.version].filter(Boolean)) {
+    if (!services[v]) throw new Error(`build-site: services has no list for ${v}.`);
+  }
   if (!Array.isArray(config.languages) || !config.languages.length) throw new Error('build-site: languages must list the app\'s language codes.');
   if (typeof config.sentence !== 'string' || !/^Meetbell is .{20,}\.$/.test(config.sentence)) throw new Error('build-site: sentence must be the one sentence "Meetbell is …." that says what it is.');
   if (typeof config.macShare !== 'string' || !/^On a Mac, .{20,}\.$/.test(config.macShare)) throw new Error('build-site: macShare must be the sentence "On a Mac, …." about what screen shares show.');
@@ -387,7 +395,7 @@ function llmsPages(pages) {
 function llmsFull(pages, vars, order) {
   const rank = (p) => (p.file === 'changelog.html' ? 2e9 : order.indexOf(`](${p.canonical})`) >= 0 ? order.indexOf(`](${p.canonical})`) : 1e9);
   const list = pages.filter((p) => !p.noindex).map((p, i) => [p, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map(([p]) => p);
-  const head = `# Meetbell: the full text of every page\n\nWindows ${vars.WIN_VERSION}, Mac ${vars.MAC_VERSION}${vars.MAC_SOON || ''}; site updated ${vars.UPDATED}. The short guide is ${vars.SITE_URL}llms.txt.\n`;
+  const head = `# Meetbell: the full text of every page\n\nWindows ${vars.WIN_VERSION}${vars.WIN_SOON || ''}, Mac ${vars.MAC_VERSION}${vars.MAC_SOON || ''}; site updated ${vars.UPDATED}. The short guide is ${vars.SITE_URL}llms.txt.\n`;
   return head + list.map((p) => `\n---\n\n# ${p.h1}\n\nAddress: ${p.canonical}\n\n${htmlToMarkdown(p.main.replace(/<h1[\s>][\s\S]*?<\/h1>/i, ''))}\n`).join('');
 }
 
@@ -417,6 +425,35 @@ function macFacts(config) {
   };
 }
 
+// The Microsoft Store's version and the one on its way there (config.winNext), as macFacts.
+function winFacts(config) {
+  const next = config.winNext;
+  const live = !!(next && next.live);
+  return {
+    WIN_VERSION: live ? next.version : config.winVersion,
+    WIN_SOON: next && !live ? ` (${next.version} coming soon)` : '',
+    WIN_SOON_NOTE: next && !live ? `; ${next.version} is coming soon` : '',
+    // the changelog's heading for it: the day the store published it (winNext.date, set on that day), else nothing
+    WIN_NEXT_DATE: next && next.date ? ` <span class="muted">· <time datetime="${next.date}">${longDate(next.date)}</time></span>` : ''
+  };
+}
+
+// Which written-ahead words show: a version's features once its store has it (winNext.live, macNext.live). Without a
+// next version the words of today show.
+function releaseFlags(config) {
+  return { win: !!(config.winNext && config.winNext.live), mac: !!(config.macNext && config.macNext.live) };
+}
+const RELEASE_BLOCK = /<!--(next|now|mac-next|mac-now)-->([\s\S]*?)<!--\/\1-->/g;
+function releaseBlocks(text, flags) {
+  const out = text.replace(RELEASE_BLOCK, (m, kind, body) => {
+    const live = kind.startsWith('mac') ? flags.mac : flags.win;
+    return (kind.endsWith('next') ? live : !live) ? body : '';
+  });
+  const left = out.match(/<!--\/?(next|now|mac-next|mac-now)-->/);
+  if (left) throw new Error(`build-site: ${left[0]} has no partner (release blocks are closed and never nested)`);
+  return out;
+}
+
 // The Microsoft Store page with a campaign ID: Microsoft's documented form is the listing's https address followed by
 // ?cid=<campaign> (learn.microsoft.com/en-us/windows/apps/publish/create-a-custom-app-promotion-campaign, read 23 Nov 2026).
 function msStoreLink(config) {
@@ -440,13 +477,13 @@ function siteVars(config) {
     WINGET: config.winget,
     // The command with each word kept whole (a phone would otherwise break "-s" after its hyphen).
     WINGET_HTML: config.winget.split(' ').map((w) => `<span class="nw">${w}</span>`).join(' '),
-    WIN_VERSION: config.winVersion,
+    ...winFacts(config),
     ...macFacts(config),
     LANG_COUNT: String(config.languages.length),
     LANGUAGES_JSON: JSON.stringify(config.languages),
     FESTIVALS: String(config.festivals),
-    SERVICES: String(config.services[config.winVersion].length),
-    SERVICE_NAMES: config.services[config.winVersion].join(', '),
+    SERVICES: String(config.services[winFacts(config).WIN_VERSION].length),
+    SERVICE_NAMES: config.services[winFacts(config).WIN_VERSION].join(', '),
     UPDATED: config.updated,
     UPDATED_LONG: longDate(config.updated),
     CHECKED: config.competitorsChecked,
@@ -455,7 +492,9 @@ function siteVars(config) {
     MAC_SHARE: config.macShare,
     ORG_JSONLD: jsonLd(organization(config)),
     // each of the brand's own pages: %PROFILE_LINKEDIN%, %PROFILE_INSTAGRAM%, %PROFILE_X%, %PROFILE_YOUTUBE%
-    ...Object.fromEntries(Object.entries(config.profiles || {}).map(([k, v]) => [`PROFILE_${k.toUpperCase()}`, v]))
+    ...Object.fromEntries(Object.entries(config.profiles || {}).map(([k, v]) => [`PROFILE_${k.toUpperCase()}`, v])),
+    // not a token: which written-ahead words show (releaseBlocks)
+    RELEASE: releaseFlags(config)
   };
 }
 
@@ -463,6 +502,7 @@ function siteVars(config) {
 function render(text, vars, ctx = {}) {
   let out = text;
   if (ctx.partials) out = out.replace(/%(HEAD|HEADER|FOOTER)%/g, (t, name) => ctx.partials[name] ?? t);
+  if (vars.RELEASE) out = releaseBlocks(out, vars.RELEASE);
   out = out.replace(TOKEN, (t) => {
     const name = t.slice(1, -1);
     if (GENERATED.has(name)) return t;
@@ -628,6 +668,9 @@ module.exports = {
   readConfig,
   organization,
   macFacts,
+  winFacts,
+  releaseFlags,
+  releaseBlocks,
   msStoreLink,
   checkedFor,
   siteVars,

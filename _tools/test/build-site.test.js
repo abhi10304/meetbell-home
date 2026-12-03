@@ -368,3 +368,28 @@ test('checkedFor: a page re-checked on its own day keeps its date; the others sh
   assert.throws(() => B.checkConfig({ ...GOOD, competitorsCheckedOn: { 'a.html': '23 Nov' } }), /competitorsCheckedOn/);
   assert.throws(() => B.checkConfig({ ...GOOD, competitorsCheckedOn: { '../a.html': '2026-11-23' } }), /competitorsCheckedOn/);
 });
+
+test('releaseBlocks: a version\'s words show once its store has it; what they replace shows until then; a stray marker is refused', () => {
+  const text = 'a<!--now-->old<!--/now--><!--next-->new<!--/next-->b<!--mac-now-->m-old<!--/mac-now--><!--mac-next-->m-new<!--/mac-next-->';
+  assert.equal(B.releaseBlocks(text, { win: false, mac: false }), 'aoldbm-old');
+  assert.equal(B.releaseBlocks(text, { win: true, mac: false }), 'anewbm-old');
+  assert.equal(B.releaseBlocks(text, { win: true, mac: true }), 'anewbm-new');
+  assert.throws(() => B.releaseBlocks('<!--next-->x', { win: true, mac: true }), /no partner/);
+  assert.throws(() => B.releaseBlocks('<!--next-->x<!--/now-->', { win: true, mac: true }), /no partner/);
+  assert.deepEqual(B.releaseFlags({}), { win: false, mac: false }, 'no next version: today\'s words');
+});
+
+test("winFacts: the Windows version follows winNext.live, and the changelog's date only once it is set", () => {
+  const base = { ...GOOD, winVersion: '1.1.4' };
+  assert.deepEqual(B.winFacts(base), { WIN_VERSION: '1.1.4', WIN_SOON: '', WIN_SOON_NOTE: '', WIN_NEXT_DATE: '' });
+  const off = B.winFacts({ ...base, winNext: { version: '1.2.0', live: false } });
+  assert.equal(off.WIN_VERSION, '1.1.4');
+  assert.equal(off.WIN_SOON, ' (1.2.0 coming soon)');
+  const on = B.winFacts({ ...base, winNext: { version: '1.2.0', live: true, date: '2026-12-08' } });
+  assert.equal(on.WIN_VERSION, '1.2.0');
+  assert.equal(on.WIN_SOON, '');
+  assert.match(on.WIN_NEXT_DATE, /<time datetime="2026-12-08">8 December 2026<\/time>/);
+  assert.throws(() => B.checkConfig({ ...GOOD, winNext: { version: '1.2.0', live: true, date: 'soon' } }), /winNext\.date/);
+  assert.throws(() => B.checkConfig({ ...GOOD, winNext: { version: '1.3.0', live: false } }), /no list for 1\.3\.0/);
+  assert.equal(B.siteVars({ ...GOOD, winNext: { version: '1.2.0', live: true } }).SERVICES, '3', 'the services of the version live on the store');
+});

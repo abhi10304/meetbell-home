@@ -1,6 +1,6 @@
 # Meetbell: the full text of every page
 
-Windows 1.1.4, Mac 1.1.4; site updated 2026-12-03. The short guide is https://meetbell.accessisight.com/llms.txt.
+Windows 1.1.4 (1.2.0 coming soon), Mac 1.1.4 (1.2.0 coming soon); site updated 2026-12-03. The short guide is https://meetbell.accessisight.com/llms.txt.
 
 ---
 
@@ -99,9 +99,9 @@ Festivals all year: on Diwali the plane flies in its own livery.
 
 - Price: Free. No in-app purchases, no subscription, no account.
 
-- Windows: Windows 10 (version 1809) or later and Windows 11, x64 and Arm64, from the Microsoft Store (version 1.1.4), or in a terminal: winget install 9P13SJFZP6DD -s msstore. Meetbell for Windows
+- Windows: Windows 10 (version 1809) or later and Windows 11, x64 and Arm64, from the Microsoft Store (version 1.1.4; 1.2.0 is coming soon), or in a terminal: winget install 9P13SJFZP6DD -s msstore. Meetbell for Windows
 
-- Mac: macOS 13 or later, from the Mac App Store (version 1.1.4). Meetbell for Mac
+- Mac: macOS 13 or later, from the Mac App Store (version 1.1.4; 1.2.0 is coming soon). Meetbell for Mac
 
 - Meeting apps: Teams, Zoom, Google Meet, Webex, Slack, 24 other services and your company's own meeting sites; in-person meetings show the room.
 
@@ -223,7 +223,7 @@ Get it from the Mac App Store
 
 ## Windows
 
-- Store: Meetbell on the Microsoft Store (version 1.1.4)
+- Store: Meetbell on the Microsoft Store (version 1.1.4; 1.2.0 is coming soon)
 
 - Needs: Windows 10 version 1809 (build 17763) or later, or Windows 11; x64 or Arm64
 
@@ -241,7 +241,7 @@ page for IT administrators explains what Meetbell reads and asks for.
 
 ## Mac
 
-- Store: Meetbell on the Mac App Store (version 1.1.4)
+- Store: Meetbell on the Mac App Store (version 1.1.4; 1.2.0 is coming soon)
 
 - Needs: macOS 13 or later
 
@@ -574,7 +574,7 @@ See every feature
 
 ## At a glance
 
-- Version: 1.1.4 on the Mac App Store ("Meetbell: Meeting Reminders"), which keeps it updated
+- Version: 1.1.4; 1.2.0 is coming soon on the Mac App Store ("Meetbell: Meeting Reminders"), which keeps it updated
 
 - Needs: macOS 13 or later
 
@@ -661,7 +661,7 @@ See every feature
 
 ## At a glance
 
-- Version: 1.1.4 on the Microsoft Store, which signs it and keeps it updated
+- Version: 1.1.4; 1.2.0 is coming soon on the Microsoft Store, which signs it and keeps it updated
 
 - Needs: Windows 10 version 1809 (build 17763) or later, or Windows 11; x64 or Arm64 (it runs natively on Arm)
 
@@ -2245,7 +2245,7 @@ Questions about Meetbell
 
 Address: https://meetbell.accessisight.com/changelog.html
 
-The Microsoft Store has Meetbell 1.1.4 and the Mac App Store has 1.1.4. Store
+The Microsoft Store has Meetbell 1.1.4; 1.2.0 is coming soon and the Mac App Store has 1.1.4; 1.2.0 is coming soon. Store
 copies update themselves. Newest first:
 
 ## 1.1.4 · Microsoft Store, 17 November 2026; Mac App Store, live on 23 November 2026

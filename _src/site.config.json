@@ -15,9 +15,13 @@
   },
   "winVersion": "1.1.4",
   "macVersion": "1.1.4",
+  "winNext": {
+    "version": "1.2.0",
+    "live": false
+  },
   "macNext": {
-    "version": "1.1.4",
-    "live": true
+    "version": "1.2.0",
+    "live": false
   },
   "updated": "2026-11-23",
   "competitorsChecked": "2026-11-08",
