@@ -1148,6 +1148,9 @@ The Mac menu-bar apps people ask about, and what does the same job on Windows.
 
 What each built-in reminder does when you are busy, focused or sharing your screen.
 
+Get Meetbell, free
+See every feature
+
 ---
 
 # How to never miss a Zoom meeting
@@ -1907,7 +1910,7 @@ Windows contrast theme, with motion off, and in 24 languages.
 
 - A skip link leads to each page's content; tables become labelled rows on narrow screens.
 
-- The pages need no script. The home page's sky is painted for your time of day after the page has loaded; without it you see a painted golden-hour sky, and the words always keep at least 4.5:1 contrast on it.
+- Every page works without script; the home page uses a small one for its sky and plane. The home page's sky is painted for your time of day after the page has loaded; without it you see a painted golden-hour sky, and the words always keep at least 4.5:1 contrast on it.
 
 ## Known limits
 

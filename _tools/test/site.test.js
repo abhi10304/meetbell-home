@@ -583,3 +583,12 @@ test("other apps' facts come from the one rivals list: each table row says its p
   }
   assert.ok(cells >= 40, `${cells} cells from the list`);
 });
+
+test('every content page ends with a next step: a pair of buttons after its text', () => {
+  for (const p of indexable.filter((f) => !['index.html', 'download.html'].includes(f))) {
+    const main = pick(html[p], /<main[^>]*>([\s\S]*?)<\/main>/);
+    const last = main.lastIndexOf('<div class="cta">');
+    assert.ok(last > 0 && !/<h2[\s>]/.test(main.slice(last)), `${p}: ends with its buttons`);
+  }
+  assert.doesNotMatch(B.htmlToText(html['accessibility.html']), /The pages need no script/, 'the home page has a script');
+});
