@@ -366,6 +366,13 @@ h2 {
 .side-pages {
   display: none;
 }
+/* under 1100 px the card follows the first section, often in the first screen of a phone: no picture there, so a
+   lazy one never becomes the page's main content late (WEB-18) */
+@media (max-width: 1099px) {
+  .side-sky {
+    display: none;
+  }
+}
 .side-card {
   max-width: 480px;
   overflow: hidden;

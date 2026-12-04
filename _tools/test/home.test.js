@@ -545,3 +545,13 @@ test('in Chrome: at load no word sits under the plane or its card at any common 
   }
   assert.deepEqual(bad, []);
 });
+
+test('the world\'s pictures are read after the frame that draws .ready / .art, never in the same task (WEB-18: a long task each)', () => {
+  const log = [];
+  const win = { requestAnimationFrame: (f) => log.push('frame') && f(), setTimeout: (f) => log.push('task') && f() };
+  Home.afterRender(win, () => log.push('read'));
+  assert.deepEqual(log, ['frame', 'task', 'read']);
+  const src = fs.readFileSync(path.join(ROOT, '_src', 'js', 'home.js'), 'utf8');
+  assert.equal((src.match(/afterRender\(root, \(\) => decodeAhead\(urlsOf\(/g) || []).length, 2, 'both reads wait for the frame');
+  assert.doesNotMatch(src.replace(/afterRender\(root, \(\) => decodeAhead\(urlsOf\(/g, ''), /decodeAhead\(urlsOf\(/, 'none reads in the task that changed the class');
+});

@@ -76,3 +76,11 @@ test('the layout: two columns from 1100 px, the article 720 px at most, the card
   assert.match(wide, /\.side-card \{\s*position: sticky;\s*top: 24px;/);
   assert.match(wide, /\.has-side > \.side \{\s*grid-column: 2;\s*grid-row: 1 \/ span 2;/);
 });
+
+test('Features\' first picture is fetched first and sized for the column it has (WEB-18)', () => {
+  const first = read('features.html').match(/<div class="article rest">[\s\S]*?(<img [^>]*>)/)[1];
+  assert.match(first, /src="img\/1-sky\.webp"/, 'the article\'s first picture (the side card\'s plane is decoration, lazy)');
+  assert.match(first, /fetchpriority="high"/);
+  assert.doesNotMatch(first, /loading="lazy"/, 'the page\'s main picture is never lazy');
+  assert.match(first, /sizes="\(max-width: 752px\) calc\(100vw - 32px\), 720px"/);
+});

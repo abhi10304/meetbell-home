@@ -64,6 +64,13 @@
     return { y, v, omega, theta: s.theta + omega * dt, still: raw === 0 ? s.still + dt : 0 };
   }
 
+  // Runs fn once the browser has drawn the page as it now is (a frame, then a task after it), so reading the styles there
+  // finds them already worked out. Read in the same task as the class that changes them (.ready, .art), they were worked
+  // out there and then: 65-85 ms on the audit's phone (four times slower than this one), a long task each (WEB-18).
+  function afterRender(win, fn) {
+    win.requestAnimationFrame(() => win.setTimeout(fn, 0));
+  }
+
   // Christmas (WEB-17): a plane picture's files in the app's Christmas livery, the same pose and light (night or not).
   function festive(srcset) {
     return String(srcset)
@@ -148,7 +155,7 @@
           }, () => {});
         } else decoded.catch(() => {});
       });
-      decodeAhead(urlsOf(doc, (el) => root.getComputedStyle(el)));
+      afterRender(root, () => decodeAhead(urlsOf(doc, (el) => root.getComputedStyle(el))));
     }
     function ready() {
       html.classList.add('ready');
@@ -158,7 +165,7 @@
         collect();
         again();
       }
-      decodeAhead(urlsOf(doc, (el) => root.getComputedStyle(el)));
+      afterRender(root, () => decodeAhead(urlsOf(doc, (el) => root.getComputedStyle(el))));
       if (root.scrollY > 0) art();
       else root.addEventListener('scroll', art, { passive: true });
     }
@@ -292,5 +299,5 @@
     })();
   }
 
-  return { timeText, point, progress, swingStep, SPRING, urlsOf, layOut, watchClips, festive, start };
+  return { timeText, point, progress, swingStep, SPRING, urlsOf, layOut, watchClips, festive, afterRender, start };
 });
