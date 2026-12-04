@@ -2016,8 +2016,6 @@ Store) that flies a small animated reminder across the screen before each meetin
 with a button to join it. To read their calendar it signs in with Microsoft, and your tenant asks an
 administrator to approve that once. One approval covers everyone in your organisation.
 
-Microsoft StoreMac App Store
-
 ## What it asks for
 
 |
@@ -2229,8 +2227,6 @@ Address: https://meetbell.accessisight.com/privacy.html
 Last updated: 3 December 2026
 
 Meetbell is a desktop app that reminds you of your meetings. It is built so that nothing about you leaves your computer except what is needed to show your calendar and the weather, and none of it reaches us: the app has no servers, no accounts, no analytics and no advertising. Meetbell is made by Abhishek Johri, an independent developer in India.
-
-Microsoft StoreMac App Store
 
 ## What the app reads, and where it goes
 

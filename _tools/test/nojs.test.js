@@ -26,8 +26,10 @@ test('without script the flight looks as it does with script: a no-script styles
   const css = read('home.css');
   const nojs = read('home-nojs.css');
   // every golden-hour picture home.css gives the world once it is ready (.ready) or flying (.art); not the live sky's
-  // other moments ([data-phase])
-  const withScript = urlsWhere(css, (sel) => /\.ready|\.art/.test(sel) && !/data-phase/.test(sel));
+  // other moments ([data-phase]) nor Christmas's livery (.xmas: the head's script sets it, so a page without script is
+  // never Christmas, and home-nojs.css has none of its pictures)
+  const withScript = urlsWhere(css, (sel) => /\.ready|\.art/.test(sel) && !/data-phase|\.xmas/.test(sel));
+  assert.doesNotMatch(nojs, /christmas/, 'no Christmas without script');
   assert.ok(withScript.length >= 12, `${withScript.length} pictures`);
   assert.deepEqual(urlsWhere(nojs, () => true), withScript, 'the same pictures without script');
   assert.match(nojs, /html:not\(\.ready\) \.world > :not\(\.golden, \.sky-light\), html:not\(\.ready\) \.world\.front \{ display: block; \}/, 'the layers home.css keeps off until .ready');

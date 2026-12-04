@@ -284,7 +284,9 @@ function allowInlineScripts(html) {
 // Under 1100 px it is one column and the card comes after the first section (everything before the first h2), where a
 // reader who came for the answer has read it. A guide or comparison page also gets one real picture from the app at the
 // end of that first section (config.pictures). Added after the page's text is dated, and kept out of llms.txt.
-const NO_SIDE = new Set(['404.html', 'approved.html', 'download.html']);
+// Not on download (it is the store buttons), approved and 404, nor on privacy and for-it: their words are pinned to
+// the github.io copy, which the stores, Google's verification and Microsoft's admin approval read (legacy.test.js).
+const NO_SIDE = new Set(['404.html', 'approved.html', 'download.html', 'privacy.html', 'for-it.html']);
 function tocLinks(rest) {
   const out = [];
   for (const m of rest.matchAll(/<h2 id="([\w-]+)"[^>]*>([\s\S]*?)<\/h2>/g)) {

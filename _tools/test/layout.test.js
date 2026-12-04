@@ -49,11 +49,11 @@ test('a fix guide keeps Meetbell for its last section: its card and picture come
   assert.match(read('style.css'), /\.has-side\.late-side > \.side \{\s*grid-row: 2;/);
 });
 
-test('every inner page but download, approved and 404 has the side card, its stores a phone\'s button too', () => {
+test('every inner page but download, approved, 404, privacy and for-it (pinned to the github.io copy) has the side card, its stores a phone\'s button too', () => {
   for (const f of fs.readdirSync(ROOT).filter((n) => n.endsWith('.html') && n !== 'index.html')) {
     const html = read(f);
     const has = /<main id="main" class="doc has-side( late-side)?">/.test(html);
-    assert.equal(has, !['download.html', 'approved.html', '404.html'].includes(f), f);
+    assert.equal(has, !['download.html', 'approved.html', '404.html', 'privacy.html', 'for-it.html'].includes(f), f);
     if (!has) continue;
     assert.match(html, /<aside class="side" aria-label="Get Meetbell">[\s\S]*?<div class="cta has-send">/, `${f}: the phone's button in the card`);
     assert.match(html, /<img src="img\/sky\/plane-golden-725\.webp" width="725" height="363" alt="" loading="lazy"/, `${f}: the plane, decoration`);
