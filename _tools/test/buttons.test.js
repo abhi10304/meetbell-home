@@ -73,7 +73,7 @@ test('the home: the phone\'s button in the hero, a Mac\'s filled button from a c
   const css = read('home.css');
   assert.match(css, /\.mac \.sky-hero \.act > \.alt \{ order: -1; [^}]*background: #12163a; color: #fff;/);
   assert.match(css, /\.mac \.closing \.cta > \.pill\.ghost\.get \{ order: -1; background: #fff;/);
-  assert.match(home, /<a class="alt" href="[^"]+" rel="noopener"><span class="on-mac">Get it from the <\/span>Mac App Store<\/a>/);
+  assert.match(home, /<a class="alt" href="[^"]+" rel="noopener"><span class="on-mac">Get it from the&nbsp;<\/span>Mac App Store<\/a>/, 'a no-break space: a flex item drops a plain one');
 });
 
 test('the card to try points Join at the filled button: a phone\'s, a Mac\'s or the Microsoft Store', () => {

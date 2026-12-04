@@ -30,7 +30,9 @@ test('every clip\'s files are here, each video under 1.2 MB, its poster a small 
 test('a clip\'s figure: muted, looping, inline, nothing loaded before it is played, the browser\'s controls, WebM first', () => {
   const html = B.clipFigure(CONFIG.clips.flight);
   const video = html.match(/<video([^>]*)>/)[1];
-  for (const a of [' controls', ' muted', ' loop', ' playsinline', ' preload="none"', ' poster="img/clip-flight.webp"', ' width="1280"', ' height="720"', ' aria-label="']) assert.ok(video.includes(a), a);
+  for (const a of [' controls', ' muted', ' loop', ' playsinline', ' preload="none"', ' width="1280"', ' height="720"', ' aria-label="']) assert.ok(video.includes(a), a);
+  assert.doesNotMatch(video, /poster=/, 'its poster attribute would be fetched with the page (WEB-18)');
+  assert.ok(html.includes('<div class="clip-box"><img class="clip-poster" src="img/clip-flight.webp" width="1280" height="720" alt="" loading="lazy" decoding="async" /><video'), 'a lazy picture under it instead');
   assert.doesNotMatch(video, /autoplay/, 'the home starts it from script, only in view');
   assert.ok(html.indexOf('type="video/webm"') < html.indexOf('type="video/mp4"'));
   assert.match(html, /<figcaption>[^<]+<\/figcaption><\/figure>$/);

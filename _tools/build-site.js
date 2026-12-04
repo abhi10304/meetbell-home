@@ -293,10 +293,15 @@ function tocLinks(rest) {
   }
   return out;
 }
-function sideCard(body, vars) {
+function sideCard(body, vars, withToc = true) {
   const toc = tocLinks(body);
-  const nav = toc.length >= 3 ? `<nav class="side-toc" aria-label="On this page"><p class="side-toc-h">On this page</p><ol>${toc.join('')}</ol></nav>` : '';
+  const nav = withToc && toc.length >= 3 ? `<nav class="side-toc" aria-label="On this page"><p class="side-toc-h">On this page</p><ol>${toc.join('')}</ol></nav>` : '';
   return `<!--llms-skip--><aside class="side" aria-label="Get Meetbell"><div class="side-card"><div class="side-sky"><img src="img/sky/plane-golden-725.webp" width="725" height="363" alt="" loading="lazy" decoding="async" /></div><p class="side-title">Meetbell</p><p class="side-line">A plane flies across your screen before every meeting, with Join in one click.</p><ul class="side-facts"><li>Free</li><li>No account</li><li>Windows and Mac</li></ul><div class="cta"><a class="pill" href="${vars.MS_STORE_LINK}" rel="noopener">Microsoft Store</a><a class="pill" href="${vars.MAC_STORE}" rel="noopener">Mac App Store</a></div>${nav}</div></aside><!--/llms-skip-->`;
+}
+// A fix guide's own card from 1100 px, beside its fixes: the page's sections alone (its product card waits for the last).
+function pagesCard(body) {
+  const toc = tocLinks(body);
+  return toc.length >= 3 ? `<!--llms-skip--><nav class="side side-pages" aria-label="On this page"><div class="side-card"><div class="side-toc"><p class="side-toc-h">On this page</p><ol>${toc.join('')}</ol></div></div></nav><!--/llms-skip-->` : '';
 }
 function pagePicture(p) {
   if (!p) return '';
@@ -318,7 +323,7 @@ function articleLayout(html, vars, page, pictures = {}) {
   const first = body.slice(0, cut).replace(/\s+$/, '');
   const rest = body.slice(cut);
   const pic = pagePicture(pictures[page]);
-  const main = `<main id="main" class="doc has-side${fix ? ' late-side' : ''}"><div class="article">${first}${pic ? '\n        ' + pic : ''}\n        </div>${sideCard(body, vars)}<div class="article rest">${rest}</div></main>`;
+  const main = `<main id="main" class="doc has-side${fix ? ' late-side' : ''}"><div class="article">${first}${pic ? '\n        ' + pic : ''}\n        </div>${fix ? pagesCard(body) : ''}${sideCard(body, vars, !fix)}<div class="article rest">${rest}</div></main>`;
   return html.replace(m[0], () => main);
 }
 
@@ -367,7 +372,9 @@ function clipId(id) {
   return id.toUpperCase().replace(/-/g, '_');
 }
 function clipFigure(c) {
-  return `<figure class="clip"><video class="flight-clip" controls muted loop playsinline preload="none" poster="${c.poster}" width="${c.width}" height="${c.height}" aria-label="${c.label}"><source src="${c.webm}" type="video/webm" /><source src="${c.mp4}" type="video/mp4" /></video><figcaption>${c.caption}</figcaption></figure>`;
+  // (the poster is a lazy picture under the video, not its poster attribute: that one is fetched with the page, and on a
+  // phone it took the line while the first screen was still coming, WEB-18)
+  return `<figure class="clip"><div class="clip-box"><img class="clip-poster" src="${c.poster}" width="${c.width}" height="${c.height}" alt="" loading="lazy" decoding="async" /><video class="flight-clip" controls muted loop playsinline preload="none" width="${c.width}" height="${c.height}" aria-label="${c.label}"><source src="${c.webm}" type="video/webm" /><source src="${c.mp4}" type="video/mp4" /></video></div><figcaption>${c.caption}</figcaption></figure>`;
 }
 function videoObject(c, siteUrl) {
   return { '@context': 'https://schema.org', '@type': 'VideoObject', name: c.name, description: c.label, thumbnailUrl: [siteUrl + c.poster], uploadDate: c.uploadDate, duration: c.duration, contentUrl: siteUrl + c.mp4, width: c.width, height: c.height, isFamilyFriendly: true, inLanguage: 'en', publisher: { '@id': siteUrl + '#org' } };

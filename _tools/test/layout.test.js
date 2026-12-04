@@ -40,7 +40,12 @@ test('a fix guide keeps Meetbell for its last section: its card and picture come
   const out = B.articleLayout(fix, vars, 'f.html');
   assert.match(out, /class="doc has-side late-side"/);
   assert.ok(out.indexOf('<aside') > out.indexOf('If it still fails</h2>') && out.indexOf('<aside') < out.indexOf('<p>Meetbell'), 'the card under the last section\'s heading');
-  assert.match(out, /<a href="#a">A<\/a>/, 'its list still names every section');
+  const pages = out.match(/<nav class="side side-pages" aria-label="On this page">[\s\S]*?<\/nav>/);
+  assert.ok(pages && out.indexOf(pages[0]) < out.indexOf('<aside'), 'beside the fixes, its own card: the page\'s sections');
+  assert.match(pages[0], /<a href="#a">A<\/a>[\s\S]*<a href="#still">/, 'every section');
+  assert.doesNotMatch(pages[0], /Meetbell/, 'and nothing of Meetbell');
+  assert.doesNotMatch(out.match(/<aside[\s\S]*?<\/aside>/)[0], /side-toc/, 'the product card has no second list');
+  assert.match(read('style.css'), /\.side-pages \{\s*display: none;/, 'from 1100 px only (the guide has its own list)');
   assert.match(read('style.css'), /\.has-side\.late-side > \.side \{\s*grid-row: 2;/);
 });
 
@@ -58,7 +63,7 @@ test('every inner page but download, approved and 404 has the side card, its sto
 
 test('every guide and comparison page has a real picture near the top (a fix guide: where Meetbell comes in), with its size', () => {
   for (const f of GUIDES) {
-    const first = read(f).match(/<div class="article">([\s\S]*?)<\/div><!--llms-skip--><aside/);
+    const first = read(f).match(/<div class="article">([\s\S]*?)<\/div><!--llms-skip--><(aside|nav)/);
     assert.ok(first, `${f}: its first section`);
     assert.match(first[1], /<img [^>]*width="\d+" height="\d+" alt="[^"]{20,}"/, `${f}: a picture with its size and words`);
   }

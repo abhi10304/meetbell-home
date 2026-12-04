@@ -304,12 +304,20 @@ h2 {
   border: 1px solid var(--line);
   background: var(--glass);
 }
-.clip video {
-  display: block;
-  width: 100%;
-  height: auto;
+.clip-box {
+  position: relative;
   aspect-ratio: 16 / 9;
   background: #0b1030;
+}
+.clip-box > * {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.clip video {
+  background: transparent;
 }
 .clip figcaption {
   padding: 10px 14px 12px;
@@ -355,6 +363,9 @@ h2 {
 .side {
   margin: 34px 0 0;
 }
+.side-pages {
+  display: none;
+}
 .side-card {
   max-width: 480px;
   overflow: hidden;
@@ -398,6 +409,9 @@ h2 {
   list-style: none;
   font-size: 14.5px;
   font-weight: 600;
+}
+.doc .side-facts li + li {
+  margin-top: 0;
 }
 .side-facts li::before {
   content: "✓" / "";
@@ -476,6 +490,15 @@ h2 {
   .has-side.late-side > .side {
     grid-row: 2;
   }
+  .has-side.late-side > .side-pages {
+    display: block;
+    grid-row: 1;
+  }
+  .side-pages .side-toc {
+    margin-top: 0;
+    padding-top: 18px;
+    border-top: 0;
+  }
   .side-card {
     position: sticky;
     top: 24px;
@@ -488,14 +511,13 @@ h2 {
   }
 }
 /* a livery on its sky (festivals: the Christmas plane, WEB-17) */
-.livery-pic {
+.livery-pic img {
   background:
     radial-gradient(70% 90% at 78% 100%, rgba(255, 196, 120, 0.7), transparent 70%),
     linear-gradient(180deg, #2c2d6e 0%, #6c5aa0 55%, #d99a86 100%);
 }
 .livery-pic img {
-  width: 86%;
-  margin: 18px auto 6px;
+  padding: 24px 7% 8px;
 }
 .crumbs ol {
   display: flex;
