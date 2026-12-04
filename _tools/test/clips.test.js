@@ -93,3 +93,9 @@ test('watchClips: plays while half in view, pauses when it leaves, keeps the vis
   assert.equal(Home.watchClips([w], r.IO, true), null, 'reduced motion: its play button only');
   assert.equal(Home.watchClips([w], undefined, false), null, 'no observer: its play button only');
 });
+
+// The audit found the video a focus stop with no ring: its box clips round its corners, so a ring outside it was cut off.
+test('a focused clip shows a ring inside its own edge, on the home and the inner pages', () => {
+  assert.match(read('home.css'), /\.gallery video:focus-visible \{ outline: 3px solid #ffd34d; outline-offset: -3px; \}/);
+  assert.match(read('style.css'), /\.clip video:focus-visible \{\s*outline: 3px solid #ffd34d;\s*outline-offset: -3px;/);
+});

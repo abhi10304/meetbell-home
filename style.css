@@ -319,6 +319,11 @@ h2 {
 .clip video {
   background: transparent;
 }
+/* the figure clips round its corners, so the focus ring is drawn inside the video, gold on the dark frame */
+.clip video:focus-visible {
+  outline: 3px solid #ffd34d;
+  outline-offset: -3px;
+}
 .clip figcaption {
   padding: 10px 14px 12px;
   color: var(--muted);
