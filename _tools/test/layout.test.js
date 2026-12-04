@@ -1,0 +1,73 @@
+// The article layout of every inner page (WEB-11). What these pin, and why:
+// - the inner pages read as part of the product: from 1100 px the article (720 px at most) has a side card that stays
+//   in view, with the plane, three facts, both stores at the same weight (no script there to know the visitor's
+//   computer; a phone gets its own button) and the page's sections; narrower, the card follows the first section;
+// - every guide and comparison page has one real picture of the app near the top, with its size set;
+// - the pages' own files change little: the build adds all of it, and it is not part of the page's text for llms.txt.
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('fs');
+const path = require('path');
+const B = require('../build-site.js');
+
+const ROOT = B.ROOT;
+const CONFIG = B.readConfig();
+const vars = B.siteVars(CONFIG);
+const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/\r\n/g, '\n');
+const GUIDES = ['guide-teams-meeting-reminder.html', 'outlook-reminders-not-showing.html', 'new-outlook-reminders-not-working.html', 'google-calendar-reminders-windows.html', 'never-miss-a-zoom-meeting.html', 'guide-icloud-calendar-windows.html', 'guide-caldav-calendars.html', 'adhd-meeting-reminders.html', 'best-meeting-reminder-apps.html', 'meetingbar-for-windows.html', 'compare-windows-notifications.html', 'full-screen-meeting-reminder-windows.html'];
+
+const page = (h2s) => `<body><main id="main" class="doc">\n        <h1>T</h1>\n        <p class="lead">L</p>\n${h2s.map((id) => `\n        <h2 id="${id}">Head ${id}</h2>\n        <p>x</p>`).join('')}\n      </main></body>`;
+
+test('articleLayout: the first section, the side card, then the rest; the card\'s sections from the page\'s h2s', () => {
+  const out = B.articleLayout(page(['a', 'b', 'c', 'sources']), vars, 'x.html', { 'x.html': { src: 'img/p.webp', width: 10, height: 5, alt: 'A picture' } });
+  const main = out.match(/<main id="main" class="doc has-side">([\s\S]*)<\/main>/)[1];
+  assert.ok(main.indexOf('<div class="article">') === 0);
+  assert.ok(main.indexOf('<h1>') < main.indexOf('<aside') && main.indexOf('<aside') < main.indexOf('id="a"'), 'the card after the first section');
+  assert.match(main, /<figure class="figure lead-pic small"><img src="img\/p\.webp" width="10" height="5" alt="A picture" loading="lazy" decoding="async" \/><\/figure>\s*<\/div><!--llms-skip--><aside/, 'the picture ends the first section');
+  assert.match(main, /<nav class="side-toc" aria-label="On this page">[\s\S]*<a href="#a">Head a<\/a>[\s\S]*<a href="#c">Head c<\/a>/);
+  assert.doesNotMatch(main, /href="#sources"/, 'not the sources');
+  const cta = main.match(/<aside[\s\S]*?<div class="cta">([\s\S]*?)<\/div>/)[1];
+  const pills = [...cta.matchAll(/<a class="([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(pills, ['pill', 'pill'], 'both stores, the same weight');
+  assert.ok(cta.includes(vars.MS_STORE_LINK) && cta.includes(vars.MAC_STORE));
+  assert.doesNotMatch(B.articleLayout(page(['a', 'b']), vars, 'x.html'), /side-toc/, 'no list for two sections');
+  assert.equal(B.articleLayout(page(['a']), vars, 'download.html'), page(['a']), 'the download page has its own buttons');
+  assert.equal(B.articleLayout('<main id="main" class="doc"><h1>T</h1></main>', vars, 'x.html'), '<main id="main" class="doc"><h1>T</h1></main>', 'a page without sections stays');
+});
+
+test('a fix guide keeps Meetbell for its last section: its card and picture come there, beside it from 1100 px', () => {
+  const fix = '<main id="main" class="doc">\n        <h1>T</h1>\n        <p class="lead"><strong>Short answer:</strong> x</p>\n        <h2 id="a">A</h2>\n        <p>x</p>\n        <h2 id="b">B</h2>\n        <p>x</p>\n        <h2 id="still">If it still fails</h2>\n        <p>Meetbell</p>\n        <h2 id="sources">Sources</h2>\n      </main>';
+  const out = B.articleLayout(fix, vars, 'f.html');
+  assert.match(out, /class="doc has-side late-side"/);
+  assert.ok(out.indexOf('<aside') > out.indexOf('If it still fails</h2>') && out.indexOf('<aside') < out.indexOf('<p>Meetbell'), 'the card under the last section\'s heading');
+  assert.match(out, /<a href="#a">A<\/a>/, 'its list still names every section');
+  assert.match(read('style.css'), /\.has-side\.late-side > \.side \{\s*grid-row: 2;/);
+});
+
+test('every inner page but download, approved and 404 has the side card, its stores a phone\'s button too', () => {
+  for (const f of fs.readdirSync(ROOT).filter((n) => n.endsWith('.html') && n !== 'index.html')) {
+    const html = read(f);
+    const has = /<main id="main" class="doc has-side( late-side)?">/.test(html);
+    assert.equal(has, !['download.html', 'approved.html', '404.html'].includes(f), f);
+    if (!has) continue;
+    assert.match(html, /<aside class="side" aria-label="Get Meetbell">[\s\S]*?<div class="cta has-send">/, `${f}: the phone's button in the card`);
+    assert.match(html, /<img src="img\/sky\/plane-golden-725\.webp" width="725" height="363" alt="" loading="lazy"/, `${f}: the plane, decoration`);
+  }
+  assert.doesNotMatch(read('llms-full.txt'), /On this page|No account\nWindows and Mac/);
+});
+
+test('every guide and comparison page has a real picture near the top (a fix guide: where Meetbell comes in), with its size', () => {
+  for (const f of GUIDES) {
+    const first = read(f).match(/<div class="article">([\s\S]*?)<\/div><!--llms-skip--><aside/);
+    assert.ok(first, `${f}: its first section`);
+    assert.match(first[1], /<img [^>]*width="\d+" height="\d+" alt="[^"]{20,}"/, `${f}: a picture with its size and words`);
+  }
+});
+
+test('the layout: two columns from 1100 px, the article 720 px at most, the card staying in view', () => {
+  const css = read('style.css');
+  const wide = css.match(/@media \(min-width: 1100px\) \{([\s\S]*?)\n\}/)[1];
+  assert.match(wide, /grid-template-columns: minmax\(0, 720px\) 300px;/);
+  assert.match(wide, /\.side-card \{\s*position: sticky;\s*top: 24px;/);
+  assert.match(wide, /\.has-side > \.side \{\s*grid-column: 2;\s*grid-row: 1 \/ span 2;/);
+});

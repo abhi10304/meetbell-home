@@ -338,6 +338,155 @@ h2 {
 .doc li + li {
   margin-top: 6px;
 }
+/* The article layout (WEB-11, made by the build's articleLayout): from 1100 px the article (720 px at most) and a side
+   card that stays in view: the plane, three facts, both stores with the same weight, the page's sections. Narrower,
+   one column, the card after the first section. */
+.doc.has-side {
+  max-width: none;
+}
+.lead-pic.small {
+  width: fit-content;
+  max-width: 100%;
+}
+.lead-pic.small img {
+  width: auto;
+  max-width: 100%;
+}
+.side {
+  margin: 34px 0 0;
+}
+.side-card {
+  max-width: 480px;
+  overflow: hidden;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.03));
+  box-shadow: 0 30px 70px rgba(4, 6, 24, 0.35);
+  padding-bottom: 20px;
+}
+.side-sky {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 2 / 1;
+  background:
+    radial-gradient(70% 90% at 78% 100%, rgba(255, 196, 120, 0.85), transparent 70%),
+    linear-gradient(180deg, #3b3478 0%, #8a5d9a 48%, #e39a7a 100%);
+}
+.side-sky img {
+  display: block;
+  width: 84%;
+  height: auto;
+}
+.side-title {
+  margin: 16px 20px 2px;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.side-line {
+  margin: 0 20px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.side-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 12px 20px 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+.side-facts li::before {
+  content: "✓" / "";
+  margin-inline-end: 6px;
+  color: #a9f0c2;
+}
+.side .cta {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  margin: 16px 20px 0;
+}
+.side .cta .pill {
+  padding: 11px 18px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: none;
+}
+.side .cta .pill:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+.side .send-stores {
+  font-size: 14px;
+}
+.side-toc {
+  margin: 18px 20px 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 14.5px;
+}
+.side-toc-h {
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.side-toc ol {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.doc .side-toc li + li {
+  margin-top: 0;
+}
+.side-toc a {
+  display: inline-block;
+  padding: 4px 0;
+  color: var(--text);
+  text-decoration-color: rgba(255, 255, 255, 0.35);
+  text-underline-offset: 3px;
+}
+@media (min-width: 1100px) {
+  .wrap:has(> .has-side) {
+    width: min(1120px, 100% - 64px);
+  }
+  .doc.has-side {
+    display: grid;
+    grid-template-columns: minmax(0, 720px) 300px;
+    justify-content: space-between;
+    column-gap: 56px;
+  }
+  .has-side > .article {
+    grid-column: 1;
+  }
+  .has-side > .side {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin: 6px 0 0;
+  }
+  .has-side.late-side > .side {
+    grid-row: 2;
+  }
+  .side-card {
+    position: sticky;
+    top: 24px;
+    max-width: none;
+  }
+}
+@media (forced-colors: active) {
+  .side-card {
+    border: 1px solid CanvasText;
+  }
+}
 .crumbs ol {
   display: flex;
   flex-wrap: wrap;

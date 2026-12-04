@@ -239,6 +239,87 @@
     "best-meeting-reminder-apps.html": "golden",
     "press.html": "dusk"
   },
+  "pictures": {
+      "guide-teams-meeting-reminder.html": {
+          "src": "img/desk-800.webp",
+          "srcset": "img/desk-800.webp 800w, img/desk.webp 1440w",
+          "width": 1440,
+          "height": 810,
+          "alt": "A computer desktop with a week calendar open; a plane painted Teams flies in towing a reminder card"
+      },
+      "outlook-reminders-not-showing.html": {
+          "src": "img/1-sky-800.webp",
+          "srcset": "img/1-sky-800.webp 800w, img/1-sky.webp 1600w",
+          "width": 1600,
+          "height": 900,
+          "alt": "A plane flies across a document towing a reminder for a Teams meeting, with Join now, Snooze and Running late"
+      },
+      "new-outlook-reminders-not-working.html": {
+          "src": "img/calendars.webp",
+          "width": 542,
+          "height": 522,
+          "alt": "The Calendars window: connect a calendar by typing its e-mail address"
+      },
+      "google-calendar-reminders-windows.html": {
+          "src": "img/calendars.webp",
+          "width": 542,
+          "height": 522,
+          "alt": "The Calendars window: connect a calendar by typing its e-mail address"
+      },
+      "never-miss-a-zoom-meeting.html": {
+          "src": "img/2-call-800.webp",
+          "srcset": "img/2-call-800.webp 800w, img/2-call.webp 1600w",
+          "width": 1600,
+          "height": 900,
+          "alt": "A plane at golden hour, lit warm by the setting sun, towing a reminder for a Zoom client call"
+      },
+      "guide-icloud-calendar-windows.html": {
+          "src": "img/calendars.webp",
+          "width": 542,
+          "height": 522,
+          "alt": "The Calendars window: connect a calendar by typing its e-mail address"
+      },
+      "guide-caldav-calendars.html": {
+          "src": "img/calendars.webp",
+          "width": 542,
+          "height": 522,
+          "alt": "The Calendars window: connect a calendar by typing its e-mail address"
+      },
+      "adhd-meeting-reminders.html": {
+          "src": "img/boarding-pass.webp",
+          "width": 420,
+          "height": 494,
+          "alt": "Today's boarding pass: three meetings printed as flights with their times, gates (Teams, Zoom, a room) and boarding times, and the frequent-flyer miles"
+      },
+      "best-meeting-reminder-apps.html": {
+          "src": "img/1-sky-800.webp",
+          "srcset": "img/1-sky-800.webp 800w, img/1-sky.webp 1600w",
+          "width": 1600,
+          "height": 900,
+          "alt": "A plane flies across a document towing a reminder for a Teams meeting, with Join now, Snooze and Running late"
+      },
+      "meetingbar-for-windows.html": {
+          "src": "img/desk-800.webp",
+          "srcset": "img/desk-800.webp 800w, img/desk.webp 1440w",
+          "width": 1440,
+          "height": 810,
+          "alt": "A computer desktop with a week calendar open; a plane painted Teams flies in towing a reminder card"
+      },
+      "full-screen-meeting-reminder-windows.html": {
+        "src": "img/1-sky-800.webp",
+        "srcset": "img/1-sky-800.webp 800w, img/1-sky.webp 1600w",
+        "width": 1600,
+        "height": 900,
+        "alt": "A plane flies across a document towing a reminder for a Teams meeting, with Join now, Snooze and Running late"
+    },
+    "compare-windows-notifications.html": {
+          "src": "img/formation-800.webp",
+          "srcset": "img/formation-800.webp 800w, img/formation.webp 1440w",
+          "width": 1440,
+          "height": 600,
+          "alt": "Three planes over a week calendar, one for each of three meetings at the same time"
+      }
+  },
   "clips": {
     "flight": {
       "webm": "video/flight.webm",

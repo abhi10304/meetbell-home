@@ -175,6 +175,8 @@ Address: https://meetbell.accessisight.com/about.html
 Meetbell is a free meeting reminder app for Windows and Mac: before each meeting a small airliner flies across your screen, towing a card with Join, Snooze and Running late. I'm Abhishek Johri, an independent developer in India. I make Meetbell and publish it under my
 own name on the Microsoft Store and the Mac App Store, and it is free.
 
+Microsoft StoreMac App Store
+
 ## The idea
 
 A reminder that is easy to dismiss is easy to miss. So Meetbell sends a small airliner across the screen with
@@ -282,6 +284,8 @@ Address: https://meetbell.accessisight.com/faq.html
 Meetbell is a free Windows and Mac app that flies a small plane across your screen before each meeting, towing
 a reminder with a Join button. These are the questions people ask most.
 
+Microsoft StoreMac App Store
+
 ## The basics
 
 **Is Meetbell free?**
@@ -380,6 +384,8 @@ Address: https://meetbell.accessisight.com/features.html
 Meetbell is a free Windows and Mac app that makes meeting reminders hard to miss. A few minutes before each
 meeting in your calendar, a small airliner flies across your screen towing a card with the meeting's name, its
 start time and Join now.
+
+Microsoft StoreMac App Store
 
 ## A plane before every meeting
 
@@ -511,6 +517,8 @@ each year.
 
 Diwali: maroon and marigold, diyas along the windows that glow at night, fireworks on both sides.
 
+Microsoft StoreMac App Store
+
 ## Days with their own livery
 
 - Diwali: maroon and marigold, a rangoli round the emblem, diyas along the window row; fireworks.
@@ -570,6 +578,8 @@ sign-in.
 
 Get it from the Mac App Store
 See every feature
+
+Microsoft StoreMac App Store
 
 ## At a glance
 
@@ -656,6 +666,8 @@ its Join opens Teams and Zoom straight in their apps.
 
 Get it from the Microsoft Store
 See every feature
+
+Microsoft StoreMac App Store
 
 ## At a glance
 
@@ -753,6 +765,10 @@ Face are others built with ADHD in mind.
 
 This page is about software, not health. It is not medical advice, and no app treats ADHD.
 
+[Picture: Today's boarding pass: three meetings printed as flights with their times, gates (Teams, Zoom, a room) and boarding times, and the frequent-flyer miles]
+
+Microsoft StoreMac App Store
+
 ## What makes a reminder hard to miss
 
 - It shows up where you are looking, not only in a corner of the screen.
@@ -825,6 +841,10 @@ as Google's help says. Close the tab and they stop. To get Google Calendar remin
 open, use a desktop app that reads your calendar itself, such as Meetbell (free), which flies a reminder across
 your screen before each meeting with a Join button for Google Meet.
 
+[Picture: The Calendars window: connect a calendar by typing its e-mail address]
+
+Microsoft StoreMac App Store
+
 ## If you keep using the browser
 
 - In Google Calendar on the web, open Settings and, under General, click Notification settings. In the Notifications drop-down, choose desktop notifications.
@@ -888,6 +908,10 @@ Fastmail, Yahoo, Zoho, GMX, WEB.DE, Nextcloud, Synology and many other calendars
 Windows and Mac) can read them with your user name and an app password: a separate password
 you create for Meetbell in your account's security settings and can revoke at any time. Then a plane flies
 across your screen before each meeting.
+
+[Picture: The Calendars window: connect a calendar by typing its e-mail address]
+
+Microsoft StoreMac App Store
 
 ## The same four steps for every service
 
@@ -974,6 +998,10 @@ To get reminders for your iCloud Calendar on a Windows PC, create an app-specifi
 Account and give it to Meetbell (free). It reads your iCloud calendars privately over CalDAV, read-only, and
 flies a reminder across your screen before each meeting. No calendar has to be made public.
 
+[Picture: The Calendars window: connect a calendar by typing its e-mail address]
+
+Microsoft StoreMac App Store
+
 ## Step by step
 
 ### Create an app-specific password
@@ -1032,6 +1060,10 @@ Updated 23 November 2026 · by Abhishek Johri
 Install Meetbell (free), let it read your Teams meetings from Outlook (classic) on the same PC with no sign-in,
 or from your Microsoft 365 calendar, and a plane flies across your screen 5 and 1 minutes before each meeting.
 Its Join now opens the meeting straight in the Teams app.
+
+[Picture: A computer desktop with a week calendar open; a plane painted Teams flies in towing a reminder card]
+
+Microsoft StoreMac App Store
 
 ## Set it up
 
@@ -1093,6 +1125,8 @@ Address: https://meetbell.accessisight.com/guides.html
 
 If your reminder was too small, behind a window or silenced, start with the fix for the app you use. Then
 compare the apps that make reminders harder to miss.
+
+Microsoft StoreMac App Store
 
 ## Fixes and how-tos
 
@@ -1162,6 +1196,10 @@ Settings › Notification & sounds, and under Send desktop notifications for
 turn on Upcoming meetings. If small notifications still slip past you, add a reminder you
 can't miss: Meetbell (free, Windows and Mac) reads your calendar, flies a plane across your screen before each
 Zoom meeting, and its Join now opens the meeting straight in the Zoom app.
+
+[Picture: A plane at golden hour, lit warm by the setting sun, towing a reminder for a Zoom client call]
+
+Microsoft StoreMac App Store
 
 ## Zoom's own reminder
 
@@ -1292,6 +1330,10 @@ Outlook on the web notifies you only while it is open in your browser, from the 
 › Notifications. Close the tab, and the reminders wait until you open it again.
 
 ## If banners still slip by
+
+[Picture: The Calendars window: connect a calendar by typing its e-mail address]
+
+Microsoft StoreMac App Store
 
 If banners still slip by, a reminder that crosses your screen is harder to miss. Meetbell (free, Windows and Mac)
 flies a small plane across the top of your screen a few minutes before each meeting, towing its name and a
@@ -1431,6 +1473,10 @@ a reminder before every Teams meeting.
 
 ## If it still doesn't show
 
+[Picture: A plane flies across a document towing a reminder for a Teams meeting, with Join now, Snooze and Running late]
+
+Microsoft StoreMac App Store
+
 If the pop-up still ends up behind your work or goes by unseen, a reminder that crosses your screen is harder to
 miss. That's what Meetbell does (free, Windows and Mac): a few minutes before each meeting a small plane flies
 across the top of your screen towing the meeting's name and a Join now button that opens Teams
@@ -1478,6 +1524,10 @@ for a reminder that takes over the whole screen, Ahem! (Windows and Mac) or In Y
 Face (Mac, Windows, iPhone); for a free Mac menu-bar app, MeetingBar; for a reminder
 that rings like a phone call, Meeting Ringer; for a free reminder that flies across your screen and reads classic
 Outlook, Microsoft 365, Google and iCloud on Windows and Mac, Meetbell.
+
+[Picture: A plane flies across a document towing a reminder for a Teams meeting, with Join now, Snooze and Running late]
+
+Microsoft StoreMac App Store
 
 ## How I chose
 
@@ -1660,6 +1710,10 @@ or a reminder window, which Windows' Do not disturb can send straight to the not
 windows can cover. Meetbell adds a plane that crosses the screen with a Join button, quiet only when you are on a
 call or presenting.
 
+[Picture: Three planes over a week calendar, one for each of three meetings at the same time]
+
+Microsoft StoreMac App Store
+
 ## Side by side
 
 The built-in rows come only from Microsoft's own help pages (links under Sources).
@@ -1727,6 +1781,10 @@ and Meetbell are free, Meeting Ringer is free for personal accounts, Meeting On 
 $12.99 once (bought on its site, Windows and Mac), Aligrio A$10 once after a 30-day trial; one computer per licence, and In Your Face $3.99 a month, $24.99 a year or $69 once; free trial.
 
 I make Meetbell, so read its row with that in mind. Every other row comes from that app's own page, checked on 3 December 2026 (links under Sources).
+
+[Picture: A plane flies across a document towing a reminder for a Teams meeting, with Join now, Snooze and Running late]
+
+Microsoft StoreMac App Store
 
 ## At a glance
 
@@ -1811,6 +1869,10 @@ is "coming soon". On Windows, apps that show your next meeting and join it in on
 Windows and Mac), NextUp Alert (free, a countdown in the taskbar), Ahem! (one payment for Windows and Mac) and
 In Your Face (a free trial, then paid).
 
+[Picture: A computer desktop with a week calendar open; a plane painted Teams flies in towing a reminder card]
+
+Microsoft StoreMac App Store
+
 ## What MeetingBar, Dato and QuakPit do
 
 MeetingBar shows your current or next meeting in the macOS menu bar, joins it in one click,
@@ -1892,6 +1954,8 @@ Meetbell, the app and this site, aims to meet the Web Content Accessibility Guid
 A reminder is no use if you can't use it. Meetbell works with a screen reader, with the keyboard alone, in a
 Windows contrast theme, with motion off, and in 24 languages.
 
+Microsoft StoreMac App Store
+
 ## In the app (Windows and Mac)
 
 - Screen readers. Each reminder card is a dialog named by the meeting's title and described by its time, its countdown and its keyboard shortcuts; it is announced once when it arrives. With a screen reader on, every reminder is also a system notification with Join, Snooze and Running late (Settings › Accessibility & keyboard › notifications), so the plane is never the only way to hear about a meeting.
@@ -1947,6 +2011,8 @@ Someone at your organisation asked to use Meetbell, a free desktop app for Windo
 Store) that flies a small animated reminder across the screen before each meeting,
 with a button to join it. To read their calendar it signs in with Microsoft, and your tenant asks an
 administrator to approve that once. One approval covers everyone in your organisation.
+
+Microsoft StoreMac App Store
 
 ## What it asks for
 
@@ -2075,6 +2141,8 @@ Meetbell is a free meeting reminder app for Windows and Mac: before each meeting
 
 For articles, award entries and directory listings: the facts, the logo, the plane and screenshots from the app. Questions: elyxaj@gmail.com.
 
+Microsoft StoreMac App Store
+
 ## Facts
 
 - Name: Meetbell (on the Mac App Store: "Meetbell: Meeting Reminders")
@@ -2157,6 +2225,8 @@ Address: https://meetbell.accessisight.com/privacy.html
 Last updated: 3 December 2026
 
 Meetbell is a desktop app that reminds you of your meetings. It is built so that nothing about you leaves your computer except what is needed to show your calendar and the weather, and none of it reaches us: the app has no servers, no accounts, no analytics and no advertising. Meetbell is made by Abhishek Johri, an independent developer in India.
+
+Microsoft StoreMac App Store
 
 ## What the app reads, and where it goes
 
@@ -2333,6 +2403,8 @@ Address: https://meetbell.accessisight.com/changelog.html
 
 The Microsoft Store has Meetbell 1.1.4; 1.2.0 is coming soon and the Mac App Store has 1.1.4; 1.2.0 is coming soon. Store
 copies update themselves. Newest first:
+
+Microsoft StoreMac App Store
 
 ## 1.1.4 · Microsoft Store, 17 November 2026; Mac App Store, live on 23 November 2026
 

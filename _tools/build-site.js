@@ -278,6 +278,50 @@ function allowInlineScripts(html) {
   return html.replace(/(<meta http-equiv="Content-Security-Policy" content="[^"]*?)script-src 'none'/, `$1script-src ${allow.join(' ')}`);
 }
 
+// The article layout (WEB-11): every inner page reads as part of the product, not a document. From 1100 px the article
+// (at most 720 px) has a side card that stays in view: the plane, three facts, both store buttons with the same weight
+// (no script on inner pages; a phone gets its own button, phoneSend), and "On this page" (the page's own h2 links).
+// Under 1100 px it is one column and the card comes after the first section (everything before the first h2), where a
+// reader who came for the answer has read it. A guide or comparison page also gets one real picture from the app at the
+// end of that first section (config.pictures). Added after the page's text is dated, and kept out of llms.txt.
+const NO_SIDE = new Set(['404.html', 'approved.html', 'download.html']);
+function tocLinks(rest) {
+  const out = [];
+  for (const m of rest.matchAll(/<h2 id="([\w-]+)"[^>]*>([\s\S]*?)<\/h2>/g)) {
+    if (m[1] === 'sources') continue;
+    out.push(`<li><a href="#${m[1]}">${m[2].replace(/<[^>]+>/g, '').trim()}</a></li>`);
+  }
+  return out;
+}
+function sideCard(body, vars) {
+  const toc = tocLinks(body);
+  const nav = toc.length >= 3 ? `<nav class="side-toc" aria-label="On this page"><p class="side-toc-h">On this page</p><ol>${toc.join('')}</ol></nav>` : '';
+  return `<!--llms-skip--><aside class="side" aria-label="Get Meetbell"><div class="side-card"><div class="side-sky"><img src="img/sky/plane-golden-725.webp" width="725" height="363" alt="" loading="lazy" decoding="async" /></div><p class="side-title">Meetbell</p><p class="side-line">A plane flies across your screen before every meeting, with Join in one click.</p><ul class="side-facts"><li>Free</li><li>No account</li><li>Windows and Mac</li></ul><div class="cta"><a class="pill" href="${vars.MS_STORE_LINK}" rel="noopener">Microsoft Store</a><a class="pill" href="${vars.MAC_STORE}" rel="noopener">Mac App Store</a></div>${nav}</div></aside><!--/llms-skip-->`;
+}
+function pagePicture(p) {
+  if (!p) return '';
+  const set = p.srcset ? ` srcset="${p.srcset}" sizes="(max-width: 752px) calc(100vw - 32px), 720px"` : '';
+  return `<figure class="figure lead-pic${p.srcset ? '' : ' small'}"><img src="${p.src}"${set} width="${p.width}" height="${p.height}" alt="${p.alt}" loading="lazy" decoding="async" /></figure>`;
+}
+function articleLayout(html, vars, page, pictures = {}) {
+  if (NO_SIDE.has(page)) return html;
+  const m = html.match(/<main id="main" class="doc">([\s\S]*?)<\/main>/);
+  if (!m) return html;
+  const body = m[1];
+  // A fix guide (its lead is a "Short answer:") gives the fixes first and names Meetbell only in its last section, so
+  // its card and picture wait for that section: the cut is there, and from 1100 px the card stands beside it.
+  const fix = /<p class="lead">\s*<strong>Short answer:<\/strong>/.test(body);
+  const heads = [...body.matchAll(/\n\s*<h2(?: id="([\w-]+)")?[\s>]/g)].filter((h) => h[1] !== 'sources');
+  if (!heads.length) return html;
+  const lastHead = heads[heads.length - 1].index;
+  const cut = fix ? body.indexOf('</h2>', lastHead) + 5 : heads[0].index;
+  const first = body.slice(0, cut).replace(/\s+$/, '');
+  const rest = body.slice(cut);
+  const pic = pagePicture(pictures[page]);
+  const main = `<main id="main" class="doc has-side${fix ? ' late-side' : ''}"><div class="article">${first}${pic ? '\n        ' + pic : ''}\n        </div>${sideCard(body, vars)}<div class="article rest">${rest}</div></main>`;
+  return html.replace(m[0], () => main);
+}
+
 // The right button for a phone (WEB-7): a phone cannot install a desktop app, so wherever a page's buttons lead to a
 // store or to the download page, a phone (a narrow screen with a touch pointer, in CSS alone: style.css / home.css
 // .has-send) sees "Send the link to my computer" instead: an e-mail to themselves with the site's address, and the
@@ -698,7 +742,7 @@ function buildSite({ srcDir = SRC, outDir = ROOT, imgDir = path.join(ROOT, 'img'
     const date = d.date || vars.UPDATED;
     let html = markCurrent(render(d.source, { ...d.pageVars, UPDATED: vars.UPDATED, UPDATED_LONG: vars.UPDATED_LONG, MODIFIED: date, MODIFIED_LONG: longDate(date) }, d.ctx), d.name);
     if (d.name === '404.html') html = absoluteAddresses(html, vars.SITE_URL);
-    html = allowInlineScripts(phoneSend(html, d.pageVars));
+    html = allowInlineScripts(phoneSend(articleLayout(html, d.pageVars, d.name, config.pictures), d.pageVars));
     write(d.name, html);
     pages.push({ ...pageMeta(html, d.name, vars.UPDATED), lastmod: date });
     if (d.stale) stale.push(d.name);
@@ -779,6 +823,7 @@ module.exports = {
   absoluteAddresses,
   allowInlineScripts,
   phoneSend,
+  articleLayout,
   clipFigure,
   videoObject,
   sendHref,
