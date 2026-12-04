@@ -243,6 +243,16 @@ header.top {
   .rig { --dx: 0px; }
 }
 
+/* Christmas (WEB-17): from 18 to 26 December, as the app (themes.js: Christmas Day - 7 to + 1), the plane wears the app's
+   own Christmas livery. The head's one-line script sets html.xmas before the first paint (?xmas shows it any day), and
+   each picture is swapped here, so there is no flash of the usual plane; js/home.js gives the later pictures the
+   Christmas files to begin with. Without script, the usual plane. */
+.xmas .rig .plane.p-golden { content: image-set(url(img/sky/plane-christmas-725.webp) 1x, url(img/sky/plane-christmas-1360.webp) 2x); }
+.xmas.art .rig .plane:is(.p-gearup, .p-goldgu, .p-dusk) { content: image-set(url(img/sky/plane-christmas-gearup-725.webp) 1x, url(img/sky/plane-christmas-gearup-1360.webp) 2x); }
+.xmas.art .rig .plane.p-nightgu { content: image-set(url(img/sky/plane-christmas-night-gearup-725.webp) 1x, url(img/sky/plane-christmas-night-gearup-1360.webp) 2x); }
+.xmas.art .rig .plane.p-night, .xmas.ready[data-phase='night'] .rig .plane.p-golden { content: image-set(url(img/sky/plane-christmas-night-725.webp) 1x, url(img/sky/plane-christmas-night-1360.webp) 2x); }
+.xmas.ready[data-phase='night'] .rig .plane.p-goldgu { content: image-set(url(img/sky/plane-christmas-night-gearup-725.webp) 1x, url(img/sky/plane-christmas-night-gearup-1360.webp) 2x); }
+
 /* the real card (the app's, as the live site has it) */
 .rcard {
   --ring: 0 0 0 1.5px color-mix(in srgb, var(--glow) 55%, white);

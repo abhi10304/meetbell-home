@@ -189,6 +189,12 @@ header.top {
   .rig { --dx: 0px; }
 }
 
+.xmas .rig .plane.p-golden { content: image-set(url(img/sky/plane-christmas-725.webp) 1x, url(img/sky/plane-christmas-1360.webp) 2x); }
+.xmas.art .rig .plane:is(.p-gearup, .p-goldgu, .p-dusk) { content: image-set(url(img/sky/plane-christmas-gearup-725.webp) 1x, url(img/sky/plane-christmas-gearup-1360.webp) 2x); }
+.xmas.art .rig .plane.p-nightgu { content: image-set(url(img/sky/plane-christmas-night-gearup-725.webp) 1x, url(img/sky/plane-christmas-night-gearup-1360.webp) 2x); }
+.xmas.art .rig .plane.p-night, .xmas.ready[data-phase='night'] .rig .plane.p-golden { content: image-set(url(img/sky/plane-christmas-night-725.webp) 1x, url(img/sky/plane-christmas-night-1360.webp) 2x); }
+.xmas.ready[data-phase='night'] .rig .plane.p-goldgu { content: image-set(url(img/sky/plane-christmas-night-gearup-725.webp) 1x, url(img/sky/plane-christmas-night-gearup-1360.webp) 2x); }
+
 .rcard {
   --ring: 0 0 0 1.5px color-mix(in srgb, var(--glow) 55%, white);
   --halo: 0 0 24px 2px color-mix(in srgb, var(--glow) 55%, transparent);

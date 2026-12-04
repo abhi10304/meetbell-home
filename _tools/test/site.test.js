@@ -305,7 +305,7 @@ test('the home hero: Meetbell first in the h1, the painted sky preloaded, one de
   // same-origin script
   assert.deepEqual(scripts, [' inline', ' src="js/boot.js" defer'], 'the Mac check and one tiny same-origin script');
   const inline = pick(home, /<script>([\s\S]*?)<\/script>/);
-  assert.ok(inline.length < 160 && !/fetch|XMLHttpRequest|src|import/.test(inline), 'the inline one only sets a class');
+  assert.ok(inline.length < 400 && !/fetch|XMLHttpRequest|src|import/.test(inline), 'the inline one only sets a class');
   const boot = fs.readFileSync(path.join(ROOT, 'js', 'boot.js'), 'utf8');
   assert.ok(boot.length < 1500, 'boot.js stays tiny');
   assert.ok(boot.includes("addEventListener('load'"), 'the live sky is fetched only after the page has loaded, so it never competes with the first paint');
@@ -351,7 +351,9 @@ test('the hero paints cheaply: one baked plane picture to start, no filter or bl
   assert.doesNotMatch(css, /^\s*\.rig \.bob \{[^}]*animation/m, 'the bob never runs during the first paint');
   assert.match(css, /\.ready \.rig \.bob \{ animation: bob/);
   assert.match(css, /\.ready \.cl\.hero-cloud, \.ready \.cl\.hero-far \{ background-image: url\(img\/sky\/golden-whole\.webp\)/);
-  for (const m of css.matchAll(/^([^{}@]*)\{[^}]*url\(img\/(?:world|sky\/(?!golden-[dp]\.webp))/gm)) assert.match(m[1], /\.ready|\.art|reduced/, `${m[1].trim()}: the world's pictures come only after load`);
+  // (one exception: from 18 to 26 December the first plane is the Christmas one from the first paint, WEB-17, in place of
+  // the golden plane, never beside it)
+  for (const m of css.matchAll(/^([^{}@]*)\{[^}]*url\(img\/(?:world|sky\/(?!golden-[dp]\.webp))/gm)) if (m[1].trim() !== '.xmas .rig .plane.p-golden') assert.match(m[1], /\.ready|\.art|reduced/, `${m[1].trim()}: the world's pictures come only after load`);
   assert.ok(read('js/home.js').includes("classList.add('ready')"), 'home.js marks the page ready once it has loaded');
   const pose = pick(html['index.html'], /<div class="pose">([\s\S]*?)<i class="beam">/);
   const pics = [...pose.matchAll(/<img [^>]*>/g)].map((m) => m[0]);

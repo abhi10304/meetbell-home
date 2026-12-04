@@ -487,6 +487,16 @@ h2 {
     border: 1px solid CanvasText;
   }
 }
+/* a livery on its sky (festivals: the Christmas plane, WEB-17) */
+.livery-pic {
+  background:
+    radial-gradient(70% 90% at 78% 100%, rgba(255, 196, 120, 0.7), transparent 70%),
+    linear-gradient(180deg, #2c2d6e 0%, #6c5aa0 55%, #d99a86 100%);
+}
+.livery-pic img {
+  width: 86%;
+  margin: 18px auto 6px;
+}
 .crumbs ol {
   display: flex;
   flex-wrap: wrap;

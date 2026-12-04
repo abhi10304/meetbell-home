@@ -63,6 +63,15 @@
     return { y, v, omega, theta: s.theta + omega * dt, still: raw === 0 ? s.still + dt : 0 };
   }
 
+  // Christmas (WEB-17): a plane picture's files in the app's Christmas livery, the same pose and light (night or not).
+  function festive(srcset) {
+    return String(srcset)
+      .replace(/plane-night-gearup-/g, 'plane-christmas-night-gearup-')
+      .replace(/plane-(?:golden|day|dusk)-gearup-/g, 'plane-christmas-gearup-')
+      .replace(/plane-night-(\d)/g, 'plane-christmas-night-$1')
+      .replace(/plane-(?:golden|day)-(\d)/g, 'plane-christmas-$1');
+  }
+
   // The world's pictures in the order the flight meets them (the ones a stage shows first, first).
   function urlsOf(doc, getStyle) {
     const urls = [];
@@ -123,8 +132,9 @@
       arted = true;
       root.removeEventListener('scroll', art);
       html.classList.add('art');
+      const xmas = html.classList.contains('xmas');
       doc.querySelectorAll('.rig img[data-srcset]').forEach((img) => {
-        img.srcset = img.dataset.srcset;
+        img.srcset = xmas ? festive(img.dataset.srcset) : img.dataset.srcset;
         img.removeAttribute('data-srcset');
         const decoded = img.decode ? img.decode() : Promise.resolve();
         if (img.classList.contains('p-gearup')) {
@@ -281,5 +291,5 @@
     })();
   }
 
-  return { timeText, point, progress, swingStep, SPRING, urlsOf, layOut, watchClips, start };
+  return { timeText, point, progress, swingStep, SPRING, urlsOf, layOut, watchClips, festive, start };
 });
