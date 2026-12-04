@@ -42,8 +42,10 @@ body {
   --touch-y: 76vh;
   --rw: 150vw;
 }
+@media (max-height: 939px) and (min-width: 1100px) { body { --w: 560px; --cz: 1.16; --top: 98px; } }
 @media (max-height: 879px) and (min-width: 1100px), (max-height: 699px) and (min-width: 1024px) { body { --w: 540px; --cz: 1.12; --top: 92px; } }
-@media (max-height: 779px) and (min-width: 1100px), (max-height: 699px) and (min-width: 1024px) { body { --w: 460px; --cz: 0.96; --top: 84px; } }
+@media (max-height: 779px) and (min-width: 1100px), (max-height: 699px) and (min-width: 1024px) { body { --w: 440px; --cz: 0.92; --top: 82px; } }
+@media (max-height: 749px) and (min-width: 1100px) { body { --w: 380px; --cz: 0.79; --top: 78px; } }
 @media (max-width: 1023px), (max-width: 1099px) and (min-height: 700px) { body { --w: 540px; --cz: 1.25; --top: 104px; --s: 0.6; --cruise-top: 64px; --wheel-x: calc(50vw + 0.09 * var(--w) * var(--s)); --touch-y: 34vh; --rw: 200vw; } }
 @media (max-width: 759px) { body { --w: 318px; --cz: 1; --top: 116px; --s: 0.72; --cruise-top: 58px; --touch-y: 31svh; --rw: 300vw; } }
 @media (max-width: 380px) { body { --w: 272px; --cz: 0.8; } }
@@ -119,6 +121,16 @@ header.top {
 }
 @media (max-width: 380px) {
   .sky-hero h1 { font-size: 36px; }
+}
+@media (min-width: 1100px) and (min-height: 700px) { .sky-hero { padding-bottom: 32px; } }
+@media (max-width: 759px) and (max-height: 700px) {
+  body { --w: 210px; --cz: 0.6; }
+  .sky-hero { padding-bottom: 28px; }
+  .sky-hero h1 .kicker { font-size: 13.5px; margin-bottom: 8px; }
+  .sky-hero h1 { font-size: 32px; }
+  .sky-hero .say > div { display: flex; flex-direction: column; }
+  .sky-hero .act { order: -1; margin: 14px 0 16px; }
+  .sky-hero .lead { margin: 0; font-size: 15.5px; }
 }
 
 .send, .on-mac { display: none; }
