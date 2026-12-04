@@ -35,11 +35,19 @@
         };
   }
 
+  // The hero's filled button, which Join points to: a phone's "Send the link to my computer", a Mac's Mac App Store,
+  // else the Microsoft Store (home.css decides which is filled, by the same tests).
+  const PHONE = '(max-width: 759px) and (pointer: coarse)';
+  function mainButton(phone, mac) {
+    return phone ? '.sky-hero .send-btn' : mac ? '.sky-hero .alt' : '.sky-hero .btn';
+  }
+
   function start() {
     const doc = root.document;
     const flight = doc.querySelector('.sky-hero .flight');
     const card = flight && flight.querySelector('.rcard');
-    const store = doc.querySelector('.sky-hero .btn');
+    const phone = !!(root.matchMedia && root.matchMedia(PHONE).matches);
+    const store = doc.querySelector(mainButton(phone, doc.documentElement.classList.contains('mac')));
     if (!flight || !card || !store || !card.animate) return;
     const reduce = root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const banner = flight.querySelector('.banner');
@@ -117,5 +125,5 @@
     }
   }
 
-  return { SAY, LABEL, plan, start };
+  return { SAY, LABEL, PHONE, plan, mainButton, start };
 });

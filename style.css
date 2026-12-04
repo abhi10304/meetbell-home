@@ -185,6 +185,31 @@ h1 {
 .doc .cta {
   margin-top: 28px;
 }
+/* The right button for a phone (WEB-7): a narrow screen with a touch pointer can't install a desktop app, so a row of
+   store buttons (.has-send, made by the build) shows "Send the link to my computer" instead, the store pages under it. */
+.send {
+  display: none;
+}
+.send-stores {
+  display: block;
+  margin-top: 12px;
+  font-size: 15px;
+  color: var(--muted);
+}
+@media (max-width: 759px) and (pointer: coarse) {
+  .has-send > .send {
+    display: block;
+    width: 100%;
+    margin: 0;
+  }
+  .has-send > .send .pill {
+    display: block;
+    text-align: center;
+  }
+  .has-send > .get {
+    display: none;
+  }
+}
 .small {
   margin-top: 10px;
   font-size: 14px;

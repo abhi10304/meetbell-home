@@ -8,6 +8,7 @@
 //   %SITE_URL%       the site's address (ends in "/")
 //   %MS_STORE% %MAC_STORE% %WINGET%   the two store pages and the winget line (the plain addresses: structured data,
 //                                     llms.txt)
+//   %SEND_HREF%      the phone's "Send the link to my computer": an e-mail with the site's address (phoneSend below)
 //   %MS_STORE_LINK%   the Microsoft Store page with the site's campaign ID (?cid=site, config.msStoreCampaign), for every
 //                     link a visitor clicks, so Partner Center counts the site's page views and installs; the Mac's link
 //                     stays plain (Apple's campaign links are made in App Store Connect)
@@ -268,6 +269,42 @@ function allowInlineScripts(html) {
   return html.replace(/(<meta http-equiv="Content-Security-Policy" content="[^"]*?)script-src 'none'/, `$1script-src ${allow.join(' ')}`);
 }
 
+// The right button for a phone (WEB-7): a phone cannot install a desktop app, so wherever a page's buttons lead to a
+// store or to the download page, a phone (a narrow screen with a touch pointer, in CSS alone: style.css / home.css
+// .has-send) sees "Send the link to my computer" instead: an e-mail to themselves with the site's address, and the
+// store pages as plain links under it. The pills it stands in for get the class "get" (hidden on a phone); other
+// pills ("More guides") stay. Added after the page's text is dated and kept out of llms.txt (it is the same on every
+// page and says nothing about Meetbell).
+const SEND_SUBJECT = 'Meetbell: try this on your computer';
+function sendHref(siteUrl) {
+  return `mailto:?subject=${encodeURIComponent(SEND_SUBJECT)}&amp;body=${encodeURIComponent(siteUrl)}`;
+}
+function storeKinds(href, vars) {
+  if (href === vars.MS_STORE_LINK || href === vars.MS_STORE) return ['ms'];
+  if (href === vars.MAC_STORE) return ['mac'];
+  if (href === 'download.html') return ['ms', 'mac'];
+  return null;
+}
+function sendBlock(kinds, vars) {
+  const link = { ms: `<a href="${vars.MS_STORE_LINK}" rel="noopener">Microsoft Store</a>`, mac: `<a href="${vars.MAC_STORE}" rel="noopener">Mac App Store</a>` };
+  const stores = kinds.map((k) => `the ${link[k]}`).join(' or ');
+  return `<!--llms-skip--><p class="send"><a class="pill" href="${sendHref(vars.SITE_URL)}">Send the link to my computer</a><span class="send-stores">Or open ${stores}.</span></p><!--/llms-skip-->`;
+}
+function phoneSend(html, vars) {
+  return html.replace(/<div class="cta">([\s\S]*?)<\/div>/g, (whole, inner) => {
+    if (/<div[\s>]/.test(inner)) throw new Error('build-site: a .cta block holds a <div>; keep its buttons flat');
+    const kinds = new Set();
+    const marked = inner.replace(/<a class="pill( ghost)?" href="([^"]+)"/g, (a, ghost, href) => {
+      const k = storeKinds(href, vars);
+      if (!k) return a;
+      k.forEach((x) => kinds.add(x));
+      return `<a class="pill${ghost || ''} get" href="${href}"`;
+    });
+    if (!kinds.size) return whole;
+    return `<div class="cta has-send">${sendBlock(['ms', 'mac'].filter((k) => kinds.has(k)), vars)}${marked}</div>`;
+  });
+}
+
 // Scripts published as one file, joined from their sources in _src (config.bundles: { "js/x.js": ["js/a.js", …] }),
 // so a page makes one request for them.
 function bundleText(srcDir, parts) {
@@ -494,6 +531,7 @@ function siteVars(config) {
     MS_STORE: config.msStoreUrl,
     MS_STORE_LINK: msStoreLink(config),
     MAC_STORE: config.macStoreUrl,
+    SEND_HREF: sendHref(config.siteUrl),
     WINGET: config.winget,
     // The command with each word kept whole (a phone would otherwise break "-s" after its hyphen).
     WINGET_HTML: config.winget.split(' ').map((w) => `<span class="nw">${w}</span>`).join(' '),
@@ -627,7 +665,7 @@ function buildSite({ srcDir = SRC, outDir = ROOT, imgDir = path.join(ROOT, 'img'
     const date = d.date || vars.UPDATED;
     let html = markCurrent(render(d.source, { ...d.pageVars, UPDATED: vars.UPDATED, UPDATED_LONG: vars.UPDATED_LONG, MODIFIED: date, MODIFIED_LONG: longDate(date) }, d.ctx), d.name);
     if (d.name === '404.html') html = absoluteAddresses(html, vars.SITE_URL);
-    html = allowInlineScripts(html);
+    html = allowInlineScripts(phoneSend(html, d.pageVars));
     write(d.name, html);
     pages.push({ ...pageMeta(html, d.name, vars.UPDATED), lastmod: date });
     if (d.stale) stale.push(d.name);
@@ -707,6 +745,8 @@ module.exports = {
   extractCrumbs,
   absoluteAddresses,
   allowInlineScripts,
+  phoneSend,
+  sendHref,
   sitemapXml,
   llmsPages,
   llmsFull,

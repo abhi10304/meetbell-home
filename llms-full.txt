@@ -11,7 +11,7 @@ Address: https://meetbell.accessisight.com/
 Meetbell is a free meeting reminder for Windows and Mac. Before each meeting (5 and 1 minutes before, by default), a little airliner flies across your screen towing your reminder. One click joins: Teams and Zoom open in their apps, Google Meet and Webex in your browser.
 
 Get it from the Microsoft Store
-Mac App Store
+Get it from the Mac App Store
 
 - Free
 - No account

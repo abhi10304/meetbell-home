@@ -300,15 +300,19 @@ test('the home hero: Meetbell first in the h1, the painted sky preloaded, one de
     assert.ok(home.includes(`<link rel="preload" as="image" href="${img}" media="${media}" fetchpriority="high" />`), `preloads ${img}`);
     assert.ok(fs.existsSync(path.join(ROOT, img)));
   }
-  const scripts = [...home.matchAll(/<script(?![^>]*application\/ld\+json)([^>]*)>/g)].map((m) => m[1]);
-  assert.deepEqual(scripts, [' src="js/boot.js" defer'], 'one tiny same-origin script in the page');
+  const scripts = [...home.matchAll(/<script(?![^>]*application\/ld\+json)([^>]*)>([\s\S]*?)<\/script>/g)].map((m) => m[1] + (m[2] ? ' inline' : ''));
+  // the one-line Mac check in the head (WEB-7: a class before the first paint, allowed by its hash), and one tiny
+  // same-origin script
+  assert.deepEqual(scripts, [' inline', ' src="js/boot.js" defer'], 'the Mac check and one tiny same-origin script');
+  const inline = pick(home, /<script>([\s\S]*?)<\/script>/);
+  assert.ok(inline.length < 160 && !/fetch|XMLHttpRequest|src|import/.test(inline), 'the inline one only sets a class');
   const boot = fs.readFileSync(path.join(ROOT, 'js', 'boot.js'), 'utf8');
   assert.ok(boot.length < 1500, 'boot.js stays tiny');
   assert.ok(boot.includes("addEventListener('load'"), 'the live sky is fetched only after the page has loaded, so it never competes with the first paint');
   assert.ok(boot.includes('js/live-sky.js'));
   assert.ok(boot.includes('js/home.js'), "the flight's script comes after load too");
   assert.doesNotMatch(home, /<img[^>]+whole\.webp/, 'the clouds are CSS pictures, fetched after the stylesheet, not with it');
-  assert.match(home, /script-src 'self';/);
+  assert.match(home, /script-src 'sha256-[A-Za-z0-9+/=]+' 'self';/);
   for (const p of PAGES.filter((f) => !['index.html', 'approved.html'].includes(f))) assert.match(html[p], /script-src 'none';/, `${p} runs no script`);
   for (const p of PAGES) assert.doesNotMatch(html[p], /fonts\.googleapis|fonts\.gstatic|<link[^>]+href="https?:\/\/(?!meetbell\.accessisight\.com)[^"]*"[^>]*rel="(stylesheet|preload)"/, `${p} loads nothing from another site`);
   const gz = require('zlib').gzipSync(fs.readFileSync(path.join(ROOT, 'js', 'live-sky.js'))).length;
@@ -587,7 +591,7 @@ test("other apps' facts come from the one rivals list: each table row says its p
 test('every content page ends with a next step: a pair of buttons after its text', () => {
   for (const p of indexable.filter((f) => !['index.html', 'download.html'].includes(f))) {
     const main = pick(html[p], /<main[^>]*>([\s\S]*?)<\/main>/);
-    const last = main.lastIndexOf('<div class="cta">');
+    const last = Math.max(main.lastIndexOf('<div class="cta">'), main.lastIndexOf('<div class="cta has-send">'));
     assert.ok(last > 0 && !/<h2[\s>]/.test(main.slice(last)), `${p}: ends with its buttons`);
   }
   assert.doesNotMatch(B.htmlToText(html['accessibility.html']), /The pages need no script/, 'the home page has a script');

@@ -143,7 +143,9 @@ test('the home keeps every SEO part of the live home', () => {
   assert.ok(footer.includes('href="accessibility.html"'), 'the accessibility statement');
   const hero = pick(home, /<section class="sky-hero"[^>]*>([\s\S]*?)<\/section>/);
   const links = [...hero.matchAll(/<a [^>]*href="([^"]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(links, [B.msStoreLink(CONFIG), CONFIG.macStoreUrl], 'the hero\'s first and only links are the two stores');
+  // a phone's "Send the link to my computer" with the two store pages under it (WEB-7; shown on a narrow touch screen
+  // only), then the two stores' buttons: no link in the hero leads anywhere but the stores or the visitor's own e-mail
+  assert.deepEqual(links, [B.sendHref(CONFIG.siteUrl), B.msStoreLink(CONFIG), CONFIG.macStoreUrl, B.msStoreLink(CONFIG), CONFIG.macStoreUrl], 'the hero\'s only links are the phone\'s e-mail and the two stores');
   const works = [...pick(main, /<ul class="works">([\s\S]*?)<\/ul>/).matchAll(/<li>/g)].length;
   assert.equal(works, 15, 'the works-with row');
   assert.doesNotMatch(home, /hreflang/, 'one language, no hreflang (as the live home)');
