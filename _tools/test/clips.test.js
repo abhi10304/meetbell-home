@@ -1,0 +1,93 @@
+// The flight clips (WEB-10). What these pin, and why:
+// - the product is motion: one real flight (and never-miss mode with 1.2.0), recorded in the app's snap mode, self-hosted
+//   as WebM and MP4, each under 1.2 MB, with a poster picture;
+// - nothing but the poster loads before a visitor gets to it (preload="none"), it is muted, loops, plays inline, and has
+//   the browser's own controls (a play button, and a pause for a loop longer than five seconds);
+// - the home plays it while it is in view, never with reduced motion, and never against the visitor's own pause;
+// - each page that shows a clip describes it in a VideoObject that points at the real files.
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('fs');
+const path = require('path');
+const B = require('../build-site.js');
+const Home = require('../../_src/js/home.js');
+
+const ROOT = B.ROOT;
+const CONFIG = B.readConfig();
+const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/\r\n/g, '\n');
+
+test('every clip\'s files are here, each video under 1.2 MB, its poster a small picture', () => {
+  assert.ok(Object.keys(CONFIG.clips).includes('flight'));
+  for (const [id, c] of Object.entries(CONFIG.clips)) {
+    for (const f of [c.webm, c.mp4]) {
+      const size = fs.statSync(path.join(ROOT, f)).size;
+      assert.ok(size > 10000 && size < 1200000, `${id}: ${f} is ${size} bytes`);
+    }
+    assert.ok(fs.statSync(path.join(ROOT, c.poster)).size < 60000, `${id}: the poster stays small`);
+  }
+});
+
+test('a clip\'s figure: muted, looping, inline, nothing loaded before it is played, the browser\'s controls, WebM first', () => {
+  const html = B.clipFigure(CONFIG.clips.flight);
+  const video = html.match(/<video([^>]*)>/)[1];
+  for (const a of [' controls', ' muted', ' loop', ' playsinline', ' preload="none"', ' poster="img/clip-flight.webp"', ' width="1280"', ' height="720"', ' aria-label="']) assert.ok(video.includes(a), a);
+  assert.doesNotMatch(video, /autoplay/, 'the home starts it from script, only in view');
+  assert.ok(html.indexOf('type="video/webm"') < html.indexOf('type="video/mp4"'));
+  assert.match(html, /<figcaption>[^<]+<\/figcaption><\/figure>$/);
+});
+
+test('the home, Features and the Windows page show the flight, each with its VideoObject', () => {
+  for (const p of ['index.html', 'features.html', 'meeting-reminder-app-windows.html']) {
+    const html = read(p);
+    assert.ok(html.includes('<video class="flight-clip"'), `${p}: the clip`);
+    const objects = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1])).filter((o) => o['@type'] === 'VideoObject');
+    assert.equal(objects.length, 1, `${p}: one VideoObject`);
+    const v = objects[0];
+    assert.equal(v.contentUrl, CONFIG.siteUrl + 'video/flight.mp4');
+    assert.deepEqual(v.thumbnailUrl, [CONFIG.siteUrl + 'img/clip-flight.webp']);
+    assert.match(v.duration, /^PT\d+S$/);
+    assert.match(v.uploadDate, /^\d{4}-\d{2}-\d{2}$/);
+  }
+  assert.ok(!read('index.html').includes('img/2-call.webp" srcset="img/2-call-800.webp 800w, img/2-call.webp 1600w" sizes="(max-width: 759px) calc(100vw - 64px), 600px"'), 'the clip takes the still\'s place in See it fly');
+});
+
+// a stand-in IntersectionObserver and video
+function fakes() {
+  const watchers = [];
+  class IO {
+    constructor(cb) { this.cb = cb; this.els = []; watchers.push(this); }
+    observe(el) { this.els.push(el); }
+  }
+  const video = () => {
+    const on = {};
+    const v = { paused: true, dataset: {}, played: 0, addEventListener: (t, f) => (on[t] = f) };
+    v.play = () => { v.paused = false; v.played++; on.play && on.play(); return Promise.resolve(); };
+    v.pause = () => { v.paused = true; on.pause && on.pause(); };
+    v.userPause = () => { v.paused = true; on.pause(); };
+    return v;
+  };
+  const see = (v, ratio) => watchers.forEach((w) => w.cb([{ target: v, isIntersecting: ratio > 0, intersectionRatio: ratio }]));
+  return { IO, video, see };
+}
+
+test('watchClips: plays while half in view, pauses when it leaves, keeps the visitor\'s own pause, nothing with reduced motion', () => {
+  const { IO, video, see } = fakes();
+  const v = video();
+  assert.ok(Home.watchClips([v], IO, false));
+  see(v, 0.2);
+  assert.equal(v.played, 0, 'not yet');
+  see(v, 0.6);
+  assert.ok(!v.paused && v.played === 1, 'in view: plays');
+  see(v, 0);
+  assert.ok(v.paused, 'out of view: paused');
+  see(v, 0.8);
+  assert.equal(v.played, 2, 'back in view: plays again');
+  v.userPause();
+  see(v, 0);
+  see(v, 0.9);
+  assert.equal(v.played, 2, 'the visitor paused it: it stays paused');
+  const r = fakes();
+  const w = r.video();
+  assert.equal(Home.watchClips([w], r.IO, true), null, 'reduced motion: its play button only');
+  assert.equal(Home.watchClips([w], undefined, false), null, 'no observer: its play button only');
+});

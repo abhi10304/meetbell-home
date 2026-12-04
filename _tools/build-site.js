@@ -33,6 +33,7 @@
 //   %RIVAL_<ID>_<FIELD>%   other products' facts, typed once (config.rivals: name, price, platforms, calendars, any
 //                    other text, the page they come from and the day it was read; CHECKED_LONG in words), so a price
 //                    that changes is changed in one place for every comparison page
+//   %CLIP_<ID>% %VIDEO_<ID>%   a flight clip's figure and its VideoObject (config.clips, clipVars below)
 //   %MAC_SHARE%      what a Mac's screen shares show of the planes (config.macShare): one wording for every page, since
 //                    macOS 15's sharing apps show them whatever the app asks
 //   %ORG_JSONLD%     the Organization (Meetbell, #org): its logo, that sentence, the maker as founder, and sameAs the
@@ -114,6 +115,14 @@ function checkConfig(config) {
   }
   for (const [page, d] of Object.entries(config.competitorsCheckedOn || {})) {
     if (!/^[a-z0-9-]+\.html$/.test(page) || !ISO_DATE.test(d || '')) throw new Error(`build-site: competitorsCheckedOn: "${page}" needs a YYYY-MM-DD date.`);
+  }
+  for (const [id, c] of Object.entries(config.clips || {})) {
+    if (!/^[a-z][a-z0-9-]*$/.test(id)) throw new Error(`build-site: clips: "${id}" must be a lower-case name.`);
+    for (const [k, re] of [['webm', /^video\/[\w-]+\.webm$/], ['mp4', /^video\/[\w-]+\.mp4$/], ['poster', /^img\/[\w-]+\.(webp|jpg)$/], ['uploadDate', ISO_DATE], ['duration', /^PT\d+S$/]]) {
+      if (!re.test(c[k] || '')) throw new Error(`build-site: clips.${id}.${k} is missing or not in its form.`);
+    }
+    for (const k of ['label', 'caption', 'name']) if (!c[k] || /["<>]/.test(c[k])) throw new Error(`build-site: clips.${id}.${k} must be plain words.`);
+    if (!(c.width > 0 && c.height > 0)) throw new Error(`build-site: clips.${id} needs its width and height.`);
   }
   for (const k of ['winVersion', 'macVersion']) {
     if (!VERSION.test(config[k] || '')) throw new Error(`build-site: ${k} must be a version like 1.2.3.`);
@@ -303,6 +312,29 @@ function phoneSend(html, vars) {
     if (!kinds.size) return whole;
     return `<div class="cta has-send">${sendBlock(['ms', 'mac'].filter((k) => kinds.has(k)), vars)}${marked}</div>`;
   });
+}
+
+// The flight clips (WEB-10): real flights recorded in the app's snap mode, self-hosted (config.clips: each one's WebM
+// and MP4, a poster, its size, words and length). %CLIP_<ID>% is its figure: muted, looping, with the browser's own
+// controls, and preload="none", so nothing but the poster loads before a visitor gets to it; inner pages have no
+// script, so there it waits for its play button, and the home (js/home.js) plays it while it is in view unless the
+// visitor asked for reduced motion. %VIDEO_<ID>% is its VideoObject for the page's structured data.
+function clipId(id) {
+  return id.toUpperCase().replace(/-/g, '_');
+}
+function clipFigure(c) {
+  return `<figure class="clip"><video class="flight-clip" controls muted loop playsinline preload="none" poster="${c.poster}" width="${c.width}" height="${c.height}" aria-label="${c.label}"><source src="${c.webm}" type="video/webm" /><source src="${c.mp4}" type="video/mp4" /></video><figcaption>${c.caption}</figcaption></figure>`;
+}
+function videoObject(c, siteUrl) {
+  return { '@context': 'https://schema.org', '@type': 'VideoObject', name: c.name, description: c.label, thumbnailUrl: [siteUrl + c.poster], uploadDate: c.uploadDate, duration: c.duration, contentUrl: siteUrl + c.mp4, width: c.width, height: c.height, isFamilyFriendly: true, inLanguage: 'en', publisher: { '@id': siteUrl + '#org' } };
+}
+function clipVars(config) {
+  const out = {};
+  for (const [id, c] of Object.entries(config.clips || {})) {
+    out[`CLIP_${clipId(id)}`] = clipFigure(c);
+    out[`VIDEO_${clipId(id)}`] = jsonLd(videoObject(c, config.siteUrl));
+  }
+  return out;
 }
 
 // Scripts published as one file, joined from their sources in _src (config.bundles: { "js/x.js": ["js/a.js", …] }),
@@ -553,6 +585,7 @@ function siteVars(config) {
     ...Object.fromEntries(Object.entries(config.profiles || {}).map(([k, v]) => [`PROFILE_${k.toUpperCase()}`, v])),
     // not a token: which written-ahead words show (releaseBlocks)
     ...rivalVars(config),
+    ...clipVars(config),
     RELEASE: releaseFlags(config)
   };
 }
@@ -746,6 +779,8 @@ module.exports = {
   absoluteAddresses,
   allowInlineScripts,
   phoneSend,
+  clipFigure,
+  videoObject,
   sendHref,
   sitemapXml,
   llmsPages,

@@ -296,6 +296,26 @@ h2 {
 .figure {
   margin: 22px 0;
 }
+/* a flight clip (WEB-10): the video with the browser's own controls, at its own size until it plays */
+.clip {
+  margin: 22px 0;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--glass);
+}
+.clip video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #0b1030;
+}
+.clip figcaption {
+  padding: 10px 14px 12px;
+  color: var(--muted);
+  font-size: 14.5px;
+}
 .doc {
   max-width: min(820px, 100%);
   padding: 24px 0 40px;

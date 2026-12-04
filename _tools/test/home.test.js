@@ -134,7 +134,7 @@ test('the home keeps every SEO part of the live home', () => {
   for (const tag of ['og:type', 'og:site_name', 'og:title', 'og:description', 'og:url', 'og:image', 'og:image:alt']) assert.match(home, new RegExp(`<meta property="${tag}" content="[^"]+" />`), tag);
   for (const tag of ['twitter:card', 'twitter:title', 'twitter:description', 'twitter:image']) assert.match(home, new RegExp(`<meta name="${tag}" content="[^"]+" />`), tag);
   const types = [...home.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1])['@type']);
-  assert.deepEqual(types, ['SoftwareApplication', 'Person', 'WebSite', 'Organization']);
+  assert.deepEqual(types, ['SoftwareApplication', 'Person', 'WebSite', 'Organization', 'VideoObject'], 'and the flight clip (WEB-10)');
   const main = pick(home, /<main[^>]*>([\s\S]*?)<\/main>/);
   const footer = pick(home, /<footer>([\s\S]*?)<\/footer>/);
   const nav = pick(home, /<header class="top">([\s\S]*?)<\/header>/);

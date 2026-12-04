@@ -239,6 +239,32 @@
     "best-meeting-reminder-apps.html": "golden",
     "press.html": "dusk"
   },
+  "clips": {
+    "flight": {
+      "webm": "video/flight.webm",
+      "mp4": "video/flight.mp4",
+      "poster": "img/clip-flight.webp",
+      "width": 1280,
+      "height": 720,
+      "uploadDate": "2026-12-05",
+      "duration": "PT8S",
+      "name": "A Meetbell reminder, start to finish",
+      "label": "A real Meetbell reminder on Windows, recorded from the app: a plane painted Teams flies in over a document, lowers its card for Design review, Join now is clicked, and the plane climbs away.",
+      "caption": "A real flight, recorded from the app: the plane arrives, its card comes down, Join, and it climbs away."
+    },
+    "nevermiss": {
+      "webm": "video/nevermiss.webm",
+      "mp4": "video/nevermiss.mp4",
+      "poster": "img/clip-nevermiss.webp",
+      "width": 1280,
+      "height": 720,
+      "uploadDate": "2026-12-05",
+      "duration": "PT8S",
+      "name": "Never miss a meeting: the last call",
+      "label": "Never miss a meeting in Meetbell, recorded from the app: at a meeting's last call the screen dims and one big card shows Quarterly planning, starting in 1 minute, with Join now (Enter), Snooze and Dismiss, and Join now is pressed.",
+      "caption": "Never miss a meeting: the last call dims the screen and shows one big card. Enter joins."
+    }
+  },
   "bundles": {
     "js/live-sky.js": [
       "js/astro.js",

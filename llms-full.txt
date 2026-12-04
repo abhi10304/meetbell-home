@@ -1,6 +1,6 @@
 # Meetbell: the full text of every page
 
-Windows 1.1.4 (1.2.0 coming soon), Mac 1.1.4 (1.2.0 coming soon); site updated 2026-12-04. The short guide is https://meetbell.accessisight.com/llms.txt.
+Windows 1.1.4 (1.2.0 coming soon), Mac 1.1.4 (1.2.0 coming soon); site updated 2026-12-05. The short guide is https://meetbell.accessisight.com/llms.txt.
 
 ---
 
@@ -85,9 +85,7 @@ All day: the next meeting, the weather and the air, under a live sky.
 
 ## See it fly
 
-[Picture: A plane at golden hour, lit warm by the setting sun, towing a reminder for a Zoom client call]
-
-Lit by your real sky: golden at sunset, cabin lights at night.
+A real flight, recorded from the app: the plane arrives, its card comes down, Join, and it climbs away.
 
 [Picture: The plane in its Diwali livery at night, with diyas on its card and fireworks on both sides]
 
@@ -401,6 +399,8 @@ The card: the meeting, its start, Join now, Snooze and Running late.
 
 ## Join in one click
 
+A real flight, recorded from the app: the plane arrives, its card comes down, Join, and it climbs away.
+
 Join now opens Teams and Zoom meetings straight in their desktop apps (no "Open Microsoft
 Teams?" browser step) when they are installed, and Google Meet, Webex, Slack and other links in your browser.
 Meetbell 1.1.4 recognises 24 other services too, from GoTo Meeting and Jitsi to Whereby, Zoho Meeting and
@@ -671,9 +671,7 @@ Or install it in a terminal, with Windows' own package manager (it installs the 
 
 winget install 9P13SJFZP6DD -s msstore
 
-[Picture: A Windows desktop with a week calendar open. Over it a little airliner painted Teams flies in towing a reminder card: Design review, Teams meeting at 9:30 AM, starting in 5 minutes, with Join now, Snooze 2 min and Running late?]
-
-A few minutes before a Teams meeting, on Windows 11.
+A real flight, recorded from the app: the plane arrives, its card comes down, Join, and it climbs away.
 
 ## What it reads
 

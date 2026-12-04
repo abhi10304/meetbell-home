@@ -155,6 +155,7 @@
     else root.setTimeout(ready, 200);
     // the signs the first paint skipped, laid out one a frame from now on (with reduced motion too)
     layOut(doc.querySelectorAll('.stage:not(.land) .sign, .foot .sign'), idle);
+    watchClips([...doc.querySelectorAll('video.flight-clip')], root.IntersectionObserver, reduce.matches);
 
     function measure() {
       const vh = root.innerHeight;
@@ -232,6 +233,36 @@
     if (swing || fallback) root.addEventListener('scroll', onScroll, { passive: true });
   }
 
+  // The flight clips (WEB-10, muted): each plays while at least half of it is in view and pauses when it leaves, so
+  // none loads before the visitor gets to it (preload="none"). Not with reduced motion: then it keeps its play button.
+  // A clip the visitor paused stays paused. Returns the observer, or null when nothing is watched.
+  function watchClips(videos, IO, reduce) {
+    if (reduce || !IO || !videos.length) return null;
+    const paused = new Set();
+    const io = new IO((entries) => {
+      for (const e of entries) {
+        const v = e.target;
+        if (e.isIntersecting && e.intersectionRatio >= 0.5) {
+          if (!paused.has(v) && v.paused) {
+            v.dataset.auto = '1';
+            const p = v.play();
+            if (p && p.catch) p.catch(() => {});
+          }
+        } else if (!v.paused) {
+          v.dataset.auto = '1';
+          v.pause();
+        }
+      }
+    }, { threshold: [0, 0.5] });
+    for (const v of videos) {
+      // a pause the page did not make is the visitor's own
+      v.addEventListener('pause', () => (v.dataset.auto ? delete v.dataset.auto : paused.add(v)));
+      v.addEventListener('play', () => (v.dataset.auto ? delete v.dataset.auto : paused.delete(v)));
+      io.observe(v);
+    }
+    return io;
+  }
+
   // Lays the signs out for good in the page's order: the first at once (the next frame lays it out), then in each quiet
   // moment `schedule` gives (requestIdleCallback's deadline) as many as fit: each laid out there and then, while more
   // than 25 ms of the moment are left, at least one. So no task is long, and the frames between carry no layout of
@@ -250,5 +281,5 @@
     })();
   }
 
-  return { timeText, point, progress, swingStep, SPRING, urlsOf, layOut, start };
+  return { timeText, point, progress, swingStep, SPRING, urlsOf, layOut, watchClips, start };
 });
