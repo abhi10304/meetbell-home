@@ -18,6 +18,8 @@
 //   %MAC_SOON% %MAC_SOON_NOTE% %MAC_NEXT% %MAC_NEXT_STATUS%   while macNext.live is false: " (1.1.4 coming soon)",
 //                                     "; 1.1.4 is coming soon", "1.1.4", "coming soon to the Mac App Store"; once it is
 //                                     true: "", "", "1.1.4", "on the Mac App Store"
+//   %STORES_LINE%                     What's new's first line: "Both stores have Meetbell 1.1.4; 1.2.0 is coming soon.", or
+//                                     one sentence a store when their versions differ (storesLine)
 //   %LANG_COUNT% %LANGUAGES_JSON%     the app's languages (count, and a JSON list of codes for inLanguage)
 //   %FESTIVALS%      how many festivals the app dresses up for (config.festivals; app/backend/logic/themes.js, New Year's
 //                    Eve and Day counted once, Makar Sankranti, Pongal and Lohri one)
@@ -580,6 +582,18 @@ function winFacts(config) {
   };
 }
 
+// What's new's first line: one sentence when both stores have the same version and the same one coming, else one a
+// store (%STORES_LINE%).
+function storesLine(config) {
+  const win = winFacts(config).WIN_VERSION;
+  const mac = macFacts(config).MAC_VERSION;
+  const soon = (next) => (next && !next.live ? next.version : null);
+  const [winSoon, macSoon] = [soon(config.winNext), soon(config.macNext)];
+  if (win === mac && winSoon === macSoon) return `Both stores have Meetbell ${win}${winSoon ? `; ${winSoon} is coming soon` : ''}.`;
+  const part = (v, next) => `${v}${next ? ` (${next} coming soon)` : ''}`;
+  return `The Microsoft Store has Meetbell ${part(win, winSoon)}. The Mac App Store has ${part(mac, macSoon)}.`;
+}
+
 // Which written-ahead words show: a version's features once its store has it (winNext.live, macNext.live). Without a
 // next version the words of today show.
 function releaseFlags(config) {
@@ -622,6 +636,7 @@ function siteVars(config) {
     WINGET_HTML: config.winget.split(' ').map((w) => `<span class="nw">${w}</span>`).join(' '),
     ...winFacts(config),
     ...macFacts(config),
+    STORES_LINE: storesLine(config),
     LANG_COUNT: String(config.languages.length),
     LANGUAGES_JSON: JSON.stringify(config.languages),
     FESTIVALS: String(config.festivals),
@@ -815,6 +830,7 @@ module.exports = {
   macFacts,
   rivalVars,
   winFacts,
+  storesLine,
   releaseFlags,
   releaseBlocks,
   msStoreLink,

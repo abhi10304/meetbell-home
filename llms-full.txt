@@ -2418,8 +2418,7 @@ Questions about Meetbell
 
 Address: https://meetbell.accessisight.com/changelog.html
 
-The Microsoft Store has Meetbell 1.1.4; 1.2.0 is coming soon and the Mac App Store has 1.1.4; 1.2.0 is coming soon. Store
-copies update themselves. Newest first:
+Both stores have Meetbell 1.1.4; 1.2.0 is coming soon. Store copies update themselves. Newest first:
 
 Microsoft StoreMac App Store
 
