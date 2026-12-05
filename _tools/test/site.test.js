@@ -491,7 +491,8 @@ test('the roundup: the disclosure comes first, every row is dated the day its pa
   const p = 'best-meeting-reminder-apps.html';
   const main = pick(html[p], /<main[^>]*>([\s\S]*?)<\/main>/);
   const disclosure = main.indexOf('I make Meetbell');
-  assert.ok(disclosure > 0 && disclosure < main.indexOf('<p class="lead">') && disclosure < main.indexOf('<h2'), 'the disclosure before the lead and the first section');
+  const leadEnd = main.indexOf('</p>', main.indexOf('<p class="lead">'));
+  assert.ok(disclosure > 0 && disclosure < leadEnd && disclosure < main.indexOf('<h2'), 'the disclosure in the lead (its last words), before the first section');
   const rows = [...pick(main, /<h2 id="table">[\s\S]*?<tbody>([\s\S]*?)<\/tbody>/).matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map((m) => m[1]);
   assert.ok(rows.length >= 10, `${rows.length} apps`);
   for (const r of rows) assert.ok(r.includes(`<td data-th="Checked"><time datetime="${B.checkedFor(CONFIG, p)}">`), `every row is dated: ${B.htmlToText(r).slice(0, 40)}`);
@@ -600,13 +601,19 @@ test('every content page ends with a next step: a pair of buttons after its text
   assert.doesNotMatch(B.htmlToText(html['accessibility.html']), /The pages need no script/, 'the home page has a script');
 });
 
-test('the four comparison pages: the first paragraph says which question each answers and links the other three; the app data names its version', () => {
+// The owner's SEO list (GAP 3.3, 6 Dec 2026): the answer first, ending with the disclosure; then the callout and the
+// line that says which question the page answers and links the other three, before the first section.
+test('the four comparison pages: the answer first (ending "(I make Meetbell…)"), then the question line linking the other three; the app data names its version', () => {
   const pages = ['best-meeting-reminder-apps.html', 'full-screen-meeting-reminder-windows.html', 'meetingbar-for-windows.html', 'compare-windows-notifications.html'];
   for (const p of pages) {
     const main = pick(html[p], /<main[^>]*>([\s\S]*?)<\/main>/);
-    const first = pick(main.slice(main.indexOf('</h1>')), /<p(?! class="dateline")[^>]*>([\s\S]*?)<\/p>/);
-    assert.match(B.htmlToText(first), /^The question here: .+\? The other comparisons: /, `${p}: its first paragraph`);
-    for (const o of pages.filter((x) => x !== p)) assert.ok(first.includes(`href="${o}"`), `${p} links ${o} there`);
+    const top = main.slice(main.indexOf('</h1>'), main.indexOf('<h2'));
+    const first = pick(top, /(<p(?! class="dateline")[^>]*>[\s\S]*?<\/p>)/);
+    assert.ok(first.startsWith('<p class="lead">'), `${p}: the lead comes first`);
+    assert.match(B.htmlToText(first), /\(I make Meetbell[^)]*\.\)$/, `${p}: the lead ends with the disclosure`);
+    const question = pick(top, /<p class="muted small">(The question here:[\s\S]*?)<\/p>/);
+    assert.match(B.htmlToText(question || ''), /^The question here: .+\? The other comparisons: /, `${p}: the question line before the first section`);
+    for (const o of pages.filter((x) => x !== p)) assert.ok(question.includes(`href="${o}"`), `${p} links ${o} there`);
   }
   const app = [...html['index.html'].matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1])).find((b) => b['@type'] === 'SoftwareApplication');
   assert.equal(app.softwareVersion, B.winFacts(CONFIG).WIN_VERSION);
@@ -743,4 +750,17 @@ test('Article data has a 1200 px picture; og:type is "article" exactly where the
     assert.equal(pick(html[p], /<meta property="article:modified_time" content="([^"]*)"/), article.dateModified, p);
   }
   assert.ok(articles >= 10, `${articles} article pages`);
+});
+
+// GAP 3.3: every article answers under its h1 in a quotable 30-60 words ("Short answer:" not counted).
+test('every article page opens with one answer of 30-60 words in its first p.lead', () => {
+  let n = 0;
+  for (const p of PAGES) {
+    if (!/"@type": "Article"/.test(html[p])) continue;
+    n++;
+    const lead = B.htmlToText(pick(pick(html[p], /<main[^>]*>([\s\S]*?)<\/main>/), /<p class="lead">([\s\S]*?)<\/p>/) || '').replace(/^Short answer:\s*/, '');
+    const words = lead.split(/\s+/).filter(Boolean).length;
+    assert.ok(words >= 30 && words <= 60, `${p}: ${words} words`);
+  }
+  assert.ok(n >= 10);
 });

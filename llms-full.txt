@@ -1,6 +1,6 @@
 # Meetbell: the full text of every page
 
-Windows 1.1.4 (1.2.0 coming soon), Mac 1.1.4 (1.2.0 coming soon); site updated 2026-12-05. The short guide is https://meetbell.accessisight.com/llms.txt.
+Windows 1.1.4 (1.2.0 coming soon), Mac 1.1.4 (1.2.0 coming soon); site updated 2026-12-06. The short guide is https://meetbell.accessisight.com/llms.txt.
 
 ---
 
@@ -765,12 +765,13 @@ All downloads
 
 Address: https://meetbell.accessisight.com/adhd-meeting-reminders.html
 
-Updated 5 December 2026 · by Abhishek Johri, who makes Meetbell
+Updated 6 December 2026 · by Abhishek Johri, who makes Meetbell
 
 If you lose track of time when you are focused, a small notification in the corner is easy to miss. A reminder
 that crosses the screen, comes early enough to finish a thought, and has the Join button on it is harder to
-miss. Meetbell (free, Windows and Mac) is one way to get that; NextUp Alert, Ahem!, In Your Face and
-Aligrio are others built with ADHD in mind.
+miss. Meetbell (free, Windows and Mac) is one way to get that.
+
+NextUp Alert, Ahem!, In Your Face and Aligrio are others built with ADHD in mind (below).
 
 This page is about software, not health. It is not medical advice, and no app treats ADHD.
 
@@ -847,12 +848,13 @@ What Meetbell does
 
 Address: https://meetbell.accessisight.com/google-calendar-reminders-windows.html
 
-Updated 8 November 2026 · by Abhishek Johri
+Updated 6 December 2026 · by Abhishek Johri
 
-Google Calendar's desktop notifications pop up outside your browser only while Google Calendar is open in it,
-as Google's help says. Close the tab and they stop. To get Google Calendar reminders on Windows without a tab
-open, use a desktop app that reads your calendar itself, such as Meetbell (free), which flies a reminder across
-your screen before each meeting with a Join button for Google Meet.
+Google Calendar's desktop notifications show only while Google Calendar is open in your browser, as Google's
+help says; close the tab and they stop. For reminders with no tab open, use a desktop app that reads the
+calendar, such as Meetbell (free): a plane towing a card with Join crosses the top of your screen.
+
+The card's Join button opens Google Meet. The plane flies over your work without covering it.
 
 [Picture: The Calendars window: connect a calendar by typing its e-mail address]
 
@@ -1202,13 +1204,15 @@ See every feature
 
 Address: https://meetbell.accessisight.com/never-miss-a-zoom-meeting.html
 
-Updated 5 December 2026 · by Abhishek Johri
+Updated 6 December 2026 · by Abhishek Johri
 
 First turn on Zoom's own reminder: in the Zoom Workplace desktop app, click your profile picture, then
 Settings › Notification & sounds, and under Send desktop notifications for
 turn on Upcoming meetings. If small notifications still slip past you, add a reminder that
-is hard to miss: Meetbell (free, Windows and Mac) reads your calendar, flies a plane across your screen before each
-Zoom meeting, and its Join now opens the meeting straight in the Zoom app.
+is hard to miss.
+
+Meetbell (free, Windows and Mac) reads your calendar, flies a plane across your screen before each Zoom meeting,
+and its Join now opens the meeting straight in the Zoom app.
 
 [Picture: A plane at golden hour, lit warm by the setting sun, towing a reminder for a Zoom client call]
 
@@ -1527,17 +1531,16 @@ More guides
 
 Address: https://meetbell.accessisight.com/best-meeting-reminder-apps.html
 
-Updated 5 December 2026 · by Abhishek Johri, who makes Meetbell
+Updated 6 December 2026 · by Abhishek Johri, who makes Meetbell
 
-The question here: Which meeting reminder app suits you, on Windows or on a Mac? The other comparisons: Full-screen reminder apps for Windows · MeetingBar for Windows · Meetbell vs Windows, Outlook and Teams.
+Short version: Ahem! and In Your Face take over the whole screen;
+MeetingBar is a free Mac menu-bar app; Meeting Ringer rings like a call;
+Meetbell, free on Windows and Mac, flies a plane across the screen and reads classic Outlook,
+Microsoft 365, Google and iCloud. (I make Meetbell, one of them.)
 
 I make Meetbell, one of the apps below, so read its entry with that in mind. Every other entry comes only from that app's own page or store listing (one from AlternativeTo, as noted), read on 5 December 2026; the links are under Sources. Where another app does something better, I say so.
 
-If your Outlook or Teams pop-up keeps slipping by, these apps make a meeting harder to miss. The short version:
-for a reminder that takes over the whole screen, Ahem! (Windows and Mac) or In Your
-Face (Mac, Windows, iPhone); for a free Mac menu-bar app, MeetingBar; for a reminder
-that rings like a phone call, Meeting Ringer; for a free reminder that flies across your screen and reads classic
-Outlook, Microsoft 365, Google and iCloud on Windows and Mac, Meetbell.
+The question here: Which meeting reminder app suits you, on Windows or on a Mac? The other comparisons: Full-screen reminder apps for Windows · MeetingBar for Windows · Meetbell vs Windows, Outlook and Teams.
 
 [Picture: A plane flies across a document towing a reminder for a Teams meeting, with Join now, Snooze and Running late]
 
@@ -1715,14 +1718,13 @@ More guides
 
 Address: https://meetbell.accessisight.com/compare-windows-notifications.html
 
-Updated 5 December 2026 · by Abhishek Johri, who makes Meetbell
+Updated 6 December 2026 · by Abhishek Johri, who makes Meetbell
+
+Windows, Outlook and Teams remind you of meetings for free, with banners or a reminder window that
+Do not disturb can hide and other windows can cover. Meetbell adds a plane that crosses the screen with
+a Join button, and comes small and quiet while you are on a call or presenting. (I make Meetbell.)
 
 The question here: What do Windows, Outlook and Teams already remind you of, and what does Meetbell add? The other comparisons: The best meeting reminder apps · Full-screen reminder apps for Windows · MeetingBar for Windows.
-
-Windows, Outlook and Teams already remind you of meetings, for free. Their reminders are notification banners
-or a reminder window, which Windows' Do not disturb can send straight to the notification center and other
-windows can cover. Meetbell adds a plane that crosses the screen with a Join button, small and quiet when you are on a
-call, presenting or in Do not disturb.
 
 [Picture: Three planes over a week calendar, one for each of three meetings at the same time]
 
@@ -1783,18 +1785,21 @@ What Meetbell does
 
 Address: https://meetbell.accessisight.com/full-screen-meeting-reminder-windows.html
 
-Updated 5 December 2026 · by Abhishek Johri, who makes Meetbell
+Updated 6 December 2026 · by Abhishek Johri, who makes Meetbell
+
+Seven Windows apps make meetings hard to miss. In Your Face, Ahem!,
+Aligrio and Meeting On Time cover the whole screen; Meeting
+Ringer rings like a call; NextUp Alert counts down in the taskbar; Meetbell
+flies a plane across the screen with a Join button.
+(I make Meetbell, one of them.)
+
+I make Meetbell, so read its row with that in mind. Every other row comes from that app's own page, checked on 5 December 2026 (links under Sources).
 
 The question here: Which Windows apps cover the whole screen before a meeting, and what do they cost? The other comparisons: The best meeting reminder apps · MeetingBar for Windows · Meetbell vs Windows, Outlook and Teams.
 
-Seven Windows apps make meeting reminders hard to miss. In Your Face, Ahem!,
-Aligrio and Meeting On Time cover the whole screen; Meeting
-Ringer rings like an incoming call; NextUp Alert counts down in the taskbar and pops up
-over other windows; Meetbell flies a plane across the screen with a Join button. NextUp Alert
-and Meetbell are free, Meeting Ringer is free for personal accounts, Meeting On Time costs $5 once, Ahem!
-$12.99 once, Aligrio A$10 once after a 30-day trial, and In Your Face $3.99 a month, $24.99 a year or $69 once.
-
-I make Meetbell, so read its row with that in mind. Every other row comes from that app's own page, checked on 5 December 2026 (links under Sources).
+NextUp Alert and Meetbell are free, Meeting Ringer is free for personal accounts, Meeting On Time costs
+$5 once, Ahem! $12.99 once, Aligrio A$10 once after a 30-day trial, and In Your Face
+$3.99 a month, $24.99 a year or $69 once.
 
 [Picture: A plane flies across a document towing a reminder for a Teams meeting, with Join now, Snooze and Running late]
 
@@ -1873,15 +1878,13 @@ Compare with Windows' own reminders
 
 Address: https://meetbell.accessisight.com/meetingbar-for-windows.html
 
-Updated 5 December 2026 · by Abhishek Johri, who makes Meetbell
+Updated 6 December 2026 · by Abhishek Johri, who makes Meetbell
+
+MeetingBar has no Windows version; Dato is Mac-only, and QuakPit's Windows version is "coming soon". On
+Windows, these show your next meeting and join it in one click: Meetbell (free), NextUp Alert (free), Ahem! (paid once, Windows and Mac) and In Your Face (a trial, then paid). (I make Meetbell, one of
+them.)
 
 The question here: What does MeetingBar's job on Windows, where MeetingBar doesn't run? The other comparisons: The best meeting reminder apps · Full-screen reminder apps for Windows · Meetbell vs Windows, Outlook and Teams.
-
-There is no Windows version of MeetingBar. Its own page describes it as a macOS menu-bar app; Dato, the
-other favorite, is Mac-only too, and QuakPit, whose plane flies across a Mac's screen, says its Windows version
-is "coming soon". On Windows, apps that show your next meeting and join it in one click include Meetbell (free,
-Windows and Mac), NextUp Alert (free, a countdown in the taskbar), Ahem! (one payment for Windows and Mac) and
-In Your Face (a free trial, then paid).
 
 [Picture: A computer desktop with a week calendar open; a plane painted Teams flies in towing a reminder card]
 
