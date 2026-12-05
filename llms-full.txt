@@ -2088,6 +2088,13 @@ On Windows, Meetbell can read classic Outlook on the same PC with no sign-in. Fo
 suggest publishing a calendar link: a published link is an address anyone can open, with the meetings' join
 links in it, so it's offered only behind "Other ways", with a note to check with you first.
 
+## Deploy it
+
+Intune: Apps › Windows › Add › Microsoft Store app (new), search "Meetbell" (product ID
+9P13SJFZP6DD). Or with winget: winget install 9P13SJFZP6DD -s msstore. The Microsoft Store keeps it up to date.
+Meetbell needs no administrator rights, opens no network ports (sign-in uses a loopback address on the PC for
+the moment of sign-in only) and installs no service or driver.
+
 ## Policy templates
 
 From Meetbell 1.1.3 you can set its defaults for everyone. Meetbell only reads these settings and never writes
@@ -2108,7 +2115,7 @@ identifiers and your organisation's name before you upload it. Key names are cas
 
 | Policy | What it sets
 
-| MicrosoftClientId | Microsoft sign-in uses your own app registration instead of Meetbell's
+| MicrosoftClientId | Microsoft sign-in uses your own app registration instead of Meetbell's: delegated Calendars.Read with openid, profile, email and offline_access; platform "Mobile and desktop applications", redirect URI http://localhost
 
 | MicrosoftTenant | Microsoft sign-in only for your organisation (a tenant ID, one of your domains, or organizations)
 

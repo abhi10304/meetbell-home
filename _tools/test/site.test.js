@@ -690,3 +690,12 @@ test("rival facts in running text use their short forms: no long value with a se
     }
   }
 });
+
+// An admin who approves the app also deploys it, and a MicrosoftClientId set without the right registration breaks
+// sign-in (the app's docs/IT.md, sign-in/providers.js: http://localhost) (SW-8).
+test('the IT page says how to deploy (Intune, winget, no admin rights or ports) and what MicrosoftClientId needs', () => {
+  const text = B.htmlToText(pick(html['for-it.html'], /<h2 id="deploy">([\s\S]*?)<h2/));
+  for (const s of ['Microsoft Store app (new)', '9P13SJFZP6DD', CONFIG.winget, 'no administrator rights', 'no network ports']) assert.ok(text.includes(s), s);
+  const row = B.htmlToText(pick(html['for-it.html'], /(<tr><th scope="row" data-th="Policy"><code>MicrosoftClientId[\s\S]*?<\/tr>)/));
+  for (const s of ['Calendars.Read', 'offline_access', 'Mobile and desktop', 'http://localhost']) assert.ok(row.includes(s), s);
+});
