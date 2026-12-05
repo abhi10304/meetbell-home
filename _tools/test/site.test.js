@@ -666,3 +666,27 @@ test("the Mac page's \"Calendars on this Mac\" row says a Microsoft 365 work acc
   const row = pick(html['meeting-reminder-app-mac.html'], /(<tr><th scope="row"[^>]*>Calendars on this Mac<\/th>[\s\S]*?<\/tr>)/);
   assert.match(B.htmlToText(row), /Microsoft 365 work account[^.]*may have stopped updating[\s\S]*Microsoft sign-in/);
 });
+
+// Other apps' long facts ("Free; Pro $4.99 once") belong in table
+// cells; running text takes the short forms (priceShort, platformsShort, calendarsShort), so no sentence gets double
+// brackets or a run-on (SW-6).
+test("rival facts in running text use their short forms: no long value with a semicolon outside a table cell, no nested brackets", () => {
+  const SRC = path.join(ROOT, '_src');
+  const long = [];
+  for (const [id, r] of Object.entries(CONFIG.rivals)) {
+    for (const f of ['price', 'platforms', 'calendars']) if (/;/.test(r[f] || '')) long.push(`%RIVAL_${id.toUpperCase()}_${f.toUpperCase()}%`);
+  }
+  assert.ok(long.length >= 3, 'the check has long values to look for');
+  for (const p of fs.readdirSync(SRC).filter((f) => f.endsWith('.html'))) {
+    const src = fs.readFileSync(path.join(SRC, p), 'utf8').replace(/<td\b[^>]*>[\s\S]*?<\/td>/g, '');
+    for (const tok of long) assert.ok(!src.includes(tok), `${p}: ${tok} outside a table cell`);
+  }
+  // (a quoted label such as Windows' "Outlook (new)" may nest; the pages that describe other apps never do)
+  for (const p of Object.keys(CONFIG.competitorsCheckedOn)) {
+    const main = pick(html[p], /<main[^>]*>([\s\S]*?)<\/main>/) || '';
+    for (const m of main.matchAll(/<(p|li|td)\b[^>]*>([\s\S]*?)<\/\1>/g)) {
+      const t = B.htmlToText(m[2]);
+      assert.doesNotMatch(t, /\([^)]*\(|\)\s*\(/, `${p}: "${t.slice(0, 120)}"`);
+    }
+  }
+});
