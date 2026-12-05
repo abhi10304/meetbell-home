@@ -428,7 +428,7 @@ test("every link a visitor clicks to Meetbell's Microsoft Store page carries the
 
 test('fix guides follow the template: a 40-60 word short answer under the h1, the fixes first, Meetbell only in the last section, sources dated', () => {
   const guides = indexable.filter((p) => /<p class="lead">\s*<strong>Short answer:<\/strong>/.test(html[p]));
-  for (const p of ['outlook-reminders-not-showing.html', 'new-outlook-reminders-not-working.html']) assert.ok(guides.includes(p), `${p} is a fix guide`);
+  for (const p of ['outlook-reminders-not-showing.html', 'new-outlook-reminders-not-working.html', 'outlook-reminders-not-showing-mac.html']) assert.ok(guides.includes(p), `${p} is a fix guide`);
   for (const p of guides) {
     const main = pick(html[p], /<main[^>]*>([\s\S]*?)<\/main>/);
     const short = B.htmlToText(pick(main, /<p class="lead">([\s\S]*?)<\/p>/)).replace(/^Short answer:\s*/, '');
@@ -821,3 +821,13 @@ test('the vs pages: the rival\'s wins first, one table with privacy, both in llm
   }
 });
 
+// Item 3 (RESEARCH.md §1 idea 5): Outlook for Mac's reminders get their own fix guide, linked both ways with the
+// Windows one; on a Mac Meetbell claims nothing about calls, and it doesn't read Outlook for Mac itself.
+test('the Outlook for Mac guide: linked both ways with the Windows guide, no call claim, says what Meetbell reads on a Mac', () => {
+  const p = 'outlook-reminders-not-showing-mac.html';
+  assert.ok(html['outlook-reminders-not-showing.html'].includes(`href="${p}"`));
+  assert.ok(html[p].includes('href="outlook-reminders-not-showing.html"'));
+  const text = B.htmlToText(pick(html[p], /<main[^>]*>([\s\S]*?)<\/main>/));
+  assert.doesNotMatch(text, /\bcalls?\b|presenting|microphone|camera/i);
+  assert.match(text, /doesn't read Outlook for Mac itself/);
+});

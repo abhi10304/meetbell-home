@@ -258,9 +258,17 @@
     "best-meeting-reminder-apps.html": "golden",
     "press.html": "dusk",
     "meetbell-vs-ahem.html": "golden",
-    "meetbell-vs-in-your-face.html": "dusk"
+    "meetbell-vs-in-your-face.html": "dusk",
+    "outlook-reminders-not-showing-mac.html": "night"
   },
   "pictures": {
+      "outlook-reminders-not-showing-mac.html": {
+          "src": "img/1-sky-800.webp",
+          "srcset": "img/1-sky-800.webp 800w, img/1-sky.webp 1600w",
+          "width": 1600,
+          "height": 900,
+          "alt": "A plane flies across a document towing a reminder for a Teams meeting, with Join now, Snooze and Running late"
+      },
       "meetbell-vs-ahem.html": {
           "src": "img/1-sky-800.webp",
           "srcset": "img/1-sky-800.webp 800w, img/1-sky.webp 1600w",

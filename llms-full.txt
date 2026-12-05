@@ -1151,6 +1151,10 @@ Microsoft StoreMac App Store
 
 Not at all, behind other windows, silent, missing for a recurring meeting, or old ones that keep coming back: the fix for each.
 
+### Outlook for Mac reminders not showing
+
+Show Event Reminders, the Notification Center style, macOS notifications that stay, and Focus.
+
 ### New Outlook meeting reminders not working
 
 Calendar notifications, the Reminder style, reminders while new Outlook is closed, and banners that vanish.
@@ -1394,6 +1398,97 @@ More guides
 
 ---
 
+# Outlook for Mac reminders not showing? What to check
+
+Address: https://meetbell.accessisight.com/outlook-reminders-not-showing-mac.html
+
+Updated 6 December 2026 · by Abhishek Johri, who makes Meetbell
+
+Short answer: in Outlook for Mac, open Settings › Notifications & Sounds
+and check that Show Event Reminders is on. If reminders go to the macOS Notification Center,
+allow Outlook's notifications in System Settings and make them stay until you dismiss them. Then check that a
+Focus isn't silencing Outlook.
+
+This page is about Outlook on a Mac. On Windows, see Outlook reminder
+not popping up (classic Outlook) or new Outlook reminders not
+working.
+
+## 1. Turn on event reminders
+
+- On the Outlook menu, choose Settings (Preferences in older versions), or press ⌘ ,.
+
+- Under Personal Settings, click Notifications & Sounds.
+
+- Check that Show Event Reminders is selected.
+
+A meeting whose reminder is set to None never reminds you: open it and, on the
+Appointment or Meeting tab, pick a reminder time, then Save &
+Close.
+
+## 2. Outlook's own window, or the Notification Center
+
+In the same place, Events Reminder Style decides where reminders appear: Outlook
+Built-in (Outlook's own reminder window) or macOS Notification Center. Microsoft added
+the choice to the new Outlook for Mac in version 16.65. If you choose the Notification Center, macOS decides
+whether the reminder shows and for how long, so the next step matters.
+
+## 3. Let macOS show Outlook's notifications, and keep them on screen
+
+- Choose Apple menu › System Settings, then click Notifications in the sidebar.
+
+- Click Microsoft Outlook and turn its notifications on.
+
+- Set the notification style to Persistent (called Alerts in older versions of macOS). Temporary notifications (Banners) "disappear after a while", Apple says; persistent ones "remain until you dismiss them".
+
+## 4. A Focus is silencing Outlook
+
+While a Focus such as Do Not Disturb is on, macOS holds back notifications from apps it doesn't allow. To turn
+a Focus off, click Control Center in the menu bar, then click the Focus. To let Outlook through, open
+System Settings › Focus, click the Focus, then Allowed Apps; choose
+Allow Some Apps from the Notifications menu, click the Add button and add Microsoft Outlook.
+
+## 5. The reminder makes no sound
+
+In Settings › Notifications & Sounds, under Sounds, select the
+Reminder check box.
+
+## 6. When Outlook shows reminders
+
+"Outlook displays scheduled reminders when your computer is running, even when you are not using Outlook,"
+Microsoft says; a reminder due while the Mac was off appears once it is on again.
+
+## If it still doesn't show
+
+[Picture: A plane flies across a document towing a reminder for a Teams meeting, with Join now, Snooze and Running late]
+
+Microsoft StoreMac App Store
+
+If reminders still slip by, a reminder that crosses your screen is harder to miss. Meetbell (free, Windows and
+Mac) flies a small plane across the top of your screen a few minutes before each meeting, towing its name and a
+Join now button. It is not a macOS notification, so the notification style doesn't hide it.
+
+How it reads your calendar on a Mac: it doesn't read Outlook for Mac itself. It reads your Microsoft 365 or
+Outlook.com calendar after you sign in with Microsoft (some companies ask IT to approve that first), the
+calendars in Apple's Calendar app, or a calendar link. More: Meetbell,
+the meeting reminder app for Mac.
+
+## Sources
+
+Each page checked on 6 December 2026:
+
+- Microsoft Support, Turn off reminders and reminder sounds in Outlook for Mac (the Reminder sound, a reminder set to None, when reminders show)
+
+- Microsoft 365 Insider blog, See your meeting reminders in the macOS Notification Center (Show Event Reminders, Events Reminder Style, version 16.65)
+
+- Apple Support, Change Notifications settings on Mac
+
+- Apple Support, Turn a Focus on or off on Mac and Set up a Focus on Mac (Allowed Apps)
+
+Get Meetbell, free
+More guides
+
+---
+
 # Outlook reminder doesn't pop up? What to check
 
 Address: https://meetbell.accessisight.com/outlook-reminders-not-showing.html
@@ -1405,7 +1500,7 @@ File › Options › Advanced › Show reminders on top of other windows. In the
 on Settings › General › Notifications › Calendar and pick how reminders appear. Then make sure
 Do not disturb, in Windows or in Teams, isn't holding them back.
 
-Find your problem below; each part has the steps for classic Outlook, the new Outlook and Windows.
+Find your problem below; each part has the steps for classic Outlook, the new Outlook and Windows. Outlook on a Mac? See Outlook for Mac reminders not showing.
 
 - The reminder doesn't pop up at all
 
