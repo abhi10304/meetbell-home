@@ -67,7 +67,7 @@ A widget with your next meeting, the weather and the air quality, plus a boardin
 
 ### 25 festivals
 
-Each has its own animation and sound. On Diwali, Holi, Eid, Christmas, Lunar New Year, Halloween and India's national days the plane wears its own colours.
+Each has its own animation and sound. On Diwali, Holi, Eid, Christmas, Lunar New Year, Halloween and India's national days the plane wears its own colors.
 
 Everything Meetbell does
 
@@ -414,7 +414,7 @@ A real flight, recorded from the app: the plane arrives, its card comes down, Jo
 
 Join now opens Teams and Zoom meetings straight in their desktop apps (no "Open Microsoft
 Teams?" browser step) when they are installed, and Google Meet, Webex, Slack and other links in your browser.
-Meetbell 1.1.4 recognises 24 other services too, from GoTo Meeting and Jitsi to Whereby, Zoho Meeting and
+Meetbell 1.1.4 recognizes 24 other services too, from GoTo Meeting and Jitsi to Whereby, Zoho Meeting and
 JioMeet, plus your company's own meeting sites (Settings › Joining), and it opens the real meeting behind a link
 wrapped by Outlook's Safe Links or Proofpoint. A meeting without a link shows its room instead. You can also join from the morning boarding pass, the widget or the tray.
 
@@ -528,7 +528,7 @@ Microsoft StoreMac App Store
 
 - Diwali: maroon and marigold, a rangoli round the emblem, diyas along the window row; fireworks.
 
-- Holi: gulal colour sweeping the fuselage; clouds of colour.
+- Holi: gulal color sweeping the fuselage; clouds of color.
 
 - Republic Day and Independence Day: a saffron, white and green sash; fireworks and kites.
 
@@ -808,7 +808,7 @@ Microsoft StoreMac App Store
 
 Each describes itself for ADHD or time blindness on its own page (checked 5 December 2026):
 
-- NextUp Alert (free, Windows): a colour-coded countdown in the taskbar, popups and spoken reminders.
+- NextUp Alert (free, Windows): a color-coded countdown in the taskbar, popups and spoken reminders.
 
 - Ahem! ($12.99 once; Windows and Mac): a full-screen reminder with a countdown.
 
@@ -1202,7 +1202,7 @@ See every feature
 
 Address: https://meetbell.accessisight.com/never-miss-a-zoom-meeting.html
 
-Updated 8 November 2026 · by Abhishek Johri
+Updated 5 December 2026 · by Abhishek Johri
 
 First turn on Zoom's own reminder: in the Zoom Workplace desktop app, click your profile picture, then
 Settings › Notification & sounds, and under Send desktop notifications for
@@ -1224,7 +1224,7 @@ Microsoft StoreMac App Store
 
 - Under Send desktop notifications for, turn on Upcoming meetings, and pick how many minutes before from the drop-down if you want it earlier.
 
-Zoom's help says a greyed-out option has been locked at your account or group level, so ask whoever runs your
+Zoom's help says a grayed-out option has been locked at your account or group level, so ask whoever runs your
 company's Zoom account.
 It is a desktop notification, so Windows' Do not disturb can hold it back (see
 the Windows settings).
@@ -1384,7 +1384,7 @@ More guides
 
 Address: https://meetbell.accessisight.com/outlook-reminders-not-showing.html
 
-Updated 3 December 2026 · by Abhishek Johri, who makes Meetbell
+Updated 5 December 2026 · by Abhishek Johri, who makes Meetbell
 
 Short answer: first check the meeting has a reminder. In classic Outlook, turn on
 File › Options › Advanced › Show reminders on top of other windows. In the new Outlook, turn
@@ -1419,7 +1419,7 @@ Start with the meeting itself, then the app's switch for reminders.
 
 - Is the meeting in your own calendar? If it is only in a calendar someone shared with you, accept the invitation (or copy the meeting) into your own calendar and give it a reminder there.
 
-Classic Outlook's Reminders window is part of Outlook, so keep Outlook open (minimised is fine). The new Outlook
+Classic Outlook's Reminders window is part of Outlook, so keep Outlook open (minimized is fine). The new Outlook
 can notify you while it is closed; the steps are in
 new Outlook meeting reminders not working.
 
@@ -1626,7 +1626,7 @@ what to use instead of MeetingBar.
 ## QuakPit
 
 What it is: "a little duck in a plane flies across your screen", towing a banner with your
-meeting; Pro adds more characters, plane colours, banner themes and several calendars at once.
+meeting; Pro adds more characters, plane colors, banner themes and several calendars at once.
 Price: free, or $4.99 once for Pro. Platforms: Mac (Windows 10 and 11 coming soon).
 Calendars: an .ics link or iCloud (one calendar free); Google and Outlook later.
 Best for: Mac users who want a playful reminder with a character.
@@ -1647,7 +1647,7 @@ who want a calendar in the menu bar that also reminds them.
 
 ## NextUp Alert
 
-What it is: a taskbar icon that counts down and changes colour as a meeting nears, pop-ups over
+What it is: a taskbar icon that counts down and changes color as a meeting nears, pop-ups over
 every window, full-screen apps and shared screens included, and spoken countdowns. Price: free on
 the Microsoft Store; an AI day forecast and AI voices are paid extras. Platforms: Windows 10 and 11, Arm64 too.
 Calendars: Google, Outlook / Microsoft 365. Best for: a free
@@ -1812,7 +1812,7 @@ Microsoft StoreMac App Store
 
 | Ahem! | A semi-transparent reminder over the whole screen with a live countdown and a day timeline | $12.99 once (bought on its site, Windows and Mac) | Google Calendar, Outlook / Microsoft 365, iCloud | Windows, Mac; iPhone, iPad and Watch (a separate app)
 
-| NextUp Alert | A colour-coded taskbar countdown, popups over other windows (full-screen apps too) and spoken reminders | Free; paid AI extras | Google, Outlook / Microsoft 365 | Windows 10 and 11, Arm64 too
+| NextUp Alert | A color-coded taskbar countdown, popups over other windows (full-screen apps too) and spoken reminders | Free; paid AI extras | Google, Outlook / Microsoft 365 | Windows 10 and 11, Arm64 too
 
 | Aligrio | A countdown in the menu bar, then a full-screen overlay with the meeting, a join button and snooze | A$10 once after a 30-day trial; one computer per license | Google, Outlook.com, Microsoft 365, classic Outlook for Windows, Apple Calendar | macOS 13 or later, Windows 10 (1903) and 11
 
@@ -1878,7 +1878,7 @@ Updated 5 December 2026 · by Abhishek Johri, who makes Meetbell
 The question here: What does MeetingBar's job on Windows, where MeetingBar doesn't run? The other comparisons: The best meeting reminder apps · Full-screen reminder apps for Windows · Meetbell vs Windows, Outlook and Teams.
 
 There is no Windows version of MeetingBar. Its own page describes it as a macOS menu-bar app; Dato, the
-other favourite, is Mac-only too, and QuakPit, whose plane flies across a Mac's screen, says its Windows version
+other favorite, is Mac-only too, and QuakPit, whose plane flies across a Mac's screen, says its Windows version
 is "coming soon". On Windows, apps that show your next meeting and join it in one click include Meetbell (free,
 Windows and Mac), NextUp Alert (free, a countdown in the taskbar), Ahem! (one payment for Windows and Mac) and
 In Your Face (a free trial, then paid).
@@ -1909,7 +1909,7 @@ Prices and platforms as each app's own page gave them on 5 December 2026.
 
 | Meetbell | A small plane flies across the screen towing a card with Join now; a widget and the tray show what is next | Free | Microsoft 365, classic Outlook, Google (private address), iCloud, CalDAV, .ics links
 
-| NextUp Alert | A colour-coded countdown in the taskbar, popups over other windows, spoken reminders | Free; paid AI extras | Google, Outlook / Microsoft 365
+| NextUp Alert | A color-coded countdown in the taskbar, popups over other windows, spoken reminders | Free; paid AI extras | Google, Outlook / Microsoft 365
 
 | Ahem! | A semi-transparent full-screen reminder with a countdown and a day timeline | $12.99 once (bought on its site, Windows and Mac) | Google Calendar, Outlook / Microsoft 365, iCloud
 
@@ -1962,7 +1962,7 @@ What Meetbell does
 
 Address: https://meetbell.accessisight.com/accessibility.html
 
-Updated 3 December 2026 · by Abhishek Johri
+Updated 5 December 2026 · by Abhishek Johri
 
 Meetbell, the app and this site, aims to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA.
 A reminder is no use if you can't use it. Meetbell works with a screen reader, with the keyboard alone, in a
@@ -1976,13 +1976,13 @@ Microsoft StoreMac App Store
 
 - Keyboard. Every button on the card has a shortcut: Alt+Shift+J, S, L and X on Windows, ⌥⌘J, S, L and X on a Mac; Alt+Shift+N (⌃⌥⌘N) joins your next meeting from any app; Alt+Shift+M (⌥⌘M) moves the keyboard to the card, Tab goes between its buttons and Esc gives the keyboard back to your app. You can change or turn off each shortcut. Every window works with the keyboard alone and shows where the focus is.
 
-- Contrast themes. With a Windows contrast theme (forced colours) the windows and the card use the theme's own colours and real borders.
+- Contrast themes. With a Windows contrast theme (forced colors) the windows and the card use the theme's own colors and real borders.
 
 - Reduced motion and transparency. The app follows the system's settings: with reduced motion the planes fade in and out instead of flying, with no confetti, swinging or blinking lights; with reduced transparency the glass becomes solid.
 
 - Text size. The card's text comes in four sizes (Settings › Accessibility & keyboard); windows zoom with Ctrl and + or −.
 
-- Colour. Text is at least 4.5:1 against its background, and meaning never rests on colour or sound alone.
+- Color. Text is at least 4.5:1 against its background, and meaning never rests on color or sound alone.
 
 - Languages. 24 languages, Arabic and Urdu laid out right to left.
 
@@ -2021,10 +2021,10 @@ Address: https://meetbell.accessisight.com/for-it.html
 
 Last updated: 3 December 2026
 
-Someone at your organisation asked to use Meetbell, a free desktop app for Windows and Mac (Microsoft Store and Mac App
+Someone at your organization asked to use Meetbell, a free desktop app for Windows and Mac (Microsoft Store and Mac App
 Store) that flies a small animated reminder across the screen before each meeting,
 with a button to join it. To read their calendar it signs in with Microsoft, and your tenant asks an
-administrator to approve that once. One approval covers everyone in your organisation.
+administrator to approve that once. One approval covers everyone in your organization.
 
 ## What it asks for
 
@@ -2109,7 +2109,7 @@ HKLM\SOFTWARE\Policies\Meetbell when it starts and when its Settings window open
 
 - Mac (Jamf, Intune, Kandji, Mosyle, Workspace ONE): Meetbell.mobileconfig,
 a sample configuration profile for com.meetbell.app with every policy. Change its two
-identifiers and your organisation's name before you upload it. Key names are case-sensitive.
+identifiers and your organization's name before you upload it. Key names are case-sensitive.
 
 |
 
@@ -2117,7 +2117,7 @@ identifiers and your organisation's name before you upload it. Key names are cas
 
 | MicrosoftClientId | Microsoft sign-in uses your own app registration instead of Meetbell's: delegated Calendars.Read with openid, profile, email and offline_access; platform "Mobile and desktop applications", redirect URI http://localhost
 
-| MicrosoftTenant | Microsoft sign-in only for your organisation (a tenant ID, one of your domains, or organizations)
+| MicrosoftTenant | Microsoft sign-in only for your organization (a tenant ID, one of your domains, or organizations)
 
 | Sources | Which ways to connect a calendar are offered: microsoft, outlook, google, icloud, caldav, link, mac
 
@@ -2264,16 +2264,16 @@ Meetbell is a desktop app that reminds you of your meetings. It is built so that
 | Stored on your computer, encrypted by Windows (DPAPI) or the macOS Keychain. Sent only to Microsoft or Google. Removed when you sign out, and on Windows when you uninstall the app (see Your control). If you untick the calendar box on Google's consent page, Meetbell has nothing it may read and gives the sign-in back to Google at once (a revoke request to oauth2.googleapis.com).
 
 | Your account's name and e-mail address (only if you sign in with Microsoft or Google)
-| To show which account is connected, put your first name on the boarding pass, and recognise meetings you declined
+| To show which account is connected, put your first name on the boarding pass, and recognize meetings you declined
 | Stored on your computer, encrypted with the sign-in. Never sent anywhere.
 
 | The e-mail address you sign in with (only when you press a sign-in button)
 | So Microsoft's or Google's sign-in page opens on that account, in your language, without asking you for it again
-| Sent only to Microsoft or Google, as part of the sign-in page that opens in your browser: the address you typed or picked (login_hint); for a Microsoft work account also your organisation's tenant ID when Meetbell knows it (domain_hint); and Meetbell's language (ui_locales for Microsoft, hl for Google). Nothing is sent before you press the button.
+| Sent only to Microsoft or Google, as part of the sign-in page that opens in your browser: the address you typed or picked (login_hint); for a Microsoft work account also your organization's tenant ID when Meetbell knows it (domain_hint); and Meetbell's language (ui_locales for Microsoft, hl for Google). Nothing is sent before you press the button.
 
 | The domain of the e-mail address you type to connect a calendar (only after you press Continue)
 | To find out which service holds your calendar (Microsoft 365, Google Workspace, iCloud, Zoho, a CalDAV server…), so you don't have to know
-| For Gmail, Outlook.com, iCloud, Yahoo, Fastmail, Zoho, GMX, WEB.DE and Proton addresses, nothing: Meetbell knows them. For any other address, only its domain (the part after the @), never the address itself: Microsoft's public sign-in service (login.microsoftonline.com) is asked whether it is a Microsoft 365 organisation, and your DNS resolver (usually your internet provider's or your company's) for the domain's mail servers (an MX lookup). If neither tells, your DNS resolver is asked for the domain's calendar server (_caldavs._tcp.<domain>), and https://<domain>/.well-known/caldav is asked, without any user name or password, whether it has one.
+| For Gmail, Outlook.com, iCloud, Yahoo, Fastmail, Zoho, GMX, WEB.DE and Proton addresses, nothing: Meetbell knows them. For any other address, only its domain (the part after the @), never the address itself: Microsoft's public sign-in service (login.microsoftonline.com) is asked whether it is a Microsoft 365 organization, and your DNS resolver (usually your internet provider's or your company's) for the domain's mail servers (an MX lookup). If neither tells, your DNS resolver is asked for the domain's calendar server (_caldavs._tcp.<domain>), and https://<domain>/.well-known/caldav is asked, without any user name or password, whether it has one.
 
 | The accounts already set up on this computer (Windows): the work or school account Windows or Office is signed in with, the Microsoft account Windows uses, and classic Outlook's accounts
 | To offer them in the Calendars window, so you can connect one with a click
@@ -2296,8 +2296,8 @@ Meetbell is a desktop app that reminds you of your meetings. It is built so that
 | macOS asks you first, and you can turn it off in System Settings › Privacy & Security › Calendars. Read on your Mac; nothing is sent anywhere.
 
 | Your work e-mail domain (only if you use "Ask IT" or the admin-approval link in the Calendars window)
-| To find your organisation's Microsoft tenant, so the approval link goes to the right place
-| Sent to Microsoft's public sign-in service (login.microsoftonline.com), which answers with the organisation's ID. Nothing else is sent.
+| To find your organization's Microsoft tenant, so the approval link goes to the right place
+| Sent to Microsoft's public sign-in service (login.microsoftonline.com), which answers with the organization's ID. Nothing else is sent.
 
 | What's on your clipboard (only in the Calendars window)
 | To paste an app password for you, and to offer a Google secret address you have just copied
@@ -2327,8 +2327,8 @@ Meetbell is a desktop app that reminds you of your meetings. It is built so that
 | To read the reminder, or your day, aloud
 | Spoken on your computer, only with a voice that runs on it: a voice that would send the words to an online service is never used. Nothing is sent or recorded.
 
-| Settings your organisation chose for Meetbell (only if your IT department sets any)
-| To follow them: a setting your organisation set shows "Set by your organization" in Settings
+| Settings your organization chose for Meetbell (only if your IT department sets any)
+| To follow them: a setting your organization set shows "Set by your organization" in Settings
 | Read on your computer: on Windows from HKLM\SOFTWARE\Policies\Meetbell in the registry, without changing it, when Meetbell starts and when Settings opens; on a Mac from the app's managed preferences (a configuration profile). The last ones read are kept in the app's folder. Nothing is sent.
 
 | Your settings, frequent-flyer miles, the reminders you add, today's meeting log, a count-only summary of past days (how many meetings, how many on time; no titles or people) and the recurring series you mute
@@ -2446,7 +2446,7 @@ Microsoft StoreMac App Store
 
 - The boarding pass waits for a call to end before it opens by itself (Windows), and hides from screen sharing like the planes.
 
-- Settings › General › About lists the open-source licences of the parts Meetbell is built with.
+- Settings › General › About lists the open-source licenses of the parts Meetbell is built with.
 
 - For IT teams: new policies for meeting sites, "Open link" and apps that are not calls.
 

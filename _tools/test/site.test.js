@@ -394,7 +394,7 @@ test("each store's version is one switch (winNext.live, macNext.live): until the
   assert.ok(B.htmlToText(off['download.html']).includes('(version 1.1.4; 1.2.0 is coming soon)'));
   assert.ok(B.htmlToText(off['faq.html']).includes('Windows 1.1.4 (1.2.0 coming soon) · Mac 9.9.8 (9.9.9 coming soon) · site updated'), 'the footer, off');
   assert.ok(!off['changelog.html'].includes('id="v1-2-0"') && !off['features.html'].includes('id="never-miss"'), "off: no 1.2.0 entry or feature yet");
-  assert.ok(B.htmlToText(off['features.html']).includes('Meetbell 1.1.4 recognises 24 other services'), 'off: the services of the live version');
+  assert.ok(B.htmlToText(off['features.html']).includes('Meetbell 1.1.4 recognizes 24 other services'), 'off: the services of the live version');
   assert.match(B.htmlToText(off['meeting-reminder-app-mac.html']), /It doesn't take over the whole screen/);
   const on = build(true);
   for (const [f, t] of Object.entries(on)) assert.doesNotMatch(t, /\d+\.\d+\.\d+ (is )?coming soon/i, `${f}: no version "coming soon" once it is live`);
@@ -402,7 +402,7 @@ test("each store's version is one switch (winNext.live, macNext.live): until the
   assert.ok(B.htmlToText(on['faq.html']).includes('Windows 1.2.0 · Mac 9.9.9 · site updated'), 'the footer, on');
   assert.ok(on['changelog.html'].includes('id="v1-2-0"') && on['changelog.html'].includes('id="v1-1-4"'), 'on: the 1.2.0 entry above 1.1.4');
   assert.ok(on['features.html'].includes('id="never-miss"'), 'on: never-miss mode on the features page');
-  assert.ok(B.htmlToText(on['features.html']).includes('Meetbell 1.2.0 recognises 32 other services'), 'on: the services of 1.2.0');
+  assert.ok(B.htmlToText(on['features.html']).includes('Meetbell 1.2.0 recognizes 32 other services'), 'on: the services of 1.2.0');
   assert.match(B.htmlToText(on['index.html']), /Never miss a meeting/);
   assert.match(B.htmlToText(on['meeting-reminder-app-mac.html']), /Return joins/);
   for (const [f, t] of Object.entries(on)) assert.doesNotMatch(t, /whole screen: the plane|Fly where you like/, `${f}: the words of 1.1.4 are gone`);
@@ -698,4 +698,14 @@ test('the IT page says how to deploy (Intune, winget, no admin rights or ports) 
   for (const s of ['Microsoft Store app (new)', '9P13SJFZP6DD', CONFIG.winget, 'no administrator rights', 'no network ports']) assert.ok(text.includes(s), s);
   const row = B.htmlToText(pick(html['for-it.html'], /(<tr><th scope="row" data-th="Policy"><code>MicrosoftClientId[\s\S]*?<\/tr>)/));
   for (const s of ['Calendars.Read', 'offline_access', 'Mobile and desktop', 'http://localhost']) assert.ok(row.includes(s), s);
+});
+
+// One voice: American spelling, as the app's store words (voice rule 6). A short list of the British forms that crept in.
+test('the pages spell the American way (organization, recognize, color, favorite, license, canceled)', () => {
+  const BRITISH = /\b(organis(e|es|ed|ing|ation|ations)|recognis(e|es|ed|ing)|colou?rs?(?<!colors?)|colour[\w-]*|favourite|licences?|cancelled|cancelling|minimised|greyed)\b/i;
+  for (const p of PAGES) {
+    const m = B.htmlToText(html[p]).match(BRITISH);
+    assert.equal(m && m[0], null, `${p}: "${m && m[0]}"`);
+  }
+  for (const f of ['llms.txt', 'llms-full.txt']) assert.doesNotMatch(read(f), BRITISH, f);
 });

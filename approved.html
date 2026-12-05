@@ -4,10 +4,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Meetbell approved</title>
-    <meta name="description" content="Meetbell has been approved for your organisation: everyone there can now sign in with their work account in Meetbell’s Calendars window." />
+    <meta name="description" content="Meetbell has been approved for your organization: everyone there can now sign in with their work account in Meetbell’s Calendars window." />
     <meta name="robots" content="noindex" />
     <link rel="canonical" href="https://meetbell.accessisight.com/approved.html" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-IfSVIvBTOI6SxroRquOEhP06J+x+DFtuBhgFPfOlO4g='; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-eeYLvWME/UmKtq354hfN3H3C12eiDgZtYXQkKzLfdfo='; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="color-scheme" content="dark" />
 <meta name="theme-color" content="#0b1030" />
@@ -19,7 +19,7 @@
 <meta property="og:site_name" content="Meetbell" />
 <meta property="og:locale" content="en_US" />
 <meta property="og:title" content="Meetbell approved" />
-<meta property="og:description" content="Meetbell has been approved for your organisation: everyone there can now sign in with their work account in Meetbell’s Calendars window." />
+<meta property="og:description" content="Meetbell has been approved for your organization: everyone there can now sign in with their work account in Meetbell’s Calendars window." />
 <meta property="og:url" content="https://meetbell.accessisight.com/approved.html" />
 <meta property="og:image" content="https://meetbell.accessisight.com/img/og.jpg" />
 <meta property="og:image:type" content="image/jpeg" />
@@ -28,7 +28,7 @@
 <meta property="og:image:alt" content="Meetbell approved" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Meetbell approved" />
-<meta name="twitter:description" content="Meetbell has been approved for your organisation: everyone there can now sign in with their work account in Meetbell’s Calendars window." />
+<meta name="twitter:description" content="Meetbell has been approved for your organization: everyone there can now sign in with their work account in Meetbell’s Calendars window." />
 <meta name="twitter:image" content="https://meetbell.accessisight.com/img/og.jpg" />
   </head>
   <body>
@@ -42,7 +42,7 @@
       <main id="main" class="doc">
         <h1 id="title">Meetbell is approved ✈</h1>
         <p id="text">
-          Thank you. Everyone in your organisation can now open Meetbell › Calendars › <strong>Continue with
+          Thank you. Everyone in your organization can now open Meetbell › Calendars › <strong>Continue with
           Microsoft</strong> and sign in with their work account. No further approval is needed.
         </p>
         <p class="muted">You can close this page.</p>
@@ -108,12 +108,12 @@
 </footer>
     </div>
     <script>
-      // Microsoft returns ?admin_consent=True on success, or ?error=… if the approval was cancelled or failed.
+      // Microsoft returns ?admin_consent=True on success, or ?error=… if the approval was canceled or failed.
       const q = new URLSearchParams(location.search);
       if (q.get('error')) {
         document.getElementById('title').textContent = 'Meetbell was not approved';
         document.getElementById('text').textContent =
-          'The approval was cancelled or didn’t complete' +
+          'The approval was canceled or didn’t complete' +
           (q.get('error_description') ? ': ' + q.get('error_description') : '.') +
           ' You can try again with the same link, signed in as an administrator.';
       }
