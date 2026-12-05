@@ -709,3 +709,12 @@ test('the pages spell the American way (organization, recognize, color, favorite
   }
   for (const f of ['llms.txt', 'llms-full.txt']) assert.doesNotMatch(read(f), BRITISH, f);
 });
+
+// Voice rule 7 (no "can't miss" promises), and the comparisons' year from one setting (config.compareYear) (P3).
+test('no page promises a reminder "you can\'t miss"; the comparisons name the year from the config', () => {
+  for (const p of PAGES) assert.doesNotMatch(B.htmlToText(html[p]), /can[’']t miss|cannot miss/i, p);
+  for (const p of ['best-meeting-reminder-apps.html', 'full-screen-meeting-reminder-windows.html', 'meetingbar-for-windows.html']) {
+    assert.ok(pick(html[p], /<title>([^<]*)<\/title>/).includes(`(${CONFIG.compareYear})`), p);
+  }
+  assert.ok(pick(html['best-meeting-reminder-apps.html'], /<h1>([^<]*)<\/h1>/).endsWith(`in ${CONFIG.compareYear}`));
+});

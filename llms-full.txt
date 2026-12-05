@@ -404,7 +404,7 @@ The card: the meeting, its start, Join now, Snooze and Running late.
 
 - Meetings at the same time arrive together in formation (up to three planes), and overlapping meetings get a Double-booked badge.
 
-- In your real sky: golden at sunset, cabin lights at night, into a cloud that matches the weather. Each meeting service has its own plane with its name painted on the side.
+- In your real sky: golden at sunset, cabin lights at night, into a cloud that matches the weather. Teams, Zoom, Meet, Webex and Slack have their own colors, and an online meeting's plane carries its service's name on the side.
 
 - Offline and asleep: reminders keep working offline and through sleep; one due while your screen is locked waits and flies when you are back, and none flies for a meeting that is already over.
 
@@ -1068,7 +1068,7 @@ More guides
 
 Address: https://meetbell.accessisight.com/guide-teams-meeting-reminder.html
 
-Updated 23 November 2026 · by Abhishek Johri
+Updated 5 December 2026 · by Abhishek Johri
 
 Install Meetbell (free), let it read your Teams meetings from Outlook (classic) on the same PC with no sign-in,
 or from your Microsoft 365 calendar, and a plane flies across your screen 5 and 1 minutes before each meeting.
@@ -1206,8 +1206,8 @@ Updated 5 December 2026 · by Abhishek Johri
 
 First turn on Zoom's own reminder: in the Zoom Workplace desktop app, click your profile picture, then
 Settings › Notification & sounds, and under Send desktop notifications for
-turn on Upcoming meetings. If small notifications still slip past you, add a reminder you
-can't miss: Meetbell (free, Windows and Mac) reads your calendar, flies a plane across your screen before each
+turn on Upcoming meetings. If small notifications still slip past you, add a reminder that
+is hard to miss: Meetbell (free, Windows and Mac) reads your calendar, flies a plane across your screen before each
 Zoom meeting, and its Join now opens the meeting straight in the Zoom app.
 
 [Picture: A plane at golden hour, lit warm by the setting sun, towing a reminder for a Zoom client call]
@@ -1229,7 +1229,7 @@ company's Zoom account.
 It is a desktop notification, so Windows' Do not disturb can hold it back (see
 the Windows settings).
 
-## A reminder you can't miss, from your calendar
+## A reminder that's hard to miss, from your calendar
 
 ### Install Meetbell
 

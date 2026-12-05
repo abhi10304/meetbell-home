@@ -31,6 +31,8 @@
 //   %MODIFIED% %MODIFIED_LONG%        when THIS page's text last changed (its dateline, its sitemap lastmod)
 //   %CHECKED% %CHECKED_LONG%          when other products' facts were last checked on their own pages: this page's
 //                                     date in config.competitorsCheckedOn, else config.competitorsChecked
+//   %COMPARE_YEAR%   the year in the comparisons' titles and h1 (config.compareYear): change it after re-checking the
+//                    rivals in January
 //   %SENTENCE%       the one sentence that says what Meetbell is (llms.txt, About, the Organization data, listings)
 //   %RIVAL_<ID>_<FIELD>%   other products' facts, typed once (config.rivals: name, price, platforms, calendars, any
 //                    other text, the page they come from and the day it was read; CHECKED_LONG in words), so a price
@@ -646,6 +648,8 @@ function siteVars(config) {
     UPDATED_LONG: longDate(config.updated),
     CHECKED: config.competitorsChecked,
     CHECKED_LONG: longDate(config.competitorsChecked),
+    // the year in the comparisons' titles: change it after re-checking the rivals in January
+    COMPARE_YEAR: config.compareYear || String(new Date(config.updated).getUTCFullYear()),
     SENTENCE: config.sentence,
     MAC_SHARE: config.macShare,
     ORG_JSONLD: jsonLd(organization(config)),
