@@ -1197,6 +1197,14 @@ The Mac menu-bar apps people ask about, and what does the same job on Windows.
 
 What each built-in reminder does when you are busy, focused or sharing your screen.
 
+### Meetbell vs Ahem!
+
+A see-through reminder over the whole screen, or a plane across the top: price, calendars and privacy.
+
+### Meetbell vs In Your Face
+
+A screen blocker on your computer, phone and watch, or a free plane with Join: price, calendars and privacy.
+
 Get Meetbell, free
 See every feature
 
@@ -1542,7 +1550,7 @@ Microsoft 365, Google and iCloud. (I make Meetbell, one of them.)
 
 I make Meetbell, one of the apps below, so read its entry with that in mind. Every other entry comes only from that app's own page or store listing (one from AlternativeTo, as noted), read on 5 December 2026; the links are under Sources. Where another app does something better, I say so.
 
-The question here: Which meeting reminder app suits you, on Windows or on a Mac? The other comparisons: Full-screen reminder apps for Windows · MeetingBar for Windows · Meetbell vs Windows, Outlook and Teams.
+The question here: Which meeting reminder app suits you, on Windows or on a Mac? The other comparisons: Full-screen reminder apps for Windows · MeetingBar for Windows · Meetbell vs Windows, Outlook and Teams · Meetbell vs Ahem! · Meetbell vs In Your Face.
 
 [Picture: A plane flies across a document towing a reminder for a Teams meeting, with Join now, Snooze and Running late]
 
@@ -1726,7 +1734,7 @@ Windows, Outlook and Teams remind you of meetings for free, with banners or a re
 Do not disturb can hide and other windows can cover. Meetbell adds a plane that crosses the screen with
 a Join button, and comes small and quiet while you are on a call or presenting. (I make Meetbell.)
 
-The question here: What do Windows, Outlook and Teams already remind you of, and what does Meetbell add? The other comparisons: The best meeting reminder apps · Full-screen reminder apps for Windows · MeetingBar for Windows.
+The question here: What do Windows, Outlook and Teams already remind you of, and what does Meetbell add? The other comparisons: The best meeting reminder apps · Full-screen reminder apps for Windows · MeetingBar for Windows · Meetbell vs Ahem! · Meetbell vs In Your Face.
 
 [Picture: Three planes over a week calendar, one for each of three meetings at the same time]
 
@@ -1797,7 +1805,7 @@ flies a plane across the screen with a Join button.
 
 I make Meetbell, so read its row with that in mind. Every other row comes from that app's own page, checked on 5 December 2026 (links under Sources).
 
-The question here: Which Windows apps cover the whole screen before a meeting, and what do they cost? The other comparisons: The best meeting reminder apps · MeetingBar for Windows · Meetbell vs Windows, Outlook and Teams.
+The question here: Which Windows apps cover the whole screen before a meeting, and what do they cost? The other comparisons: The best meeting reminder apps · MeetingBar for Windows · Meetbell vs Windows, Outlook and Teams · Meetbell vs Ahem! · Meetbell vs In Your Face.
 
 NextUp Alert and Meetbell are free, Meeting Ringer is free for personal accounts, Meeting On Time costs
 $5 once, Ahem! $12.99 once, Aligrio A$10 once after a 30-day trial, and In Your Face
@@ -1876,6 +1884,151 @@ Compare with Windows' own reminders
 
 ---
 
+# Meetbell vs Ahem!
+
+Address: https://meetbell.accessisight.com/meetbell-vs-ahem.html
+
+Updated 6 December 2026 · by Abhishek Johri, who makes Meetbell
+
+Ahem! ($12.99 once) covers your whole screen with a see-through reminder before each
+meeting; Meetbell (free) flies a plane towing a card with Join across the top and leaves the rest
+of your screen to you. Both run on Windows and Mac and keep your calendar on your computer. (I make Meetbell.)
+
+I make Meetbell, so read what I say about it with that in mind. What this page says about Ahem! comes from its own page, read on 6 December 2026 (links under Sources).
+
+The question here: Ahem! or Meetbell, which reminder suits you? The other comparisons: The best meeting reminder apps · Full-screen reminder apps for Windows · MeetingBar for Windows · Meetbell vs Windows, Outlook and Teams · Meetbell vs In Your Face.
+
+[Picture: A plane flies across a document towing a reminder for a Teams meeting, with Join now, Snooze and Running late]
+
+Microsoft StoreMac App Store
+
+## Where Ahem! is better
+
+- It stops you. "Ahem! fills your screen", its page says, with "semi-transparent reminders" over any app. Meetbell's plane and card take part of the screen, and you can keep working around them.
+
+- Your phone and watch too. "Ahem for iOS works on iPhone, iPad and Apple Watch." Meetbell is for Windows and Mac only.
+
+- Made with ADHD in mind. Its page is written for "ADHD & neurodivergent folks who lose track of time".
+
+- One purchase for both computers. Bought on its site, $12.99 once covers Windows and Mac.
+
+## Where Meetbell is better
+
+- It costs nothing. Meetbell is free on both stores, with no in-app purchases and no subscription.
+
+- More calendars. Besides Google, Microsoft 365 and iCloud, Meetbell reads Outlook (classic) on the PC with no sign-in, Fastmail, Yahoo, Zoho, Nextcloud and any CalDAV or .ics calendar.
+
+- Quiet when you are busy. On Windows, it notices calls and presentations and then comes small and silent in a corner, hidden from the screen share.
+
+- More ways to answer. The card has Join now, Snooze and Running late, which drafts a "running 5 minutes late" note to the organizer: a Teams chat for Teams meetings, an e-mail for the others.
+
+## At a glance
+
+|
+
+| App | How it reminds you | Price | Platforms | Calendars | Privacy
+
+| Meetbell | A plane flies across the top of the screen towing a card with Join now, Snooze and Running late; 5 and 1 minutes before by default | Free | Windows, Mac | Microsoft 365, Outlook (classic) on the PC, Google (private address), iCloud, CalDAV services, .ics links | No servers, no account, no analytics
+
+| Ahem! | A semi-transparent reminder over the whole screen with a Join button, snooze and an optional sound; 10, 5 and 1 minutes before by default | $12.99 once (bought on its site, Windows and Mac) | Windows, Mac; iPhone, iPad and Watch (a separate app) | Google Calendar, Outlook / Microsoft 365, iCloud | "No servers", no account, no analytics, its page says
+
+Ahem!'s store versions cover one computer each and come with a free trial: 14 days on the Mac App Store, 15 on
+the Microsoft Store.
+
+## Which one fits you
+
+- You want to be stopped, and reminded on your phone: Ahem!.
+
+- You want to keep working, pay nothing, or your calendar is classic Outlook, CalDAV or a link: Meetbell.
+
+Every feature: Meetbell's features. More apps side by side:
+the best meeting reminder apps and
+full-screen reminder apps for Windows.
+
+## Sources
+
+Ahem!'s own page, read on 6 December 2026:
+
+- Ahem!: ahemapp.com (price, platforms, calendars, how it reminds, privacy)
+
+Get Meetbell, free
+See every feature
+
+---
+
+# Meetbell vs In Your Face
+
+Address: https://meetbell.accessisight.com/meetbell-vs-in-your-face.html
+
+Updated 6 December 2026 · by Abhishek Johri, who makes Meetbell
+
+In Your Face ($3.99 a month, $24.99 a year or $69 once) blocks your whole screen before each meeting;
+Meetbell (free) flies a plane towing a card with Join across the top and leaves the rest of your
+screen to you. Both read Google and Microsoft calendars on Windows and Mac. (I make Meetbell.)
+
+I make Meetbell, so read what I say about it with that in mind. What this page says about In Your Face comes from its own pages and its App Store listing, read on 6 December 2026 (links under Sources).
+
+The question here: In Your Face or Meetbell, which reminder suits you? The other comparisons: The best meeting reminder apps · Full-screen reminder apps for Windows · MeetingBar for Windows · Meetbell vs Windows, Outlook and Teams · Meetbell vs Ahem!.
+
+[Picture: A plane flies across a document towing a reminder for a Teams meeting, with Join now, Snooze and Running late]
+
+Microsoft StoreMac App Store
+
+## Where In Your Face is better
+
+- It stops you. "In Your Face blocks your entire screen just in time for the next meeting." Meetbell's plane and card take part of the screen, and you can keep working around them.
+
+- Your phone and watch too. It works on iPhone, iPad and Apple Watch, and reads Apple Calendar on Apple devices. Meetbell is for Windows and Mac only.
+
+- Made to your taste. Themes change how its alerts look, and you can pick its sounds.
+
+- Well rated. 4.5 stars from 98 ratings on the Mac App Store and an Editors' Choice badge.
+
+- Made with ADHD in mind. Its page calls it "ideal for ADHD, focus issues, and neurodivergent users experiencing time blindness."
+
+## Where Meetbell is better
+
+- It costs nothing. Meetbell is free on both stores, with no in-app purchases and no subscription. In Your Face's trial comes with a number of free alerts; once they are used up, it shows none until you buy it, its pricing page says.
+
+- No analytics. In Your Face's privacy policy names TelemetryDeck for analytics and Sentry for crash reports, and says your calendar's content isn't sent to them. Meetbell uses no analytics or crash-reporting service at all.
+
+- More calendars. Besides Google and Microsoft 365, Meetbell reads Outlook (classic) on the PC with no sign-in, and iCloud, Fastmail, Yahoo, Zoho, Nextcloud and any CalDAV or .ics calendar on Windows too.
+
+- Quiet when you are busy. On Windows, it notices calls and presentations and then comes small and silent in a corner, hidden from the screen share.
+
+## At a glance
+
+|
+
+| App | How it reminds you | Price | Platforms | Calendars | Privacy
+
+| Meetbell | A plane flies across the top of the screen towing a card with Join now, Snooze and Running late | Free | Windows, Mac | Microsoft 365, Outlook (classic) on the PC, Google (private address), iCloud, CalDAV services, .ics links | No servers, no account, no analytics
+
+| In Your Face | "Blocks your entire screen just in time for the next meeting"; supported video calls join straight from the alert | $3.99 a month, $24.99 a year or $69 once; free trial | Mac (macOS 14 or later), Windows (Microsoft Store), iPhone, iPad, Watch | Google and Microsoft accounts; Apple Calendar on Apple devices | Analytics by TelemetryDeck and crash reports by Sentry, without your calendar's content
+
+## Which one fits you
+
+- You want to be stopped, on your phone and watch too: In Your Face.
+
+- You want to keep working, pay nothing, or your calendar is classic Outlook, CalDAV or a link: Meetbell.
+
+Every feature: Meetbell's features. More apps side by side:
+the best meeting reminder apps and
+full-screen reminder apps for Windows.
+
+## Sources
+
+In Your Face's own pages and listing, read on 6 December 2026:
+
+- In Your Face: inyourface.app (how it reminds, platforms, calendars, themes and sounds), its pricing page (prices, the trial) and its privacy policy (last updated 9 November 2026)
+
+- Ratings: its Mac App Store listing; Windows through the Microsoft Store
+
+Get Meetbell, free
+See every feature
+
+---
+
 # MeetingBar for Windows: what to use instead
 
 Address: https://meetbell.accessisight.com/meetingbar-for-windows.html
@@ -1886,7 +2039,7 @@ MeetingBar has no Windows version; Dato is Mac-only, and QuakPit's Windows versi
 Windows, these show your next meeting and join it in one click: Meetbell (free), NextUp Alert (free), Ahem! (paid once, Windows and Mac) and In Your Face (a trial, then paid). (I make Meetbell, one of
 them.)
 
-The question here: What does MeetingBar's job on Windows, where MeetingBar doesn't run? The other comparisons: The best meeting reminder apps · Full-screen reminder apps for Windows · Meetbell vs Windows, Outlook and Teams.
+The question here: What does MeetingBar's job on Windows, where MeetingBar doesn't run? The other comparisons: The best meeting reminder apps · Full-screen reminder apps for Windows · Meetbell vs Windows, Outlook and Teams · Meetbell vs Ahem! · Meetbell vs In Your Face.
 
 [Picture: A computer desktop with a week calendar open; a plane painted Teams flies in towing a reminder card]
 

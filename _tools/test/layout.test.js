@@ -14,7 +14,7 @@ const ROOT = B.ROOT;
 const CONFIG = B.readConfig();
 const vars = B.siteVars(CONFIG);
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/\r\n/g, '\n');
-const GUIDES = ['guide-teams-meeting-reminder.html', 'outlook-reminders-not-showing.html', 'new-outlook-reminders-not-working.html', 'google-calendar-reminders-windows.html', 'never-miss-a-zoom-meeting.html', 'guide-icloud-calendar-windows.html', 'guide-caldav-calendars.html', 'adhd-meeting-reminders.html', 'best-meeting-reminder-apps.html', 'meetingbar-for-windows.html', 'compare-windows-notifications.html', 'full-screen-meeting-reminder-windows.html'];
+const GUIDES = ['guide-teams-meeting-reminder.html', 'outlook-reminders-not-showing.html', 'new-outlook-reminders-not-working.html', 'google-calendar-reminders-windows.html', 'never-miss-a-zoom-meeting.html', 'guide-icloud-calendar-windows.html', 'guide-caldav-calendars.html', 'adhd-meeting-reminders.html', 'best-meeting-reminder-apps.html', 'meetingbar-for-windows.html', 'compare-windows-notifications.html', 'full-screen-meeting-reminder-windows.html', 'meetbell-vs-ahem.html', 'meetbell-vs-in-your-face.html'];
 
 const page = (h2s) => `<body><main id="main" class="doc">\n        <h1>T</h1>\n        <p class="lead">L</p>\n${h2s.map((id) => `\n        <h2 id="${id}">Head ${id}</h2>\n        <p>x</p>`).join('')}\n      </main></body>`;
 

@@ -30,7 +30,9 @@
     "best-meeting-reminder-apps.html": "2026-12-05",
     "full-screen-meeting-reminder-windows.html": "2026-12-05",
     "meetingbar-for-windows.html": "2026-12-05",
-    "adhd-meeting-reminders.html": "2026-12-05"
+    "adhd-meeting-reminders.html": "2026-12-05",
+    "meetbell-vs-ahem.html": "2026-12-06",
+    "meetbell-vs-in-your-face.html": "2026-12-06"
   },
   "rivals": {
     "ahem": {
@@ -254,9 +256,25 @@
     "meeting-reminder-app-windows.html": "golden",
     "meeting-reminder-app-mac.html": "dusk",
     "best-meeting-reminder-apps.html": "golden",
-    "press.html": "dusk"
+    "press.html": "dusk",
+    "meetbell-vs-ahem.html": "golden",
+    "meetbell-vs-in-your-face.html": "dusk"
   },
   "pictures": {
+      "meetbell-vs-ahem.html": {
+          "src": "img/1-sky-800.webp",
+          "srcset": "img/1-sky-800.webp 800w, img/1-sky.webp 1600w",
+          "width": 1600,
+          "height": 900,
+          "alt": "A plane flies across a document towing a reminder for a Teams meeting, with Join now, Snooze and Running late"
+      },
+      "meetbell-vs-in-your-face.html": {
+          "src": "img/1-sky-800.webp",
+          "srcset": "img/1-sky-800.webp 800w, img/1-sky.webp 1600w",
+          "width": 1600,
+          "height": 900,
+          "alt": "A plane flies across a document towing a reminder for a Teams meeting, with Join now, Snooze and Running late"
+      },
       "guide-teams-meeting-reminder.html": {
           "src": "img/desk-800.webp",
           "srcset": "img/desk-800.webp 800w, img/desk.webp 1440w",

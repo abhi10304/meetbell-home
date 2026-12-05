@@ -254,7 +254,7 @@ test('the content pages: the nav offers Features, Guides, FAQ and Download; the 
   for (const p of ['features.html', 'download.html', 'faq.html', 'guides.html', 'changelog.html', 'about.html']) assert.ok(PAGES.includes(p), `${p} exists`);
   assert.match(html['index.html'], /<nav class="site-nav" aria-label="Site"><a href="features.html">Features<\/a><a href="guides.html"[^>]*>Guides<\/a><a href="faq.html">FAQ<\/a><a href="download.html">Download<\/a><\/nav>/);
   const hub = html['guides.html'];
-  for (const p of indexable.filter((f) => /^(guide-|best-|compare-|meetingbar-|outlook-|new-outlook-|full-screen-|google-|never-|adhd-)/.test(f))) {
+  for (const p of indexable.filter((f) => /^(guide-|best-|compare-|meetingbar-|outlook-|new-outlook-|full-screen-|google-|never-|adhd-|meetbell-vs-)/.test(f))) {
     assert.ok(hub.includes(`href="${p}"`), `guides.html links ${p}`);
   }
 });
@@ -543,7 +543,7 @@ test("every count of Meetbell's languages, festivals and meeting services comes 
     for (const sentence of list) {
       if (OTHER.test(sentence)) continue;
       // on a page that compares apps, a block that doesn't name Meetbell is about one of the others
-      if (/^(best-|full-screen-|meetingbar-|adhd-|compare-)/.test(f) && !/Meetbell/.test(sentence)) continue;
+      if (/^(best-|full-screen-|meetingbar-|adhd-|compare-|meetbell-vs-)/.test(f) && !/Meetbell/.test(sentence)) continue;
       for (const m of sentence.matchAll(/\b(\d+)(?:,| other)? (languages|festivals)\b|\b(\d+) (?:other (?:meeting )?services|others \()/g)) {
         const kind = m[2] || 'services';
         seen++;
@@ -566,7 +566,7 @@ test('the privacy line ("no account, no ads") is said once a page at most, and n
 test("other apps' facts come from the one rivals list: each table row says its price, platforms and calendars, dated the day its page was read, and links that page", () => {
   const rivals = CONFIG.rivals;
   assert.ok(Object.keys(rivals).length >= 10, 'every app the comparisons name');
-  const pages = ['best-meeting-reminder-apps.html', 'full-screen-meeting-reminder-windows.html', 'meetingbar-for-windows.html', 'adhd-meeting-reminders.html'];
+  const pages = ['best-meeting-reminder-apps.html', 'full-screen-meeting-reminder-windows.html', 'meetingbar-for-windows.html', 'adhd-meeting-reminders.html', 'meetbell-vs-ahem.html', 'meetbell-vs-in-your-face.html'];
   let cells = 0;
   for (const p of pages) {
     const main = pick(html[p], /<main[^>]*>([\s\S]*?)<\/main>/);
@@ -602,9 +602,10 @@ test('every content page ends with a next step: a pair of buttons after its text
 });
 
 // The owner's SEO list (GAP 3.3, 6 Dec 2026): the answer first, ending with the disclosure; then the callout and the
-// line that says which question the page answers and links the other three, before the first section.
-test('the four comparison pages: the answer first (ending "(I make Meetbell…)"), then the question line linking the other three; the app data names its version', () => {
-  const pages = ['best-meeting-reminder-apps.html', 'full-screen-meeting-reminder-windows.html', 'meetingbar-for-windows.html', 'compare-windows-notifications.html'];
+// line that says which question the page answers and links the others, before the first section (GAP 9 added the two
+// vs pages).
+test('the six comparison pages: the answer first (ending "(I make Meetbell…)"), then the question line linking the other five; the app data names its version', () => {
+  const pages = ['best-meeting-reminder-apps.html', 'full-screen-meeting-reminder-windows.html', 'meetingbar-for-windows.html', 'compare-windows-notifications.html', 'meetbell-vs-ahem.html', 'meetbell-vs-in-your-face.html'];
   for (const p of pages) {
     const main = pick(html[p], /<main[^>]*>([\s\S]*?)<\/main>/);
     const top = main.slice(main.indexOf('</h1>'), main.indexOf('<h2'));
@@ -798,3 +799,25 @@ test('the features page links to the ADHD page from its main text', () => {
   const main = pick(html['features.html'], /<main[^>]*>([\s\S]*?)<\/main>/);
   assert.match(main, /<p>[^<]*<a href="adhd-meeting-reminders\.html">Meeting reminders for ADHD and time blindness<\/a>/);
 });
+
+// GAP 9 (7.2): one page per rival, answering "X vs Meetbell" only: the rival's wins first, then Meetbell's, then one
+// table (price, platforms, calendars, how it reminds, privacy), Sources from its own pages, read on the page's date.
+test('the vs pages: the rival\'s wins first, one table with privacy, both in llms.txt and the guides hub', () => {
+  for (const [p, id] of [['meetbell-vs-ahem.html', 'ahem'], ['meetbell-vs-in-your-face.html', 'inyourface']]) {
+    const r = CONFIG.rivals[id];
+    const main = pick(html[p], /<main[^>]*>([\s\S]*?)<\/main>/);
+    const heads = [...main.matchAll(/<h2 id="([\w-]+)">([^<]*)<\/h2>/g)].map((m) => m[2].replace(/&amp;/g, '&'));
+    assert.deepEqual(heads.slice(0, 3), [`Where ${r.name} is better`, 'Where Meetbell is better', 'At a glance'], p);
+    assert.equal(heads[heads.length - 1], 'Sources', p);
+    const head = pick(main, /<h2 id="table">[\s\S]*?<thead>([\s\S]*?)<\/thead>/);
+    for (const th of ['How it reminds you', 'Price', 'Platforms', 'Calendars', 'Privacy']) assert.ok(head.includes(`<th>${th}</th>`), `${p}: ${th}`);
+    const rows = [...pick(main, /<tbody>([\s\S]*?)<\/tbody>/).matchAll(/<th scope="row" data-th="App">([^<]*)<\/th>/g)].map((m) => m[1]);
+    assert.deepEqual(rows, ['Meetbell', r.name], `${p}: Meetbell and ${r.name} only`);
+    assert.ok(B.checkedFor(CONFIG, p) >= r.checked, `${p}: read again for this page, on or after the list's ${r.checked}`);
+    assert.ok(read('llms.txt').includes(`${CONFIG.siteUrl}${p}`), `llms.txt lists ${p}`);
+    assert.ok(read('sitemap.xml').includes(`${CONFIG.siteUrl}${p}`), `sitemap lists ${p}`);
+    const words = B.htmlToText(pick(main, /<p class="lead">([\s\S]*?)<\/p>/)).split(/\s+/).length;
+    assert.ok(words <= 55, `${p}: ${words} words in the lead`);
+  }
+});
+
