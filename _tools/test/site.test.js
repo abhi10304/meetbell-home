@@ -611,3 +611,22 @@ test('the four comparison pages: the first paragraph says which question each an
   assert.equal(app.softwareVersion, B.winFacts(CONFIG).WIN_VERSION);
   assert.equal(app.featureList.some((f) => /Never miss a meeting/.test(f)), B.releaseFlags(CONFIG).win, 'never-miss mode in the feature list once 1.2.0 is out');
 });
+
+// The app's smart size (app/backend/logic/smart.js decideSize) puts the busy rule (a call, presenting, a full-screen app,
+// the I'm presenting switch) before the final-call and VIP rules: on a call even the final call comes small. A page may
+// say a final call or a VIP meeting comes big only for the other times (SW-1).
+const BUSY = /on a call|\bcalls\b|presenting|presentations?/i;
+const busyBigClaims = (text) => {
+  const sentences = [...text.matchAll(/[^.?!]*[.?!]/g)].map((m) => m[0].trim());
+  // a sentence about the final call or VIP coming big, in or right after one about calls or presenting
+  return sentences.filter((s, i) => /final call|VIP/i.test(s) && /\bbig\b/i.test(s) && (BUSY.test(s) || BUSY.test(sentences[i - 1] || '')))
+    .filter((s) => !/otherwise|other times|rest of the time|outside calls|even for the final call/i.test(s));
+};
+test('no page says a final call or a VIP meeting still comes big on a call or while presenting (the busy rule comes first)', () => {
+  for (const p of PAGES) {
+    const text = B.htmlToText(pick(html[p], /<main[^>]*>([\s\S]*?)<\/main>/) || '');
+    assert.deepEqual(busyBigClaims(text), [], p);
+  }
+  for (const f of ['llms.txt', 'llms-full.txt']) assert.deepEqual(busyBigClaims(read(f)), [], f);
+  assert.equal(busyBigClaims('On Windows, when you are on a call, it comes small. A final call or a VIP meeting still flies big.').length, 1, 'the check itself');
+});

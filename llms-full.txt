@@ -51,7 +51,7 @@ The meeting's name, when it starts, and a Join now button. It flies in your real
 
 ### Quiet on calls
 
-On Windows, when you are on a call or presenting, it comes small and silent in a corner, and people watching your screen don't see it. A final call or a VIP meeting still flies big.
+On Windows, when you are on a call or presenting, it comes small and silent in a corner, and people watching your screen don't see it.
 
 ### Fly where you like
 
@@ -180,8 +180,9 @@ Microsoft StoreMac App Store
 ## The idea
 
 A reminder that is easy to dismiss is easy to miss. So Meetbell sends a small airliner across the screen with
-the meeting's name, start time and a Join button. Then it climbs into a cloud and is gone. While you are on a
-call or presenting it comes small and quiet; a final call or a VIP meeting still comes big.
+the meeting's name, start time and a Join button. Then it climbs into a cloud and is gone. On Windows, while
+you are on a call or presenting, it comes small and quiet; on a Mac, when you switch on I'm presenting.
+Otherwise a final call or a VIP meeting comes big.
 
 ## What Meetbell does and doesn't do
 
@@ -429,7 +430,7 @@ instead of across the screen, or waits until you are free, as you choose. People
 don't see the planes. On a Mac, use the menu-bar I'm presenting switch (on a Mac, Meetbell does not claim to notice
 your calls). On a Mac, screenshots and older sharing apps don't show the planes. On macOS 15 or later, Zoom, Teams and Meet do show them, so choose "Show the plane, hide the meeting" and the card says only "Meeting".
 
-Smart size picks the plane for the moment: small for an early heads-up (10 minutes or more
+Outside calls and presentations, smart size picks the plane for the moment: small for an early heads-up (10 minutes or more
 before) or while you are typing, the big one for the final call or when you have stepped away.
 
 ## Snooze, running late, dismiss
@@ -631,7 +632,7 @@ Not sure which? In the Calendars window (the menu's Calendars & sign-in), type y
 
 - The minutes to your next meeting show beside the bell.
 
-- Presenting? Switch on I'm presenting in the menu, or start focus time, and the plane comes small and quiet in a corner. For the final call, or if you have stepped away, it flies in big.
+- Presenting? Switch on I'm presenting in the menu, or start focus time, and the plane comes small and quiet in a corner, even for the final call (in focus time, VIP meetings still fly big). The rest of the time, the final call, or a meeting while you have stepped away, flies in big.
 
 - Join in one click: Teams and Zoom open in their apps; Google Meet, Webex, Slack and other services, and your company's own meeting sites, in your browser. ⌃⌥⌘N joins your next meeting from any app, and every button on the card has a shortcut (⌥⌘J joins, ⌥⌘S snoozes).
 
@@ -1264,7 +1265,7 @@ What Meetbell does
 
 Address: https://meetbell.accessisight.com/new-outlook-reminders-not-working.html
 
-Updated 3 December 2026 · by Abhishek Johri, who makes Meetbell
+Updated 5 December 2026 · by Abhishek Johri, who makes Meetbell
 
 Short answer: in the new Outlook for Windows, open Settings › General ›
 Notifications, turn Calendar on and choose the Reminder style if you
@@ -1346,8 +1347,9 @@ Microsoft StoreMac App Store
 If banners still slip by, a reminder that crosses your screen is harder to miss. Meetbell (free, Windows and Mac)
 flies a small plane across the top of your screen a few minutes before each meeting, towing its name and a
 Join now button that opens Teams or Zoom straight in their apps. It is not a Windows
-notification, so banner settings don't hide it. While Do not disturb is on it comes small and quiet in a corner
-(the final call and VIP meetings still fly big), and on a call or while presenting it comes small and silent.
+notification, so banner settings don't hide it. While Do not disturb is on it comes small and quiet in a corner,
+except the final call and VIP meetings, which still fly big. On a call or while presenting it comes small and
+silent, even for the final call.
 
 How it reads your calendar with the new Outlook: it doesn't read the new Outlook app itself. It reads your
 Microsoft 365 or Outlook.com calendar after you sign in with Microsoft (some companies ask IT to approve that
@@ -1709,14 +1711,14 @@ More guides
 
 Address: https://meetbell.accessisight.com/compare-windows-notifications.html
 
-Updated 3 December 2026 · by Abhishek Johri, who makes Meetbell
+Updated 5 December 2026 · by Abhishek Johri, who makes Meetbell
 
 The question here: What do Windows, Outlook and Teams already remind you of, and what does Meetbell add? The other comparisons: The best meeting reminder apps · Full-screen reminder apps for Windows · MeetingBar for Windows.
 
 Windows, Outlook and Teams already remind you of meetings, for free. Their reminders are notification banners
 or a reminder window, which Windows' Do not disturb can send straight to the notification center and other
-windows can cover. Meetbell adds a plane that crosses the screen with a Join button, quiet only when you are on a
-call or presenting.
+windows can cover. Meetbell adds a plane that crosses the screen with a Join button, small and quiet when you are on a
+call, presenting or in Do not disturb.
 
 [Picture: Three planes over a week calendar, one for each of three meetings at the same time]
 
@@ -1754,7 +1756,7 @@ the fixes for reminders that don't show on top.
 
 - Every calendar in one place: Outlook, Microsoft 365, Google, iCloud, CalDAV and .ics links.
 
-- Small on calls: it comes small during calls and presentations, and big for the final call or when you have stepped away.
+- Small on calls: it comes small and silent during calls and presentations; at other times, big for the final call or when you have stepped away.
 
 Compared with other reminder apps instead: full-screen meeting reminder apps for Windows.
 
