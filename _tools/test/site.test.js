@@ -764,3 +764,17 @@ test('every article page opens with one answer of 30-60 words in its first p.lea
   }
   assert.ok(n >= 10);
 });
+
+// GAP 3.1: the searched words plus one true hook (free, no tab, one-click Join), each under 60 characters.
+test('the four retitled pages carry the owner\'s titles, and og:title follows', () => {
+  const want = {
+    'index.html': 'Meetbell: free meeting reminder app for Windows and Mac',
+    'meeting-reminder-app-windows.html': 'Free meeting reminder app for Windows 10 and 11 · Meetbell',
+    'google-calendar-reminders-windows.html': 'Google Calendar reminders on Windows without a browser tab',
+    'guide-teams-meeting-reminder.html': 'Teams meeting reminder on Windows: free, one-click Join'
+  };
+  for (const [p, t] of Object.entries(want)) {
+    assert.equal(B.htmlToText(pick(html[p], /<title>([\s\S]*?)<\/title>/)), t, p);
+    assert.equal(B.htmlToText(pick(html[p], /<meta property="og:title" content="([^"]*)"/)), t, `${p}: og:title`);
+  }
+});

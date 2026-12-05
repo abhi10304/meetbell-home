@@ -22,7 +22,7 @@
 
 ## Product
 
-- [Meetbell: meeting reminder app for Windows and Mac](https://meetbell.accessisight.com/): A free Windows and Mac app: a little airliner flies across your screen before every meeting, towing your reminder. Join in one click. No account, no ads.
+- [Meetbell: free meeting reminder app for Windows and Mac](https://meetbell.accessisight.com/): A free Windows and Mac app: a little airliner flies across your screen before every meeting, towing your reminder. Join in one click. No account, no ads.
 - [About Meetbell and who makes it](https://meetbell.accessisight.com/about.html): Meetbell is made by Abhishek Johri, an independent developer in India: no servers, no tracking, its own artwork, festival days worked out every year.
 - [What's new in Meetbell (changelog)](https://meetbell.accessisight.com/changelog.html): What changed in each Meetbell release: 1.1.4 with your own meeting sites and Join by itself, 1.1.3 with the tray countdown, 1.1.1 with smart size.
 - [Download Meetbell for Windows and Mac (free)](https://meetbell.accessisight.com/download.html): Get Meetbell free from the Microsoft Store (Windows 10 and 11, also with winget) or the Mac App Store (macOS 13 or later). No account needed.
@@ -30,15 +30,15 @@
 - [Meetbell features: meeting reminders that are hard to miss](https://meetbell.accessisight.com/features.html): Everything Meetbell does: the plane before each meeting, one-click Join for Teams and Zoom, quiet on calls, snooze, running late, widget, 24 languages.
 - [Festival planes: Diwali, Holi, Eid and more · Meetbell](https://meetbell.accessisight.com/festivals.html): On 25 festivals, from Diwali, Holi and Eid to Christmas, Meetbell's plane brings its own animation and sound, and on the biggest days its own livery.
 - [Meeting reminder app for Mac, free · Meetbell](https://meetbell.accessisight.com/meeting-reminder-app-mac.html): A free meeting reminder app for Mac: a small plane flies across your screen before each meeting. Lives in the menu bar, reads Apple's Calendar app.
-- [Meeting reminder app for Windows 10 and 11 · Meetbell](https://meetbell.accessisight.com/meeting-reminder-app-windows.html): A free meeting reminder app for Windows 10 and 11: a small plane flies across your screen before each meeting. Reads classic Outlook with no sign-in.
+- [Free meeting reminder app for Windows 10 and 11 · Meetbell](https://meetbell.accessisight.com/meeting-reminder-app-windows.html): A free meeting reminder app for Windows 10 and 11: a small plane flies across your screen before each meeting. Reads classic Outlook with no sign-in.
 
 ## Guides and fixes
 
 - [Meeting reminders for ADHD and time blindness (Windows)](https://meetbell.accessisight.com/adhd-meeting-reminders.html): When small notifications slip past you while you focus: what makes a meeting reminder hard to miss, and apps that do it. Not medical advice.
-- [Google Calendar reminders on the Windows desktop](https://meetbell.accessisight.com/google-calendar-reminders-windows.html): Google Calendar's desktop notifications only pop up while it is open in your browser. How to get Google Calendar reminders on Windows without a tab open.
+- [Google Calendar reminders on Windows without a browser tab](https://meetbell.accessisight.com/google-calendar-reminders-windows.html): Google Calendar's desktop notifications only pop up while it is open in your browser. How to get Google Calendar reminders on Windows without a tab open.
 - [Meeting reminders for Fastmail, Yahoo, Zoho and CalDAV](https://meetbell.accessisight.com/guide-caldav-calendars.html): Meeting reminders for Fastmail, Yahoo, Zoho, GMX, WEB.DE, Nextcloud, Synology or any CalDAV calendar: where each makes the app password you need.
 - [iCloud Calendar reminders on Windows (no public link)](https://meetbell.accessisight.com/guide-icloud-calendar-windows.html): Get reminders for your iCloud Calendar meetings on a Windows PC with an Apple app-specific password: private, read-only, no public calendar link.
-- [A reminder before every Teams meeting (Windows)](https://meetbell.accessisight.com/guide-teams-meeting-reminder.html): A hard-to-miss reminder before each Microsoft Teams meeting on Windows, from Outlook with no sign-in or from Microsoft 365, with one-click Join.
+- [Teams meeting reminder on Windows: free, one-click Join](https://meetbell.accessisight.com/guide-teams-meeting-reminder.html): A hard-to-miss reminder before each Microsoft Teams meeting on Windows, from Outlook with no sign-in or from Microsoft 365, with one-click Join.
 - [Meeting reminder guides and comparisons · Meetbell](https://meetbell.accessisight.com/guides.html): Fix reminders that don't show on top, get Teams, Zoom, Google and iCloud reminders on the Windows desktop, and compare full-screen reminder apps.
 - [How to never miss a Zoom meeting on your computer](https://meetbell.accessisight.com/never-miss-a-zoom-meeting.html): Turn on Zoom's own upcoming-meeting reminder, then add a reminder from your calendar that flies across the screen and opens the Zoom app in one click.
 - [New Outlook meeting reminders not working? Fixes](https://meetbell.accessisight.com/new-outlook-reminders-not-working.html): New Outlook reminders missing, vanishing in seconds or only there while it's open? The settings in new Outlook, Windows 11 and Teams behind each, fixed.
