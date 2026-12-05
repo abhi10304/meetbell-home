@@ -2422,7 +2422,7 @@ Both stores have Meetbell 1.1.4; 1.2.0 is coming soon. Store copies update thems
 
 Microsoft StoreMac App Store
 
-## 1.1.4 · Microsoft Store, 17 November 2026; Mac App Store, live on 23 November 2026
+## 1.1.4 · Microsoft Store, 17 November 2026; Mac App Store, November 2026
 
 - Your own meeting sites: add your company's meeting address in Settings › Joining and its links get a Join button, like Zoom or Teams.
 
