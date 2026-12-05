@@ -348,6 +348,10 @@ Not while you are on a call or presenting: Meetbell hides its planes from screen
 
 The plane window lets clicks through everywhere except the card, never takes your keyboard, and is gone after its card. Nothing animates between reminders.
 
+**How much memory does it use?**
+
+On Windows, about 150 MB while it waits with no window open, and about 235 MB with the widget showing. Most of that is Electron, the engine Meetbell runs on. In a two-hour test with the widget open and a plane every ten minutes, it stayed mostly between 250 and 340 MB and didn't keep growing.
+
 **What if my computer was asleep or offline?**
 
 Reminders keep working from the last calendar read while you are offline. A reminder due while your screen is locked waits and flies when you are back, and none flies for a meeting that is already over.

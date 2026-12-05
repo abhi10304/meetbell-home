@@ -169,6 +169,14 @@
     },
     {
       "@type": "Question",
+      "name": "How much memory does it use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On Windows, about 150 MB while it waits with no window open, and about 235 MB with the widget showing. Most of that is Electron, the engine Meetbell runs on. In a two-hour test with the widget open and a plane every ten minutes, it stayed mostly between 250 and 340 MB and didn't keep growing."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "What if my computer was asleep or offline?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -247,6 +255,7 @@
         <details class="qa"><summary>What happens while I'm on a call or presenting?</summary><div><p>On Windows, Meetbell notices when another app is using your microphone or camera, a full-screen app or slide show is running, or you tick <em>I'm presenting</em>. The plane then comes small and silent in a corner, or waits until you are free, as you choose.</p></div></details>
         <details class="qa"><summary>Will people see the plane when I share my screen?</summary><div><p>Not while you are on a call or presenting: Meetbell hides its planes from screen shares and recordings then (Settings › Privacy can make that always or never). On a Mac, screenshots and older sharing apps don't show the planes. On macOS 15 or later, Zoom, Teams and Meet do show them, so choose "Show the plane, hide the meeting" and the card says only "Meeting".</p></div></details>
         <details class="qa"><summary>Does it get in the way of my work?</summary><div><p>The plane window lets clicks through everywhere except the card, never takes your keyboard, and is gone after its card. Nothing animates between reminders.</p></div></details>
+        <details class="qa"><summary>How much memory does it use?</summary><div><p>On Windows, about 150 MB while it waits with no window open, and about 235 MB with the widget showing. Most of that is Electron, the engine Meetbell runs on. In a two-hour test with the widget open and a plane every ten minutes, it stayed mostly between 250 and 340 MB and didn't keep growing.</p></div></details>
         <details class="qa"><summary>What if my computer was asleep or offline?</summary><div><p>Reminders keep working from the last calendar read while you are offline. A reminder due while your screen is locked waits and flies when you are back, and none flies for a meeting that is already over.</p></div></details>
 
         <h2 id="privacy">Privacy</h2>
