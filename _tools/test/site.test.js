@@ -718,3 +718,29 @@ test('no page promises a reminder "you can\'t miss"; the comparisons name the ye
   }
   assert.ok(pick(html['best-meeting-reminder-apps.html'], /<h1>([^<]*)<\/h1>/).endsWith(`in ${CONFIG.compareYear}`));
 });
+
+// GAP 4.1: a big picture allowed in results for every page that may be indexed; a noindex page keeps its own meta alone.
+test('every built page has exactly one robots meta: max-image-preview:large, or its own noindex', () => {
+  for (const p of PAGES) {
+    const metas = [...html[p].matchAll(/<meta name="robots" content="([^"]*)"/g)].map((m) => m[1]);
+    assert.equal(metas.length, 1, p);
+    assert.ok(metas[0] === 'max-image-preview:large' || /noindex/.test(metas[0]), `${p}: ${metas[0]}`);
+  }
+});
+
+// GAP 4.2: the Article data carries its sharing picture, and og:type says "article" exactly on the pages with Article
+// data, with the same two dates.
+test('Article data has a 1200 px picture; og:type is "article" exactly where there is Article data, with its dates', () => {
+  let articles = 0;
+  for (const p of PAGES) {
+    const blocks = [...html[p].matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+    const article = blocks.find((b) => b['@type'] === 'Article');
+    assert.equal(pick(html[p], /<meta property="og:type" content="([^"]*)"/), article ? 'article' : 'website', p);
+    if (!article) continue;
+    articles++;
+    assert.ok(article.image && article.image.width >= 1200 && fs.existsSync(path.join(ROOT, article.image.url.slice(CONFIG.siteUrl.length))), `${p}: the image is real and wide`);
+    assert.equal(pick(html[p], /<meta property="article:published_time" content="([^"]*)"/), article.datePublished, p);
+    assert.equal(pick(html[p], /<meta property="article:modified_time" content="([^"]*)"/), article.dateModified, p);
+  }
+  assert.ok(articles >= 10, `${articles} article pages`);
+});
