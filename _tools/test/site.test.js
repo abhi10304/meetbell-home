@@ -659,3 +659,10 @@ test('no page says every festival has its own plane: the liveries are for the bi
   assert.equal((list.match(/<li>/g) || []).length, 7, 'seven livery designs');
   assert.equal((list.match(/ and (Independence Day|Eid al-Adha)/g) || []).length, 2, 'nine days: two designs fly on two days each');
 });
+
+// The app warns that Microsoft 365 work accounts in the Calendar app may have stopped updating (en.json
+// accounts.mac.ews: Exchange Web Services switched off); the Mac page's row must not promise them (SW-4).
+test("the Mac page's \"Calendars on this Mac\" row says a Microsoft 365 work account there may have stopped updating", () => {
+  const row = pick(html['meeting-reminder-app-mac.html'], /(<tr><th scope="row"[^>]*>Calendars on this Mac<\/th>[\s\S]*?<\/tr>)/);
+  assert.match(B.htmlToText(row), /Microsoft 365 work account[^.]*may have stopped updating[\s\S]*Microsoft sign-in/);
+});

@@ -612,7 +612,7 @@ Meetbell reads the calendars you already use; it is not a calendar itself, and i
 
 | Calendar | How Meetbell reads it | What you need
 
-| Calendars on this Mac | The calendars in Apple's Calendar app (iCloud and the accounts you added there), read-only | Allow access once when macOS asks; no sign-in in Meetbell. Birthdays and holidays start switched off
+| Calendars on this Mac | The calendars in Apple's Calendar app (iCloud and the accounts you added there), read-only | Allow access once when macOS asks; no sign-in in Meetbell. Birthdays and holidays start switched off. A Microsoft 365 work account in the Calendar app may have stopped updating, since Microsoft is switching off the connection it uses (Microsoft's notice, read 5 December 2026): connect it with Microsoft sign-in instead
 
 | Microsoft 365, Outlook.com | Sign in with Microsoft, read-only | Your account; at many companies IT approves the app once for everyone (for IT)
 
