@@ -702,7 +702,7 @@ test('the IT page says how to deploy (Intune, winget, no admin rights or ports) 
 
 // One voice: American spelling, as the app's store words (voice rule 6). A short list of the British forms that crept in.
 test('the pages spell the American way (organization, recognize, color, favorite, license, canceled)', () => {
-  const BRITISH = /\b(organis(e|es|ed|ing|ation|ations)|recognis(e|es|ed|ing)|colou?rs?(?<!colors?)|colour[\w-]*|favourite|licences?|cancelled|cancelling|minimised|greyed)\b/i;
+  const BRITISH = /\b(organis(e|es|ed|ing|ation|ations)|recognis(e|es|ed|ing)|colour[\w-]*|favourite|licences?|cancelled|cancelling|minimised|greyed)\b/i;
   for (const p of PAGES) {
     const m = B.htmlToText(html[p]).match(BRITISH);
     assert.equal(m && m[0], null, `${p}: "${m && m[0]}"`);
