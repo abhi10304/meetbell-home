@@ -325,10 +325,11 @@ test('approved.html on the home domain is never indexed (a searcher must not lan
   assert.ok(!read('llms.txt').includes('approved.html'));
 });
 
-test('the home and features say which platform notices calls and presentations (a Mac cannot)', () => {
-  for (const p of ['index.html', 'features.html']) {
+test('the home, features, FAQ and About say which platform notices calls and presentations (a Mac cannot)', () => {
+  for (const p of ['index.html', 'features.html', 'faq.html', 'about.html']) {
     const text = B.htmlToText(pick(html[p], /<main[^>]*>([\s\S]*?)<\/main>/));
     for (const m of text.matchAll(/[^.?!]*(on a call|presenting)[^.?!]*[.?!]/gi)) {
+      if (m[0].endsWith('?')) continue; // a question's heading; its answer names the platform
       assert.match(m[0], /Windows|Mac|menu bar|I'm presenting|tray/, `${p}: "${m[0].trim()}" names the platform`);
     }
   }
@@ -629,4 +630,21 @@ test('no page says a final call or a VIP meeting still comes big on a call or wh
   }
   for (const f of ['llms.txt', 'llms-full.txt']) assert.deepEqual(busyBigClaims(read(f)), [], f);
   assert.equal(busyBigClaims('On Windows, when you are on a call, it comes small. A final call or a VIP meeting still flies big.').length, 1, 'the check itself');
+});
+
+// Once 1.2.0 is live, "Never miss a meeting" (opt-in) takes the keyboard for its big card: no page may still say it never
+// does, and the FAQ answers "Can it take over my screen?" (SW-5).
+test('switched to 1.2.0, no page says the plane never takes the keyboard without naming never-miss mode, and the FAQ asks about taking over the screen', () => {
+  const os = require('os');
+  const out = fs.mkdtempSync(path.join(os.tmpdir(), 'mb-keys-'));
+  try {
+    B.buildSite({ config: { ...CONFIG, winNext: { version: '1.2.0', live: true }, macNext: { version: '1.2.0', live: true } }, outDir: out });
+    for (const n of fs.readdirSync(out).filter((x) => x.endsWith('.html'))) {
+      const text = B.htmlToText(fs.readFileSync(path.join(out, n), 'utf8'));
+      for (const m of text.matchAll(/[^.?!]*never takes (your|the) keyboard[^.?!]*[.?!]/gi)) assert.match(m[0], /Never miss a meeting/, `${n}: "${m[0].trim()}"`);
+    }
+    assert.match(fs.readFileSync(path.join(out, 'faq.html'), 'utf8'), /"name": ?"Can it take over my screen\?"/, 'the FAQPage data has the question');
+  } finally {
+    fs.rmSync(out, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+  }
 });

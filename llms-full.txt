@@ -343,7 +343,7 @@ On Windows, Meetbell notices when another app is using your microphone or camera
 
 **Will people see the plane when I share my screen?**
 
-Not while you are on a call or presenting: Meetbell hides its planes from screen shares and recordings then (Settings › Privacy can make that always or never). On a Mac, screenshots and older sharing apps don't show the planes. On macOS 15 or later, Zoom, Teams and Meet do show them, so choose "Show the plane, hide the meeting" and the card says only "Meeting".
+On Windows, not while you are on a call or presenting: Meetbell hides its planes from screen shares and recordings then (Settings › Privacy can make that always or never). That needs Windows 10 version 2004 or later; on older versions the card says only "Meeting" instead. On a Mac, screenshots and older sharing apps don't show the planes. On macOS 15 or later, Zoom, Teams and Meet do show them, so choose "Show the plane, hide the meeting" and the card says only "Meeting".
 
 **Does it get in the way of my work?**
 
@@ -365,7 +365,7 @@ No. Meetbell has no server: it reads your calendar directly from Microsoft, Goog
 
 **Does it track me?**
 
-No analytics, no telemetry, no ads. The stores only report install counts to the developer.
+No analytics, no telemetry, no ads in Meetbell. The stores give the developer their own anonymous summaries, such as installs and crash counts; Meetbell adds nothing to them.
 
 ## Help
 
