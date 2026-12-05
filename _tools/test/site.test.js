@@ -648,3 +648,14 @@ test('switched to 1.2.0, no page says the plane never takes the keyboard without
     fs.rmSync(out, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
   }
 });
+
+// Only the biggest days have their own livery (the app's themes.js `livery`: nine festivals, seven designs); the others
+// keep the service's plane with their own tag, animation and sound (SW-3).
+test('no page says every festival has its own plane: the liveries are for the biggest days, as festivals.html lists them', () => {
+  const all = (p) => B.htmlToText(html[p]);
+  for (const p of PAGES) assert.doesNotMatch(all(p), /festivals,? (each )?with (their|its) own (planes?|livery|liveries)|dresses up with its own livery/i, p);
+  for (const f of ['llms.txt', 'llms-full.txt']) assert.doesNotMatch(read(f), /festivals,? (each )?with (their|its) own (planes?|livery|liveries)/i, f);
+  const list = pick(html['festivals.html'], /<h2 id="liveries">[\s\S]*?<ul>([\s\S]*?)<\/ul>/);
+  assert.equal((list.match(/<li>/g) || []).length, 7, 'seven livery designs');
+  assert.equal((list.match(/ and (Independence Day|Eid al-Adha)/g) || []).length, 2, 'nine days: two designs fly on two days each');
+});

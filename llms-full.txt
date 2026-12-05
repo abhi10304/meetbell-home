@@ -534,7 +534,7 @@ Microsoft StoreMac App Store
 
 - Eid al-Fitr and Eid al-Adha: emerald and gold, a crescent and stars; lanterns.
 
-- Christmas: pine green with a gold wreath; snow.
+- Christmas: pine green with a red tail and a gold wreath; snow.
 
 - Lunar New Year: red and gold cloud scrolls; lanterns.
 
@@ -733,7 +733,7 @@ Not sure which? In the Calendars window type your calendar's e-mail address, and
 - For IT: Group Policy templates let a company set Meetbell's defaults for everyone (the templates and what each policy sets).
 
 The rest is the same on every computer: the boarding pass of your day, the evening landing report, VIP meetings,
-focus time, 25 festivals with their own planes, and a widget with the weather. All the
+focus time, 25 festivals, each with its own animation and sound (nine with their own plane), and a widget with the weather. All the
 features.
 
 ## What it doesn't do
