@@ -599,9 +599,7 @@ Microsoft StoreMac App Store
 
 - Languages: 24, among them Hindi, Japanese, German, Arabic and Urdu
 
-[Picture: A little airliner painted Teams flies over a document towing a reminder card: Design review, a Teams meeting at 10:30 AM, starting in 5 minutes, with Join now, Snooze 2 min and Running late?]
-
-The plane and its card: the meeting, its start, Join now, Snooze and Running late.
+A real flight on a Mac, recorded from the app: the plane arrives, its card comes down, Join, and it climbs away.
 
 ## What it reads on a Mac
 

@@ -53,6 +53,18 @@ test('the home, Features and the Windows page show the flight, each with its Vid
   assert.ok(!read('index.html').includes('img/2-call.webp" srcset="img/2-call-800.webp 800w, img/2-call.webp 1600w" sizes="(max-width: 759px) calc(100vw - 64px), 600px"'), 'the clip takes the still\'s place in See it fly');
 });
 
+// The Mac recording was cut again (its frames had wrapped); the Mac page shows its own flight, not the Windows one.
+test('the Mac page shows the Mac flight, with its own VideoObject', () => {
+  const html = read('meeting-reminder-app-mac.html');
+  assert.ok(html.includes('<source src="video/flight-mac.webm" type="video/webm" />'), 'the Mac clip');
+  assert.ok(!html.includes('video/flight.webm'), 'not the Windows clip');
+  const objects = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1])).filter((o) => o['@type'] === 'VideoObject');
+  assert.equal(objects.length, 1);
+  assert.equal(objects[0].contentUrl, CONFIG.siteUrl + 'video/flight-mac.mp4');
+  assert.deepEqual(objects[0].thumbnailUrl, [CONFIG.siteUrl + 'img/clip-flight-mac.webp']);
+  assert.match(objects[0].description, /on a Mac/);
+});
+
 // a stand-in IntersectionObserver and video
 function fakes() {
   const watchers = [];
