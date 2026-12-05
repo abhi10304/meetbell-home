@@ -96,6 +96,8 @@ test('watchClips: plays while half in view, pauses when it leaves, keeps the vis
 
 // The audit found the video a focus stop with no ring: its box clips round its corners, so a ring outside it was cut off.
 test('a focused clip shows a ring inside its own edge, on the home and the inner pages', () => {
-  assert.match(read('home.css'), /\.gallery video:focus-visible \{ outline: 3px solid #ffd34d; outline-offset: -3px; \}/);
-  assert.match(read('style.css'), /\.clip video:focus-visible \{\s*outline: 3px solid #ffd34d;\s*outline-offset: -3px;/);
+  // Tab goes from the video on to its own controls, where :focus-visible doesn't reach (the audit and a probe at 1440 px
+  // saw the host match only :focus-within then); a mouse click on the picture matches :focus and gets no ring
+  assert.match(read('home.css'), /\.gallery video:is\(:focus-visible, :focus-within:not\(:focus\)\) \{ outline: 3px solid #ffd34d; outline-offset: -3px; \}/);
+  assert.match(read('style.css'), /\.clip video:focus-visible,\s*\.clip video:focus-within:not\(:focus\) \{\s*outline: 3px solid #ffd34d;\s*outline-offset: -3px;/);
 });

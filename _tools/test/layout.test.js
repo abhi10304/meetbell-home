@@ -74,6 +74,8 @@ test('the layout: two columns from 1100 px, the article 720 px at most, the card
   const wide = css.match(/@media \(min-width: 1100px\) \{([\s\S]*?)\n\}/)[1];
   assert.match(wide, /grid-template-columns: minmax\(0, 720px\) 300px;/);
   assert.match(wide, /\.side-card \{\s*position: sticky;\s*top: 24px;/);
+  // a sticky card taller than the window kept its last links out of reach: it scrolls inside itself
+  assert.match(wide, /\.side-card \{[^}]*max-height: calc\(100vh - 48px\);\s*overflow-y: auto;/);
   assert.match(wide, /\.has-side > \.side \{\s*grid-column: 2;\s*grid-row: 1 \/ span 2;/);
 });
 

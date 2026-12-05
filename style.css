@@ -320,7 +320,9 @@ h2 {
   background: transparent;
 }
 /* the figure clips round its corners, so the focus ring is drawn inside the video, gold on the dark frame */
-.clip video:focus-visible {
+/* Tab lands on the video and then on its own controls (inside it, where :focus-visible doesn't reach): both ring it */
+.clip video:focus-visible,
+.clip video:focus-within:not(:focus) {
   outline: 3px solid #ffd34d;
   outline-offset: -3px;
 }
@@ -515,6 +517,12 @@ h2 {
     position: sticky;
     top: 24px;
     max-width: none;
+    /* a long "On this page" scrolls inside the card: a sticky card taller than the window kept its last links out of
+       reach (the audit's focus walk at 1280 x 900) */
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
   }
 }
 @media (forced-colors: active) {
