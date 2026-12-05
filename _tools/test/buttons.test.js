@@ -14,7 +14,7 @@ const Try = require('../../_src/js/try-card.js');
 const ROOT = B.ROOT;
 const vars = B.siteVars(B.readConfig());
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/\r\n/g, '\n');
-const SEND = 'mailto:?subject=Meetbell%3A%20try%20this%20on%20your%20computer&amp;body=' + encodeURIComponent(vars.SITE_URL);
+const SEND = 'mailto:?subject=Meetbell%3A%20try%20this%20on%20your%20computer&amp;body=' + encodeURIComponent(`Meetbell, a free meeting reminder for Windows and Mac: ${vars.SITE_URL}`);
 
 test('sendHref: an e-mail to yourself with the subject and the site\'s address', () => {
   assert.equal(B.sendHref(vars.SITE_URL), SEND);

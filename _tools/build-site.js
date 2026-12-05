@@ -340,8 +340,10 @@ function articleLayout(html, vars, page, pictures = {}) {
 // pills ("More guides") stay. Added after the page's text is dated and kept out of llms.txt (it is the same on every
 // page and says nothing about Meetbell).
 const SEND_SUBJECT = 'Meetbell: try this on your computer';
+// the e-mail says what the link is, not only the bare address
+const SEND_BODY = 'Meetbell, a free meeting reminder for Windows and Mac: ';
 function sendHref(siteUrl) {
-  return `mailto:?subject=${encodeURIComponent(SEND_SUBJECT)}&amp;body=${encodeURIComponent(siteUrl)}`;
+  return `mailto:?subject=${encodeURIComponent(SEND_SUBJECT)}&amp;body=${encodeURIComponent(`${SEND_BODY}${siteUrl}`)}`;
 }
 function storeKinds(href, vars) {
   if (href === vars.MS_STORE_LINK || href === vars.MS_STORE) return ['ms'];
