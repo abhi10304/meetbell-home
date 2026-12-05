@@ -408,6 +408,8 @@ The card: the meeting, its start, Join now, Snooze and Running late.
 
 - Offline and asleep: reminders keep working offline and through sleep; one due while your screen is locked waits and flies when you are back, and none flies for a meeting that is already over.
 
+Lose track of time while you focus? Meeting reminders for ADHD and time blindness says what helps, with Meetbell and other apps.
+
 ## Join in one click
 
 A real flight, recorded from the app: the plane arrives, its card comes down, Join, and it climbs away.

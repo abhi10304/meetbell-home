@@ -792,3 +792,9 @@ test('the privacy policy says what this website collects, and no page loads anyt
     assert.doesNotMatch(html[p], /document\.cookie|googletagmanager|google-analytics|gtag\(/, `${p}: cookies or analytics`);
   }
 });
+
+// GAP 6.3: Search Console found the ADHD page but didn't index it; a strong page links to it in its body, not only the footer.
+test('the features page links to the ADHD page from its main text', () => {
+  const main = pick(html['features.html'], /<main[^>]*>([\s\S]*?)<\/main>/);
+  assert.match(main, /<p>[^<]*<a href="adhd-meeting-reminders\.html">Meeting reminders for ADHD and time blindness<\/a>/);
+});
