@@ -778,3 +778,17 @@ test('the four retitled pages carry the owner\'s titles, and og:title follows', 
     assert.equal(B.htmlToText(pick(html[p], /<meta property="og:title" content="([^"]*)"/)), t, `${p}: og:title`);
   }
 });
+
+// GAP 6: the policy covers the website too, and what it says is true of every page.
+test('the privacy policy says what this website collects, and no page loads anything that would make it untrue', () => {
+  const sec = pick(html['privacy.html'], /<h2 id="website">This website<\/h2>\s*<p>([\s\S]*?)<\/p>/);
+  assert.ok(sec, 'privacy.html has a "This website" section');
+  assert.match(sec, /no cookies, no analytics and no scripts from other sites/);
+  assert.match(sec, /GitHub Pages, which logs each visitor's IP address for security/);
+  assert.match(sec, /href="https:\/\/docs\.github\.com\/en\/site-policy\/privacy-policies\/github-general-privacy-statement"/);
+  for (const p of PAGES) {
+    assert.doesNotMatch(html[p], /<script[^>]*\ssrc="(https?:)?\/\//, `${p}: a script from another site`);
+    assert.doesNotMatch(html[p], /<iframe\b/, `${p}: an embedded page`);
+    assert.doesNotMatch(html[p], /document\.cookie|googletagmanager|google-analytics|gtag\(/, `${p}: cookies or analytics`);
+  }
+});
