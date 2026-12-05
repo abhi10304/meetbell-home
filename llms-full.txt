@@ -917,7 +917,7 @@ More guides
 
 Address: https://meetbell.accessisight.com/guide-caldav-calendars.html
 
-Updated 8 November 2026 · by Abhishek Johri
+Updated 6 December 2026 · by Abhishek Johri
 
 Fastmail, Yahoo, Zoho, GMX, WEB.DE, Nextcloud, Synology and many other calendars speak CalDAV, so Meetbell (free,
 Windows and Mac) can read them with your user name and an app password: a separate password
@@ -1007,7 +1007,7 @@ More guides
 
 Address: https://meetbell.accessisight.com/guide-icloud-calendar-windows.html
 
-Updated 3 December 2026 · by Abhishek Johri
+Updated 6 December 2026 · by Abhishek Johri
 
 To get reminders for your iCloud Calendar on a Windows PC, create an app-specific password for your Apple
 Account and give it to Meetbell (free). It reads your iCloud calendars privately over CalDAV, read-only, and
@@ -1273,7 +1273,7 @@ What Meetbell does
 
 Address: https://meetbell.accessisight.com/new-outlook-reminders-not-working.html
 
-Updated 5 December 2026 · by Abhishek Johri, who makes Meetbell
+Updated 6 December 2026 · by Abhishek Johri, who makes Meetbell
 
 Short answer: in the new Outlook for Windows, open Settings › General ›
 Notifications, turn Calendar on and choose the Reminder style if you
@@ -1388,7 +1388,7 @@ More guides
 
 Address: https://meetbell.accessisight.com/outlook-reminders-not-showing.html
 
-Updated 5 December 2026 · by Abhishek Johri, who makes Meetbell
+Updated 6 December 2026 · by Abhishek Johri, who makes Meetbell
 
 Short answer: first check the meeting has a reminder. In classic Outlook, turn on
 File › Options › Advanced › Show reminders on top of other windows. In the new Outlook, turn
@@ -1965,7 +1965,7 @@ What Meetbell does
 
 Address: https://meetbell.accessisight.com/accessibility.html
 
-Updated 5 December 2026 · by Abhishek Johri
+Updated 6 December 2026 · by Abhishek Johri
 
 Meetbell, the app and this site, aims to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA.
 A reminder is no use if you can't use it. Meetbell works with a screen reader, with the keyboard alone, in a
