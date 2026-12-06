@@ -116,3 +116,8 @@ test('the press kit\'s logo and plane sit centred in their tiles, the plane on t
   assert.match(css, /\.kit figure > a \{\s*display: grid;\s*place-items: center;/);
   assert.match(css, /\.kit \.kit-plane > a \{\s*background:[^}]*linear-gradient\(180deg, #3b3478/);
 });
+
+// SL-12: the card's three facts sat two on a line and "Windows and Mac" alone under them.
+test('the side card lists its three facts one a line', () => {
+  assert.match(read('style.css'), /\n\.side-facts \{\s*display: grid;\s*gap: 6px;/);
+});

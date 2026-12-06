@@ -434,10 +434,10 @@ h2 {
   font-size: 15px;
   line-height: 1.5;
 }
+/* one fact a line: in a row, "Windows and Mac" fell alone onto a second line at every size (SL-12) */
 .side-facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 14px;
+  display: grid;
+  gap: 6px;
   margin: 12px 20px 0;
   padding: 0;
   list-style: none;
