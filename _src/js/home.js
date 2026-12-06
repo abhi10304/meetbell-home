@@ -301,7 +301,9 @@
     let n = 0;
     for (const a of links) {
       const mail = new URL(a.href);
-      const data = { title: 'Meetbell', text: mail.searchParams.get('subject') || '', url: mail.searchParams.get('body') || '' };
+      // (the e-mail's body may say what the link is before it: the address is its https:// part)
+      const url = ((mail.searchParams.get('body') || '').match(/https:\/\/\S+/) || [''])[0];
+      const data = { title: 'Meetbell', text: mail.searchParams.get('subject') || '', url };
       if (!data.url || (nav.canShare && !nav.canShare(data))) continue;
       a.addEventListener('click', (e) => {
         e.preventDefault();

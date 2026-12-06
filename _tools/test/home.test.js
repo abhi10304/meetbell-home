@@ -599,9 +599,9 @@ test('the tow line reaches up to the plane\'s nacelle and the card stays where i
 // SL-6: a phone's "Send the link to my computer" was an e-mail only; where the browser can share, the share sheet opens.
 test('shareSend: the share sheet with the e-mail\'s words and address, the e-mail where there is none or sharing fails', async () => {
   const href = B.sendHref(CONFIG.siteUrl).replace(/&amp;/g, '&');
-  const link = () => {
+  const link = (to = href) => {
     const on = {};
-    return { href, addEventListener: (t, f) => (on[t] = f), click: () => { let stopped = false; on.click({ preventDefault: () => (stopped = true) }); return stopped; } };
+    return { href: to, addEventListener: (t, f) => (on[t] = f), click: () => { let stopped = false; on.click({ preventDefault: () => (stopped = true) }); return stopped; } };
   };
   const went = [];
   const go = (h) => went.push(h);
@@ -626,5 +626,11 @@ test('shareSend: the share sheet with the e-mail\'s words and address, the e-mai
   await tick();
   assert.deepEqual(went, [href], 'sharing failed: the e-mail');
   assert.equal(Home.shareSend([link()], { share: () => Promise.resolve(), canShare: () => false }, go), 0, 'a browser that can\'t share a link: the e-mail');
+  const worded = link('mailto:?subject=S&body=' + encodeURIComponent('Meetbell, a free meeting reminder for Windows and Mac: ' + CONFIG.siteUrl));
+  const urls = [];
+  Home.shareSend([worded], { share: (d) => (urls.push(d.url), Promise.resolve()) }, go);
+  worded.click();
+  await tick();
+  assert.deepEqual(urls, [CONFIG.siteUrl], 'words before the address in the e-mail: the address alone is shared');
   assert.match(read('_src/js/home.js'), /shareSend\(doc\.querySelectorAll\('\.send a\[href\^="mailto:"\]'\), root\.navigator/);
 });
