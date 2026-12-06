@@ -262,7 +262,10 @@ header.top {
 .art .rig .beam { visibility: visible; }
 .rig .banner { position: absolute; top: calc(100% + 4px); left: 50%; translate: -50% 0; zoom: var(--cz); transform-origin: 50% 0; }
 .rig .reel { display: flex; flex-direction: column; align-items: center; transform-origin: 50% 0; }
-.rig .rope { width: 2px; height: 40px; border-radius: 1px; background: linear-gradient(color-mix(in srgb, var(--glow) 30%, transparent), var(--glow)); box-shadow: 0 0 8px var(--glow); }
+/* (SL-7) the tow line reaches up to the near engine's nacelle, under the rope's point on the plane (its picture's row 476
+   of 681, 0.0542 x --w above the rig's foot), so the card hangs from the plane, not from the air below its wheels: the
+   rope grows upward by that much (zoomed by the card's --cz, so divided by it) and the card stays where it was */
+.rig .rope { --up: calc(0.0542 * var(--w) / var(--cz) + 4px); width: 2px; height: calc(40px + var(--up)); margin-top: calc(-1 * var(--up)); border-radius: 1px; background: linear-gradient(color-mix(in srgb, var(--glow) 80%, transparent), var(--glow)); box-shadow: 0 0 8px var(--glow); }
 @media (max-width: 1023px), (max-width: 1099px) and (min-height: 700px) {
   .rig { left: calc(50% - var(--w) / 2); transform-origin: 50% 0; --dx: 0px; }
 }
