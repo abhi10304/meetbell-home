@@ -359,13 +359,13 @@ h2 {
 .doc.has-side {
   max-width: none;
 }
-.lead-pic.small {
-  width: fit-content;
-  max-width: 100%;
+/* a small picture (the build adds w-<its width>) keeps its box from the start: at its own width, never past the
+   column, its height from its width and height attributes (it was "width: auto": no box until it loaded, SL-3) */
+.lead-pic.w-542 {
+  width: min(542px, 100%);
 }
-.lead-pic.small img {
-  width: auto;
-  max-width: 100%;
+.lead-pic.w-420 {
+  width: min(420px, 100%);
 }
 .side {
   margin: 34px 0 0;

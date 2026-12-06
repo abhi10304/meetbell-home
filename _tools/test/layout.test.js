@@ -23,7 +23,7 @@ test('articleLayout: the first section, the side card, then the rest; the card\'
   const main = out.match(/<main id="main" class="doc has-side">([\s\S]*)<\/main>/)[1];
   assert.ok(main.indexOf('<div class="article">') === 0);
   assert.ok(main.indexOf('<h1>') < main.indexOf('<aside') && main.indexOf('<aside') < main.indexOf('id="a"'), 'the card after the first section');
-  assert.match(main, /<figure class="figure lead-pic small"><img src="img\/p\.webp" width="10" height="5" alt="A picture" loading="lazy" decoding="async" \/><\/figure>\s*<\/div><!--llms-skip--><aside/, 'the picture ends the first section');
+  assert.match(main, /<figure class="figure lead-pic small w-10"><img src="img\/p\.webp" width="10" height="5" alt="A picture" loading="lazy" decoding="async" \/><\/figure>\s*<\/div><!--llms-skip--><aside/, 'the picture ends the first section');
   assert.match(main, /<nav class="side-toc" aria-label="On this page">[\s\S]*<a href="#a">Head a<\/a>[\s\S]*<a href="#c">Head c<\/a>/);
   assert.doesNotMatch(main, /href="#sources"/, 'not the sources');
   const cta = main.match(/<aside[\s\S]*?<div class="cta">([\s\S]*?)<\/div>/)[1];
@@ -85,4 +85,15 @@ test('Features\' first picture is fetched first and sized for the column it has 
   assert.match(first, /fetchpriority="high"/);
   assert.doesNotMatch(first, /loading="lazy"/, 'the page\'s main picture is never lazy');
   assert.match(first, /sizes="\(max-width: 752px\) calc\(100vw - 32px\), 720px"/);
+});
+
+// SL-3: a small picture without its box until it loaded moved the article down (CLS 0.06-0.09 on four guides).
+test('every small top picture keeps its box before it loads (SL-3)', () => {
+  const css = read('style.css');
+  assert.doesNotMatch(css, /\.lead-pic\.small img \{[^}]*width: auto/, 'no "width: auto" on the picture');
+  for (const [f, p] of Object.entries(CONFIG.pictures)) {
+    if (p.srcset) continue;
+    assert.ok(read(f).includes(`<figure class="figure lead-pic small w-${p.width}"><img src="${p.src}"`), f);
+    assert.match(css, new RegExp(`\\.lead-pic\\.w-${p.width} \\{\\s*width: min\\(${p.width}px, 100%\\);`), `${f}: its width is in style.css`);
+  }
 });

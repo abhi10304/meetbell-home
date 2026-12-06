@@ -308,7 +308,9 @@ function pagesCard(body) {
 function pagePicture(p) {
   if (!p) return '';
   const set = p.srcset ? ` srcset="${p.srcset}" sizes="(max-width: 752px) calc(100vw - 32px), 720px"` : '';
-  return `<figure class="figure lead-pic${p.srcset ? '' : ' small'}"><img src="${p.src}"${set} width="${p.width}" height="${p.height}" alt="${p.alt}" loading="lazy" decoding="async" /></figure>`;
+  // a small picture keeps its own width (w-<px>, sized in style.css): with "width: auto" it had no box before it loaded,
+  // and the article moved down when it came (layout shift on four guides, SL-3)
+  return `<figure class="figure lead-pic${p.srcset ? '' : ` small w-${p.width}`}"><img src="${p.src}"${set} width="${p.width}" height="${p.height}" alt="${p.alt}" loading="lazy" decoding="async" /></figure>`;
 }
 function articleLayout(html, vars, page, pictures = {}) {
   if (NO_SIDE.has(page)) return html;
