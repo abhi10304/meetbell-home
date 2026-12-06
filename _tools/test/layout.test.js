@@ -88,6 +88,7 @@ test('Features\' first picture is fetched first and sized for the column it has 
 });
 
 // SL-3: a small picture without its box until it loaded moved the article down (CLS 0.06-0.09 on four guides).
+// SL-2: under 1100 px the article ran 1,067 px wide (no cap) at 1099 px.
 test('every small top picture keeps its box before it loads (SL-3)', () => {
   const css = read('style.css');
   assert.doesNotMatch(css, /\.lead-pic\.small img \{[^}]*width: auto/, 'no "width: auto" on the picture');
@@ -96,4 +97,12 @@ test('every small top picture keeps its box before it loads (SL-3)', () => {
     assert.ok(read(f).includes(`<figure class="figure lead-pic small w-${p.width}"><img src="${p.src}"`), f);
     assert.match(css, new RegExp(`\\.lead-pic\\.w-${p.width} \\{\\s*width: min\\(${p.width}px, 100%\\);`), `${f}: its width is in style.css`);
   }
+});
+
+test('under 1100 px the article keeps .doc\'s 820 px (SL-2)', () => {
+  const css = read('style.css');
+  const wide = '@media (min-width: 1100px) {\n  .wrap:has(> .has-side)';
+  assert.ok(css.includes(wide));
+  assert.doesNotMatch(css.slice(0, css.indexOf(wide)), /\.doc\.has-side \{\s*max-width: none;/, 'the cap is lifted only beside the side card');
+  assert.match(css, /@media \(min-width: 1100px\) \{\n {2}\.wrap:has\(> \.has-side\) \{[^}]*\}\n {2}\.doc\.has-side \{\n {4}max-width: none;/);
 });

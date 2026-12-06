@@ -356,9 +356,7 @@ h2 {
 /* The article layout (WEB-11, made by the build's articleLayout): from 1100 px the article (720 px at most) and a side
    card that stays in view: the plane, three facts, both stores with the same weight, the page's sections. Narrower,
    one column, the card after the first section. */
-.doc.has-side {
-  max-width: none;
-}
+/* (narrower than 1100 px the article keeps .doc's 820 px: a line of 130 characters at 1099 px was too long, SL-2) */
 /* a small picture (the build adds w-<its width>) keeps its box from the start: at its own width, never past the
    column, its height from its width and height attributes (it was "width: auto": no box until it loaded, SL-3) */
 .lead-pic.w-542 {
@@ -488,6 +486,7 @@ h2 {
     width: min(1120px, 100% - 64px);
   }
   .doc.has-side {
+    max-width: none;
     display: grid;
     grid-template-columns: minmax(0, 720px) 300px;
     justify-content: space-between;
