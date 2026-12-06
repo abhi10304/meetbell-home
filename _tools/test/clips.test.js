@@ -113,3 +113,16 @@ test('a focused clip shows a ring inside its own edge, on the home and the inner
   assert.match(read('home.css'), /\.gallery video:is\(:focus-visible, :focus-within:not\(:focus\)\) \{ outline: 3px solid #ffd34d; outline-offset: -3px; \}/);
   assert.match(read('style.css'), /\.clip video:focus-visible,\s*\.clip video:focus-within:not\(:focus\) \{\s*outline: 3px solid #ffd34d;\s*outline-offset: -3px;/);
 });
+
+// SL-5: the press kit had no flight clip, though juries and directories want the moving plane most.
+test('the press kit shows the flight, with its VideoObject, and both clips to download at their real sizes', () => {
+  const html = read('press.html');
+  assert.ok(html.includes('<video class="flight-clip"'), 'the clip');
+  const objects = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1])).filter((o) => o['@type'] === 'VideoObject');
+  assert.equal(objects.length, 1);
+  for (const [file, kb] of [...html.matchAll(/<a href="(video\/[\w-]+\.mp4)" download>[^<]*\(MP4, (\d+) KB\)<\/a>/g)].map((m) => [m[1], Number(m[2])])) {
+    assert.equal(kb, Math.round(fs.statSync(path.join(ROOT, file)).size / 1024), `${file}: the size it says`);
+  }
+  assert.match(html, /href="video\/flight\.mp4" download/);
+  assert.match(html, /href="video\/flight-mac\.mp4" download/);
+});

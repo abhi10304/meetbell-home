@@ -106,3 +106,13 @@ test('under 1100 px the article keeps .doc\'s 820 px (SL-2)', () => {
   assert.doesNotMatch(css.slice(0, css.indexOf(wide)), /\.doc\.has-side \{\s*max-width: none;/, 'the cap is lifted only beside the side card');
   assert.match(css, /@media \(min-width: 1100px\) \{\n {2}\.wrap:has\(> \.has-side\) \{[^}]*\}\n {2}\.doc\.has-side \{\n {4}max-width: none;/);
 });
+
+// SL-4: the press kit's plane ran edge to edge across the top of its tile, two-thirds of it empty below.
+test('the press kit\'s logo and plane sit centred in their tiles, the plane on the sunset sky, the captions at the foot', () => {
+  const html = read('press.html');
+  assert.match(html, /<div class="gallery kit">\s*<figure class="kit-icon">[\s\S]*?<figure class="kit-plane">/);
+  const css = read('style.css');
+  assert.match(css, /\.kit figure \{\s*display: grid;\s*grid-template-rows: 1fr auto;/);
+  assert.match(css, /\.kit figure > a \{\s*display: grid;\s*place-items: center;/);
+  assert.match(css, /\.kit \.kit-plane > a \{\s*background:[^}]*linear-gradient\(180deg, #3b3478/);
+});

@@ -1,6 +1,6 @@
 # Meetbell: the full text of every page
 
-Windows 1.1.4 (1.2.0 coming soon), Mac 1.1.4 (1.2.0 coming soon); site updated 2026-12-05. The short guide is https://meetbell.accessisight.com/llms.txt.
+Windows 1.1.4 (1.2.0 coming soon), Mac 1.1.4 (1.2.0 coming soon); site updated 2026-12-07. The short guide is https://meetbell.accessisight.com/llms.txt.
 
 ---
 
@@ -2170,6 +2170,14 @@ Microsoft StoreMac App Store
 - Made by: Abhishek Johri, an independent developer in India
 
 - Contact: elyxaj@gmail.com
+
+## The plane in motion
+
+A real reminder, recorded from the app: the plane arrives, its card comes down, Join, and it climbs away (8 seconds, no sound).
+
+A real flight, recorded from the app: the plane arrives, its card comes down, Join, and it climbs away.
+
+Download the clip: on Windows (MP4, 133 KB) or on a Mac (MP4, 136 KB).
 
 ## The logo and the plane
 

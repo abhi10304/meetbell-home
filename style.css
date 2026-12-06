@@ -287,6 +287,28 @@ h2 {
   border: 1px solid var(--line);
   background: var(--glass);
 }
+/* the press kit's logo and plane (SL-4): each centred in its tile, the plane on the side card's sunset sky, both
+   captions at the tiles' foot */
+.kit figure {
+  display: grid;
+  grid-template-rows: 1fr auto;
+}
+.kit figure > a {
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+.kit .kit-icon img {
+  width: min(240px, 100%);
+}
+.kit .kit-plane > a {
+  background:
+    radial-gradient(70% 90% at 78% 100%, rgba(255, 196, 120, 0.85), transparent 70%),
+    linear-gradient(180deg, #3b3478 0%, #8a5d9a 48%, #e39a7a 100%);
+}
+.kit .kit-plane img {
+  width: 92%;
+}
 .gallery figcaption,
 .figure figcaption {
   padding: 10px 14px 12px;
