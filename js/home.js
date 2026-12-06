@@ -174,6 +174,7 @@
     // the signs the first paint skipped, laid out one a frame from now on (with reduced motion too)
     layOut(doc.querySelectorAll('.stage:not(.land) .sign, .foot .sign'), idle);
     watchClips([...doc.querySelectorAll('video.flight-clip')], root.IntersectionObserver, reduce);
+    shareSend(doc.querySelectorAll('.send a[href^="mailto:"]'), root.navigator, (href) => root.location.assign(href));
 
     function measure() {
       const vh = root.innerHeight;
@@ -293,6 +294,27 @@
     return io;
   }
 
+  // A phone's "Send the link to my computer" (SL-6): the share sheet where the browser has one (WhatsApp, Slack, Mail,
+  // AirDrop...), with the same words and address as the e-mail; the e-mail itself where it hasn't, or if sharing fails
+  // (a visitor closing the sheet is not a failure). `go` opens an address (the e-mail). Returns how many it wired.
+  function shareSend(links, nav, go) {
+    if (!nav || typeof nav.share !== 'function') return 0;
+    let n = 0;
+    for (const a of links) {
+      const mail = new URL(a.href);
+      const data = { title: 'Meetbell', text: mail.searchParams.get('subject') || '', url: mail.searchParams.get('body') || '' };
+      if (!data.url || (nav.canShare && !nav.canShare(data))) continue;
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        Promise.resolve()
+          .then(() => nav.share(data))
+          .catch((err) => (err && err.name === 'AbortError' ? null : go(a.href)));
+      });
+      n++;
+    }
+    return n;
+  }
+
   // Lays the signs out for good in the page's order: the first at once (the next frame lays it out), then in each quiet
   // moment `schedule` gives (requestIdleCallback's deadline) as many as fit: each laid out there and then, while more
   // than 25 ms of the moment are left, at least one. So no task is long, and the frames between carry no layout of
@@ -311,5 +333,5 @@
     })();
   }
 
-  return { timeText, point, progress, swingStep, SPRING, urlsOf, layOut, watchClips, festive, afterRender, start };
+  return { timeText, point, progress, swingStep, SPRING, urlsOf, layOut, watchClips, shareSend, festive, afterRender, start };
 });

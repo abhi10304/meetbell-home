@@ -595,3 +595,36 @@ test('the tow line reaches up to the plane\'s nacelle and the card stays where i
   assert.ok(ropeTop > 473 && ropeTop < 480, `the rope starts at the picture's row ${ropeTop.toFixed(1)}, just under the nacelle (473)`);
   assert.ok(Number(rope[2]) >= 80, 'and is seen from its start');
 });
+
+// SL-6: a phone's "Send the link to my computer" was an e-mail only; where the browser can share, the share sheet opens.
+test('shareSend: the share sheet with the e-mail\'s words and address, the e-mail where there is none or sharing fails', async () => {
+  const href = B.sendHref(CONFIG.siteUrl).replace(/&amp;/g, '&');
+  const link = () => {
+    const on = {};
+    return { href, addEventListener: (t, f) => (on[t] = f), click: () => { let stopped = false; on.click({ preventDefault: () => (stopped = true) }); return stopped; } };
+  };
+  const went = [];
+  const go = (h) => went.push(h);
+  const tick = () => new Promise((r) => setTimeout(r, 0));
+  assert.equal(Home.shareSend([link()], {}, go), 0, 'no share sheet: the e-mail as it is');
+  assert.equal(Home.shareSend([link()], undefined, go), 0);
+  const shared = [];
+  const a = link();
+  assert.equal(Home.shareSend([a], { share: (d) => (shared.push(d), Promise.resolve()) }, go), 1);
+  assert.ok(a.click(), 'the e-mail is not opened as well');
+  await tick();
+  assert.deepEqual(shared, [{ title: 'Meetbell', text: 'Meetbell: try this on your computer', url: CONFIG.siteUrl }]);
+  assert.deepEqual(went, []);
+  const closed = link();
+  Home.shareSend([closed], { share: () => Promise.reject(Object.assign(new Error('x'), { name: 'AbortError' })) }, go);
+  closed.click();
+  await tick();
+  assert.deepEqual(went, [], 'the visitor closed the sheet: nothing more');
+  const broken = link();
+  Home.shareSend([broken], { share: () => Promise.reject(Object.assign(new Error('x'), { name: 'NotAllowedError' })) }, go);
+  broken.click();
+  await tick();
+  assert.deepEqual(went, [href], 'sharing failed: the e-mail');
+  assert.equal(Home.shareSend([link()], { share: () => Promise.resolve(), canShare: () => false }, go), 0, 'a browser that can\'t share a link: the e-mail');
+  assert.match(read('_src/js/home.js'), /shareSend\(doc\.querySelectorAll\('\.send a\[href\^="mailto:"\]'\), root\.navigator/);
+});
