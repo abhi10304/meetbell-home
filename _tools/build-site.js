@@ -376,9 +376,9 @@ function clipId(id) {
   return id.toUpperCase().replace(/-/g, '_');
 }
 function clipFigure(c) {
-  // (the poster is a lazy picture under the video, not its poster attribute: that one is fetched with the page, and on a
-  // phone it took the line while the first screen was still coming, WEB-18)
-  return `<figure class="clip"><div class="clip-box"><img class="clip-poster" src="${c.poster}" width="${c.width}" height="${c.height}" alt="" loading="lazy" decoding="async" /><video class="flight-clip" controls muted loop playsinline preload="none" width="${c.width}" height="${c.height}" aria-label="${c.label}"><source src="${c.webm}" type="video/webm" /><source src="${c.mp4}" type="video/mp4" /></video></div><figcaption>${c.caption}</figcaption></figure>`;
+  // (its poster attribute: a picture stacked under a video with controls never showed, as the player paints its own grey
+  // box over it until it plays, SL-1; every clip sits below a phone's first screen, so the poster is never its LCP)
+  return `<figure class="clip"><div class="clip-box"><video class="flight-clip" controls muted loop playsinline preload="none" poster="${c.poster}" width="${c.width}" height="${c.height}" aria-label="${c.label}"><source src="${c.webm}" type="video/webm" /><source src="${c.mp4}" type="video/mp4" /></video></div><figcaption>${c.caption}</figcaption></figure>`;
 }
 function videoObject(c, siteUrl) {
   return { '@context': 'https://schema.org', '@type': 'VideoObject', name: c.name, description: c.label, thumbnailUrl: [siteUrl + c.poster], uploadDate: c.uploadDate, duration: c.duration, contentUrl: siteUrl + c.mp4, width: c.width, height: c.height, isFamilyFriendly: true, inLanguage: 'en', publisher: { '@id': siteUrl + '#org' } };

@@ -31,8 +31,9 @@ test('a clip\'s figure: muted, looping, inline, nothing loaded before it is play
   const html = B.clipFigure(CONFIG.clips.flight);
   const video = html.match(/<video([^>]*)>/)[1];
   for (const a of [' controls', ' muted', ' loop', ' playsinline', ' preload="none"', ' width="1280"', ' height="720"', ' aria-label="']) assert.ok(video.includes(a), a);
-  assert.doesNotMatch(video, /poster=/, 'its poster attribute would be fetched with the page (WEB-18)');
-  assert.ok(html.includes('<div class="clip-box"><img class="clip-poster" src="img/clip-flight.webp" width="1280" height="720" alt="" loading="lazy" decoding="async" /><video'), 'a lazy picture under it instead');
+  // SL-1: a picture stacked under the video never showed: a player with controls paints its own grey "0:00" box until played
+  assert.ok(video.includes(' poster="img/clip-flight.webp"'), 'the plane shows before Play');
+  assert.doesNotMatch(html, /clip-poster|<img/, 'no hidden picture under it');
   assert.doesNotMatch(video, /autoplay/, 'the home starts it from script, only in view');
   assert.ok(html.indexOf('type="video/webm"') < html.indexOf('type="video/mp4"'));
   assert.match(html, /<figcaption>[^<]+<\/figcaption><\/figure>$/);
