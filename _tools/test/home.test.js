@@ -562,3 +562,21 @@ test('the world\'s pictures are read after the frame that draws .ready / .art, n
   assert.equal((src.match(/afterRender\(root, \(\) => decodeAhead\(urlsOf\(/g) || []).length, 2, 'both reads wait for the frame');
   assert.doesNotMatch(src.replace(/afterRender\(root, \(\) => decodeAhead\(urlsOf\(/g, ''), /decodeAhead\(urlsOf\(/, 'none reads in the task that changed the class');
 });
+
+// SL-11: "24 languages" fell alone onto a second line at 1280 x 720, and the kicker left "Mac" alone on a phone.
+// SL-13: a Mac read "Windows 10 and 11" before "macOS 13 or later".
+test('the hero\'s kicker and facts wrap balanced, and a Mac reads macOS first', () => {
+  const css = read('home.css');
+  assert.match(css, /\.sky-hero h1 \.kicker \{[^}]*text-wrap: balance;/);
+  assert.match(css, /\.sky-hero \.hero-facts \{[^}]*text-wrap: balance;/);
+  assert.doesNotMatch(css.match(/\.sky-hero \.hero-facts \{[^}]*\}/)[0], /display: flex/, 'a flex row can\'t balance');
+  assert.match(css, /\.sky-hero \.hero-facts \.on-mac, \.mac \.sky-hero \.hero-facts \.off-mac \{ display: none; \}/);
+  assert.match(css, /\.mac \.sky-hero \.hero-facts \.on-mac \{ display: inline-block; \}/);
+  const facts = read('index.html').match(/<ul class="hero-facts"[^>]*>([\s\S]*?)<\/ul>/)[1];
+  const order = [...facts.matchAll(/<li( class="([^"]+)")?>([^<]+)<\/li>/g)].map((m) => [m[2] || '', m[3]]);
+  const shown = (mac) => order.filter(([c]) => c !== (mac ? 'off-mac' : 'on-mac')).map(([, t]) => t);
+  assert.deepEqual(shown(false).slice(0, 4), ['Free', 'No account', 'Windows 10 and 11', 'macOS 13 or later']);
+  assert.match(shown(false)[4], /^\d+ languages$/);
+  assert.deepEqual(shown(true).slice(2, 4), ['macOS 13 or later', 'Windows 10 and 11']);
+  assert.match(facts, /<!--llms-skip--><li class="on-mac">/, 'the Mac\'s copy isn\'t read twice into llms-full.txt');
+});
