@@ -127,3 +127,30 @@ test('the press kit shows the flight, with its VideoObject, and both clips to do
   assert.match(html, /href="video\/flight\.mp4" download/);
   assert.match(html, /href="video\/flight-mac\.mp4" download/);
 });
+
+// SL-14: the reduced-motion check was read once, so turning it on mid-visit left the clip playing.
+test('watchClips follows reduced motion turned on or off mid-visit, and never takes that pause for the visitor\'s', () => {
+  const { IO, video, see } = fakes();
+  const on = {};
+  const q = { matches: true, addEventListener: (t, f) => (on[t] = f) };
+  const v = video();
+  assert.ok(Home.watchClips([v], IO, q), 'watched, for the day it is turned off');
+  see(v, 0.9);
+  assert.equal(v.played, 0, 'reduced motion: not played');
+  q.matches = false;
+  on.change();
+  assert.ok(!v.paused && v.played === 1, 'turned off: the clip in view plays');
+  q.matches = true;
+  on.change();
+  assert.ok(v.paused, 'turned on: paused at once');
+  q.matches = false;
+  on.change();
+  assert.equal(v.played, 2, 'that pause was the page\'s, not the visitor\'s: it plays again');
+  see(v, 0);
+  q.matches = true;
+  on.change();
+  q.matches = false;
+  on.change();
+  assert.ok(v.paused, 'out of view: stays paused');
+  assert.equal(Home.watchClips([video()], IO, { matches: true }), null, 'a query it can\'t follow: its play button only');
+});

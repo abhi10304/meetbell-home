@@ -173,7 +173,7 @@
     else root.setTimeout(ready, 200);
     // the signs the first paint skipped, laid out one a frame from now on (with reduced motion too)
     layOut(doc.querySelectorAll('.stage:not(.land) .sign, .foot .sign'), idle);
-    watchClips([...doc.querySelectorAll('video.flight-clip')], root.IntersectionObserver, reduce.matches);
+    watchClips([...doc.querySelectorAll('video.flight-clip')], root.IntersectionObserver, reduce);
 
     function measure() {
       const vh = root.innerHeight;
@@ -253,22 +253,33 @@
 
   // The flight clips (WEB-10, muted): each plays while at least half of it is in view and pauses when it leaves, so
   // none loads before the visitor gets to it (preload="none"). Not with reduced motion: then it keeps its play button.
-  // A clip the visitor paused stays paused. Returns the observer, or null when nothing is watched.
+  // A clip the visitor paused stays paused. `reduce` is the page's media query (or true / false): turned on mid-visit,
+  // the clips pause; off again, the ones in view play (SL-14). Returns the observer, or null when nothing is watched.
   function watchClips(videos, IO, reduce) {
-    if (reduce || !IO || !videos.length) return null;
+    const q = reduce && typeof reduce === 'object' ? reduce : { matches: !!reduce };
+    if ((q.matches && !q.addEventListener) || !IO || !videos.length) return null;
     const paused = new Set();
+    const inView = new Set();
+    const play = (v) => {
+      if (q.matches || paused.has(v) || !v.paused) return;
+      v.dataset.auto = '1';
+      const p = v.play();
+      if (p && p.catch) p.catch(() => {});
+    };
+    const stop = (v) => {
+      if (v.paused) return;
+      v.dataset.auto = '1';
+      v.pause();
+    };
     const io = new IO((entries) => {
       for (const e of entries) {
         const v = e.target;
         if (e.isIntersecting && e.intersectionRatio >= 0.5) {
-          if (!paused.has(v) && v.paused) {
-            v.dataset.auto = '1';
-            const p = v.play();
-            if (p && p.catch) p.catch(() => {});
-          }
-        } else if (!v.paused) {
-          v.dataset.auto = '1';
-          v.pause();
+          inView.add(v);
+          play(v);
+        } else {
+          inView.delete(v);
+          stop(v);
         }
       }
     }, { threshold: [0, 0.5] });
@@ -278,6 +289,7 @@
       v.addEventListener('play', () => (v.dataset.auto ? delete v.dataset.auto : paused.delete(v)));
       io.observe(v);
     }
+    if (q.addEventListener) q.addEventListener('change', () => videos.forEach((v) => (q.matches ? stop(v) : inView.has(v) && play(v))));
     return io;
   }
 
