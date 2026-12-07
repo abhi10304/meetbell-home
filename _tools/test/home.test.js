@@ -588,12 +588,65 @@ test('the tow line reaches up to the plane nacelle and the card stays where it w
   const css = read('_src/home.css');
   const plane = css.match(/\.rig \.plane \{[^}]*width: ([\d.]+)%;[^}]*aspect-ratio: 1360 \/ 681;/);
   const height = (Number(plane[1]) / 100) * 681 / 1360; // the picture's height, in rig widths
-  const rope = css.match(/\.rig \.rope \{ --up: calc\(([\d.]+) \* var\(--w\) \/ var\(--cz\) \+ (\d+)px\); [^}]*height: calc\(40px \+ var\(--up\)\); margin-top: calc\(-1 \* var\(--up\)\);[^}]*linear-gradient\(color-mix\(in srgb, var\(--glow\) (\d+)%/);
-  assert.ok(rope, 'the rope grows upward by --up, its height and its margin together');
+  // --up is set on the banner (SL-20: its pivot shares it), the rope reads it
+  const up = css.match(/\.rig \.banner \{ --up: calc\(([\d.]+) \* var\(--w\) \/ var\(--cz\) \+ (\d+)px\);/);
+  const line = css.match(/\.rig \.rope \{ [^}]*height: calc\(40px \+ var\(--up\)\); margin-top: calc\(-1 \* var\(--up\)\);[^}]*linear-gradient\(color-mix\(in srgb, var\(--glow\) (\d+)%/);
+  assert.ok(up && line, 'the rope grows upward by --up, its height and its margin together');
+  const rope = [null, up[1], up[2], line[1]];
   const row = 681 - (Number(rope[1]) / height) * 681;
   assert.ok(Math.abs(row - 473) < 2, `the rope reaches the picture's row ${row.toFixed(1)}, the nacelle's foot (473)`);
   assert.ok(Number(rope[2]) <= 8, 'and tucks under it by a few px, no more');
   assert.ok(Number(rope[3]) >= 80, 'seen from its start');
+});
+
+// SL-20: the card swung (js/home.js, up to 6 degrees) and was reeled in (reel-in) about the picture's foot, --up below the
+// rope's top: in a swing the rope's top slid about 10 px along the nacelle, and reeled in, the line shrank toward a point
+// in the air. Both turn about the rope's top now.
+test('the card swings and is reeled in about the rope\'s top, where it meets the nacelle', () => {
+  const css = read('_src/home.css');
+  const rule = (sel) => { const at = css.indexOf(sel + ' {'); return at < 0 ? '' : css.slice(at, css.indexOf('}', at)); };
+  assert.match(rule('.rig .banner'), /--up: calc\(/, 'the banner sets --up, so its own pivot and the rope read one value');
+  for (const sel of ['.rig .banner', '.rig .reel']) assert.match(rule(sel), /transform-origin: 50% calc\(-1 \* var\(--up\)\);/, `${sel} turns about the rope's top`);
+  assert.doesNotMatch(rule('.rig .rope'), /--up:/, 'the rope doesn\'t set its own (it would stop matching the pivot)');
+  assert.doesNotMatch(css.replace(/\/\*[\s\S]*?\*\//g, ''), /\.rig \.(banner|reel)\b[^{]*\{[^}]*transform-origin: 50% 0/, 'no other rule puts the pivot back at the foot');
+  assert.match(read('home.css'), /\.rig \.banner \{--up:calc\(|\.rig \.banner ?\{ ?--up: ?calc\(/, 'the published stylesheet has it too');
+});
+
+test('in Chrome: a 6 degree swing keeps the rope\'s top on the nacelle, and reeling in shrinks the line toward it', { skip: !CHROME, timeout: 300000 }, async () => {
+  const { launchChrome } = require('../shoot-pages.js');
+  const { startServer } = require('../site-audit.js');
+  const { server, base } = await startServer(ROOT);
+  const chrome = await launchChrome();
+  const bad = [];
+  try {
+    for (const view of [{ width: 1440, height: 900 }, { width: 1366, height: 768 }, { width: 1024, height: 768 }, { width: 390, height: 844, deviceScaleFactor: 2, mobile: true }]) {
+      const tab = await chrome.open(base + 'index.html?at=golden', { theme: 'dark', reducedMotion: true, ...view });
+      const r = await tab.evaluate(`(() => {
+        const banner = document.querySelector('.rig .banner'), reel = document.querySelector('.rig .reel'), rope = document.querySelector('.rig .rope');
+        const top = () => { const b = rope.getBoundingClientRect(); return { x: (b.left + b.right) / 2, y: b.top, right: b.right, left: b.left }; };
+        reel.style.animation = 'none';
+        const at = top();
+        banner.style.rotate = '6deg';
+        const cw = top();
+        banner.style.rotate = '-6deg';
+        const ccw = top();
+        banner.style.rotate = '';
+        reel.style.transform = 'scale(0.5)';
+        const half = top();
+        reel.style.transform = '';
+        return { h: rope.getBoundingClientRect().height, slide: Math.max(cw.right - at.x, at.x - ccw.left) - 1, drop: Math.abs(half.y - at.y), shift: Math.abs(half.x - at.x) };
+      })()`);
+      await tab.close();
+      const v = `${view.width} x ${view.height}`;
+      if (!(r.h > 40)) bad.push(`${v}: no rope to measure (${r.h} px tall)`);
+      if (r.slide > 2) bad.push(`${v}: in a 6 degree swing the rope's top slides ${r.slide.toFixed(1)} px`);
+      if (r.drop > 2 || r.shift > 2) bad.push(`${v}: reeled in to half, the rope's top moves ${r.shift.toFixed(1)} x ${r.drop.toFixed(1)} px`);
+    }
+  } finally {
+    await chrome.close();
+    server.close();
+  }
+  assert.deepEqual(bad, []);
 });
 
 // SL-6: a phone's "Send the link to my computer" was an e-mail only; where the browser can share, the share sheet opens.
