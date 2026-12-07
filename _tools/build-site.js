@@ -359,7 +359,12 @@ function articleLayout(html, vars, page, pictures = {}) {
   // from 1100 px it still stands beside that section (style.css: it spans both rows)
   const end = fix ? rest.search(/\n\s*<h2 id="sources"|\n\s*<div class="cta/) : -1;
   const after = end > 0 ? `<div class="article rest">${rest.slice(0, end)}\n        </div>${card}<div class="article rest">${rest.slice(end)}</div>` : `${card}<div class="article rest">${rest}</div>`;
-  const main = `<main id="main" class="doc has-side${fix ? ' late-side' : ''}"><div class="article">${first}${pic ? '\n        ' + pic : ''}\n        </div>${fix ? pagesCard(body) : ''}${after}</main>`;
+  // A fix guide's "On this page" comes before its first fix in the reading order (a screen reader met it after the
+  // last one): its intro, the list, then the fixes; from 1100 px the list still stands beside the intro and the fixes
+  // (style.css: rows 1 and 2), and narrower it isn't shown (the guide has its own list of problems).
+  const start = fix ? heads[0].index : 0;
+  const intro = fix ? `<div class="article intro">${body.slice(0, start).replace(/\s+$/, '')}\n        </div>${pagesCard(body)}` : '';
+  const main = `<main id="main" class="doc has-side${fix ? ' late-side' : ''}">${intro}<div class="article">${first.slice(start)}${pic ? '\n        ' + pic : ''}\n        </div>${after}</main>`;
   return html.replace(m[0], () => main);
 }
 

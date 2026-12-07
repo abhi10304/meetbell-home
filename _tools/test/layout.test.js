@@ -68,14 +68,21 @@ test('a fix guide keeps Meetbell for its last section: its card and picture come
   // SL-22: the card comes after the last section's words, before its Sources (on a phone it sat between that section's
   // picture and its words, and the page's own "Send the link" came two screens later); from 1100 px it spans both rows
   assert.ok(out.indexOf('<aside') > out.indexOf('<p>Meetbell') && out.indexOf('<aside') < out.indexOf('id="sources"'), 'the card after the last section\'s words, before the sources');
-  assert.match(out, /If it still fails<\/h2>\s*<\/div><!--llms-skip--><nav class="side side-pages"[\s\S]*?<\/nav><!--\/llms-skip--><div class="article rest">\s*<p>Meetbell<\/p>\s*<\/div><!--llms-skip--><aside[\s\S]*?<\/aside><!--\/llms-skip--><div class="article rest">\s*<h2 id="sources">/);
+  // SITE-WORDS round 3: the list of its sections comes before the first fix in the reading order (a screen reader met it
+  // after the last one): the intro, the list, the fixes, the last section's words, the card, the Sources
+  assert.match(out, /<main id="main" class="doc has-side late-side"><div class="article intro">\s*<h1>T<\/h1>\s*<p class="lead">[\s\S]*?<\/p>\s*<\/div><!--llms-skip--><nav class="side side-pages"[\s\S]*?<\/nav><!--\/llms-skip--><div class="article">\s*<h2 id="a">/);
+  assert.match(out, /If it still fails<\/h2>\s*<\/div><div class="article rest">\s*<p>Meetbell<\/p>\s*<\/div><!--llms-skip--><aside[\s\S]*?<\/aside><!--\/llms-skip--><div class="article rest">\s*<h2 id="sources">/);
   const pages = out.match(/<nav class="side side-pages" aria-label="On this page">[\s\S]*?<\/nav>/);
   assert.ok(pages && out.indexOf(pages[0]) < out.indexOf('<aside'), 'beside the fixes, its own card: the page\'s sections');
+  assert.ok(out.indexOf(pages[0]) < out.indexOf('id="a"'), 'before the first fix');
   assert.match(pages[0], /<a href="#a">A<\/a>[\s\S]*<a href="#still">/, 'every section');
   assert.doesNotMatch(pages[0], /Meetbell/, 'and nothing of Meetbell');
   assert.doesNotMatch(out.match(/<aside[\s\S]*?<\/aside>/)[0], /side-toc/, 'the product card has no second list');
   assert.match(read('style.css'), /\.side-pages \{\s*display: none;/, 'from 1100 px only (the guide has its own list)');
-  assert.match(read('style.css'), /\.has-side\.late-side > \.side \{\s*grid-row: 2 \/ span 2;/);
+  // from 1100 px: the list beside the intro and the fixes (rows 1-2), the card beside the last words and the Sources (3-4)
+  assert.match(read('style.css'), /\.has-side\.late-side > \.side \{\s*grid-row: 3 \/ span 2;/);
+  assert.match(read('style.css'), /\.has-side\.late-side > \.side-pages \{\s*display: block;\s*grid-row: 1 \/ span 2;/);
+  assert.match(read('style.css'), /\.has-side\.late-side > \.intro > :last-child \{\s*margin-bottom: 0;/, 'the intro and the fixes as far apart as in one article');
 });
 
 test('every inner page but download, approved, 404, privacy and for-it (pinned to the github.io copy) has the side card, its stores a phone\'s button too', () => {
