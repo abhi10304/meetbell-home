@@ -109,3 +109,25 @@ test('medianSpeed: each number is the median of the runs, so one slow run on a b
   assert.deepEqual(medianSpeed(runs), { lcp: 1400, cls: 0, tbt: 20, kb: 30, stylesheets: 1, runs: 3, lcpRuns: [1200, 6300, 1400] });
   assert.deepEqual(medianSpeed([{ lcp: 900, cls: 0, tbt: 5 }]), { lcp: 900, cls: 0, tbt: 5, runs: 1, lcpRuns: [900] });
 });
+
+// FIX-SITE: one dark run called the side card's Microsoft Store button "without a visible ring" (off screen, no hits),
+// though it is in view and ringed; the same page and audit found nothing in two later runs. Tab's scroll can land a frame
+// late on a busy PC: the audit reads such a stop again after the next frames, and still reports one that stays unseen.
+test('settledFocus: a stop read off screen is read again after a frame; one that stays unseen is still reported', async () => {
+  const { settledFocus } = require('../site-audit.js');
+  const seq = (...answers) => { let i = 0; return async () => answers[Math.min(i++, answers.length - 1)]; };
+  let waits = 0;
+  const wait = async () => void waits++;
+  const off = { el: 'a.pill', hits: 0, inView: false };
+  const on = { el: 'a.pill', hits: 5, inView: true };
+  assert.deepEqual(await settledFocus(seq(off, on), wait), on);
+  assert.equal(waits, 1);
+  waits = 0;
+  assert.deepEqual(await settledFocus(seq(on), wait), on, 'a stop in view: read once');
+  assert.equal(waits, 0);
+  assert.deepEqual(await settledFocus(seq({ el: 'body' }), wait), { el: 'body' });
+  assert.equal(waits, 0);
+  assert.deepEqual(await settledFocus(seq(off), wait), off, 'still unseen: reported');
+  assert.equal(waits, 3);
+  assert.match(require('fs').readFileSync(require('path').join(__dirname, '..', 'site-audit.js'), 'utf8'), /const f = await settledFocus\(\(\) => tab\.evaluate\('__a11y\.focusInfo\(\)'\)/);
+});

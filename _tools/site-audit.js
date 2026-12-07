@@ -151,6 +151,18 @@ function judge(page, b = BUDGETS) {
 }
 
 // The median of several runs, number by number: a busy PC slows one run, not the page. lcpRuns keeps every LCP.
+// A focus stop read off screen, or with nothing of it under the pointer, is read again after the next frames: Tab's
+// scroll into view (a sticky side card moves with the page) can land a frame after the key on a busy PC, and one run
+// called the side card's store button unseen though it is in view (FIX-SITE). A stop still unseen after that is a fault.
+async function settledFocus(read, wait, tries = 3) {
+  let f = await read();
+  for (let i = 0; i < tries && f.el !== 'body' && (f.hits === 0 || !f.inView); i++) {
+    await wait();
+    f = await read();
+  }
+  return f;
+}
+
 function medianSpeed(runs) {
   const out = {};
   for (const k of Object.keys(runs[0])) {
@@ -205,7 +217,7 @@ async function auditPage(chrome, base, page, { runs = 1 } = {}) {
       const key = { key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9, nativeVirtualKeyCode: 9 };
       await tab.send('Input.dispatchKeyEvent', { type: 'rawKeyDown', ...key });
       await tab.send('Input.dispatchKeyEvent', { type: 'keyUp', ...key });
-      const f = await tab.evaluate('__a11y.focusInfo()');
+      const f = await settledFocus(() => tab.evaluate('__a11y.focusInfo()'), () => tab.evaluate('new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => r(true), 50))))'));
       if (f.el === 'body' || (seq.length && f.el === seq[0].el && f.rect.join() === seq[0].rect.join())) break;
       seq.push(f);
     }
@@ -249,7 +261,7 @@ async function auditPage(chrome, base, page, { runs = 1 } = {}) {
   return result;
 }
 
-module.exports = { BUDGETS, safePath, judge, linkCheck, startServer, medianSpeed };
+module.exports = { BUDGETS, safePath, judge, linkCheck, startServer, medianSpeed, settledFocus };
 
 if (require.main === module) {
   const args = process.argv.slice(2);
