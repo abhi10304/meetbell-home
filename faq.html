@@ -14,6 +14,7 @@
 <link rel="icon" href="img/favicon.png" type="image/png" />
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
 <link rel="stylesheet" href="style.css" />
+<meta name="robots" content="max-image-preview:large" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Meetbell" />
 <meta property="og:locale" content="en_US" />
@@ -156,7 +157,7 @@
       "name": "Will people see the plane when I share my screen?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Not while you are on a call or presenting: Meetbell hides its planes from screen shares and recordings then (Settings › Privacy can make that always or never). On a Mac, screenshots and older sharing apps don't show the planes. On macOS 15 or later, Zoom, Teams and Meet do show them, so choose \"Show the plane, hide the meeting\" and the card says only \"Meeting\"."
+        "text": "On Windows, not while you are on a call or presenting: Meetbell hides its planes from screen shares and recordings then (Settings › Privacy can make that always or never). That needs Windows 10 version 2004 or later; on older versions the card says only \"Meeting\" instead. On a Mac, screenshots and older sharing apps don't show the planes. On macOS 15 or later, Zoom, Teams and Meet do show them, so choose \"Show the plane, hide the meeting\" and the card says only \"Meeting\"."
       }
     },
     {
@@ -196,7 +197,7 @@
       "name": "Does it track me?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No analytics, no telemetry, no ads. The stores only report install counts to the developer."
+        "text": "No analytics, no telemetry, no ads in Meetbell. The stores give the developer their own anonymous summaries, such as installs and crash counts; Meetbell adds nothing to them."
       }
     },
     {
@@ -234,7 +235,7 @@
           Meetbell is a free Windows and Mac app that flies a small plane across your screen before each meeting, towing
           a reminder with a Join button. These are the questions people ask most.
         </p>
-        </div><!--llms-skip--><aside class="side" aria-label="Get Meetbell"><div class="side-card"><div class="side-sky"><img src="img/sky/plane-golden-725.webp" width="725" height="363" alt="" loading="lazy" decoding="async" /></div><p class="side-title">Meetbell</p><p class="side-line">A plane flies across your screen before every meeting, with Join in one click.</p><ul class="side-facts"><li>Free</li><li>No account</li><li>Windows and Mac</li></ul><div class="cta has-send"><!--llms-skip--><p class="send"><a class="pill" href="mailto:?subject=Meetbell%3A%20try%20this%20on%20your%20computer&amp;body=https%3A%2F%2Fmeetbell.accessisight.com%2F">Send the link to my computer</a><span class="send-stores">Or open the <a href="https://apps.microsoft.com/detail/9P13SJFZP6DD?cid=site" rel="noopener">Microsoft Store</a> or the <a href="https://apps.apple.com/app/meetbell-meeting-reminders/id6820375345" rel="noopener">Mac App Store</a>.</span></p><!--/llms-skip--><a class="pill get" href="https://apps.microsoft.com/detail/9P13SJFZP6DD?cid=site" rel="noopener">Microsoft Store</a><a class="pill get" href="https://apps.apple.com/app/meetbell-meeting-reminders/id6820375345" rel="noopener">Mac App Store</a></div><nav class="side-toc" aria-label="On this page"><p class="side-toc-h">On this page</p><ol><li><a href="#basics">The basics</a></li><li><a href="#calendars">Calendars and meeting apps</a></li><li><a href="#reminders">The reminders</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#contact">Help</a></li></ol></nav></div></aside><!--/llms-skip--><div class="article rest">
+        </div><!--llms-skip--><aside class="side" aria-label="Get Meetbell"><div class="side-card"><div class="side-sky"><img src="img/sky/plane-golden-725.webp" width="725" height="363" alt="" loading="lazy" decoding="async" /></div><p class="side-title">Meetbell</p><p class="side-line">A plane flies across your screen before every meeting, with Join in one click.</p><ul class="side-facts"><li>Free</li><li>No account</li><li>Windows and Mac</li></ul><div class="cta has-send"><!--llms-skip--><p class="send"><a class="pill" href="mailto:?subject=Meetbell%3A%20try%20this%20on%20your%20computer&amp;body=Meetbell%2C%20a%20free%20meeting%20reminder%20for%20Windows%20and%20Mac%3A%20https%3A%2F%2Fmeetbell.accessisight.com%2F">Send the link to my computer</a><span class="send-stores">Or open the <a href="https://apps.microsoft.com/detail/9P13SJFZP6DD?cid=site" rel="noopener">Microsoft Store</a> or the <a href="https://apps.apple.com/app/meetbell-meeting-reminders/id6820375345" rel="noopener">Mac App Store</a>.</span></p><!--/llms-skip--><a class="pill get" href="https://apps.microsoft.com/detail/9P13SJFZP6DD?cid=site" rel="noopener">Microsoft Store</a><a class="pill get" href="https://apps.apple.com/app/meetbell-meeting-reminders/id6820375345" rel="noopener">Mac App Store</a></div><nav class="side-toc" aria-label="On this page"><p class="side-toc-h">On this page</p><ol><li><a href="#basics">The basics</a></li><li><a href="#calendars">Calendars and meeting apps</a></li><li><a href="#reminders">The reminders</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#contact">Help</a></li></ol></nav></div></aside><!--/llms-skip--><div class="article rest">
 
         <h2 id="basics">The basics</h2>
         <details class="qa" open><summary>Is Meetbell free?</summary><div><p>Yes, on both stores. There are no in-app purchases, no subscription and no account.</p></div></details>
@@ -253,20 +254,20 @@
         <h2 id="reminders">The reminders</h2>
         <details class="qa"><summary>When does the plane come?</summary><div><p>5 and 1 minutes before each meeting by default. Choose any of 15, 10, 5, 2 and 1 minutes and "when it starts" in Settings › Reminders. Joining a meeting stops its other reminders.</p></div></details>
         <details class="qa"><summary>What happens while I'm on a call or presenting?</summary><div><p>On Windows, Meetbell notices when another app is using your microphone or camera, a full-screen app or slide show is running, or you tick <em>I'm presenting</em>. The plane then comes small and silent in a corner, or waits until you are free, as you choose.</p></div></details>
-        <details class="qa"><summary>Will people see the plane when I share my screen?</summary><div><p>Not while you are on a call or presenting: Meetbell hides its planes from screen shares and recordings then (Settings › Privacy can make that always or never). On a Mac, screenshots and older sharing apps don't show the planes. On macOS 15 or later, Zoom, Teams and Meet do show them, so choose "Show the plane, hide the meeting" and the card says only "Meeting".</p></div></details>
+        <details class="qa"><summary>Will people see the plane when I share my screen?</summary><div><p>On Windows, not while you are on a call or presenting: Meetbell hides its planes from screen shares and recordings then (Settings › Privacy can make that always or never). That needs Windows 10 version 2004 or later; on older versions the card says only "Meeting" instead. On a Mac, screenshots and older sharing apps don't show the planes. On macOS 15 or later, Zoom, Teams and Meet do show them, so choose "Show the plane, hide the meeting" and the card says only "Meeting".</p></div></details>
         <details class="qa"><summary>Does it get in the way of my work?</summary><div><p>The plane window lets clicks through everywhere except the card, never takes your keyboard, and is gone after its card. Nothing animates between reminders.</p></div></details>
         <details class="qa"><summary>How much memory does it use?</summary><div><p>On Windows, about 150 MB while it waits with no window open, and about 235 MB with the widget showing. Most of that is Electron, the engine Meetbell runs on. In a two-hour test with the widget open and a plane every ten minutes, it stayed mostly between 250 and 340 MB and didn't keep growing.</p></div></details>
         <details class="qa"><summary>What if my computer was asleep or offline?</summary><div><p>Reminders keep working from the last calendar read while you are offline. A reminder due while your screen is locked waits and flies when you are back, and none flies for a meeting that is already over.</p></div></details>
 
         <h2 id="privacy">Privacy</h2>
         <details class="qa"><summary>Does my calendar leave my computer?</summary><div><p>No. Meetbell has no server: it reads your calendar directly from Microsoft, Google, Apple or your CalDAV service on your computer, and the meetings stay there. Nothing is sent to us. Details: <a href="privacy.html">privacy policy</a>.</p></div></details>
-        <details class="qa"><summary>Does it track me?</summary><div><p>No analytics, no telemetry, no ads. The stores only report install counts to the developer.</p></div></details>
+        <details class="qa"><summary>Does it track me?</summary><div><p>No analytics, no telemetry, no ads in Meetbell. The stores give the developer their own anonymous summaries, such as installs and crash counts; Meetbell adds nothing to them.</p></div></details>
 
         <h2 id="contact">Help</h2>
         <details class="qa"><summary>Who makes Meetbell, and how do I get help?</summary><div><p>Abhishek Johri, an independent developer in India (<a href="about.html">about</a>). Write to <a href="mailto:elyxaj@gmail.com">elyxaj@gmail.com</a>.</p></div></details>
         <details class="qa"><summary>How do I uninstall it?</summary><div><p>Like any app from the store: Windows Settings › Apps, or move it to the Trash on a Mac. Uninstalling the Microsoft Store version removes everything it stored.</p></div></details>
 
-        <div class="cta has-send"><!--llms-skip--><p class="send"><a class="pill" href="mailto:?subject=Meetbell%3A%20try%20this%20on%20your%20computer&amp;body=https%3A%2F%2Fmeetbell.accessisight.com%2F">Send the link to my computer</a><span class="send-stores">Or open the <a href="https://apps.microsoft.com/detail/9P13SJFZP6DD?cid=site" rel="noopener">Microsoft Store</a> or the <a href="https://apps.apple.com/app/meetbell-meeting-reminders/id6820375345" rel="noopener">Mac App Store</a>.</span></p><!--/llms-skip-->
+        <div class="cta has-send"><!--llms-skip--><p class="send"><a class="pill" href="mailto:?subject=Meetbell%3A%20try%20this%20on%20your%20computer&amp;body=Meetbell%2C%20a%20free%20meeting%20reminder%20for%20Windows%20and%20Mac%3A%20https%3A%2F%2Fmeetbell.accessisight.com%2F">Send the link to my computer</a><span class="send-stores">Or open the <a href="https://apps.microsoft.com/detail/9P13SJFZP6DD?cid=site" rel="noopener">Microsoft Store</a> or the <a href="https://apps.apple.com/app/meetbell-meeting-reminders/id6820375345" rel="noopener">Mac App Store</a>.</span></p><!--/llms-skip-->
           <a class="pill get" href="download.html">Get Meetbell, free</a>
           <a class="pill ghost" href="features.html">See every feature</a>
         </div>

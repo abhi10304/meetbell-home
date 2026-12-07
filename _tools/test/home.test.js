@@ -128,7 +128,7 @@ test('the gear really comes up: the first picture goes once the gear-up one is d
 });
 
 test('the home keeps every SEO part of the live home', () => {
-  assert.equal(B.htmlToText(pick(home, /<title>([\s\S]*?)<\/title>/)), 'Meetbell: meeting reminder app for Windows and Mac');
+  assert.equal(B.htmlToText(pick(home, /<title>([\s\S]*?)<\/title>/)), 'Meetbell: free meeting reminder app for Windows and Mac');
   assert.match(home, /<meta name="description" content="A free Windows and Mac app: a little airliner flies across your screen before every meeting, towing your reminder\. Join in one click\. No account, no ads\." \/>/);
   assert.match(home, new RegExp(`<link rel="canonical" href="${CONFIG.siteUrl}" />`));
   for (const tag of ['og:type', 'og:site_name', 'og:title', 'og:description', 'og:url', 'og:image', 'og:image:alt']) assert.match(home, new RegExp(`<meta property="${tag}" content="[^"]+" />`), tag);

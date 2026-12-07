@@ -25,29 +25,36 @@
   },
   "updated": "2026-11-23",
   "competitorsChecked": "2026-11-08",
+  "compareYear": "2026",
   "competitorsCheckedOn": {
-    "best-meeting-reminder-apps.html": "2026-12-03",
-    "full-screen-meeting-reminder-windows.html": "2026-12-03",
-    "meetingbar-for-windows.html": "2026-12-03",
-    "adhd-meeting-reminders.html": "2026-12-03"
+    "best-meeting-reminder-apps.html": "2026-12-05",
+    "full-screen-meeting-reminder-windows.html": "2026-12-05",
+    "meetingbar-for-windows.html": "2026-12-05",
+    "adhd-meeting-reminders.html": "2026-12-05",
+    "meetbell-vs-ahem.html": "2026-12-06",
+    "meetbell-vs-in-your-face.html": "2026-12-06"
   },
   "rivals": {
     "ahem": {
       "name": "Ahem!",
       "source": "https://www.ahemapp.com/",
       "price": "$12.99 once (bought on its site, Windows and Mac)",
+      "priceShort": "$12.99 once",
       "platforms": "Windows, Mac; iPhone, iPad and Watch (a separate app)",
+      "platformsShort": "Windows and Mac",
       "calendars": "Google Calendar, Outlook / Microsoft 365, iCloud",
-      "checked": "2026-12-03"
+      "checked": "2026-12-05"
     },
     "inyourface": {
       "name": "In Your Face",
       "source": "https://www.inyourface.app/pricing/",
       "price": "$3.99 a month, $24.99 a year or $69 once; free trial",
+      "priceShort": "$3.99 a month, $24.99 a year or $69 once",
       "platforms": "Mac (macOS 14 or later), Windows (Microsoft Store), iPhone, iPad, Watch",
       "calendars": "Google and Microsoft accounts; Apple Calendar on Apple devices",
       "ratings": "4.5 stars from 98 ratings on the Mac App Store and an Editors' Choice badge",
-      "checked": "2026-12-03"
+      "ratingsSource": "https://apps.apple.com/us/app/meeting-reminder-in-your-face/id1476964367",
+      "checked": "2026-12-05"
     },
     "meetingbar": {
       "name": "MeetingBar",
@@ -55,31 +62,38 @@
       "price": "Free, open source; optional tips",
       "platforms": "macOS 12 or later",
       "calendars": "Google sign-in, Apple's Calendar app",
-      "checked": "2026-12-03"
+      "checked": "2026-12-05"
     },
     "quakpit": {
       "name": "QuakPit",
       "source": "https://quakpit.app",
       "price": "Free; Pro $4.99 once",
-      "platforms": "Mac; Windows 10 and 11 planned",
+      "priceShort": "free, or $4.99 once for Pro",
+      "platforms": "Mac; Windows 10 and 11 coming soon",
+      "platformsShort": "Mac (Windows 10 and 11 coming soon)",
       "calendars": "An .ics link or iCloud (one calendar free)",
-      "checked": "2026-12-03"
+      "calendarsShort": "an .ics link or iCloud (one calendar free)",
+      "checked": "2026-12-05"
     },
     "meetingringer": {
       "name": "Meeting Ringer",
       "source": "https://meetingringer-site.pages.dev/",
-      "price": "Free for personal addresses; $1 a month, billed $12 a year, for work domains",
+      "price": "Free for personal addresses; $1 a month, billed $12 a year, for work domains (free during its public beta)",
+      "priceShort": "free for personal addresses; $12 a year for work domains",
       "platforms": "Mac, Windows, Linux, iPhone, Android",
       "calendars": "Google Calendar; Outlook and iCloud \"in active development\"",
-      "checked": "2026-12-03"
+      "calendarsShort": "Google Calendar (Outlook and iCloud \"in active development\")",
+      "checked": "2026-12-05"
     },
     "dato": {
       "name": "Dato",
       "source": "https://sindresorhus.com/dato",
       "price": "$18 once",
+      "priceShort": "$18 once",
       "platforms": "Mac (version 5.8.4 needs macOS 26)",
+      "platformsShort": "Mac, macOS 26 or later",
       "calendars": "Apple's Calendar app",
-      "checked": "2026-12-03"
+      "checked": "2026-12-05"
     },
     "nextup": {
       "name": "NextUp Alert",
@@ -87,31 +101,36 @@
       "price": "Free; paid AI extras",
       "platforms": "Windows 10 and 11, Arm64 too",
       "calendars": "Google, Outlook / Microsoft 365",
-      "checked": "2026-12-03"
+      "checked": "2026-12-05"
     },
     "slapss": {
       "name": "Slapss",
       "source": "https://apps.apple.com/app/id6767488326",
       "price": "Free",
+      "priceShort": "free",
       "platforms": "macOS 15 or later",
       "calendars": "Apple's Calendar app; Google and Microsoft 365 directly",
-      "checked": "2026-12-03"
+      "calendarsShort": "Apple's Calendar app, or Google and Microsoft 365 directly",
+      "checked": "2026-12-05"
     },
     "aligrio": {
       "name": "Aligrio",
       "source": "https://time-blind-web.pages.dev/",
-      "price": "A$10 once after a 30-day trial; one computer per licence",
+      "price": "A$10 once after a 30-day trial; one computer per license",
+      "priceShort": "A$10 once after a 30-day trial",
       "platforms": "macOS 13 or later, Windows 10 (1903) and 11",
+      "platformsShort": "Windows and Mac",
       "calendars": "Google, Outlook.com, Microsoft 365, classic Outlook for Windows, Apple Calendar",
-      "checked": "2026-12-03"
+      "checked": "2026-12-05"
     },
     "meetingontime": {
       "name": "Meeting On Time",
       "source": "https://alternativeto.net/software/meeting-on-time/about/",
       "price": "$5 once",
+      "priceShort": "$5 once",
       "platforms": "Windows (Microsoft Store)",
       "calendars": "Microsoft Outlook",
-      "checked": "2026-12-03"
+      "checked": "2026-12-05"
     }
   },
   "festivals": 25,
@@ -237,9 +256,33 @@
     "meeting-reminder-app-windows.html": "golden",
     "meeting-reminder-app-mac.html": "dusk",
     "best-meeting-reminder-apps.html": "golden",
-    "press.html": "dusk"
+    "press.html": "dusk",
+    "meetbell-vs-ahem.html": "golden",
+    "meetbell-vs-in-your-face.html": "dusk",
+    "outlook-reminders-not-showing-mac.html": "night"
   },
   "pictures": {
+      "outlook-reminders-not-showing-mac.html": {
+          "src": "img/1-sky-800.webp",
+          "srcset": "img/1-sky-800.webp 800w, img/1-sky.webp 1600w",
+          "width": 1600,
+          "height": 900,
+          "alt": "A plane flies across a document towing a reminder for a Teams meeting, with Join now, Snooze and Running late"
+      },
+      "meetbell-vs-ahem.html": {
+          "src": "img/1-sky-800.webp",
+          "srcset": "img/1-sky-800.webp 800w, img/1-sky.webp 1600w",
+          "width": 1600,
+          "height": 900,
+          "alt": "A plane flies across a document towing a reminder for a Teams meeting, with Join now, Snooze and Running late"
+      },
+      "meetbell-vs-in-your-face.html": {
+          "src": "img/1-sky-800.webp",
+          "srcset": "img/1-sky-800.webp 800w, img/1-sky.webp 1600w",
+          "width": 1600,
+          "height": 900,
+          "alt": "A plane flies across a document towing a reminder for a Teams meeting, with Join now, Snooze and Running late"
+      },
       "guide-teams-meeting-reminder.html": {
           "src": "img/desk-800.webp",
           "srcset": "img/desk-800.webp 800w, img/desk.webp 1440w",

@@ -407,3 +407,12 @@ test('rivalVars: each text field of a rival as a token, its date in words; check
   assert.throws(() => B.checkConfig({ ...GOOD, rivals: { ahem: { ...rivals.ahem, price: '<b>1</b>' } } }), /price/);
   assert.throws(() => B.checkConfig({ ...GOOD, rivals: { 'Ahem!': rivals.ahem } }), /lower-case/);
 });
+
+test("storesLine: one sentence when both stores have the same version and the same one coming, else one a store (SW-10)", () => {
+  const c = (win, winNext, mac, macNext) => ({ winVersion: win, winNext, macVersion: mac, macNext });
+  assert.equal(B.storesLine(c('1.1.4', { version: '1.2.0', live: false }, '1.1.4', { version: '1.2.0', live: false })), 'Both stores have Meetbell 1.1.4; 1.2.0 is coming soon.');
+  assert.equal(B.storesLine(c('1.1.4', { version: '1.2.0', live: true }, '1.1.4', { version: '1.2.0', live: true })), 'Both stores have Meetbell 1.2.0.');
+  assert.equal(B.storesLine(c('1.1.4', { version: '1.2.0', live: true }, '1.1.4', { version: '1.2.0', live: false })), 'The Microsoft Store has Meetbell 1.2.0. The Mac App Store has 1.1.4 (1.2.0 coming soon).');
+  assert.equal(B.storesLine(c('1.1.4', null, '1.1.3', null)), 'The Microsoft Store has Meetbell 1.1.4. The Mac App Store has 1.1.3.');
+  for (const s of [B.storesLine(c('1.1.4', { version: '1.2.0', live: false }, '1.1.4', { version: '1.2.0', live: false }))]) assert.doesNotMatch(s, /coming soon and the Mac App Store/);
+});

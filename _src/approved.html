@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Meetbell approved</title>
-    <meta name="description" content="Meetbell has been approved for your organisation: everyone there can now sign in with their work account in Meetbell’s Calendars window." />
+    <meta name="description" content="Meetbell has been approved for your organization: everyone there can now sign in with their work account in Meetbell’s Calendars window." />
     <meta name="robots" content="noindex" />
     <link rel="canonical" href="%SITE_URL%approved.html" />
 %HEAD%
@@ -16,7 +16,7 @@
       <main id="main" class="doc">
         <h1 id="title">Meetbell is approved ✈</h1>
         <p id="text">
-          Thank you. Everyone in your organisation can now open Meetbell › Calendars › <strong>Continue with
+          Thank you. Everyone in your organization can now open Meetbell › Calendars › <strong>Continue with
           Microsoft</strong> and sign in with their work account. No further approval is needed.
         </p>
         <p class="muted">You can close this page.</p>
@@ -29,12 +29,12 @@
 %FOOTER%
     </div>
     <script>
-      // Microsoft returns ?admin_consent=True on success, or ?error=… if the approval was cancelled or failed.
+      // Microsoft returns ?admin_consent=True on success, or ?error=… if the approval was canceled or failed.
       const q = new URLSearchParams(location.search);
       if (q.get('error')) {
         document.getElementById('title').textContent = 'Meetbell was not approved';
         document.getElementById('text').textContent =
-          'The approval was cancelled or didn’t complete' +
+          'The approval was canceled or didn’t complete' +
           (q.get('error_description') ? ': ' + q.get('error_description') : '.') +
           ' You can try again with the same link, signed in as an administrator.';
       }

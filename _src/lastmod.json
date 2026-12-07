@@ -1,106 +1,118 @@
 {
   "about.html": {
-    "date": "2026-12-04",
-    "text": "4c4ef65851ff0eea"
+    "date": "2026-12-07",
+    "text": "60dd2288b048432b"
   },
   "accessibility.html": {
-    "date": "2026-12-03",
-    "text": "aeb99b78f6e3eb43"
+    "date": "2026-12-07",
+    "text": "9a65dcbcad7906cd"
   },
   "adhd-meeting-reminders.html": {
-    "date": "2026-12-03",
-    "text": "cd26e06d490f110f"
+    "date": "2026-12-07",
+    "text": "6b5f031e9fa23e63"
   },
   "best-meeting-reminder-apps.html": {
-    "date": "2026-12-03",
-    "text": "80af84043488358c"
+    "date": "2026-12-07",
+    "text": "326716458cd83d3c"
   },
   "changelog.html": {
-    "date": "2026-12-03",
-    "text": "0aa833579cc4ab8a"
+    "date": "2026-12-07",
+    "text": "6c70ef6d9b07f7d4"
   },
   "compare-windows-notifications.html": {
-    "date": "2026-12-03",
-    "text": "54585963b3551660"
+    "date": "2026-12-07",
+    "text": "73c979db1b6ecb4c"
   },
   "download.html": {
     "date": "2026-12-03",
     "text": "8e50a588e62b4777"
   },
   "faq.html": {
-    "date": "2026-12-05",
-    "text": "811fc35b277420f2"
+    "date": "2026-12-07",
+    "text": "ac6d0176fe7bcdad"
   },
   "features.html": {
-    "date": "2026-12-05",
-    "text": "e5125a568116f754"
+    "date": "2026-12-07",
+    "text": "0c51fcfddbc1c356"
   },
   "festivals.html": {
     "date": "2026-12-07",
-    "text": "94ffb1ab57516209"
+    "text": "0388c0cf46a29365"
   },
   "for-it.html": {
-    "date": "2026-12-03",
-    "text": "4e60ad35ea4050a7"
+    "date": "2026-12-07",
+    "text": "406e08c3cc4e3000"
   },
   "full-screen-meeting-reminder-windows.html": {
-    "date": "2026-12-03",
-    "text": "515ddacd900d9a80"
+    "date": "2026-12-07",
+    "text": "74f85240ae061fa3"
   },
   "google-calendar-reminders-windows.html": {
-    "date": "2026-11-08",
-    "text": "75f6c6f49f0b71c8"
+    "date": "2026-12-07",
+    "text": "01134468d4fac23c"
   },
   "guide-caldav-calendars.html": {
-    "date": "2026-11-08",
-    "text": "e8317fa678c3e8d0"
+    "date": "2026-12-07",
+    "text": "aa062273c8637c4d"
   },
   "guide-icloud-calendar-windows.html": {
-    "date": "2026-12-03",
-    "text": "7ac8bce499bfbf11"
+    "date": "2026-12-07",
+    "text": "bc9ae544be3097ae"
   },
   "guide-teams-meeting-reminder.html": {
-    "date": "2026-11-23",
-    "text": "377874f1d5453c03"
+    "date": "2026-12-07",
+    "text": "d90c688d749d0d16"
   },
   "guides.html": {
-    "date": "2026-12-03",
-    "text": "5eb7861566933e7e"
+    "date": "2026-12-07",
+    "text": "2ffc0cbcf4381706"
   },
   "index.html": {
     "date": "2026-12-07",
-    "text": "7827b7beb03a928c"
+    "text": "b97b6c145612dc50"
+  },
+  "meetbell-vs-ahem.html": {
+    "date": "2026-12-07",
+    "text": "0f351b498a87db92"
+  },
+  "meetbell-vs-in-your-face.html": {
+    "date": "2026-12-07",
+    "text": "bbb2db2a74274bfa"
   },
   "meeting-reminder-app-mac.html": {
-    "date": "2026-12-05",
-    "text": "4cc6a4214b5573a9"
+    "date": "2026-12-07",
+    "text": "670a2e906868bb25"
   },
   "meeting-reminder-app-windows.html": {
-    "date": "2026-12-05",
-    "text": "0cf2617370ee6744"
+    "date": "2026-12-07",
+    "text": "4785d2445015c53e"
   },
   "meetingbar-for-windows.html": {
-    "date": "2026-12-03",
-    "text": "134d4ed429e4c86f"
+    "date": "2026-12-07",
+    "text": "43777feca23df41c"
   },
   "never-miss-a-zoom-meeting.html": {
-    "date": "2026-11-08",
-    "text": "2803eb05ac44d4c3"
+    "date": "2026-12-07",
+    "text": "e203c1f55fae859e"
   },
   "new-outlook-reminders-not-working.html": {
-    "date": "2026-12-03",
-    "text": "d57899d8689f9b19"
+    "date": "2026-12-07",
+    "text": "d216905cb3ee16f3"
+  },
+  "outlook-reminders-not-showing-mac.html": {
+    "date": "2026-12-07",
+    "text": "05f78b7d96eb9d83"
   },
   "outlook-reminders-not-showing.html": {
-    "date": "2026-12-03",
-    "text": "201d2bca58e24b52"
+    "date": "2026-12-07",
+    "text": "8702a50481227f11"
   },
   "press.html": {
     "date": "2026-12-07",
     "text": "70da09f57238a2a2"
   },
   "privacy.html": {
-    "date": "2026-12-03",
-    "text": "c78deff43ff6ff6b"
+    "date": "2026-12-07",
+    "text": "3744ce01f9f8125c"
   }
 }

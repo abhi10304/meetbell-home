@@ -254,7 +254,7 @@ test('the content pages: the nav offers Features, Guides, FAQ and Download; the 
   for (const p of ['features.html', 'download.html', 'faq.html', 'guides.html', 'changelog.html', 'about.html']) assert.ok(PAGES.includes(p), `${p} exists`);
   assert.match(html['index.html'], /<nav class="site-nav" aria-label="Site"><a href="features.html">Features<\/a><a href="guides.html"[^>]*>Guides<\/a><a href="faq.html">FAQ<\/a><a href="download.html">Download<\/a><\/nav>/);
   const hub = html['guides.html'];
-  for (const p of indexable.filter((f) => /^(guide-|best-|compare-|meetingbar-|outlook-|new-outlook-|full-screen-|google-|never-|adhd-)/.test(f))) {
+  for (const p of indexable.filter((f) => /^(guide-|best-|compare-|meetingbar-|outlook-|new-outlook-|full-screen-|google-|never-|adhd-|meetbell-vs-)/.test(f))) {
     assert.ok(hub.includes(`href="${p}"`), `guides.html links ${p}`);
   }
 });
@@ -325,10 +325,11 @@ test('approved.html on the home domain is never indexed (a searcher must not lan
   assert.ok(!read('llms.txt').includes('approved.html'));
 });
 
-test('the home and features say which platform notices calls and presentations (a Mac cannot)', () => {
-  for (const p of ['index.html', 'features.html']) {
+test('the home, features, FAQ and About say which platform notices calls and presentations (a Mac cannot)', () => {
+  for (const p of ['index.html', 'features.html', 'faq.html', 'about.html']) {
     const text = B.htmlToText(pick(html[p], /<main[^>]*>([\s\S]*?)<\/main>/));
     for (const m of text.matchAll(/[^.?!]*(on a call|presenting)[^.?!]*[.?!]/gi)) {
+      if (m[0].endsWith('?')) continue; // a question's heading; its answer names the platform
       assert.match(m[0], /Windows|Mac|menu bar|I'm presenting|tray/, `${p}: "${m[0].trim()}" names the platform`);
     }
   }
@@ -393,7 +394,7 @@ test("each store's version is one switch (winNext.live, macNext.live): until the
   assert.ok(B.htmlToText(off['download.html']).includes('(version 1.1.4; 1.2.0 is coming soon)'));
   assert.ok(B.htmlToText(off['faq.html']).includes('Windows 1.1.4 (1.2.0 coming soon) · Mac 9.9.8 (9.9.9 coming soon) · site updated'), 'the footer, off');
   assert.ok(!off['changelog.html'].includes('id="v1-2-0"') && !off['features.html'].includes('id="never-miss"'), "off: no 1.2.0 entry or feature yet");
-  assert.ok(B.htmlToText(off['features.html']).includes('Meetbell 1.1.4 recognises 24 other services'), 'off: the services of the live version');
+  assert.ok(B.htmlToText(off['features.html']).includes('Meetbell 1.1.4 recognizes 24 other services'), 'off: the services of the live version');
   assert.match(B.htmlToText(off['meeting-reminder-app-mac.html']), /It doesn't take over the whole screen/);
   const on = build(true);
   for (const [f, t] of Object.entries(on)) assert.doesNotMatch(t, /\d+\.\d+\.\d+ (is )?coming soon/i, `${f}: no version "coming soon" once it is live`);
@@ -401,7 +402,7 @@ test("each store's version is one switch (winNext.live, macNext.live): until the
   assert.ok(B.htmlToText(on['faq.html']).includes('Windows 1.2.0 · Mac 9.9.9 · site updated'), 'the footer, on');
   assert.ok(on['changelog.html'].includes('id="v1-2-0"') && on['changelog.html'].includes('id="v1-1-4"'), 'on: the 1.2.0 entry above 1.1.4');
   assert.ok(on['features.html'].includes('id="never-miss"'), 'on: never-miss mode on the features page');
-  assert.ok(B.htmlToText(on['features.html']).includes('Meetbell 1.2.0 recognises 32 other services'), 'on: the services of 1.2.0');
+  assert.ok(B.htmlToText(on['features.html']).includes('Meetbell 1.2.0 recognizes 32 other services'), 'on: the services of 1.2.0');
   assert.match(B.htmlToText(on['index.html']), /Never miss a meeting/);
   assert.match(B.htmlToText(on['meeting-reminder-app-mac.html']), /Return joins/);
   for (const [f, t] of Object.entries(on)) assert.doesNotMatch(t, /whole screen: the plane|Fly where you like/, `${f}: the words of 1.1.4 are gone`);
@@ -427,7 +428,7 @@ test("every link a visitor clicks to Meetbell's Microsoft Store page carries the
 
 test('fix guides follow the template: a 40-60 word short answer under the h1, the fixes first, Meetbell only in the last section, sources dated', () => {
   const guides = indexable.filter((p) => /<p class="lead">\s*<strong>Short answer:<\/strong>/.test(html[p]));
-  for (const p of ['outlook-reminders-not-showing.html', 'new-outlook-reminders-not-working.html']) assert.ok(guides.includes(p), `${p} is a fix guide`);
+  for (const p of ['outlook-reminders-not-showing.html', 'new-outlook-reminders-not-working.html', 'outlook-reminders-not-showing-mac.html']) assert.ok(guides.includes(p), `${p} is a fix guide`);
   for (const p of guides) {
     const main = pick(html[p], /<main[^>]*>([\s\S]*?)<\/main>/);
     const short = B.htmlToText(pick(main, /<p class="lead">([\s\S]*?)<\/p>/)).replace(/^Short answer:\s*/, '');
@@ -490,7 +491,8 @@ test('the roundup: the disclosure comes first, every row is dated the day its pa
   const p = 'best-meeting-reminder-apps.html';
   const main = pick(html[p], /<main[^>]*>([\s\S]*?)<\/main>/);
   const disclosure = main.indexOf('I make Meetbell');
-  assert.ok(disclosure > 0 && disclosure < main.indexOf('<p class="lead">') && disclosure < main.indexOf('<h2'), 'the disclosure before the lead and the first section');
+  const leadEnd = main.indexOf('</p>', main.indexOf('<p class="lead">'));
+  assert.ok(disclosure > 0 && disclosure < leadEnd && disclosure < main.indexOf('<h2'), 'the disclosure in the lead (its last words), before the first section');
   const rows = [...pick(main, /<h2 id="table">[\s\S]*?<tbody>([\s\S]*?)<\/tbody>/).matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map((m) => m[1]);
   assert.ok(rows.length >= 10, `${rows.length} apps`);
   for (const r of rows) assert.ok(r.includes(`<td data-th="Checked"><time datetime="${B.checkedFor(CONFIG, p)}">`), `every row is dated: ${B.htmlToText(r).slice(0, 40)}`);
@@ -541,7 +543,7 @@ test("every count of Meetbell's languages, festivals and meeting services comes 
     for (const sentence of list) {
       if (OTHER.test(sentence)) continue;
       // on a page that compares apps, a block that doesn't name Meetbell is about one of the others
-      if (/^(best-|full-screen-|meetingbar-|adhd-|compare-)/.test(f) && !/Meetbell/.test(sentence)) continue;
+      if (/^(best-|full-screen-|meetingbar-|adhd-|compare-|meetbell-vs-)/.test(f) && !/Meetbell/.test(sentence)) continue;
       for (const m of sentence.matchAll(/\b(\d+)(?:,| other)? (languages|festivals)\b|\b(\d+) (?:other (?:meeting )?services|others \()/g)) {
         const kind = m[2] || 'services';
         seen++;
@@ -564,7 +566,7 @@ test('the privacy line ("no account, no ads") is said once a page at most, and n
 test("other apps' facts come from the one rivals list: each table row says its price, platforms and calendars, dated the day its page was read, and links that page", () => {
   const rivals = CONFIG.rivals;
   assert.ok(Object.keys(rivals).length >= 10, 'every app the comparisons name');
-  const pages = ['best-meeting-reminder-apps.html', 'full-screen-meeting-reminder-windows.html', 'meetingbar-for-windows.html', 'adhd-meeting-reminders.html'];
+  const pages = ['best-meeting-reminder-apps.html', 'full-screen-meeting-reminder-windows.html', 'meetingbar-for-windows.html', 'adhd-meeting-reminders.html', 'meetbell-vs-ahem.html', 'meetbell-vs-in-your-face.html'];
   let cells = 0;
   for (const p of pages) {
     const main = pick(html[p], /<main[^>]*>([\s\S]*?)<\/main>/);
@@ -599,15 +601,233 @@ test('every content page ends with a next step: a pair of buttons after its text
   assert.doesNotMatch(B.htmlToText(html['accessibility.html']), /The pages need no script/, 'the home page has a script');
 });
 
-test('the four comparison pages: the first paragraph says which question each answers and links the other three; the app data names its version', () => {
-  const pages = ['best-meeting-reminder-apps.html', 'full-screen-meeting-reminder-windows.html', 'meetingbar-for-windows.html', 'compare-windows-notifications.html'];
+// The owner's SEO list (GAP 3.3, 6 Dec 2026): the answer first, ending with the disclosure; then the callout and the
+// line that says which question the page answers and links the others, before the first section (GAP 9 added the two
+// vs pages).
+test('the six comparison pages: the answer first (ending "(I make Meetbell…)"), then the question line linking the other five; the app data names its version', () => {
+  const pages = ['best-meeting-reminder-apps.html', 'full-screen-meeting-reminder-windows.html', 'meetingbar-for-windows.html', 'compare-windows-notifications.html', 'meetbell-vs-ahem.html', 'meetbell-vs-in-your-face.html'];
   for (const p of pages) {
     const main = pick(html[p], /<main[^>]*>([\s\S]*?)<\/main>/);
-    const first = pick(main.slice(main.indexOf('</h1>')), /<p(?! class="dateline")[^>]*>([\s\S]*?)<\/p>/);
-    assert.match(B.htmlToText(first), /^The question here: .+\? The other comparisons: /, `${p}: its first paragraph`);
-    for (const o of pages.filter((x) => x !== p)) assert.ok(first.includes(`href="${o}"`), `${p} links ${o} there`);
+    const top = main.slice(main.indexOf('</h1>'), main.indexOf('<h2'));
+    const first = pick(top, /(<p(?! class="dateline")[^>]*>[\s\S]*?<\/p>)/);
+    assert.ok(first.startsWith('<p class="lead">'), `${p}: the lead comes first`);
+    assert.match(B.htmlToText(first), /\(I make Meetbell[^)]*\.\)$/, `${p}: the lead ends with the disclosure`);
+    const question = pick(top, /<p class="muted small">(The question here:[\s\S]*?)<\/p>/);
+    assert.match(B.htmlToText(question || ''), /^The question here: .+\? The other comparisons: /, `${p}: the question line before the first section`);
+    for (const o of pages.filter((x) => x !== p)) assert.ok(question.includes(`href="${o}"`), `${p} links ${o} there`);
   }
   const app = [...html['index.html'].matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1])).find((b) => b['@type'] === 'SoftwareApplication');
   assert.equal(app.softwareVersion, B.winFacts(CONFIG).WIN_VERSION);
   assert.equal(app.featureList.some((f) => /Never miss a meeting/.test(f)), B.releaseFlags(CONFIG).win, 'never-miss mode in the feature list once 1.2.0 is out');
+});
+
+// The app's smart size (app/backend/logic/smart.js decideSize) puts the busy rule (a call, presenting, a full-screen app,
+// the I'm presenting switch) before the final-call and VIP rules: on a call even the final call comes small. A page may
+// say a final call or a VIP meeting comes big only for the other times (SW-1).
+const BUSY = /on a call|\bcalls\b|presenting|presentations?/i;
+const busyBigClaims = (text) => {
+  const sentences = [...text.matchAll(/[^.?!]*[.?!]/g)].map((m) => m[0].trim());
+  // a sentence about the final call or VIP coming big, in or right after one about calls or presenting
+  return sentences.filter((s, i) => /final call|VIP/i.test(s) && /\bbig\b/i.test(s) && (BUSY.test(s) || BUSY.test(sentences[i - 1] || '')))
+    .filter((s) => !/otherwise|other times|rest of the time|outside calls|even for the final call/i.test(s));
+};
+test('no page says a final call or a VIP meeting still comes big on a call or while presenting (the busy rule comes first)', () => {
+  for (const p of PAGES) {
+    const text = B.htmlToText(pick(html[p], /<main[^>]*>([\s\S]*?)<\/main>/) || '');
+    assert.deepEqual(busyBigClaims(text), [], p);
+  }
+  for (const f of ['llms.txt', 'llms-full.txt']) assert.deepEqual(busyBigClaims(read(f)), [], f);
+  assert.equal(busyBigClaims('On Windows, when you are on a call, it comes small. A final call or a VIP meeting still flies big.').length, 1, 'the check itself');
+});
+
+// Once 1.2.0 is live, "Never miss a meeting" (opt-in) takes the keyboard for its big card: no page may still say it never
+// does, and the FAQ answers "Can it take over my screen?" (SW-5).
+test('switched to 1.2.0, no page says the plane never takes the keyboard without naming never-miss mode, and the FAQ asks about taking over the screen', () => {
+  const os = require('os');
+  const out = fs.mkdtempSync(path.join(os.tmpdir(), 'mb-keys-'));
+  try {
+    B.buildSite({ config: { ...CONFIG, winNext: { version: '1.2.0', live: true }, macNext: { version: '1.2.0', live: true } }, outDir: out });
+    for (const n of fs.readdirSync(out).filter((x) => x.endsWith('.html'))) {
+      const text = B.htmlToText(fs.readFileSync(path.join(out, n), 'utf8'));
+      for (const m of text.matchAll(/[^.?!]*never takes (your|the) keyboard[^.?!]*[.?!]/gi)) assert.match(m[0], /Never miss a meeting/, `${n}: "${m[0].trim()}"`);
+    }
+    assert.match(fs.readFileSync(path.join(out, 'faq.html'), 'utf8'), /"name": ?"Can it take over my screen\?"/, 'the FAQPage data has the question');
+  } finally {
+    fs.rmSync(out, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+  }
+});
+
+// Only the biggest days have their own livery (the app's themes.js `livery`: nine festivals, seven designs); the others
+// keep the service's plane with their own tag, animation and sound (SW-3).
+test('no page says every festival has its own plane: the liveries are for the biggest days, as festivals.html lists them', () => {
+  const all = (p) => B.htmlToText(html[p]);
+  for (const p of PAGES) assert.doesNotMatch(all(p), /festivals,? (each )?with (their|its) own (planes?|livery|liveries)|dresses up with its own livery/i, p);
+  for (const f of ['llms.txt', 'llms-full.txt']) assert.doesNotMatch(read(f), /festivals,? (each )?with (their|its) own (planes?|livery|liveries)/i, f);
+  const list = pick(html['festivals.html'], /<h2 id="liveries">[\s\S]*?<ul>([\s\S]*?)<\/ul>/);
+  assert.equal((list.match(/<li>/g) || []).length, 7, 'seven livery designs');
+  assert.equal((list.match(/ and (Independence Day|Eid al-Adha)/g) || []).length, 2, 'nine days: two designs fly on two days each');
+});
+
+// The app warns that Microsoft 365 work accounts in the Calendar app may have stopped updating (en.json
+// accounts.mac.ews: Exchange Web Services switched off); the Mac page's row must not promise them (SW-4).
+test("the Mac page's \"Calendars on this Mac\" row says a Microsoft 365 work account there may have stopped updating", () => {
+  const row = pick(html['meeting-reminder-app-mac.html'], /(<tr><th scope="row"[^>]*>Calendars on this Mac<\/th>[\s\S]*?<\/tr>)/);
+  assert.match(B.htmlToText(row), /Microsoft 365 work account[^.]*may have stopped updating[\s\S]*Microsoft sign-in/);
+});
+
+// Other apps' long facts ("Free; Pro $4.99 once") belong in table
+// cells; running text takes the short forms (priceShort, platformsShort, calendarsShort), so no sentence gets double
+// brackets or a run-on (SW-6).
+test("rival facts in running text use their short forms: no long value with a semicolon outside a table cell, no nested brackets", () => {
+  const SRC = path.join(ROOT, '_src');
+  const long = [];
+  for (const [id, r] of Object.entries(CONFIG.rivals)) {
+    for (const f of ['price', 'platforms', 'calendars']) if (/;/.test(r[f] || '')) long.push(`%RIVAL_${id.toUpperCase()}_${f.toUpperCase()}%`);
+  }
+  assert.ok(long.length >= 3, 'the check has long values to look for');
+  for (const p of fs.readdirSync(SRC).filter((f) => f.endsWith('.html'))) {
+    const src = fs.readFileSync(path.join(SRC, p), 'utf8').replace(/<td\b[^>]*>[\s\S]*?<\/td>/g, '');
+    for (const tok of long) assert.ok(!src.includes(tok), `${p}: ${tok} outside a table cell`);
+  }
+  // (a quoted label such as Windows' "Outlook (new)" may nest; the pages that describe other apps never do)
+  for (const p of Object.keys(CONFIG.competitorsCheckedOn)) {
+    const main = pick(html[p], /<main[^>]*>([\s\S]*?)<\/main>/) || '';
+    for (const m of main.matchAll(/<(p|li|td)\b[^>]*>([\s\S]*?)<\/\1>/g)) {
+      const t = B.htmlToText(m[2]);
+      assert.doesNotMatch(t, /\([^)]*\(|\)\s*\(/, `${p}: "${t.slice(0, 120)}"`);
+    }
+  }
+});
+
+// An admin who approves the app also deploys it, and a MicrosoftClientId set without the right registration breaks
+// sign-in (the app's docs/IT.md, sign-in/providers.js: http://localhost) (SW-8).
+test('the IT page says how to deploy (Intune, winget, no admin rights or ports) and what MicrosoftClientId needs', () => {
+  const text = B.htmlToText(pick(html['for-it.html'], /<h2 id="deploy">([\s\S]*?)<h2/));
+  for (const s of ['Microsoft Store app (new)', '9P13SJFZP6DD', CONFIG.winget, 'no administrator rights', 'no network ports']) assert.ok(text.includes(s), s);
+  const row = B.htmlToText(pick(html['for-it.html'], /(<tr><th scope="row" data-th="Policy"><code>MicrosoftClientId[\s\S]*?<\/tr>)/));
+  for (const s of ['Calendars.Read', 'offline_access', 'Mobile and desktop', 'http://localhost']) assert.ok(row.includes(s), s);
+});
+
+// One voice: American spelling, as the app's store words (voice rule 6). A short list of the British forms that crept in.
+test('the pages spell the American way (organization, recognize, color, favorite, license, canceled)', () => {
+  const BRITISH = /\b(organis(e|es|ed|ing|ation|ations)|recognis(e|es|ed|ing)|colour[\w-]*|favourite|licences?|cancelled|cancelling|minimised|greyed)\b/i;
+  for (const p of PAGES) {
+    const m = B.htmlToText(html[p]).match(BRITISH);
+    assert.equal(m && m[0], null, `${p}: "${m && m[0]}"`);
+  }
+  for (const f of ['llms.txt', 'llms-full.txt']) assert.doesNotMatch(read(f), BRITISH, f);
+});
+
+// Voice rule 7 (no "can't miss" promises), and the comparisons' year from one setting (config.compareYear) (P3).
+test('no page promises a reminder "you can\'t miss"; the comparisons name the year from the config', () => {
+  for (const p of PAGES) assert.doesNotMatch(B.htmlToText(html[p]), /can[’']t miss|cannot miss/i, p);
+  for (const p of ['best-meeting-reminder-apps.html', 'full-screen-meeting-reminder-windows.html', 'meetingbar-for-windows.html']) {
+    assert.ok(pick(html[p], /<title>([^<]*)<\/title>/).includes(`(${CONFIG.compareYear})`), p);
+  }
+  assert.ok(pick(html['best-meeting-reminder-apps.html'], /<h1>([^<]*)<\/h1>/).endsWith(`in ${CONFIG.compareYear}`));
+});
+
+// GAP 4.1: a big picture allowed in results for every page that may be indexed; a noindex page keeps its own meta alone.
+test('every built page has exactly one robots meta: max-image-preview:large, or its own noindex', () => {
+  for (const p of PAGES) {
+    const metas = [...html[p].matchAll(/<meta name="robots" content="([^"]*)"/g)].map((m) => m[1]);
+    assert.equal(metas.length, 1, p);
+    assert.ok(metas[0] === 'max-image-preview:large' || /noindex/.test(metas[0]), `${p}: ${metas[0]}`);
+  }
+});
+
+// GAP 4.2: the Article data carries its sharing picture, and og:type says "article" exactly on the pages with Article
+// data, with the same two dates.
+test('Article data has a 1200 px picture; og:type is "article" exactly where there is Article data, with its dates', () => {
+  let articles = 0;
+  for (const p of PAGES) {
+    const blocks = [...html[p].matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+    const article = blocks.find((b) => b['@type'] === 'Article');
+    assert.equal(pick(html[p], /<meta property="og:type" content="([^"]*)"/), article ? 'article' : 'website', p);
+    if (!article) continue;
+    articles++;
+    assert.ok(article.image && article.image.width >= 1200 && fs.existsSync(path.join(ROOT, article.image.url.slice(CONFIG.siteUrl.length))), `${p}: the image is real and wide`);
+    assert.equal(pick(html[p], /<meta property="article:published_time" content="([^"]*)"/), article.datePublished, p);
+    assert.equal(pick(html[p], /<meta property="article:modified_time" content="([^"]*)"/), article.dateModified, p);
+  }
+  assert.ok(articles >= 10, `${articles} article pages`);
+});
+
+// GAP 3.3: every article answers under its h1 in a quotable 30-60 words ("Short answer:" not counted).
+test('every article page opens with one answer of 30-60 words in its first p.lead', () => {
+  let n = 0;
+  for (const p of PAGES) {
+    if (!/"@type": "Article"/.test(html[p])) continue;
+    n++;
+    const lead = B.htmlToText(pick(pick(html[p], /<main[^>]*>([\s\S]*?)<\/main>/), /<p class="lead">([\s\S]*?)<\/p>/) || '').replace(/^Short answer:\s*/, '');
+    const words = lead.split(/\s+/).filter(Boolean).length;
+    assert.ok(words >= 30 && words <= 60, `${p}: ${words} words`);
+  }
+  assert.ok(n >= 10);
+});
+
+// GAP 3.1: the searched words plus one true hook (free, no tab, one-click Join), each under 60 characters.
+test('the four retitled pages carry the owner\'s titles, and og:title follows', () => {
+  const want = {
+    'index.html': 'Meetbell: free meeting reminder app for Windows and Mac',
+    'meeting-reminder-app-windows.html': 'Free meeting reminder app for Windows 10 and 11 · Meetbell',
+    'google-calendar-reminders-windows.html': 'Google Calendar reminders on Windows without a browser tab',
+    'guide-teams-meeting-reminder.html': 'Teams meeting reminder on Windows: free, one-click Join'
+  };
+  for (const [p, t] of Object.entries(want)) {
+    assert.equal(B.htmlToText(pick(html[p], /<title>([\s\S]*?)<\/title>/)), t, p);
+    assert.equal(B.htmlToText(pick(html[p], /<meta property="og:title" content="([^"]*)"/)), t, `${p}: og:title`);
+  }
+});
+
+// GAP 6: the policy covers the website too, and what it says is true of every page.
+test('the privacy policy says what this website collects, and no page loads anything that would make it untrue', () => {
+  const sec = pick(html['privacy.html'], /<h2 id="website">This website<\/h2>\s*<p>([\s\S]*?)<\/p>/);
+  assert.ok(sec, 'privacy.html has a "This website" section');
+  assert.match(sec, /no cookies, no analytics and no scripts from other sites/);
+  assert.match(sec, /GitHub Pages, which logs each visitor's IP address for security/);
+  assert.match(sec, /href="https:\/\/docs\.github\.com\/en\/site-policy\/privacy-policies\/github-general-privacy-statement"/);
+  for (const p of PAGES) {
+    assert.doesNotMatch(html[p], /<script[^>]*\ssrc="(https?:)?\/\//, `${p}: a script from another site`);
+    assert.doesNotMatch(html[p], /<iframe\b/, `${p}: an embedded page`);
+    assert.doesNotMatch(html[p], /document\.cookie|googletagmanager|google-analytics|gtag\(/, `${p}: cookies or analytics`);
+  }
+});
+
+// GAP 6.3: Search Console found the ADHD page but didn't index it; a strong page links to it in its body, not only the footer.
+test('the features page links to the ADHD page from its main text', () => {
+  const main = pick(html['features.html'], /<main[^>]*>([\s\S]*?)<\/main>/);
+  assert.match(main, /<p>[^<]*<a href="adhd-meeting-reminders\.html">Meeting reminders for ADHD and time blindness<\/a>/);
+});
+
+// GAP 9 (7.2): one page per rival, answering "X vs Meetbell" only: the rival's wins first, then Meetbell's, then one
+// table (price, platforms, calendars, how it reminds, privacy), Sources from its own pages, read on the page's date.
+test('the vs pages: the rival\'s wins first, one table with privacy, both in llms.txt and the guides hub', () => {
+  for (const [p, id] of [['meetbell-vs-ahem.html', 'ahem'], ['meetbell-vs-in-your-face.html', 'inyourface']]) {
+    const r = CONFIG.rivals[id];
+    const main = pick(html[p], /<main[^>]*>([\s\S]*?)<\/main>/);
+    const heads = [...main.matchAll(/<h2 id="([\w-]+)">([^<]*)<\/h2>/g)].map((m) => m[2].replace(/&amp;/g, '&'));
+    assert.deepEqual(heads.slice(0, 3), [`Where ${r.name} is better`, 'Where Meetbell is better', 'At a glance'], p);
+    assert.equal(heads[heads.length - 1], 'Sources', p);
+    const head = pick(main, /<h2 id="table">[\s\S]*?<thead>([\s\S]*?)<\/thead>/);
+    for (const th of ['How it reminds you', 'Price', 'Platforms', 'Calendars', 'Privacy']) assert.ok(head.includes(`<th>${th}</th>`), `${p}: ${th}`);
+    const rows = [...pick(main, /<tbody>([\s\S]*?)<\/tbody>/).matchAll(/<th scope="row" data-th="App">([^<]*)<\/th>/g)].map((m) => m[1]);
+    assert.deepEqual(rows, ['Meetbell', r.name], `${p}: Meetbell and ${r.name} only`);
+    assert.ok(B.checkedFor(CONFIG, p) >= r.checked, `${p}: read again for this page, on or after the list's ${r.checked}`);
+    assert.ok(read('llms.txt').includes(`${CONFIG.siteUrl}${p}`), `llms.txt lists ${p}`);
+    assert.ok(read('sitemap.xml').includes(`${CONFIG.siteUrl}${p}`), `sitemap lists ${p}`);
+    const words = B.htmlToText(pick(main, /<p class="lead">([\s\S]*?)<\/p>/)).split(/\s+/).length;
+    assert.ok(words <= 55, `${p}: ${words} words in the lead`);
+  }
+});
+
+// Item 3 (RESEARCH.md §1 idea 5): Outlook for Mac's reminders get their own fix guide, linked both ways with the
+// Windows one; on a Mac Meetbell claims nothing about calls, and it doesn't read Outlook for Mac itself.
+test('the Outlook for Mac guide: linked both ways with the Windows guide, no call claim, says what Meetbell reads on a Mac', () => {
+  const p = 'outlook-reminders-not-showing-mac.html';
+  assert.ok(html['outlook-reminders-not-showing.html'].includes(`href="${p}"`));
+  assert.ok(html[p].includes('href="outlook-reminders-not-showing.html"'));
+  const text = B.htmlToText(pick(html[p], /<main[^>]*>([\s\S]*?)<\/main>/));
+  assert.doesNotMatch(text, /\bcalls?\b|presenting|microphone|camera/i);
+  assert.match(text, /doesn't read Outlook for Mac itself/);
 });

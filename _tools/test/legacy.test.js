@@ -2,7 +2,7 @@
 // beside this one (../site-gh, or MEETBELL_SITE_GH). Installed apps read its version.json every day and Microsoft's
 // admin approval returns to its approved.html, so nothing there may move, redirect, be blocked or change content.
 // What these pin: each page names its home-domain twin as canonical (and og:url), and nothing else changed:
-// no redirect, no noindex, no robots block, version.json and the files the apps and Microsoft use as they were.
+// no redirect, no robots block, noindex only on approved.html (whose home twin is noindex), version.json and the files the apps and Microsoft use as they were.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');
@@ -21,7 +21,12 @@ test('every page of the github.io copy names its home-domain twin as canonical a
     assert.deepEqual(canon, [home], `${file}: one canonical, to ${home}`);
     const og = (h.match(/<meta property="og:url" content="([^"]+)"/) || [])[1];
     if (og) assert.equal(og, home, `${file}: og:url is the home domain`);
-    assert.doesNotMatch(h, /http-equiv="refresh"|name="robots"|location\.(href|replace)\s*=|location\.replace\(/, `${file}: no redirect and no robots meta`);
+    assert.doesNotMatch(h, /http-equiv="refresh"|location\.(href|replace)\s*=|location\.replace\(/, `${file}: no redirect`);
+    // GAP 7: approved.html is canonical to the home's approved.html, which is noindex, so it says noindex too (still
+    // crawlable: no robots.txt block); the other three have no robots meta, so search engines follow their canonicals.
+    const robots = [...h.matchAll(/<meta name="robots" content="([^"]*)"/g)].map((m) => m[1]);
+    assert.deepEqual(robots, file === 'approved.html' ? ['noindex'] : [], `${file}: robots meta`);
+    assert.equal((h.match(/name="robots"/g) || []).length, robots.length, `${file}: every robots meta in the usual form`);
   }
 });
 

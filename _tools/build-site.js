@@ -18,6 +18,8 @@
 //   %MAC_SOON% %MAC_SOON_NOTE% %MAC_NEXT% %MAC_NEXT_STATUS%   while macNext.live is false: " (1.1.4 coming soon)",
 //                                     "; 1.1.4 is coming soon", "1.1.4", "coming soon to the Mac App Store"; once it is
 //                                     true: "", "", "1.1.4", "on the Mac App Store"
+//   %STORES_LINE%                     What's new's first line: "Both stores have Meetbell 1.1.4; 1.2.0 is coming soon.", or
+//                                     one sentence a store when their versions differ (storesLine)
 //   %LANG_COUNT% %LANGUAGES_JSON%     the app's languages (count, and a JSON list of codes for inLanguage)
 //   %FESTIVALS%      how many festivals the app dresses up for (config.festivals; app/backend/logic/themes.js, New Year's
 //                    Eve and Day counted once, Makar Sankranti, Pongal and Lohri one)
@@ -29,6 +31,8 @@
 //   %MODIFIED% %MODIFIED_LONG%        when THIS page's text last changed (its dateline, its sitemap lastmod)
 //   %CHECKED% %CHECKED_LONG%          when other products' facts were last checked on their own pages: this page's
 //                                     date in config.competitorsCheckedOn, else config.competitorsChecked
+//   %COMPARE_YEAR%   the year in the comparisons' titles and h1 (config.compareYear): change it after re-checking the
+//                    rivals in January
 //   %SENTENCE%       the one sentence that says what Meetbell is (llms.txt, About, the Organization data, listings)
 //   %RIVAL_<ID>_<FIELD>%   other products' facts, typed once (config.rivals: name, price, platforms, calendars, any
 //                    other text, the page they come from and the day it was read; CHECKED_LONG in words), so a price
@@ -225,12 +229,20 @@ function faqJsonLd(html) {
   });
 }
 
-// An article page's data, from what it shows: its h1, its description, its canonical address and the date in its
-// visible dateline (<p class="dateline">Updated <time datetime="…">…</time></p>).
-function articleJsonLd(html, vars) {
+// An article's two dates: published (its <meta name="article:published">, else the dateline's) and modified (the date
+// in its visible dateline, <p class="dateline">Updated <time datetime="…">…</time></p>).
+function articleDates(html) {
   const pick = (re) => (html.match(re) || [])[1];
-  const date = pick(/<p class="dateline">[\s\S]*?<time datetime="(\d{4}-\d{2}-\d{2})"/);
-  if (!date) throw new Error('build-site: %ARTICLE_JSONLD% on a page with no visible dateline');
+  const modified = pick(/<p class="dateline">[\s\S]*?<time datetime="(\d{4}-\d{2}-\d{2})"/);
+  if (!modified) throw new Error('build-site: %ARTICLE_JSONLD% on a page with no visible dateline');
+  return { published: pick(/<meta name="article:published" content="(\d{4}-\d{2}-\d{2})"/) || modified, modified };
+}
+
+// An article page's data, from what it shows: its h1, its description, its canonical address, its dates and its
+// sharing picture (img/og-<page>.jpg, 1200 x 630).
+function articleJsonLd(html, vars, ogImage = 'img/og.jpg') {
+  const pick = (re) => (html.match(re) || [])[1];
+  const { published, modified: date } = articleDates(html);
   const person = { '@type': 'Person', '@id': `${vars.SITE_URL}about.html#abhishek`, name: AUTHOR, url: `${vars.SITE_URL}about.html` };
   return jsonLd({
     '@context': 'https://schema.org',
@@ -238,8 +250,9 @@ function articleJsonLd(html, vars) {
     headline: htmlToText(pick(/<h1[^>]*>([\s\S]*?)<\/h1>/) || ''),
     description: decode(pick(/<meta name="description" content="([^"]*)"/) || ''),
     mainEntityOfPage: pick(/<link rel="canonical" href="([^"]+)"/),
-    datePublished: pick(/<meta name="article:published" content="(\d{4}-\d{2}-\d{2})"/) || date,
+    datePublished: published,
     dateModified: date,
+    image: { '@type': 'ImageObject', url: `${vars.SITE_URL}${ogImage}`, width: 1200, height: 630 },
     inLanguage: 'en',
     author: person,
     publisher: publisherRef(vars.SITE_URL),
@@ -338,8 +351,10 @@ function articleLayout(html, vars, page, pictures = {}) {
 // pills ("More guides") stay. Added after the page's text is dated and kept out of llms.txt (it is the same on every
 // page and says nothing about Meetbell).
 const SEND_SUBJECT = 'Meetbell: try this on your computer';
+// the e-mail says what the link is, not only the bare address
+const SEND_BODY = 'Meetbell, a free meeting reminder for Windows and Mac: ';
 function sendHref(siteUrl) {
-  return `mailto:?subject=${encodeURIComponent(SEND_SUBJECT)}&amp;body=${encodeURIComponent(siteUrl)}`;
+  return `mailto:?subject=${encodeURIComponent(SEND_SUBJECT)}&amp;body=${encodeURIComponent(`${SEND_BODY}${siteUrl}`)}`;
 }
 function storeKinds(href, vars) {
   if (href === vars.MS_STORE_LINK || href === vars.MS_STORE) return ['ms'];
@@ -442,9 +457,12 @@ function absoluteAddresses(html, siteUrl) {
   return html.replace(/(href|src)="(?![a-z]+:|#|\/\/)([^"]*)"/g, (m, a, v) => `${a}="${siteUrl}${v === './' ? '' : v}"`);
 }
 
-function socialTags(meta, siteUrl, ogImage) {
+function socialTags(meta, siteUrl, ogImage, article) {
   return [
-    '<meta property="og:type" content="website" />',
+    // a big picture in results and Discover for every page that may be indexed (a noindex page keeps its own meta alone)
+    ...(meta.noindex ? [] : ['<meta name="robots" content="max-image-preview:large" />']),
+    `<meta property="og:type" content="${article ? 'article' : 'website'}" />`,
+    ...(article ? [`<meta property="article:published_time" content="${article.published}" />`, `<meta property="article:modified_time" content="${article.modified}" />`] : []),
     '<meta property="og:site_name" content="Meetbell" />',
     '<meta property="og:locale" content="en_US" />',
     `<meta property="og:title" content="${attr(meta.title)}" />`,
@@ -513,7 +531,7 @@ function htmlToMarkdown(html) {
 const LLMS_GROUPS = [
   ['Product', /^(index|features|meeting-reminder-app-windows|meeting-reminder-app-mac|download|faq|changelog|about|festivals)\.html$/],
   ['Guides and fixes', /^(guides|guide-|outlook-|new-outlook-|google-|never-|adhd-)/],
-  ['Comparisons', /^(best-|compare-|meetingbar-|full-screen-)/],
+  ['Comparisons', /^(best-|compare-|meetingbar-|full-screen-|meetbell-vs-)/],
   ['Optional', /./]
 ];
 function llmsPages(pages) {
@@ -585,6 +603,18 @@ function winFacts(config) {
   };
 }
 
+// What's new's first line: one sentence when both stores have the same version and the same one coming, else one a
+// store (%STORES_LINE%).
+function storesLine(config) {
+  const win = winFacts(config).WIN_VERSION;
+  const mac = macFacts(config).MAC_VERSION;
+  const soon = (next) => (next && !next.live ? next.version : null);
+  const [winSoon, macSoon] = [soon(config.winNext), soon(config.macNext)];
+  if (win === mac && winSoon === macSoon) return `Both stores have Meetbell ${win}${winSoon ? `; ${winSoon} is coming soon` : ''}.`;
+  const part = (v, next) => `${v}${next ? ` (${next} coming soon)` : ''}`;
+  return `The Microsoft Store has Meetbell ${part(win, winSoon)}. The Mac App Store has ${part(mac, macSoon)}.`;
+}
+
 // Which written-ahead words show: a version's features once its store has it (winNext.live, macNext.live). Without a
 // next version the words of today show.
 function releaseFlags(config) {
@@ -627,6 +657,7 @@ function siteVars(config) {
     WINGET_HTML: config.winget.split(' ').map((w) => `<span class="nw">${w}</span>`).join(' '),
     ...winFacts(config),
     ...macFacts(config),
+    STORES_LINE: storesLine(config),
     LANG_COUNT: String(config.languages.length),
     LANGUAGES_JSON: JSON.stringify(config.languages),
     FESTIVALS: String(config.festivals),
@@ -636,6 +667,8 @@ function siteVars(config) {
     UPDATED_LONG: longDate(config.updated),
     CHECKED: config.competitorsChecked,
     CHECKED_LONG: longDate(config.competitorsChecked),
+    // the year in the comparisons' titles: change it after re-checking the rivals in January
+    COMPARE_YEAR: config.compareYear || String(new Date(config.updated).getUTCFullYear()),
     SENTENCE: config.sentence,
     MAC_SHARE: config.macShare,
     ORG_JSONLD: jsonLd(organization(config)),
@@ -666,10 +699,11 @@ function render(text, vars, ctx = {}) {
     const meta = pageMeta(out, ctx.page || '', vars.UPDATED);
     // a card made by _tools/make-og.js (config "og": a sky) is described by what it shows: the page's own headline
     if (!meta.ogAlt && OG.ART[ctx.ogArt]) meta.ogAlt = OG.ogAlt(OG.ogHeadline((out.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1] || ''), ctx.ogArt);
-    out = out.replace('%SOCIAL%', () => socialTags(meta, vars.SITE_URL, ctx.ogImage || 'img/og.jpg'));
+    const article = out.includes('%ARTICLE_JSONLD%') ? articleDates(out) : null;
+    out = out.replace('%SOCIAL%', () => socialTags(meta, vars.SITE_URL, ctx.ogImage || 'img/og.jpg', article));
   }
   if (out.includes('%BREADCRUMB_JSONLD%')) out = out.replace('%BREADCRUMB_JSONLD%', () => breadcrumbJsonLd(out, vars.SITE_URL));
-  if (out.includes('%ARTICLE_JSONLD%')) out = out.replace('%ARTICLE_JSONLD%', () => articleJsonLd(out, vars));
+  if (out.includes('%ARTICLE_JSONLD%')) out = out.replace('%ARTICLE_JSONLD%', () => articleJsonLd(out, vars, ctx.ogImage || 'img/og.jpg'));
   if (out.includes('%FAQ_JSONLD%')) out = out.replace('%FAQ_JSONLD%', () => faqJsonLd(out));
   return out;
 }
@@ -820,6 +854,7 @@ module.exports = {
   macFacts,
   rivalVars,
   winFacts,
+  storesLine,
   releaseFlags,
   releaseBlocks,
   msStoreLink,
@@ -832,6 +867,7 @@ module.exports = {
   socialTags,
   breadcrumbJsonLd,
   articleJsonLd,
+  articleDates,
   faqJsonLd,
   extractCrumbs,
   absoluteAddresses,
