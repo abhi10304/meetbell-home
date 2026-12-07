@@ -634,3 +634,13 @@ test('shareSend: the share sheet with the e-mail\'s words and address, the e-mai
   assert.deepEqual(urls, [CONFIG.siteUrl], 'words before the address in the e-mail: the address alone is shared');
   assert.match(read('_src/js/home.js'), /shareSend\(doc\.querySelectorAll\('\.send a\[href\^="mailto:"\]'\), root\.navigator/);
 });
+
+// FIX-SITE (the phone's long first layout): no phone has Segoe UI Variable, and looking it up made Chrome's first layout
+// of the home about 0.4 s longer on the audit's slow phone. It is named only from 760 px, after the rules it overrides.
+test('Segoe UI Variable is asked for only from 760 px', () => {
+  const css = read('_src/home.css').replace(/\/\*[\s\S]*?\*\//g, '');
+  const outside = css.replace(/@media \(min-width: 760px\) \{[^{}]*(\{[^{}]*\}[^{}]*)*\}/g, '');
+  assert.doesNotMatch(outside, /Segoe UI Variable/);
+  assert.match(css, /@media \(min-width: 760px\) \{\s*\.sky-hero h1 \{ font-family: 'Segoe UI Variable Display'/);
+  assert.ok(css.lastIndexOf("@media (min-width: 760px) { .rcard { font-family: 'Segoe UI Variable Text'") > css.indexOf('.rcard {'), 'the card\'s after its base rule');
+});

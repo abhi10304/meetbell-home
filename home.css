@@ -97,7 +97,7 @@ header.top {
 .sky-hero .say { view-timeline: --say block; position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 56px; align-items: end; container-type: inline-size; }
 .sky-hero h1 {
   margin: 0;
-  font-family: 'Segoe UI Variable Display', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  font-family: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
   font-size: clamp(40px, min(6.1vw, 9.6svh), 92px); line-height: 0.98; letter-spacing: -0.035em; font-weight: 800; color: var(--sky-ink);
   font-size: clamp(40px, min(6.1vw, 9.6svh, (100cqi - 56px) * 5 / 9 / 8.076), 92px);
 }
@@ -127,6 +127,9 @@ header.top {
     .sky-hero h1 { font-size: 52px; }
     .sky-hero .lead { margin: 10px 0 16px; }
   }
+}
+@media (min-width: 760px) {
+  .sky-hero h1 { font-family: 'Segoe UI Variable Display', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif; }
 }
 @media (max-width: 759px) {
   .sky-hero h1 { font-size: 40px; line-height: 1.02; }
@@ -230,8 +233,9 @@ header.top {
   --drop: 0 18px 40px rgba(0, 0, 0, 0.3);
   position: relative; width: 352px; padding: 14px 14px 13px; border-radius: 18px; background: #fff; color: #14151f;
   box-shadow: var(--ring);
-  font-family: 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, sans-serif; text-align: start;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; text-align: start;
 }
+@media (min-width: 760px) { .rcard { font-family: 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, sans-serif; } }
 .rcard::after { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; box-shadow: var(--halo), var(--drop); pointer-events: none; }
 @media (max-width: 759px) { .rcard { --halo: 0 0 18px 1px color-mix(in srgb, var(--glow) 50%, transparent); --drop: 0 10px 22px rgba(0, 0, 0, 0.24); } }
 .rcard .head { display: flex; align-items: flex-start; gap: 12px; }

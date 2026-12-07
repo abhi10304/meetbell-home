@@ -129,7 +129,7 @@ header.top {
 .sky-hero .say { view-timeline: --say block; position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 56px; align-items: end; container-type: inline-size; }
 .sky-hero h1 {
   margin: 0;
-  font-family: 'Segoe UI Variable Display', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  font-family: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
   font-size: clamp(40px, min(6.1vw, 9.6svh), 92px); line-height: 0.98; letter-spacing: -0.035em; font-weight: 800; color: var(--sky-ink);
   /* never wider than two lines in its column: the headline's column ((the words' width - the 56 px gap) x 5/9) holds
      "Your next meeting" at 1 / 8.076 of its width, as at 1440 x 900, where this is exactly its size there (9.6svh,
@@ -168,6 +168,12 @@ header.top {
     .sky-hero h1 { font-size: 52px; }
     .sky-hero .lead { margin: 10px 0 16px; }
   }
+}
+/* (FIX-SITE) Windows 11's Segoe UI Variable for the headline and the card, from 760 px only: no phone has the font, and
+   looking it up cost Chrome's first layout of the home about 0.4 s on the audit's slow phone (its first frame took a
+   median 1.0 s with it, 0.57 s without, six runs each), so a phone's look is unchanged and its first paint quicker */
+@media (min-width: 760px) {
+  .sky-hero h1 { font-family: 'Segoe UI Variable Display', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif; }
 }
 @media (max-width: 759px) {
   .sky-hero h1 { font-size: 40px; line-height: 1.02; }
@@ -311,8 +317,10 @@ header.top {
   --drop: 0 18px 40px rgba(0, 0, 0, 0.3);
   position: relative; width: 352px; padding: 14px 14px 13px; border-radius: 18px; background: #fff; color: #14151f;
   box-shadow: var(--ring);
-  font-family: 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, sans-serif; text-align: start;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; text-align: start;
 }
+/* (FIX-SITE) the card's Segoe UI Variable from 760 px only, as the headline's above */
+@media (min-width: 760px) { .rcard { font-family: 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, sans-serif; } }
 /* the card's glow and drop shadow on a layer of their own: as the plane leaves the hero it passes over the words,
    and there they fade (opacity only), so they never dim them */
 .rcard::after { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; box-shadow: var(--halo), var(--drop); pointer-events: none; }
