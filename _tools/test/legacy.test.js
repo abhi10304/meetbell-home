@@ -86,9 +86,14 @@ test("the github.io copy: its home sends people to the new site, and its IT page
 });
 
 // SL-17: on a phone the github.io home's lead was six centered lines; under 600 px it reads from its start.
-test("the github.io home's lead reads from its start on a phone", { skip: !HAVE && 'no meetbell-site checkout beside this one' }, () => {
-  assert.match(read('index.html'), /<div class="hero">[\s\S]*?<p class="lead">/);
+// SL-26: then the icon, heading, button and small lines stayed centered beside it: the whole hero takes one alignment.
+test("the github.io home's hero reads from its start on a phone, all of it", { skip: !HAVE && 'no meetbell-site checkout beside this one' }, () => {
+  assert.match(read('index.html'), /<div class="hero">\s*<img class="icon"[\s\S]*?<h1>[\s\S]*?<p class="lead">[\s\S]*?<a class="pill"[\s\S]*?<p class="muted small">/);
   const css = read('style.css');
   assert.match(css, /\.hero \{\s*text-align: center;/, 'the hero is centered on a computer');
-  assert.match(css, /@media \(max-width: 599px\) \{\s*\.hero \.lead \{\s*text-align: start;\s*\}\s*\}/);
+  const phone = css.match(/@media \(max-width: 599px\) \{([\s\S]*?)\n\}/);
+  assert.ok(phone, 'a phone rule');
+  assert.match(phone[1], /(^|\n)\s*\.hero \{\s*text-align: start;\s*\}/, 'the whole hero from its start');
+  assert.match(phone[1], /\.hero \.icon \{\s*margin-inline: 0;\s*\}/, 'the icon at the start too');
+  for (const m of phone[1].matchAll(/([^{}]+)\{([^}]*)\}/g)) assert.doesNotMatch(m[2], /text-align: center/, `${m[1].trim()}: nothing centered again on a phone`);
 });
