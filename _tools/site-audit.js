@@ -37,6 +37,17 @@ const BUDGETS = {
   cssKB: 35,
   stylesheets: 1
 };
+// The home paints the visitor's own sky after it has loaded (js/live-sky.js), and that moment's pictures come then: a
+// night visitor's page weighs more than a golden one (SL-21: 390-398 KB of the 400 at night, 238 at dawn), so a run at
+// the wrong hour passed by luck. Its desktop weight and speed are also measured at these moments (?t=, in New Delhi's
+// time zone, where the live sky places the visitor), each after that sky's pictures have come.
+const MOMENTS = {
+  'index.html': [
+    { name: 'night', t: '2026-12-07T17:30:00Z' },
+    { name: 'day', t: '2026-12-07T07:00:00Z' }
+  ]
+};
+const MOMENT_ZONE = 'Asia/Kolkata';
 // Slow 4G as Lighthouse's mobile run uses it: 150 ms round trip, 1.6 Mbit/s down.
 const SLOW_4G = { latency: 150, downloadThroughput: (1.6 * 1024 * 1024) / 8, uploadThroughput: (750 * 1024) / 8 };
 
@@ -119,7 +130,8 @@ function linkCheck(root) {
 // Which budgets a page misses, in words; [] when it meets all of them.
 function judge(page, b = BUDGETS) {
   const out = [];
-  for (const dev of ['desktop', 'mobile']) {
+  // desktop, mobile and the home's moments (desktop@night, desktop@day)
+  for (const dev of Object.keys(page.speed || {})) {
     const s = page.speed && page.speed[dev];
     if (!s) continue;
     if (s.lcp > b.lcpMs) out.push(`${dev} LCP ${s.lcp} ms > ${b.lcpMs}`);
@@ -197,6 +209,33 @@ async function auditPage(chrome, base, page, { runs = 1 } = {}) {
     }
     result.speed[dev] = medianSpeed(each);
   }
+  for (const m of MOMENTS[page] || []) {
+    const each = [];
+    for (let i = 0; i < runs; i++) {
+      const tab = await chrome.open(`${url}?t=${m.t}`, { width: 1440, height: 900, theme: 'dark', timezone: MOMENT_ZONE });
+      // the moment's sky is painted in idle time after load, then its pictures come: wait for the phase, then for the
+      // pictures (no new request for 800 ms, 8 s at most)
+      each.push(await tab.evaluate(`new Promise((done) => {
+        const t0 = performance.now();
+        let n = -1, still = 0;
+        const look = () => {
+          const k = performance.getEntriesByType('resource').length;
+          still = k === n && document.documentElement.dataset.phase ? still + 100 : 0;
+          n = k;
+          if (still >= 800 || performance.now() - t0 > 8000) {
+            const nav = performance.getEntriesByType('navigation')[0];
+            const res = performance.getEntriesByType('resource');
+            const bytes = (nav ? nav.transferSize : 0) + res.reduce((x, r) => x + (r.transferSize || 0), 0);
+            done({ phase: document.documentElement.dataset.phase || null, lcp: Math.round(window.__lcp), cls: Math.round(window.__cls * 1000) / 1000, tbt: Math.round(window.__tbt), kb: Math.round(bytes / 102.4) / 10, requests: res.length + 1, stylesheets: document.querySelectorAll('link[rel=stylesheet]').length });
+          } else setTimeout(look, 100);
+        };
+        look();
+      })`));
+      await tab.close();
+    }
+    const phases = [...new Set(each.map((e) => e.phase))];
+    result.speed[`desktop@${m.name}`] = { ...medianSpeed(each.map(({ phase: _p, ...e }) => e)), phase: phases.join(',') };
+  }
   for (const theme of ['dark']) {
     const tab = await chrome.open(url, { width: 1280, height: 900, theme });
     await tab.evaluate(INPAGE + ';true');
@@ -261,7 +300,7 @@ async function auditPage(chrome, base, page, { runs = 1 } = {}) {
   return result;
 }
 
-module.exports = { BUDGETS, safePath, judge, linkCheck, startServer, medianSpeed, settledFocus };
+module.exports = { BUDGETS, MOMENTS, MOMENT_ZONE, safePath, judge, linkCheck, startServer, medianSpeed, settledFocus };
 
 if (require.main === module) {
   const args = process.argv.slice(2);
@@ -279,7 +318,8 @@ if (require.main === module) {
         report.pages.push(r);
         const d = r.speed.desktop;
         const m = r.speed.mobile;
-        console.log(`${p.padEnd(44)} LCP ${d.lcp}/${m.lcp} ms  CLS ${d.cls}/${m.cls}  TBT ${d.tbt}/${m.tbt}  ${m.kb} KB  tab ${r.a11y.dark.tabStops}  min contrast ${r.a11y.dark.minTextRatio}  phone LCP runs ${m.lcpRuns.join('/')}  ${r.misses.length ? 'MISS: ' + r.misses.join('; ') : 'ok'}`);
+        const moments = Object.entries(r.speed).filter(([k]) => k.includes('@')).map(([k, v]) => `${k.split('@')[1]} (${v.phase}) ${v.kb} KB`).join(', ');
+        console.log(`${p.padEnd(44)} LCP ${d.lcp}/${m.lcp} ms  CLS ${d.cls}/${m.cls}  TBT ${d.tbt}/${m.tbt}  ${d.kb}/${m.kb} KB${moments ? '  desktop at ' + moments : ''}  tab ${r.a11y.dark.tabStops}  min contrast ${r.a11y.dark.minTextRatio}  phone LCP runs ${m.lcpRuns.join('/')}  ${r.misses.length ? 'MISS: ' + r.misses.join('; ') : 'ok'}`);
         fs.writeFileSync(out, JSON.stringify(report, null, 1));
       }
     } finally {

@@ -131,3 +131,20 @@ test('settledFocus: a stop read off screen is read again after a frame; one that
   assert.equal(waits, 3);
   assert.match(require('fs').readFileSync(require('path').join(__dirname, '..', 'site-audit.js'), 'utf8'), /const f = await settledFocus\(\(\) => tab\.evaluate\('__a11y\.focusInfo\(\)'\)/);
 });
+
+// SL-21: the home's weight depends on the hour (the live sky's pictures for that moment); the audit measures it at
+// night and by day too, and those moments really are night and day where the live sky places a visitor in that zone.
+test('the audit weighs the home at night and by day as well, and judges those moments like any run', () => {
+  const { MOMENTS, MOMENT_ZONE } = require('../site-audit.js');
+  const SRC = path.join(__dirname, '..', '..', '_src', 'js');
+  const Astro = require(path.join(SRC, 'astro.js'));
+  const Live = require(path.join(SRC, 'live-sky.js'));
+  assert.equal(MOMENT_ZONE, 'Asia/Kolkata');
+  const [lat, lon] = Live.placeFor(MOMENT_ZONE, 330);
+  const phases = Object.fromEntries(MOMENTS['index.html'].map((m) => [m.name, Live.phaseOf(Astro.sunPosition(Date.parse(m.t), lat, lon).alt)]));
+  assert.deepEqual(phases, { night: 'night', day: 'day' });
+  for (const m of MOMENTS['index.html']) assert.match(m.t, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/, 'UTC, no "+" for the query to turn into a space');
+  const p = clean();
+  p.speed['desktop@night'] = { lcp: 400, cls: 0, tbt: 0, kb: BUDGETS.pageKB + 1, stylesheets: 1 };
+  assert.match(judge(p).join('\n'), /desktop@night weight 401 KB > 400/);
+});

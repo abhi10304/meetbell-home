@@ -121,7 +121,7 @@ async function launchChrome() {
     }
     return false;
   };
-  async function open(url, { width, height = 900, deviceScaleFactor = 1, mobile = false, theme = 'light', reducedMotion = false, network = null, cpu = 1 }) {
+  async function open(url, { width, height = 900, deviceScaleFactor = 1, mobile = false, theme = 'light', reducedMotion = false, network = null, cpu = 1, timezone = null }) {
     const { targetId } = await send('Target.createTarget', { url: 'about:blank' });
     const { sessionId: s } = await send('Target.attachToTarget', { targetId, flatten: true });
     await send('Page.enable', {}, s);
@@ -138,6 +138,8 @@ async function launchChrome() {
       await send('Network.emulateNetworkConditions', { offline: false, ...network }, s);
     }
     if (cpu > 1) await send('Emulation.setCPUThrottlingRate', { rate: cpu }, s);
+    // (a page that reads the visitor's clock, as the home's live sky does, sees this time zone: the audit's moments)
+    if (timezone) await send('Emulation.setTimezoneOverride', { timezoneId: timezone }, s);
     await send('Page.navigate', { url }, s);
     await until("document.readyState === 'complete'", s);
     await evaluate('document.fonts.ready.then(() => true)', s);
