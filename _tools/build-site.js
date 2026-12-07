@@ -375,18 +375,21 @@ function phoneSend(html, vars) {
 function clipId(id) {
   return id.toUpperCase().replace(/-/g, '_');
 }
-function clipFigure(c) {
+function clipFigure(c, { near = false } = {}) {
   // (its poster attribute: a picture stacked under a video with controls never showed, as the player paints its own grey
   // box over it until it plays, SL-1; every clip sits below a phone's first screen, so the poster is never its LCP)
-  return `<figure class="clip"><div class="clip-box"><video class="flight-clip" controls muted loop playsinline preload="none" poster="${c.poster}" width="${c.width}" height="${c.height}" aria-label="${c.label}"><source src="${c.webm}" type="video/webm" /><source src="${c.mp4}" type="video/mp4" /></video></div><figcaption>${c.caption}</figcaption></figure>`;
+  return `<figure class="clip"><div class="clip-box"><video class="flight-clip" controls muted loop playsinline preload="none" ${near ? 'data-poster' : 'poster'}="${c.poster}" width="${c.width}" height="${c.height}" aria-label="${c.label}"><source src="${c.webm}" type="video/webm" /><source src="${c.mp4}" type="video/mp4" /></video></div><figcaption>${c.caption}</figcaption></figure>`;
 }
 function videoObject(c, siteUrl) {
   return { '@context': 'https://schema.org', '@type': 'VideoObject', name: c.name, description: c.label, thumbnailUrl: [siteUrl + c.poster], uploadDate: c.uploadDate, duration: c.duration, contentUrl: siteUrl + c.mp4, width: c.width, height: c.height, isFamilyFriendly: true, inLanguage: 'en', publisher: { '@id': siteUrl + '#org' } };
 }
+// %CLIP_<ID>_NEAR% is the home's: its poster waits in data-poster until js/home.js sees the clip a screen away (the
+// poster attribute is fetched with the page, and it took the home over its 400 KB budget)
 function clipVars(config) {
   const out = {};
   for (const [id, c] of Object.entries(config.clips || {})) {
     out[`CLIP_${clipId(id)}`] = clipFigure(c);
+    out[`CLIP_${clipId(id)}_NEAR`] = clipFigure(c, { near: true });
     out[`VIDEO_${clipId(id)}`] = jsonLd(videoObject(c, config.siteUrl));
   }
   return out;

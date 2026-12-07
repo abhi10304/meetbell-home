@@ -173,6 +173,7 @@
     else root.setTimeout(ready, 200);
     // the signs the first paint skipped, laid out one a frame from now on (with reduced motion too)
     layOut(doc.querySelectorAll('.stage:not(.land) .sign, .foot .sign'), idle);
+    posterNear([...doc.querySelectorAll('video.flight-clip')], root.IntersectionObserver);
     watchClips([...doc.querySelectorAll('video.flight-clip')], root.IntersectionObserver, reduce);
     shareSend(doc.querySelectorAll('.send a[href^="mailto:"]'), root.navigator, (href) => root.location.assign(href));
 
@@ -294,6 +295,28 @@
     return io;
   }
 
+  // The home's clip posters come a screen before the clip does (data-poster: a poster attribute is fetched with the
+  // page). Without an observer, at once. Returns how many it watches.
+  function posterNear(videos, IO) {
+    const waiting = videos.filter((v) => v.dataset.poster);
+    const show = (v) => {
+      v.poster = v.dataset.poster;
+      delete v.dataset.poster;
+    };
+    if (!IO) {
+      waiting.forEach(show);
+      return 0;
+    }
+    const io = new IO((entries) => {
+      for (const e of entries) if (e.isIntersecting) {
+        show(e.target);
+        io.unobserve(e.target);
+      }
+    }, { rootMargin: '100% 0px' });
+    waiting.forEach((v) => io.observe(v));
+    return waiting.length;
+  }
+
   // A phone's "Send the link to my computer" (SL-6): the share sheet where the browser has one (WhatsApp, Slack, Mail,
   // AirDrop...), with the same words and address as the e-mail; the e-mail itself where it hasn't, or if sharing fails
   // (a visitor closing the sheet is not a failure). `go` opens an address (the e-mail). Returns how many it wired.
@@ -335,5 +358,5 @@
     })();
   }
 
-  return { timeText, point, progress, swingStep, SPRING, urlsOf, layOut, watchClips, shareSend, festive, afterRender, start };
+  return { timeText, point, progress, swingStep, SPRING, urlsOf, layOut, watchClips, posterNear, shareSend, festive, afterRender, start };
 });

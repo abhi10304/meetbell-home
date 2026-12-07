@@ -154,3 +154,28 @@ test('watchClips follows reduced motion turned on or off mid-visit, and never ta
   assert.ok(v.paused, 'out of view: stays paused');
   assert.equal(Home.watchClips([video()], IO, { matches: true }), null, 'a query it can\'t follow: its play button only');
 });
+
+// The home's poster (SL-1's attribute) was fetched with the page and took the home to 409 KB of its 400 KB budget.
+test('the home clip\'s poster waits in data-poster until the clip is a screen away; other pages keep poster=', () => {
+  const home = read('index.html').match(/<video class="flight-clip"[^>]*>/)[0];
+  assert.match(home, / data-poster="img\/clip-flight\.webp"/);
+  assert.doesNotMatch(home, / poster=/);
+  for (const p of ['features.html', 'meeting-reminder-app-windows.html', 'press.html']) assert.match(read(p), /<video class="flight-clip"[^>]* poster="img\/clip-flight\.webp"/, p);
+  const watchers = [];
+  class IO {
+    constructor(cb, opts) { this.cb = cb; this.opts = opts; this.els = []; this.gone = []; watchers.push(this); }
+    observe(el) { this.els.push(el); }
+    unobserve(el) { this.gone.push(el); }
+  }
+  const v = { dataset: { poster: 'img/clip-flight.webp' }, poster: '' };
+  const plain = { dataset: {}, poster: 'x.webp' };
+  assert.equal(Home.posterNear([v, plain], IO), 1);
+  assert.equal(watchers[0].opts.rootMargin, '100% 0px', 'a screen ahead');
+  assert.equal(v.poster, '', 'not yet');
+  watchers[0].cb([{ target: v, isIntersecting: true }]);
+  assert.equal(v.poster, 'img/clip-flight.webp');
+  assert.deepEqual(watchers[0].gone, [v]);
+  const w = { dataset: { poster: 'p.webp' }, poster: '' };
+  assert.equal(Home.posterNear([w], undefined), 0);
+  assert.equal(w.poster, 'p.webp', 'no observer: at once');
+});
