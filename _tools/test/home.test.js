@@ -581,19 +581,19 @@ test('the hero\'s kicker and facts wrap balanced, and a Mac reads macOS first', 
   assert.match(facts, /<!--llms-skip--><li class="on-mac">/, 'the Mac\'s copy isn\'t read twice into llms-full.txt');
 });
 
-// SL-7: the tow line began 4 px under the rig's foot, which is 65 rows of the picture below the near engine's nacelle
-// (row 473 of 681 at the rope's column, the picture's middle), and faded in from 30 %: the card hung from the air.
-test('the tow line reaches up to the plane\'s nacelle and the card stays where it was', () => {
+// SL-7: the tow line began under the picture's foot, 0.17 plane widths below the near engine's nacelle (row 473 of
+// 681 at the rope's column, the picture's middle), and faded in from 30 %: the card hung from the air. The banner hangs
+// from the picture's bottom edge (snap, eight sizes): the rope grows up from there to the nacelle.
+test('the tow line reaches up to the plane nacelle and the card stays where it was', () => {
   const css = read('_src/home.css');
-  const plane = css.match(/\.rig \.plane \{[^}]*width: ([\d.]+)%;[^}]*aspect-ratio: 1360 \/ 681; margin: -([\d.]+)% 0 -([\d.]+)% -[\d.]+%;/);
-  const [w, , bottom] = plane.slice(1).map((n) => Number(n) / 100);
-  const height = (w * 681) / 1360; // the picture's height, in rig widths
-  const footRow = ((height - bottom) / height) * 681; // the rig ends where the picture's negative bottom margin says
-  const rope = css.match(/\.rig \.rope \{ --up: calc\(([\d.]+) \* var\(--w\) \/ var\(--cz\) \+ 4px\); [^}]*height: calc\(40px \+ var\(--up\)\); margin-top: calc\(-1 \* var\(--up\)\);[^}]*linear-gradient\(color-mix\(in srgb, var\(--glow\) (\d+)%/);
+  const plane = css.match(/\.rig \.plane \{[^}]*width: ([\d.]+)%;[^}]*aspect-ratio: 1360 \/ 681;/);
+  const height = (Number(plane[1]) / 100) * 681 / 1360; // the picture's height, in rig widths
+  const rope = css.match(/\.rig \.rope \{ --up: calc\(([\d.]+) \* var\(--w\) \/ var\(--cz\) \+ (\d+)px\); [^}]*height: calc\(40px \+ var\(--up\)\); margin-top: calc\(-1 \* var\(--up\)\);[^}]*linear-gradient\(color-mix\(in srgb, var\(--glow\) (\d+)%/);
   assert.ok(rope, 'the rope grows upward by --up, its height and its margin together');
-  const ropeTop = footRow - (Number(rope[1]) / height) * 681;
-  assert.ok(ropeTop > 473 && ropeTop < 480, `the rope starts at the picture's row ${ropeTop.toFixed(1)}, just under the nacelle (473)`);
-  assert.ok(Number(rope[2]) >= 80, 'and is seen from its start');
+  const row = 681 - (Number(rope[1]) / height) * 681;
+  assert.ok(Math.abs(row - 473) < 2, `the rope reaches the picture's row ${row.toFixed(1)}, the nacelle's foot (473)`);
+  assert.ok(Number(rope[2]) <= 8, 'and tucks under it by a few px, no more');
+  assert.ok(Number(rope[3]) >= 80, 'seen from its start');
 });
 
 // SL-6: a phone's "Send the link to my computer" was an e-mail only; where the browser can share, the share sheet opens.
