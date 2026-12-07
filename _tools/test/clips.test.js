@@ -63,7 +63,31 @@ test('the Mac page shows the Mac flight, with its own VideoObject', () => {
   assert.equal(objects.length, 1);
   assert.equal(objects[0].contentUrl, CONFIG.siteUrl + 'video/flight-mac.mp4');
   assert.deepEqual(objects[0].thumbnailUrl, [CONFIG.siteUrl + 'img/clip-flight-mac.webp']);
-  assert.match(objects[0].description, /on a Mac/);
+  // SW2-3: it was recorded on Windows in snap mode, the app in its Mac look over a drawn desk: it says so
+  assert.match(objects[0].description, /in its Mac look, recorded from the app on a drawn Mac desktop/);
+  assert.doesNotMatch(html, /real (?:flight|reminder|Meetbell reminder) on a Mac|on a real Mac/i);
+});
+
+// SW2-3: the Mac page called a clip recorded on Windows "A real flight on a Mac", and search engines and AI answers read
+// a VideoObject's words as fact. A clip's words name a platform only where it was recorded (recordedOn).
+const SAYS = { mac: /\bon (?:a|the) Mac\b|\bon macOS\b|\breal Mac\b/i, windows: /\bon Windows\b/i };
+function claims(text) {
+  return Object.keys(SAYS).filter((k) => SAYS[k].test(text));
+}
+test('a clip\'s words say "on a Mac" or "on Windows" only where it was recorded', () => {
+  for (const [id, c] of Object.entries(CONFIG.clips)) {
+    assert.ok(['windows', 'mac'].includes(c.recordedOn), `${id}: recordedOn`);
+    for (const k of ['name', 'label', 'caption']) {
+      for (const said of claims(c[k])) assert.equal(said, c.recordedOn, `${id}.${k} says it was recorded on ${said}: "${c[k]}"`);
+    }
+  }
+  // the press kit's download links name each clip the same way
+  for (const m of read('press.html').matchAll(/<a href="(video\/[\w-]+\.mp4)" download>([^<]*)<\/a>/g)) {
+    const c = Object.values(CONFIG.clips).find((x) => x.mp4 === m[1]);
+    assert.ok(c, `${m[1]} is a clip`);
+    for (const said of claims(m[2])) assert.equal(said, c.recordedOn, `press.html: "${m[2]}"`);
+  }
+  assert.throws(() => B.checkConfig({ ...CONFIG, clips: { x: { ...CONFIG.clips.flight, recordedOn: undefined } } }), /recordedOn/);
 });
 
 // a stand-in IntersectionObserver and video

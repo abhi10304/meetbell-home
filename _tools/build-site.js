@@ -126,6 +126,8 @@ function checkConfig(config) {
       if (!re.test(c[k] || '')) throw new Error(`build-site: clips.${id}.${k} is missing or not in its form.`);
     }
     for (const k of ['label', 'caption', 'name']) if (!c[k] || /["<>]/.test(c[k])) throw new Error(`build-site: clips.${id}.${k} must be plain words.`);
+    // where the app ran when it was recorded (SW2-3: a Mac look recorded on Windows must never say "on a Mac")
+    if (!['windows', 'mac'].includes(c.recordedOn)) throw new Error(`build-site: clips.${id}.recordedOn must be "windows" or "mac".`);
     if (!(c.width > 0 && c.height > 0)) throw new Error(`build-site: clips.${id} needs its width and height.`);
   }
   for (const k of ['winVersion', 'macVersion']) {
