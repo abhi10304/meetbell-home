@@ -854,7 +854,8 @@ Google Calendar's desktop notifications show only while Google Calendar is open 
 help says; close the tab and they stop. For reminders with no tab open, use a desktop app that reads the
 calendar, such as Meetbell (free): a plane towing a card with Join crosses the top of your screen.
 
-The card's Join button opens Google Meet. The plane flies over your work without covering it.
+The card's Join button opens Google Meet. The plane flies over your work without blocking it: clicks go through everywhere
+but its card.
 
 [Picture: The Calendars window: connect a calendar by typing its e-mail address]
 

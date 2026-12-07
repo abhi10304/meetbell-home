@@ -336,6 +336,13 @@ test('the home, features, FAQ, About and the MeetingBar page say which platform 
   }
 });
 
+// The plane and its card do cover part of the screen; what they never do is take the clicks (the overlay is
+// click-through everywhere but the card). No page says it doesn't cover your work.
+test('no page says the plane flies over your work without covering it', () => {
+  for (const p of PAGES) assert.doesNotMatch(B.htmlToText(html[p]), /without covering (it|your work|anything)/i, p);
+  assert.doesNotMatch(read('llms-full.txt'), /without covering (it|your work|anything)/i);
+});
+
 test('the home ends with a way to get Meetbell, and the download page shows both store buttons before its details', () => {
   const main = pick(html['index.html'], /<main[^>]*>([\s\S]*?)<\/main>/);
   const last = main.slice(main.lastIndexOf('<section'));
