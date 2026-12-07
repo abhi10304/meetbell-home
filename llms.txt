@@ -34,7 +34,7 @@
 
 ## Guides and fixes
 
-- [Meeting reminders for ADHD and time blindness (Windows)](https://meetbell.accessisight.com/adhd-meeting-reminders.html): A meeting reminder that's hard to miss while you focus: what helps, and apps built for it. Not medical advice. See how Meetbell does it.
+- [Meeting reminders for ADHD and time blindness](https://meetbell.accessisight.com/adhd-meeting-reminders.html): A meeting reminder that's hard to miss while you focus: what helps, and apps built for it. Not medical advice. See how Meetbell does it.
 - [Google Calendar reminders on Windows without a browser tab](https://meetbell.accessisight.com/google-calendar-reminders-windows.html): Google Calendar's desktop notifications need its tab open. Get reminders on Windows with no tab: free, no account. Steps inside.
 - [Meeting reminders for Fastmail, Yahoo, Zoho and CalDAV](https://meetbell.accessisight.com/guide-caldav-calendars.html): Meeting reminders for Fastmail, Yahoo, Zoho, GMX, WEB.DE, Nextcloud, Synology or any CalDAV calendar. Each needs an app password: find yours here.
 - [iCloud Calendar reminders on Windows (no public link)](https://meetbell.accessisight.com/guide-icloud-calendar-windows.html): Reminders for iCloud Calendar meetings on a Windows PC: private and read-only, with an Apple app-specific password. Follow the steps.

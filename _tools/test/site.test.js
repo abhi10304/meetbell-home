@@ -336,6 +336,13 @@ test('the home, features, FAQ, About and the MeetingBar page say which platform 
   }
 });
 
+// The ADHD page weighs Windows and Mac apps (Ahem!, Aligrio, In Your Face): its title doesn't call it a Windows page.
+test('the ADHD page\'s title names no single platform', () => {
+  const title = pick(html['adhd-meeting-reminders.html'], /<title>([^<]*)<\/title>/);
+  assert.doesNotMatch(title, /\((Windows|Mac)\)/);
+  assert.match(B.htmlToText(html['adhd-meeting-reminders.html']), /Aligrio/);
+});
+
 // The plane and its card do cover part of the screen; what they never do is take the clicks (the overlay is
 // click-through everywhere but the card). No page says it doesn't cover your work.
 test('no page says the plane flies over your work without covering it', () => {
