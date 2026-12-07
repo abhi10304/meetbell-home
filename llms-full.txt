@@ -329,7 +329,7 @@ Many companies let only IT allow apps that read calendars. On Windows, Meetbell 
 
 **Can I get reminders for meetings that aren't in a calendar?**
 
-Yes: tray › Add a reminder… takes a title, a time and an optional link.
+Yes: in the tray (the menu bar on a Mac), Add a reminder… takes a title, a time and an optional link.
 
 ## The reminders
 
@@ -2750,7 +2750,7 @@ The first public 1.1, so these notes cover all of 1.1:
 
 - Reminders that survive sleep: they work offline and through sleep, wait while your screen is locked, and never fly for a meeting that's over.
 
-- Smart size: a small, quiet plane in the corner while you present or are on a call; the big one when it matters.
+- Smart size: a small, quiet plane in the corner while you present or are on a call (on Windows; on a Mac, while I'm presenting is on); the big one when it matters.
 
 - Less noise: skip free events, get reminders only for meetings with a link or other people, mute a series in one click.
 
