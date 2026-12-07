@@ -2458,7 +2458,7 @@ App icon, PNG, 1024 × 1024
 
 [Picture: Meetbell's plane: a white airliner with a navy tail, an orange-gold wave and the bell on its tail]
 
-The plane, PNG with a transparent background, 1200 × 501
+The plane, transparent PNG, 1200 × 501
 
 ## Screenshots
 

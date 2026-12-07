@@ -140,6 +140,11 @@ test('the press kit\'s logo and plane sit centred in their tiles, the plane on t
   assert.match(css, /\.kit figure \{\s*display: grid;\s*grid-template-rows: 1fr auto;/);
   assert.match(css, /\.kit figure > a \{\s*display: grid;\s*place-items: center;/);
   assert.match(css, /\.kit \.kit-plane > a \{\s*background:[^}]*linear-gradient\(180deg, #3b3478/);
+  // SL-23: the plane's caption took two lines beside the icon's one ("…PNG with a transparent background, 1200 × 501"):
+  // both captions keep to about the icon's length, so they line up at the tiles' foot (a tile is 352 px at 1440)
+  const captions = [...html.matchAll(/<figure class="kit-(?:icon|plane)">[\s\S]*?<figcaption>([\s\S]*?)<\/figcaption>/g)].map((m) => B.htmlToText(m[1]).trim());
+  assert.equal(captions.length, 2);
+  for (const c of captions) assert.ok(c.length <= 40, `"${c}": ${c.length} characters`);
 });
 
 // SL-12: the card's three facts sat two on a line and "Windows and Mac" alone under them.
