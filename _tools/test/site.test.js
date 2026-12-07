@@ -436,6 +436,13 @@ test("each store's version is one switch (winNext.live, macNext.live): until the
     assert.ok(B.htmlToText(on[p]).includes('VIP meetings and reminders you add always fly'), `on: ${p} words the skip rule as the app does`);
     assert.doesNotMatch(B.htmlToText(on[p]), /never a VIP meeting or a reminder you added/, `on: ${p}`);
   }
+  // The vs pages' "You want to be stopped" choice says Meetbell can stop you too once never-miss mode ships (opt-in)
+  for (const p of ['meetbell-vs-ahem.html', 'meetbell-vs-in-your-face.html']) {
+    const stopped = (h) => B.htmlToText(pick(h, /(<li><strong>You want to be stopped[\s\S]*?<\/li>)/) || '');
+    assert.match(stopped(on[p]), /\(Meetbell's last call can dim the screen too, if you turn on "Never miss a meeting"\)\.$/, `on: ${p}`);
+    assert.doesNotMatch(stopped(off[p]), /Never miss/, `off: ${p}`);
+    assert.ok(stopped(off[p]).length > 20, `off: ${p} still has the choice`);
+  }
   // "Your timing" is about when a plane comes: Features lists it with "When", not under Less noise
   const section = (h, id) => h.slice(h.indexOf(`<h2 id="${id}">`), h.indexOf('<h2', h.indexOf(`<h2 id="${id}">`) + 4));
   assert.ok(section(on['features.html'], 'reminder').includes('Your timing:'), 'on: Your timing sits in "A plane before every meeting"');
