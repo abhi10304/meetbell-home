@@ -210,6 +210,14 @@ h1 {
     display: none;
   }
 }
+/* (SL-24) under 1100 px a fix guide's card stands right before its Sources, so its store buttons (a phone's "Send the
+   link to my computer") came again a few hundred px later in the closing row, both in one phone screen: there the
+   closing row keeps "More guides" alone (from 1100 px the card stands beside the words and the row stays whole) */
+@media (max-width: 1099px) {
+  .late-side > .article.rest:last-child .cta > :not(.ghost) {
+    display: none;
+  }
+}
 .small {
   margin-top: 10px;
   font-size: 14px;

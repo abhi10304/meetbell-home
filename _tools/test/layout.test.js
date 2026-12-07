@@ -83,6 +83,12 @@ test('a fix guide keeps Meetbell for its last section: its card and picture come
   assert.match(read('style.css'), /\.has-side\.late-side > \.side \{\s*grid-row: 3 \/ span 2;/);
   assert.match(read('style.css'), /\.has-side\.late-side > \.side-pages \{\s*display: block;\s*grid-row: 1 \/ span 2;/);
   assert.match(read('style.css'), /\.has-side\.late-side > \.intro > :last-child \{\s*margin-bottom: 0;/, 'the intro and the fixes as far apart as in one article');
+  // (SL-24) under 1100 px the card stands right before the Sources: the closing row keeps "More guides" alone, so a phone
+  // never has two "Send the link to my computer" buttons (or a tablet two rows of store buttons) in one screen
+  const narrow = [...read('style.css').matchAll(/@media \(max-width: 1099px\) \{([\s\S]*?)\n\}/g)].map((m) => m[1]).join('\n');
+  assert.match(narrow, /\.late-side > \.article\.rest:last-child \.cta > :not\(\.ghost\) \{\s*display: none;\s*\}/);
+  const end = out.slice(out.lastIndexOf('<div class="article rest">'));
+  assert.ok(end.includes('<h2 id="sources">') && !end.includes('<aside'), 'the last article part is the Sources and the closing row, after the card');
 });
 
 test('every inner page but download, approved, 404, privacy and for-it (pinned to the github.io copy) has the side card, its stores a phone\'s button too', () => {
