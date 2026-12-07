@@ -672,6 +672,9 @@ test('switched to 1.2.0, no page says the plane never takes the keyboard without
       for (const m of text.matchAll(/[^.?!]*never takes (your|the) keyboard[^.?!]*[.?!]/gi)) assert.match(m[0], /Never miss a meeting/, `${n}: "${m[0].trim()}"`);
     }
     assert.match(fs.readFileSync(path.join(out, 'faq.html'), 'utf8'), /"name": ?"Can it take over my screen\?"/, 'the FAQPage data has the question');
+    // its answer says what a Mac does too (en.json settings.neverMissHintMac: Return joins, a locked screen, focus time)
+    const answer = B.htmlToText(pick(fs.readFileSync(path.join(out, 'faq.html'), 'utf8'), /<summary>Can it take over my screen\?<\/summary>([\s\S]*?)<\/details>/));
+    assert.match(answer, /On Windows it never comes[^.]*\. On a Mac, Return joins; it never comes on a locked screen or in Meetbell's focus time/);
   } finally {
     fs.rmSync(out, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
   }
