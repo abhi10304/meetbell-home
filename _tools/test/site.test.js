@@ -536,6 +536,15 @@ test('a Mac and screen shares: every page says it in the one wording from the co
   assert.doesNotMatch(read('llms.txt'), PROMISE);
 });
 
+// Windows keeps a window out of captures only from Windows 10 version 2004 (the app's logic/capture.js); the FAQ said
+// so and the home's own share answer didn't.
+test('every "Will people see it when I share my screen?" answer names the Windows version it needs', () => {
+  for (const p of ['index.html', 'faq.html']) {
+    const answer = B.htmlToText(pick(html[p], /<summary>Will people see (?:it|the plane) when I share my screen\?<\/summary>([\s\S]*?)<\/details>/) || '');
+    assert.match(answer, /Windows 10 version 2004 or later; on older versions the card says only "Meeting"/, p);
+  }
+});
+
 test("the IT page offers the policy templates it names, and its table lists exactly the ADMX's policies", () => {
   const h = html['for-it.html'];
   const files = ['policy/Meetbell.admx', 'policy/en-US/Meetbell.adml', 'policy/mac/Meetbell.mobileconfig'];
