@@ -514,7 +514,9 @@ test('the headline keeps to two lines in its column (container units), the same 
 });
 
 // (FIX-SITE) 1024 x 768 and the tablet sizes: the card covered the kicker there (the banner zooms with --cz); 1280 x 800 and
-// 1100 x 800 took the headline past the fold
+// 1100 x 800 took the headline past the fold. (SL-19) Browser windows, not screens: a 1440 x 900 MacBook Air's page is
+// 1440 x 788 in Chrome and 1440 x 810 in Safari, a 1600 x 900 laptop's 1600 x 789; there "arrives by air." was cut at
+// the fold. The headline ends at least 8 px above it, its descenders whole.
 test('in Chrome: at load no word sits under the plane or its card at any common laptop or desktop size, nor on a phone', { skip: !CHROME, timeout: 900000 }, async () => {
   const { launchChrome } = require('../shoot-pages.js');
   const { startServer } = require('../site-audit.js');
@@ -522,7 +524,7 @@ test('in Chrome: at load no word sits under the plane or its card at any common 
   const chrome = await launchChrome();
   const bad = [];
   try {
-    for (const view of [{ width: 1280, height: 720 }, { width: 1366, height: 768 }, { width: 1366, height: 900 }, { width: 1440, height: 900 }, { width: 1536, height: 864 }, { width: 1920, height: 1080 }, { width: 1280, height: 590, deviceScaleFactor: 1.5 }, { width: 390, height: 844, deviceScaleFactor: 2, mobile: true }, { width: 1024, height: 768 }, { width: 1099, height: 768 }, { width: 768, height: 1024, deviceScaleFactor: 2, mobile: true }, { width: 1280, height: 800 }, { width: 1100, height: 800 }, { width: 1200, height: 880 }]) {
+    for (const view of [{ width: 1280, height: 720 }, { width: 1366, height: 768 }, { width: 1366, height: 900 }, { width: 1440, height: 900 }, { width: 1536, height: 864 }, { width: 1920, height: 1080 }, { width: 1280, height: 590, deviceScaleFactor: 1.5 }, { width: 390, height: 844, deviceScaleFactor: 2, mobile: true }, { width: 1024, height: 768 }, { width: 1099, height: 768 }, { width: 768, height: 1024, deviceScaleFactor: 2, mobile: true }, { width: 1280, height: 800 }, { width: 1100, height: 800 }, { width: 1200, height: 880 }, { width: 1440, height: 788 }, { width: 1440, height: 810 }, { width: 1600, height: 789 }, { width: 1366, height: 800 }, { width: 1400, height: 800 }, { width: 1470, height: 844 }, { width: 1600, height: 810 }, { width: 1440, height: 860 }]) {
       const tab = await chrome.open(base + 'index.html?at=golden', { theme: 'dark', ...view });
       const over = await tab.evaluate(`(() => {
         const blockers = [document.querySelector('.rig img.plane.p-golden'), document.querySelector('.rcard')].map((p) => p.getBoundingClientRect());
@@ -539,7 +541,7 @@ test('in Chrome: at load no word sits under the plane or its card at any common 
         // on a laptop or desktop the headline and the store button are whole in the first screen
         if (innerWidth >= 1024 && innerHeight >= 700) {
           const btn = [...document.querySelectorAll('.sky-hero .act a')].find((e) => e.getBoundingClientRect().width > 0);
-          for (const [n, e] of [['h1', document.querySelector('.sky-hero h1')], ['button', btn]]) if (e.getBoundingClientRect().bottom > innerHeight) out.push(n + ' past the fold by ' + Math.round(e.getBoundingClientRect().bottom - innerHeight));
+          for (const [n, e, room] of [['h1', document.querySelector('.sky-hero h1'), 8], ['button', btn, 0]]) if (e.getBoundingClientRect().bottom > innerHeight - room) out.push(n + ' within ' + room + ' px of the fold or past it by ' + Math.round(e.getBoundingClientRect().bottom - innerHeight + room));
         }
         return out;
       })()`);
