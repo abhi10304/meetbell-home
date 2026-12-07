@@ -430,7 +430,16 @@ test("each store's version is one switch (winNext.live, macNext.live): until the
       assert.ok(B.htmlToText(on[p]).includes(words), `on: ${p} names "${words}"`);
       assert.ok(!B.htmlToText(off[p]).includes(words), `off: ${p} doesn't name "${words}" yet`);
     }
+    // SITE-WORDS round 3: Teams links carry an ID only in their short /meet/<id> form (meetingid.js TEAMS_PATH), and the
+    // skip words say what the app's hint says (en.json settings.skipWordsHint)
+    assert.match(B.htmlToText(on[p]), /Copy meeting ID \(Zoom, and Teams' short \/meet\/ links\)/, `on: ${p} says which Teams links carry an ID`);
+    assert.ok(B.htmlToText(on[p]).includes('VIP meetings and reminders you add always fly'), `on: ${p} words the skip rule as the app does`);
+    assert.doesNotMatch(B.htmlToText(on[p]), /never a VIP meeting or a reminder you added/, `on: ${p}`);
   }
+  // "Your timing" is about when a plane comes: Features lists it with "When", not under Less noise
+  const section = (h, id) => h.slice(h.indexOf(`<h2 id="${id}">`), h.indexOf('<h2', h.indexOf(`<h2 id="${id}">`) + 4));
+  assert.ok(section(on['features.html'], 'reminder').includes('Your timing:'), 'on: Your timing sits in "A plane before every meeting"');
+  assert.ok(!section(on['features.html'], 'noise').includes('Your timing:'), 'on: not under Less noise');
 });
 
 test("every link a visitor clicks to Meetbell's Microsoft Store page carries the site's campaign ID; the Mac's link and the data stay plain", () => {
