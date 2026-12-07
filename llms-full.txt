@@ -923,8 +923,9 @@ Updated 7 December 2026 · by Abhishek Johri
 
 Fastmail, Yahoo, Zoho, GMX, WEB.DE, Nextcloud, Synology and many other calendars speak CalDAV, so Meetbell (free,
 Windows and Mac) can read them with your user name and an app password: a separate password
-you create for Meetbell in your account's security settings and can revoke at any time. Then a plane flies
-across your screen before each meeting.
+you create for Meetbell in your account's security settings and can revoke at any time.
+
+Then a plane flies across your screen before each meeting.
 
 [Picture: The Calendars window: connect a calendar by typing its e-mail address]
 
@@ -1290,13 +1291,12 @@ Address: https://meetbell.accessisight.com/new-outlook-reminders-not-working.htm
 Updated 7 December 2026 · by Abhishek Johri, who makes Meetbell
 
 Short answer: in the new Outlook for Windows, open Settings › General ›
-Notifications, turn Calendar on and choose the Reminder style if you
-want a reminder window rather than a banner. For reminders while Outlook is closed, turn on Send
-notifications when Outlook is closed and let it run in the background in Windows 11. Then check
-Windows' Do not disturb.
+Notifications, turn Calendar on and choose the Reminder style for a
+reminder window, not a banner. For reminders while Outlook is closed, turn on Send notifications when
+Outlook is closed and let it run in the background in Windows 11.
 
-This page is about the new Outlook for Windows. Using classic Outlook (the one with File › Options)? See
-Outlook reminder not popping up.
+Then check Windows' Do not disturb. This page is about the new Outlook for Windows.
+Using classic Outlook (the one with File › Options)? See Outlook reminder not popping up.
 
 ## 1. Turn on calendar notifications
 
@@ -1497,10 +1497,9 @@ Updated 7 December 2026 · by Abhishek Johri, who makes Meetbell
 
 Short answer: first check the meeting has a reminder. In classic Outlook, turn on
 File › Options › Advanced › Show reminders on top of other windows. In the new Outlook, turn
-on Settings › General › Notifications › Calendar and pick how reminders appear. Then make sure
-Do not disturb, in Windows or in Teams, isn't holding them back.
+on Settings › General › Notifications › Calendar and pick how reminders appear.
 
-Find your problem below; each part has the steps for classic Outlook, the new Outlook and Windows. Outlook on a Mac? See Outlook for Mac reminders not showing.
+Then make sure Do not disturb, in Windows or in Teams, isn't holding them back. Find your problem below; each part has the steps for classic Outlook, the new Outlook and Windows. Outlook on a Mac? See Outlook for Mac reminders not showing.
 
 - The reminder doesn't pop up at all
 

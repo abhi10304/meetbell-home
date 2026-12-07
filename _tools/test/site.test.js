@@ -830,15 +830,17 @@ test('every Article is dated by its own first-published meta, never after its da
   assert.ok(n >= 16, `${n} article pages`);
 });
 
-// GAP 3.3: every article answers under its h1 in a quotable 30-60 words ("Short answer:" not counted).
-test('every article page opens with one answer of 30-60 words in its first p.lead', () => {
+// GAP 3.3: every article answers under its h1 in a quotable 40-55 words, the owner's range (round 3 found three at
+// 58-62: the lead as a whole, "Short answer:" included, stays within 55; the answer itself is 40 at least).
+test('every article page opens with one answer of 40-55 words in its first p.lead', () => {
   let n = 0;
   for (const p of PAGES) {
     if (!/"@type": "Article"/.test(html[p])) continue;
     n++;
-    const lead = B.htmlToText(pick(pick(html[p], /<main[^>]*>([\s\S]*?)<\/main>/), /<p class="lead">([\s\S]*?)<\/p>/) || '').replace(/^Short answer:\s*/, '');
-    const words = lead.split(/\s+/).filter(Boolean).length;
-    assert.ok(words >= 30 && words <= 60, `${p}: ${words} words`);
+    const whole = B.htmlToText(pick(pick(html[p], /<main[^>]*>([\s\S]*?)<\/main>/), /<p class="lead">([\s\S]*?)<\/p>/) || '');
+    const count = (t) => t.split(/\s+/).filter(Boolean).length;
+    assert.ok(count(whole) <= 55, `${p}: the lead is ${count(whole)} words`);
+    assert.ok(count(whole.replace(/^Short answer:\s*/, '')) >= 40, `${p}: the answer is ${count(whole.replace(/^Short answer:\s*/, ''))} words`);
   }
   assert.ok(n >= 10);
 });
