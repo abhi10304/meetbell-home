@@ -347,7 +347,13 @@ function articleLayout(html, vars, page, pictures = {}) {
   const first = body.slice(0, cut).replace(/\s+$/, '');
   const rest = body.slice(cut);
   const pic = pagePicture(pictures[page]);
-  const main = `<main id="main" class="doc has-side${fix ? ' late-side' : ''}"><div class="article">${first}${pic ? '\n        ' + pic : ''}\n        </div>${fix ? pagesCard(body) : ''}${sideCard(body, vars, !fix)}<div class="article rest">${rest}</div></main>`;
+  const card = sideCard(body, vars, !fix);
+  // A fix guide's card comes after its last section's words, before the Sources and the buttons (SL-22: on a phone it
+  // stood between that section's picture and its words, and the page's own "Send the link" came two screens later);
+  // from 1100 px it still stands beside that section (style.css: it spans both rows)
+  const end = fix ? rest.search(/\n\s*<h2 id="sources"|\n\s*<div class="cta/) : -1;
+  const after = end > 0 ? `<div class="article rest">${rest.slice(0, end)}\n        </div>${card}<div class="article rest">${rest.slice(end)}</div>` : `${card}<div class="article rest">${rest}</div>`;
+  const main = `<main id="main" class="doc has-side${fix ? ' late-side' : ''}"><div class="article">${first}${pic ? '\n        ' + pic : ''}\n        </div>${fix ? pagesCard(body) : ''}${after}</main>`;
   return html.replace(m[0], () => main);
 }
 

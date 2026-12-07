@@ -1363,8 +1363,6 @@ Outlook on the web notifies you only while it is open in your browser, from the 
 
 [Picture: The Calendars window: connect a calendar by typing its e-mail address]
 
-Microsoft StoreMac App Store
-
 If banners still slip by, a reminder that crosses your screen is harder to miss. Meetbell (free, Windows and Mac)
 flies a small plane across the top of your screen a few minutes before each meeting, towing its name and a
 Join now button that opens Teams or Zoom straight in their apps. It is not a Windows
@@ -1377,6 +1375,8 @@ Microsoft 365 or Outlook.com calendar after you sign in with Microsoft (some com
 first), or a calendar link you publish from Outlook on the web. If classic Outlook is also set up on the same PC,
 it reads that with no sign-in. What it doesn't do: change Outlook's settings, take over the whole screen, or
 remind you on your phone. More: Meetbell, the meeting reminder app for Windows.
+
+Microsoft StoreMac App Store
 
 ## Sources
 
@@ -1460,8 +1460,6 @@ Microsoft says; a reminder due while the Mac was off appears once it is on again
 
 [Picture: A plane flies across a document towing a reminder for a Teams meeting, with Join now, Snooze and Running late]
 
-Microsoft StoreMac App Store
-
 If reminders still slip by, a reminder that crosses your screen is harder to miss. Meetbell (free, Windows and
 Mac) flies a small plane across the top of your screen a few minutes before each meeting, towing its name and a
 Join now button. It is not a macOS notification, so the notification style doesn't hide it.
@@ -1470,6 +1468,8 @@ How it reads your calendar on a Mac: it doesn't read Outlook for Mac itself. It 
 Outlook.com calendar after you sign in with Microsoft (some companies ask IT to approve that first), the
 calendars in Apple's Calendar app, or a calendar link. More: Meetbell,
 the meeting reminder app for Mac.
+
+Microsoft StoreMac App Store
 
 ## Sources
 
@@ -1597,8 +1597,6 @@ a reminder before every Teams meeting.
 
 [Picture: A plane flies across a document towing a reminder for a Teams meeting, with Join now, Snooze and Running late]
 
-Microsoft StoreMac App Store
-
 If the pop-up still ends up behind your work or goes by unseen, a reminder that crosses your screen is harder to
 miss. That's what Meetbell does (free, Windows and Mac): a few minutes before each meeting a small plane flies
 across the top of your screen towing the meeting's name and a Join now button that opens Teams
@@ -1609,6 +1607,8 @@ What it doesn't do: it doesn't change Outlook's own reminders, it never takes ov
 desktop app (no phone app). While you are on a call or presenting on Windows it comes small and silent in a
 corner instead. More: Meetbell, the meeting reminder app for Windows, and how it compares with Windows, Outlook and Teams
 notifications.
+
+Microsoft StoreMac App Store
 
 ## Sources
 

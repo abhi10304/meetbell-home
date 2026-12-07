@@ -522,8 +522,9 @@ h2 {
     grid-row: 1 / span 2;
     margin: 6px 0 0;
   }
+  /* (the last section's words and then the Sources and buttons: two rows, the card beside both, SL-22) */
   .has-side.late-side > .side {
-    grid-row: 2;
+    grid-row: 2 / span 2;
   }
   .has-side.late-side > .side-pages {
     display: block;
