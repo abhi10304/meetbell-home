@@ -2026,8 +2026,8 @@ Microsoft StoreMac App Store
 
 | Ahem! | A semi-transparent reminder over the whole screen with a Join button, snooze and an optional sound; 10, 5 and 1 minutes before by default | $12.99 once (bought on its site, Windows and Mac) | Windows, Mac; iPhone, iPad and Watch (a separate app) | Google Calendar, Outlook / Microsoft 365, iCloud | "No servers", no account, no analytics, its page says
 
-Ahem!'s store versions cover one computer each and come with a free trial: 14 days on the Mac App Store, 15 on
-the Microsoft Store.
+Ahem!'s page says its store versions cover one computer each and come with a free trial: 14 days on the Mac App
+Store, 15 on the Microsoft Store.
 
 ## Which one fits you
 
@@ -2116,7 +2116,9 @@ In Your Face's own pages and listing, read on 6 December 2026:
 
 - In Your Face: inyourface.app (how it reminds, platforms, calendars, themes and sounds), its pricing page (prices, the trial) and its privacy policy (last updated 9 November 2026)
 
-- Ratings: its Mac App Store listing; Windows through the Microsoft Store
+- Ratings: its Mac App Store listing
+
+- Windows version: its Microsoft Store listing
 
 Get Meetbell, free
 See every feature

@@ -855,6 +855,20 @@ test('the vs pages: the rival\'s wins first, one table with privacy, both in llm
     assert.ok(read('sitemap.xml').includes(`${CONFIG.siteUrl}${p}`), `sitemap lists ${p}`);
     const words = B.htmlToText(pick(main, /<p class="lead">([\s\S]*?)<\/p>/)).split(/\s+/).length;
     assert.ok(words <= 55, `${p}: ${words} words in the lead`);
+    // a fact from a store listing has that listing in Sources, or says whose page it read it on; one source a line
+    // (the sources' own list, never the side card's or the CTA's store links; the article's paragraphs and list items,
+    // never the side card's, the CTA's or the table's)
+    const sources = pick(main, /<h2 id="sources">Sources<\/h2>[\s\S]*?(<ul class="sources">[\s\S]*?<\/ul>)/);
+    const article = main.slice(0, main.indexOf('<h2 id="sources">')).replace(/<aside[\s\S]*?<\/aside>|<table[\s\S]*?<\/table>/g, '');
+    const body = (article.match(/<(p|li)(?: class="lead")?>[\s\S]*?<\/\1>/g) || []).map((b) => B.htmlToText(b).replace(/Ahem!/g, 'Ahem')).join('\n');
+    assert.ok(body.length > 500 && !/Send the link/.test(body), `${p}: the article's own words`);
+    for (const [store, host] of [['Mac App Store', 'apps.apple.com'], ['Microsoft Store', 'apps.microsoft.com']]) {
+      for (const m of body.matchAll(new RegExp(`[^.?!]*${store}[^.?!]*[.?!]`, 'g'))) {
+        if (/Meetbell/.test(m[0])) continue;
+        assert.ok(sources.includes(`href="https://${host}/`) || /\bpage says\b/.test(m[0]), `${p}: "${m[0].trim()}" names its source`);
+      }
+    }
+    for (const li of sources.match(/<li>[\s\S]*?<\/li>/g) || []) assert.doesNotMatch(B.htmlToText(li), /;/, `${p}: one source a line: ${B.htmlToText(li)}`);
   }
 });
 
