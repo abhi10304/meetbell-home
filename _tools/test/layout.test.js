@@ -35,6 +35,31 @@ test('articleLayout: the first section, the side card, then the rest; the card\'
   assert.equal(B.articleLayout('<main id="main" class="doc"><h1>T</h1></main>', vars, 'x.html'), '<main id="main" class="doc"><h1>T</h1></main>', 'a page without sections stays');
 });
 
+// The changelog's first h2 opens a <section class="release">: the cut went between the two, so the card's </div> closed
+// the article inside the section and left the 1.1.4 region empty, its h2 and list outside it.
+test('articleLayout never cuts a section, article or div between its opening tag and its first h2', () => {
+  const wrapped = '<main id="main" class="doc">\n        <h1>T</h1>\n        <p class="lead">L</p>\n\n        <section class="release" id="v1" aria-labelledby="v1-t">\n          <div class="x">\n          <h2 id="v1-t">1.0</h2>\n          <ul><li>a</li></ul>\n          </div>\n        </section>\n        <h2 id="b">B</h2>\n      </main>';
+  const main = B.articleLayout(wrapped, vars, 'x.html').match(/<main[^>]*>([\s\S]*)<\/main>/)[1];
+  const first = main.slice(0, main.search(/<!--llms-skip--><aside/));
+  assert.doesNotMatch(first, /<section|<div class="x"/, 'the wrapper starts after the card');
+  assert.match(main, /<div class="article rest">\s*<section class="release" id="v1" aria-labelledby="v1-t">\s*<div class="x">\s*<h2 id="v1-t">/);
+});
+test('on every built page, the article before the side card and the one after it each close what they open', () => {
+  for (const f of fs.readdirSync(ROOT).filter((n) => n.endsWith('.html'))) {
+    const main = (read(f).match(/<main id="main" class="doc has-side[^"]*">([\s\S]*)<\/main>/) || [])[1];
+    if (!main) continue;
+    const card = main.search(/<!--llms-skip--><(aside|nav) class="side/);
+    const parts = [main.slice(0, card), main.slice(main.lastIndexOf('<div class="article rest">'))];
+    for (const [i, part] of parts.entries()) {
+      for (const tag of ['section', 'article', 'div', 'ul', 'table']) {
+        const open = (part.match(new RegExp(`<${tag}\\b`, 'g')) || []).length;
+        const shut = (part.match(new RegExp(`</${tag}>`, 'g')) || []).length;
+        assert.equal(open, shut, `${f}: ${i ? 'after' : 'before'} the card, <${tag}> ${open} opened, ${shut} closed`);
+      }
+    }
+  }
+});
+
 test('a fix guide keeps Meetbell for its last section: its card and picture come there, beside it from 1100 px', () => {
   const fix = '<main id="main" class="doc">\n        <h1>T</h1>\n        <p class="lead"><strong>Short answer:</strong> x</p>\n        <h2 id="a">A</h2>\n        <p>x</p>\n        <h2 id="b">B</h2>\n        <p>x</p>\n        <h2 id="still">If it still fails</h2>\n        <p>Meetbell</p>\n        <h2 id="sources">Sources</h2>\n      </main>';
   const out = B.articleLayout(fix, vars, 'f.html');

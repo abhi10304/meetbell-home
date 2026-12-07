@@ -338,7 +338,12 @@ function articleLayout(html, vars, page, pictures = {}) {
   const heads = [...body.matchAll(/\n\s*<h2(?: id="([\w-]+)")?[\s>]/g)].filter((h) => h[1] !== 'sources');
   if (!heads.length) return html;
   const lastHead = heads[heads.length - 1].index;
-  const cut = fix ? body.indexOf('</h2>', lastHead) + 5 : heads[0].index;
+  let cut = fix ? body.indexOf('</h2>', lastHead) + 5 : heads[0].index;
+  // an h2 that opens a wrapper (the changelog's <section class="release"> per version) moves the cut before the wrapper,
+  // so the card never closes the article inside it (it left the 1.1.4 section empty and its h2 and list outside it)
+  if (!fix) {
+    for (let w; (w = body.slice(0, cut).match(/\n?\s*<(section|article|div)\b[^>]*>\s*$/)); ) cut -= w[0].length;
+  }
   const first = body.slice(0, cut).replace(/\s+$/, '');
   const rest = body.slice(cut);
   const pic = pagePicture(pictures[page]);
