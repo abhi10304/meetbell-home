@@ -402,7 +402,7 @@ test("each store's version is one switch (winNext.live, macNext.live): until the
   assert.ok(B.htmlToText(on['faq.html']).includes('Windows 1.2.0 · Mac 9.9.9 · site updated'), 'the footer, on');
   assert.ok(on['changelog.html'].includes('id="v1-2-0"') && on['changelog.html'].includes('id="v1-1-4"'), 'on: the 1.2.0 entry above 1.1.4');
   assert.ok(on['features.html'].includes('id="never-miss"'), 'on: never-miss mode on the features page');
-  assert.ok(B.htmlToText(on['features.html']).includes('Meetbell 1.2.0 recognizes 32 other services'), 'on: the services of 1.2.0');
+  assert.ok(B.htmlToText(on['features.html']).includes('Meetbell 1.2.0 recognizes 33 other services'), 'on: the services of 1.2.0');
   assert.match(B.htmlToText(on['index.html']), /Never miss a meeting/);
   assert.match(B.htmlToText(on['meeting-reminder-app-mac.html']), /Return joins/);
   for (const [f, t] of Object.entries(on)) assert.doesNotMatch(t, /whole screen: the plane|Fly where you like/, `${f}: the words of 1.1.4 are gone`);
@@ -552,6 +552,16 @@ test("every count of Meetbell's languages, festivals and meeting services comes 
     }
   }
   assert.ok(seen >= 15, `${seen} counts checked`);
+});
+
+// SW2-1: the app's 1.2.0 build added Gong (app/backend/logic/platforms.js, the `other` group's names: 33 since d47d96a),
+// and the site still said 32. When the app's list changes, change services["1.2.0"] and this count together.
+test('1.2.0 recognizes the 33 other services of the app\'s platforms.js, Gong among them', () => {
+  const list = CONFIG.services['1.2.0'];
+  assert.equal(list.length, 33);
+  assert.equal(new Set(list).size, list.length, 'each name once');
+  for (const n of ['Gong', 'BigBlueButton', 'Lifesize', 'GoTo Meeting']) assert.ok(list.includes(n), n);
+  for (const n of CONFIG.services['1.1.4'] || []) assert.ok(list.includes(n), `${n}: 1.2.0 still knows what 1.1.4 knew`);
 });
 
 test('the privacy line ("no account, no ads") is said once a page at most, and no page calls itself honest', () => {
