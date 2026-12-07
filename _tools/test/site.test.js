@@ -648,6 +648,8 @@ test('the six comparison pages: the answer first (ending "(I make Meetbell…)")
     assert.match(B.htmlToText(first), /\(I make Meetbell[^)]*\.\)$/, `${p}: the lead ends with the disclosure`);
     const question = pick(top, /<p class="muted small">(The question here:[\s\S]*?)<\/p>/);
     assert.match(B.htmlToText(question || ''), /^The question here: .+\? The other comparisons: /, `${p}: the question line before the first section`);
+    // (MeetingBar's read "What does MeetingBar's job on Windows…": a possessive where the verb should be)
+    assert.doesNotMatch(B.htmlToText(question), /^The question here: What does [\w!]+'s /, `${p}: the question reads as one`);
     for (const o of pages.filter((x) => x !== p)) assert.ok(question.includes(`href="${o}"`), `${p} links ${o} there`);
   }
   const app = [...html['index.html'].matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1])).find((b) => b['@type'] === 'SoftwareApplication');

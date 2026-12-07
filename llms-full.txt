@@ -2135,7 +2135,7 @@ MeetingBar has no Windows version; Dato is Mac-only, and QuakPit's Windows versi
 Windows, these show your next meeting and join it in one click: Meetbell (free), NextUp Alert (free), Ahem! (paid once, Windows and Mac) and In Your Face (a trial, then paid). (I make Meetbell, one of
 them.)
 
-The question here: What does MeetingBar's job on Windows, where MeetingBar doesn't run? The other comparisons: The best meeting reminder apps · Full-screen reminder apps for Windows · Meetbell vs Windows, Outlook and Teams · Meetbell vs Ahem! · Meetbell vs In Your Face.
+The question here: Which Windows app does MeetingBar's job, since MeetingBar doesn't run there? The other comparisons: The best meeting reminder apps · Full-screen reminder apps for Windows · Meetbell vs Windows, Outlook and Teams · Meetbell vs Ahem! · Meetbell vs In Your Face.
 
 [Picture: A computer desktop with a week calendar open; a plane painted Teams flies in towing a reminder card]
 
