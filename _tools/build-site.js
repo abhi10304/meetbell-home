@@ -231,13 +231,19 @@ function faqJsonLd(html) {
   });
 }
 
-// An article's two dates: published (its <meta name="article:published">, else the dateline's) and modified (the date
-// in its visible dateline, <p class="dateline">Updated <time datetime="…">…</time></p>).
+// An article's two dates: published (its <meta name="article:published">: the day it first went live, never moved)
+// and modified (the date in its visible dateline, <p class="dateline">Updated <time datetime="…">…</time></p>). No
+// fallback from one to the other: the dateline moves with every text change, so a page without its own published
+// date would tell search engines it first appeared on its last edit (SW3-1).
 function articleDates(html) {
   const pick = (re) => (html.match(re) || [])[1];
   const modified = pick(/<p class="dateline">[\s\S]*?<time datetime="(\d{4}-\d{2}-\d{2})"/);
   if (!modified) throw new Error('build-site: %ARTICLE_JSONLD% on a page with no visible dateline');
-  return { published: pick(/<meta name="article:published" content="(\d{4}-\d{2}-\d{2})"/) || modified, modified };
+  const published = pick(/<meta name="article:published" content="(\d{4}-\d{2}-\d{2})"/);
+  if (!published) throw new Error('build-site: an Article page needs <meta name="article:published" content="YYYY-MM-DD"> (the day it first went live)');
+  // (the build's first pass dates every page 1970-01-01 to see which text changed: no order to check there)
+  if (modified !== PLACEHOLDER_DATE.MODIFIED && published > modified) throw new Error(`build-site: an Article page's published date (${published}) is after its dateline (${modified})`);
+  return { published, modified };
 }
 
 // An article page's data, from what it shows: its h1, its description, its canonical address, its dates and its

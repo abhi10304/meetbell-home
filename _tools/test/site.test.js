@@ -801,6 +801,34 @@ test('Article data has a 1200 px picture; og:type is "article" exactly where the
   assert.ok(articles >= 10, `${articles} article pages`);
 });
 
+// SW3-1: an Article keeps the day it first went live (its source's own meta), never its last edit's; the pages already
+// live keep the day they first appeared on the published site (git log origin/main --diff-filter=A).
+const FIRST_LIVE = {
+  'accessibility.html': '2026-11-08', 'adhd-meeting-reminders.html': '2026-11-08', 'compare-windows-notifications.html': '2026-11-08',
+  'full-screen-meeting-reminder-windows.html': '2026-11-08', 'google-calendar-reminders-windows.html': '2026-11-08',
+  'guide-caldav-calendars.html': '2026-11-08', 'guide-icloud-calendar-windows.html': '2026-11-08',
+  'guide-teams-meeting-reminder.html': '2026-11-08', 'meetingbar-for-windows.html': '2026-11-08',
+  'never-miss-a-zoom-meeting.html': '2026-11-08', 'outlook-reminders-not-showing.html': '2026-11-08',
+  'best-meeting-reminder-apps.html': '2026-11-23', 'new-outlook-reminders-not-working.html': '2026-11-23'
+};
+test('every Article is dated by its own first-published meta, never after its dateline; live pages keep their first day', () => {
+  let n = 0;
+  for (const p of PAGES) {
+    const blocks = [...html[p].matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+    const article = blocks.find((b) => b['@type'] === 'Article');
+    if (!article) continue;
+    n++;
+    const src = fs.readFileSync(path.join(ROOT, '_src', p), 'utf8');
+    const meta = pick(src, /<meta name="article:published" content="(\d{4}-\d{2}-\d{2})"/);
+    assert.ok(meta, `${p}: _src/${p} has its own <meta name="article:published">`);
+    assert.equal(article.datePublished, meta, `${p}: datePublished is its source's meta`);
+    assert.ok(article.datePublished <= article.dateModified, `${p}: published ${article.datePublished} after modified ${article.dateModified}`);
+    if (FIRST_LIVE[p]) assert.equal(article.datePublished, FIRST_LIVE[p], `${p}: first live on ${FIRST_LIVE[p]}`);
+  }
+  for (const p of Object.keys(FIRST_LIVE)) assert.ok(PAGES.includes(p), `${p} is still published`);
+  assert.ok(n >= 16, `${n} article pages`);
+});
+
 // GAP 3.3: every article answers under its h1 in a quotable 30-60 words ("Short answer:" not counted).
 test('every article page opens with one answer of 30-60 words in its first p.lead', () => {
   let n = 0;

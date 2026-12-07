@@ -126,12 +126,13 @@ test('breadcrumbJsonLd is made from the visible breadcrumb, the last item being 
 });
 
 test('articleJsonLd takes its headline, description, address and date from the page; the author is a real person', () => {
-  const html = '<title>T</title><meta name="description" content="D &amp; more" /><link rel="canonical" href="https://x.org/a.html" /><h1>Head <em>line</em></h1><p class="dateline">Updated <time datetime="2026-11-08">8 November 2026</time></p>';
+  const html = '<title>T</title><meta name="description" content="D &amp; more" /><meta name="article:published" content="2026-11-01" /><link rel="canonical" href="https://x.org/a.html" /><h1>Head <em>line</em></h1><p class="dateline">Updated <time datetime="2026-11-08">8 November 2026</time></p>';
   const data = JSON.parse(B.articleJsonLd(html, B.siteVars({ ...GOOD, siteUrl: 'https://x.org/' })));
   assert.equal(data['@type'], 'Article');
   assert.equal(data.headline, 'Head line');
   assert.equal(data.description, 'D & more');
   assert.equal(data.mainEntityOfPage, 'https://x.org/a.html');
+  assert.equal(data.datePublished, '2026-11-01');
   assert.equal(data.dateModified, '2026-11-08');
   assert.equal(data.author['@type'], 'Person');
   assert.equal(data.author.name, 'Abhishek Johri');
@@ -140,6 +141,19 @@ test('articleJsonLd takes its headline, description, address and date from the p
   assert.equal(data.publisher.name, 'Meetbell');
   assert.equal(data.publisher.logo.url, 'https://x.org/img/icon.png', 'with its logo, so it stands on its own');
   assert.throws(() => B.articleJsonLd('<h1>x</h1>', B.siteVars(GOOD)), /dateline/);
+});
+
+// SW3-1: the first-published date is the page's own, never its last edit's.
+test('articleDates: published comes only from the page\'s own meta; none, or one after the dateline, stops the build', () => {
+  const dateline = '<p class="dateline">Updated <time datetime="2026-12-07">7 December 2026</time></p>';
+  const meta = (d) => `<meta name="article:published" content="${d}" />`;
+  assert.deepEqual(B.articleDates(meta('2026-11-08') + dateline), { published: '2026-11-08', modified: '2026-12-07' });
+  assert.deepEqual(B.articleDates(meta('2026-12-07') + dateline), { published: '2026-12-07', modified: '2026-12-07' });
+  assert.throws(() => B.articleDates(dateline), /needs <meta name="article:published"/, 'no fallback to the dateline');
+  assert.throws(() => B.articleDates(meta('2026-12-08') + dateline), /after its dateline/);
+  const data = JSON.parse(B.articleJsonLd(`<h1>H</h1>${meta('2026-11-23')}${dateline}`, B.siteVars(GOOD)));
+  assert.equal(data.datePublished, '2026-11-23');
+  assert.equal(data.dateModified, '2026-12-07');
 });
 
 test('faqJsonLd is made from the questions the page shows, each with its visible answer, in order', () => {
