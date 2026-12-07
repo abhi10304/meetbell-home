@@ -570,8 +570,9 @@ their rules. Where local calendars disagree by a day, the theme covers both days
 
 ## When festival effects stay off
 
-The festive effects play only while a reminder is on screen, stay quiet while you are on a call or presenting,
-and turn off with the effects switch or reduced motion. Meetbell's festival planes are its own artwork.
+The festive effects play only while a reminder is on screen, stay quiet while you are on a call or presenting
+(on Windows; on a Mac, while I'm presenting is on), and turn off with the effects switch or reduced motion.
+Meetbell's festival planes are its own artwork.
 
 More about the app: features · questions.
 
