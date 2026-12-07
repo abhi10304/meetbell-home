@@ -325,8 +325,9 @@ test('approved.html on the home domain is never indexed (a searcher must not lan
   assert.ok(!read('llms.txt').includes('approved.html'));
 });
 
-test('the home, features, FAQ and About say which platform notices calls and presentations (a Mac cannot)', () => {
-  for (const p of ['index.html', 'features.html', 'faq.html', 'about.html']) {
+// (meetingbar-for-windows.html too: it says "Also on the Mac", so a sentence without its platform reads as a Mac claim)
+test('the home, features, FAQ, About and the MeetingBar page say which platform notices calls and presentations (a Mac cannot)', () => {
+  for (const p of ['index.html', 'features.html', 'faq.html', 'about.html', 'meetingbar-for-windows.html']) {
     const text = B.htmlToText(pick(html[p], /<main[^>]*>([\s\S]*?)<\/main>/));
     for (const m of text.matchAll(/[^.?!]*(on a call|presenting)[^.?!]*[.?!]/gi)) {
       if (m[0].endsWith('?')) continue; // a question's heading; its answer names the platform

@@ -2178,7 +2178,7 @@ Windows and Mac together, the best meeting reminder apps.
 
 - Closest to MeetingBar's "next meeting, one click": the widget shows your next meeting with a countdown and Join, the tray offers Join now 15 minutes before, and on Windows Alt+Shift+N joins the next meeting from any app.
 
-- Different: the reminder itself is a plane across your screen, not a menu-bar title. It comes small and silent in a corner while you are on a call or presenting.
+- Different: the reminder itself is a plane across your screen, not a menu-bar title. On Windows it comes small and silent in a corner while you are on a call or presenting; on a Mac, when you switch on I'm presenting.
 
 - What it doesn't do: it doesn't start ad-hoc meetings or live in a menu-bar strip the way MeetingBar does, and it has no Linux version.
 
