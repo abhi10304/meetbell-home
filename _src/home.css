@@ -192,16 +192,22 @@ header.top {
 }
 /* (WEB-9) a tall desktop's words sit 32 px over the window's foot (56 px left the headline on the edge at 1440 x 900) */
 @media (min-width: 1100px) and (min-height: 700px) { .sky-hero { padding-bottom: 32px; } }
-/* (WEB-9) a short phone (320 x 568): a smaller plane and card, and the button right under the headline, so both are in
-   the first screen; the lead follows (the words' order for a screen reader is unchanged: only the button moves up) */
+/* (WEB-9, SL-27) a phone up to 840 px tall: the button right under the headline, so it is in the first screen; the lead
+   follows (the words' order for a screen reader is unchanged: only the button moves up). Not only short phones (320 x
+   568): the biggest iPhones in Safari (430 x 739) and many Androids in Chrome (393 x 727, 412 x 732) had "Send the link
+   to my computer" 73-105 px under the fold, after the lead. */
+@media (max-width: 759px) and (max-height: 840px) {
+  .sky-hero .say > div { display: flex; flex-direction: column; }
+  .sky-hero .act { order: -1; margin: 14px 0 16px; }
+  .sky-hero .lead { margin: 0; }
+}
+/* (WEB-9) a short phone (320 x 568): a smaller plane and card too, so the headline and the button fit */
 @media (max-width: 759px) and (max-height: 700px) {
   body { --w: 210px; --cz: 0.6; }
   .sky-hero { padding-bottom: 28px; }
   .sky-hero h1 .kicker { font-size: 13.5px; margin-bottom: 8px; }
   .sky-hero h1 { font-size: 32px; }
-  .sky-hero .say > div { display: flex; flex-direction: column; }
-  .sky-hero .act { order: -1; margin: 14px 0 16px; }
-  .sky-hero .lead { margin: 0; font-size: 15.5px; }
+  .sky-hero .lead { font-size: 15.5px; }
 }
 
 /* ---------- the right button for each visitor (WEB-7) ----------

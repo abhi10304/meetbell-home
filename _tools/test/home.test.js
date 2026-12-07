@@ -511,6 +511,8 @@ test('the headline keeps to two lines in its column (container units), the same 
   const was = (vw, vh) => Math.min(Math.max(40, Math.min(0.061 * vw, 0.096 * vh)), 92);
   for (const [vw, vh] of [[1440, 900], [1366, 768], [1280, 720], [1536, 864], [1920, 1080]]) assert.ok(cap(vw) >= was(vw, vh), `${vw} x ${vh}: as it was (${was(vw, vh).toFixed(2)} px)`);
   assert.ok(cap(1366) < was(1366, 900), '1366 x 900: smaller, so it keeps to two lines');
+  // (SL-25) "arrives by air." is one unit: at 1920 x 800 the column fit "arrives" on the first line and left "by air."
+  assert.match(read('index.html'), /Your next meeting arrives&nbsp;by&nbsp;air\.<\/h1>/);
 });
 
 // (FIX-SITE) 1024 x 768 and the tablet sizes: the card covered the kicker there (the banner zooms with --cz); 1280 x 800 and
@@ -524,7 +526,7 @@ test('in Chrome: at load no word sits under the plane or its card at any common 
   const chrome = await launchChrome();
   const bad = [];
   try {
-    for (const view of [{ width: 1280, height: 720 }, { width: 1366, height: 768 }, { width: 1366, height: 900 }, { width: 1440, height: 900 }, { width: 1536, height: 864 }, { width: 1920, height: 1080 }, { width: 1280, height: 590, deviceScaleFactor: 1.5 }, { width: 390, height: 844, deviceScaleFactor: 2, mobile: true }, { width: 1024, height: 768 }, { width: 1099, height: 768 }, { width: 768, height: 1024, deviceScaleFactor: 2, mobile: true }, { width: 1280, height: 800 }, { width: 1100, height: 800 }, { width: 1200, height: 880 }, { width: 1440, height: 788 }, { width: 1440, height: 810 }, { width: 1600, height: 789 }, { width: 1366, height: 800 }, { width: 1400, height: 800 }, { width: 1470, height: 844 }, { width: 1600, height: 810 }, { width: 1440, height: 860 }]) {
+    for (const view of [{ width: 1280, height: 720 }, { width: 1366, height: 768 }, { width: 1366, height: 900 }, { width: 1440, height: 900 }, { width: 1536, height: 864 }, { width: 1920, height: 1080 }, { width: 1280, height: 590, deviceScaleFactor: 1.5 }, { width: 390, height: 844, deviceScaleFactor: 2, mobile: true }, { width: 1024, height: 768 }, { width: 1099, height: 768 }, { width: 768, height: 1024, deviceScaleFactor: 2, mobile: true }, { width: 1280, height: 800 }, { width: 1100, height: 800 }, { width: 1200, height: 880 }, { width: 1440, height: 788 }, { width: 1440, height: 810 }, { width: 1600, height: 789 }, { width: 1366, height: 800 }, { width: 1400, height: 800 }, { width: 1470, height: 844 }, { width: 1600, height: 810 }, { width: 1440, height: 860 }, { width: 393, height: 727, deviceScaleFactor: 3, mobile: true }, { width: 412, height: 732, deviceScaleFactor: 3, mobile: true }, { width: 430, height: 739, deviceScaleFactor: 3, mobile: true }, { width: 360, height: 740, deviceScaleFactor: 3, mobile: true }, { width: 1920, height: 800 }, { width: 1920, height: 860 }]) {
       const tab = await chrome.open(base + 'index.html?at=golden', { theme: 'dark', ...view });
       const over = await tab.evaluate(`(() => {
         const blockers = [document.querySelector('.rig img.plane.p-golden'), document.querySelector('.rcard')].map((p) => p.getBoundingClientRect());
@@ -542,6 +544,20 @@ test('in Chrome: at load no word sits under the plane or its card at any common 
         if (innerWidth >= 1024 && innerHeight >= 700) {
           const btn = [...document.querySelectorAll('.sky-hero .act a')].find((e) => e.getBoundingClientRect().width > 0);
           for (const [n, e, room] of [['h1', document.querySelector('.sky-hero h1'), 8], ['button', btn, 0]]) if (e.getBoundingClientRect().bottom > innerHeight - room) out.push(n + ' within ' + room + ' px of the fold or past it by ' + Math.round(e.getBoundingClientRect().bottom - innerHeight + room));
+        }
+        // (SL-27) on a phone up to 840 px tall the visible button ("Send the link to my computer" with a touch screen) is
+        // whole in the first screen, with room under it
+        if (innerWidth < 760 && innerHeight <= 840) {
+          const btn = [...document.querySelectorAll('.sky-hero .act a, .sky-hero .send-btn')].find((e) => e.getBoundingClientRect().width > 0);
+          if (!btn) out.push('no button shows');
+          else if (btn.getBoundingClientRect().bottom > innerHeight - 16) out.push('phone button within 16 px of the fold or past it by ' + Math.round(btn.getBoundingClientRect().bottom - innerHeight + 16));
+        }
+        // (SL-25) "arrives by air." stays on one line: a wide, short window broke it as "Your next meeting arrives / by air."
+        {
+          const h1 = document.querySelector('.sky-hero h1');
+          const text = [...h1.childNodes].filter((x) => x.nodeType === 3).pop();
+          const top = (word) => { const i = text.data.indexOf(word); const r = document.createRange(); r.setStart(text, i); r.setEnd(text, i + word.length); return Math.round(r.getBoundingClientRect().top); };
+          if (top('arrives') !== top('air.')) out.push('"arrives" and "by air." on different lines');
         }
         return out;
       })()`);
