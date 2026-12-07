@@ -406,6 +406,15 @@ test("each store's version is one switch (winNext.live, macNext.live): until the
   assert.match(B.htmlToText(on['index.html']), /Never miss a meeting/);
   assert.match(B.htmlToText(on['meeting-reminder-app-mac.html']), /Return joins/);
   for (const [f, t] of Object.entries(on)) assert.doesNotMatch(t, /whole screen: the plane|Fly where you like/, `${f}: the words of 1.1.4 are gone`);
+  // SW2-2: F1-F6 ship in 1.2.0, named by the app's own labels (en.json settings.skipWords, pass.earlier,
+  // settings.leaveMinutes, card.copyId / copyCode, settings.keys.showPass; Gong in platforms.js)
+  const F = ['Skip meetings with these words in the title', 'Remind me 10 min earlier', 'Time to leave for in-person meetings', 'Copy meeting ID', 'Copy meeting code', "Show today's boarding pass", 'Gong links join too'];
+  for (const p of ['changelog.html', 'features.html']) {
+    for (const words of F) {
+      assert.ok(B.htmlToText(on[p]).includes(words), `on: ${p} names "${words}"`);
+      assert.ok(!B.htmlToText(off[p]).includes(words), `off: ${p} doesn't name "${words}" yet`);
+    }
+  }
 });
 
 test("every link a visitor clicks to Meetbell's Microsoft Store page carries the site's campaign ID; the Mac's link and the data stay plain", () => {
