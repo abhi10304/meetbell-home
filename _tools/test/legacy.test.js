@@ -84,3 +84,11 @@ test("the github.io copy: its home sends people to the new site, and its IT page
   }
   for (const m of read('for-it.html').matchAll(/href="(?!https?:|mailto:|#)([^"#]+)/g)) assert.ok(fs.existsSync(path.join(GH, m[1])), `for-it.html links ${m[1]}, which is there`);
 });
+
+// SL-17: on a phone the github.io home's lead was six centered lines; under 600 px it reads from its start.
+test("the github.io home's lead reads from its start on a phone", { skip: !HAVE && 'no meetbell-site checkout beside this one' }, () => {
+  assert.match(read('index.html'), /<div class="hero">[\s\S]*?<p class="lead">/);
+  const css = read('style.css');
+  assert.match(css, /\.hero \{\s*text-align: center;/, 'the hero is centered on a computer');
+  assert.match(css, /@media \(max-width: 599px\) \{\s*\.hero \.lead \{\s*text-align: start;\s*\}\s*\}/);
+});
