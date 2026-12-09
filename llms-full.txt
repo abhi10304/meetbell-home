@@ -1,6 +1,6 @@
 # Meetbell: the full text of every page
 
-Windows 1.1.4 (1.2.0 coming soon), Mac 1.1.4 (1.2.0 coming soon); site updated 2026-12-07. The short guide is https://meetbell.accessisight.com/llms.txt.
+Windows 1.1.4 (1.2.0 coming soon), Mac 1.1.4 (1.2.0 coming soon); site updated 2026-12-09. The short guide is https://meetbell.accessisight.com/llms.txt.
 
 ---
 
@@ -2503,7 +2503,7 @@ About Meetbell
 
 Address: https://meetbell.accessisight.com/privacy.html
 
-Last updated: 6 December 2026
+Last updated: 9 December 2026
 
 Meetbell is a desktop app that reminds you of your meetings. It is built so that nothing about you leaves your computer except what is needed to show your calendar and the weather, and none of it reaches us: the app has no servers, no accounts, no analytics and no advertising. Meetbell is made by Abhishek Johri, an independent developer in India.
 
@@ -2515,11 +2515,11 @@ Meetbell is a desktop app that reminds you of your meetings. It is built so that
 
 | Your calendar events (title, time, meeting link, location, organizer and attendee addresses, your answer to the invitation, and the reminder times set in the calendar)
 | To fly a reminder before each meeting, open the meeting, mark VIP meetings and write the "running late" message; with "Also use my calendar's own reminders" on, to fly at the times the calendar sets too
-| Read directly from Microsoft 365 / Outlook.com, Google Calendar, iCloud or another CalDAV calendar (Fastmail, Yahoo, Zoho, GMX, WEB.DE, Nextcloud, Synology…), a calendar (.ics) link you add, classic Outlook on this computer, or (on a Mac) the calendars in Apple's Calendar app. Meetbell only reads them: Microsoft and Google grant read-only access, and an app password or calendar link is used only to read. Right after you connect a calendar, its next 7 days are read once, to show you its next meeting. Never sent anywhere else.
+| Read directly from Microsoft 365 / Outlook.com, Google Calendar, iCloud or another CalDAV calendar (Fastmail, Yahoo, Zoho, GMX, WEB.DE, Nextcloud, Synology…), a calendar (.ics) link you add, classic Outlook on this computer, the new Outlook’s window on this computer (only if you turn that on, below), or (on a Mac) the calendars in Apple's Calendar app. Meetbell only reads them: Microsoft and Google grant read-only access, and an app password or calendar link is used only to read. Right after you connect a calendar, its next 7 days are read once, to show you its next meeting. Never sent anywhere else.
 
 | The last meetings read from each calendar (title, time, meeting link, location, organizer and attendees, your answer and the calendar's reminder times; not the invitation text)
 | So reminders still come right after the computer starts, while you're offline, or while a calendar can't be reached
-| Kept on your computer in cache.json in the app's folder, for 24 hours at most; a calendar you remove is taken out of it. Never sent anywhere.
+| Kept on your computer in cache.json in the app's folder, for 24 hours at most (what was read from the new Outlook’s window: 14 days, below); a calendar you remove is taken out of it. Never sent anywhere.
 
 | Sign-in tokens for Microsoft or Google (only if you connect those)
 | To keep reading your calendar without signing in again
@@ -2556,6 +2556,10 @@ Meetbell is a desktop app that reminds you of your meetings. It is built so that
 | The calendars on your Mac (only if you allow it)
 | To read the events in Apple's Calendar app
 | macOS asks you first, and you can turn it off in System Settings › Privacy & Security › Calendars. Read on your Mac; nothing is sent anywhere.
+
+| The meetings the new Outlook shows in its own window (Windows; only if you turn on “Read it from the new Outlook on this PC” in the Calendars window)
+| To fly reminders for a calendar you use in the new Outlook, the same way as for any other calendar
+| Read on your computer, while the new Outlook is open, from the names its Calendar gives each meeting for screen readers (Windows UI Automation): the title, time, place and organizer. Only those are read: no pictures or screenshots are taken, and mail, the reading pane and everything else in the window are left alone without being read. “Open in Outlook” on a reminder asks the new Outlook to open that meeting. What was read is kept on your computer in cache.json for up to 14 days, so reminders still come while Outlook is closed. Nothing is sent anywhere. Turn it off in the Calendars window; an organization that manages its computers can turn it off for everyone.
 
 | Your work e-mail domain (only if you use "Ask IT" or the admin-approval link in the Calendars window)
 | To find your organization's Microsoft tenant, so the approval link goes to the right place
