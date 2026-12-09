@@ -2373,7 +2373,7 @@ identifiers and your organization's name before you upload it. Key names are cas
 
 | MicrosoftTenant | Microsoft sign-in only for your organization (a tenant ID, one of your domains, or organizations)
 
-| Sources | Which ways to connect a calendar are offered: microsoft, outlook, google, icloud, caldav, link, mac
+| Sources | Which ways to connect a calendar are offered: microsoft, outlook, newoutlook (reading the new Outlook's Calendar on the PC, off until the user turns it on; left out, it stops), google, icloud, caldav, link, mac
 
 | HideFromScreenShare | The planes in screen shares: auto (hidden during calls and presentations), always, private (the plane shows, its card names no meeting) or never. On a Mac, to keep meeting titles out of every share, use private
 
