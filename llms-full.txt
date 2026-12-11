@@ -2372,7 +2372,9 @@ to you; it never tries to work around a policy.
 ## Classic Outlook on the PC
 
 On Windows, Meetbell can read classic Outlook on the same PC through Outlook itself: no Microsoft sign-in is
-involved, so no consent is asked. To switch that off for everyone, set the Sources policy without
+involved, so no consent is asked. It's read as soon as Meetbell starts, when Outlook is set up on the PC; a
+user can stop that with "Stop reading it" on its row in the Calendars window. To switch it off for everyone,
+set the Sources policy without
 outlook. For work calendars it doesn't
 suggest publishing a calendar link: a published link is an address anyone can open, with the meetings' join
 links in it, so it's offered only behind "Other ways", with a note to check with you first.
@@ -2575,7 +2577,7 @@ Meetbell is a desktop app that reminds you of your meetings. It is built so that
 
 | Your calendar events (title, time, meeting link, location, organizer and attendee addresses, your answer to the invitation, and the reminder times set in the calendar)
 | To fly a reminder before each meeting, open the meeting, mark VIP meetings and write the "running late" message; with "Also use my calendar's own reminders" on, to fly at the times the calendar sets too
-| Read directly from Microsoft 365 / Outlook.com, Google Calendar, iCloud or another CalDAV calendar (Fastmail, Yahoo, Zoho, GMX, WEB.DE, Nextcloud, Synology…), a calendar (.ics) link you add, classic Outlook on this computer, the new Outlook’s window on this computer (only if you turn that on, below), or (on a Mac) the calendars in Apple's Calendar app. Meetbell only reads them: Microsoft and Google grant read-only access, and an app password or calendar link is used only to read. Right after you connect a calendar, its next 7 days are read once, to show you its next meeting. Never sent anywhere else.
+| Read directly from Microsoft 365 / Outlook.com, Google Calendar, iCloud or another CalDAV calendar (Fastmail, Yahoo, Zoho, GMX, WEB.DE, Nextcloud, Synology…), a calendar (.ics) link you add, classic Outlook on this computer (read as soon as Meetbell starts, if Outlook is set up there: press “Stop reading it” on its row in the Calendars window to end that), the new Outlook’s window on this computer (only if you turn that on, below), or (on a Mac) the calendars in Apple's Calendar app. Meetbell only reads them: Microsoft and Google grant read-only access, and an app password or calendar link is used only to read. Right after you connect a calendar, its next 7 days are read once, to show you its next meeting. Never sent anywhere else.
 
 | The last meetings read from each calendar (title, time, meeting link, location, organizer and attendees, your answer and the calendar's reminder times; not the invitation text)
 | So reminders still come right after the computer starts, while you're offline, or while a calendar can't be reached

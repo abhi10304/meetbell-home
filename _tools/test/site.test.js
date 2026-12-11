@@ -971,6 +971,20 @@ test('the privacy policy says the new Outlook\'s meetings are kept up to 14 days
   assert.match(html['privacy.html'], /for 24 hours at most \(those read from the new Outlook's window: up to 14 days\)/);
 });
 
+// E3-R2 (Fable gate, round 2): the app's PRIVACY.md and docs/IT.md say classic Outlook is read at start and how to stop
+// it; the policy people read here said neither
+test('the privacy policy says classic Outlook is read as soon as Meetbell starts, and how to stop that, in the calendar row', () => {
+  const row = pick(html['privacy.html'], /<td data-th="Where it goes">([\s\S]*?)<\/td>/);
+  assert.ok(row, 'privacy.html has the calendar events row');
+  assert.match(row, /classic Outlook on this computer \(read as soon as Meetbell starts, if Outlook is set up there: press “Stop reading it” on its row in the Calendars window to end that\)/);
+});
+
+test('the IT page says classic Outlook is read as soon as Meetbell starts, and how a user stops it, as docs/IT.md does', () => {
+  const sec = pick(html['for-it.html'], /<h2>Classic Outlook on the PC<\/h2>\s*<p>([\s\S]*?)<\/p>/);
+  assert.ok(sec, 'for-it.html has its classic Outlook section');
+  assert.match(sec.replace(/\s+/g, ' '), /It's read as soon as Meetbell starts, when Outlook is set up on the PC; a user can stop that with "Stop reading it" on its row in the Calendars window\./);
+});
+
 test('L-8: the policy templates offered for download name the new Outlook\'s value (newoutlook) and are the same on both sites', () => {
   const GH = process.env.MEETBELL_SITE_GH || path.join(ROOT, '..', 'site-gh');
   for (const f of ['en-US/Meetbell.adml', 'mac/Meetbell.mobileconfig']) {
