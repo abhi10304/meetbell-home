@@ -1,6 +1,6 @@
 # Meetbell: the full text of every page
 
-Windows 1.1.4 (1.2.0 coming soon), Mac 1.1.4 (1.2.0 coming soon); site updated 2026-12-10. The short guide is https://meetbell.accessisight.com/llms.txt.
+Windows 1.1.4 (1.2.0 coming soon), Mac 1.1.4 (1.2.0 coming soon); site updated 2026-12-11. The short guide is https://meetbell.accessisight.com/llms.txt.
 
 ---
 
@@ -111,9 +111,9 @@ Festivals all year: on Diwali the plane flies in its own livery.
 
 ## Questions people ask
 
-**Does it work with my work Outlook if IT hasn't approved any apps?**
+**Does it work with my work calendar?**
 
-On Windows, yes: Meetbell reads Outlook (classic) on the same PC with no sign-in and no approval. For Microsoft 365 sign-in, one approval from IT covers everyone; what IT needs to know.
+Yes. If Outlook (classic) is set up on your Windows PC, Meetbell reads your calendar from Outlook itself, on the PC, with no sign-in. With Microsoft 365 sign-in, many companies ask IT to approve an app once for everyone: what IT needs to know.
 
 **Will people see it when I share my screen?**
 
@@ -267,7 +267,7 @@ Across the screen, small in a corner, or a spot you pick. You can change it late
 Type your calendar's e-mail address and Meetbell opens the easiest way in. Once it has read your calendar, it names your next meeting so you know it worked.
 
 Then Meetbell waits in the tray (the bell icon at the bottom right; the menu bar on a Mac). Click it for
-today's boarding pass, right-click for the menu.
+today's boarding pass, right-click for the menu. On Windows 11 a new icon starts behind the ^ arrow beside the clock: drag the bell out onto the taskbar, and its countdown to your next meeting stays in view.
 
 ## Linux, iPhone, Android?
 
@@ -315,6 +315,10 @@ No. You connect the calendar you already have (or none: you can add reminders by
 
 Microsoft 365 and Outlook.com (sign in with Microsoft), Outlook (classic) on the same Windows PC with no sign-in, Google Calendar, iCloud, Fastmail, Yahoo, Zoho, GMX, WEB.DE, Nextcloud, Synology or any CalDAV calendar (with an app password), any calendar link (.ics), and on a Mac the calendars in Apple's Calendar app. Type your calendar's e-mail address and Meetbell opens the easiest way in.
 
+**Does it work with the new Outlook?**
+
+Yes, through the same calendar: sign in with Microsoft, or add a calendar link you publish from Outlook on the web. Meetbell doesn't read the new Outlook app itself; if Outlook (classic) is also set up on the PC, it reads that with no sign-in. Outlook's own reminders not showing? What to check.
+
 **Does it work with Google Calendar?**
 
 Yes, through Google Calendar's private address in iCal format today: no sign-in, read-only. Signing in with Google comes once Google finishes verifying the app. Steps: Google Calendar reminders on the desktop.
@@ -325,7 +329,7 @@ Yes. Meetbell finds the meeting link in your calendar event. Join now opens Team
 
 **My company's Outlook says "Need admin approval". Now what?**
 
-Many companies let only IT allow apps that read calendars. On Windows, Meetbell can read Outlook (classic) on the same PC with no sign-in and no approval. Or press Request approval on Microsoft's page, or send IT the ready-made message from the Calendars window; one approval covers everyone. IT can read what Meetbell asks for.
+Many companies let only IT allow apps that read calendars. Press Request approval on Microsoft's page, or send IT the ready-made message from the Calendars window; one approval covers everyone, and IT can read what Meetbell asks for. If Outlook (classic) is set up on your Windows PC, Meetbell can also read your calendar from Outlook itself, with no sign-in.
 
 **Can I get reminders for meetings that aren't in a calendar?**
 
@@ -727,7 +731,7 @@ Not sure which? In the Calendars window type your calendar's e-mail address, and
 
 - Alt+Shift+N joins your next meeting from any app, and every button on the card has a shortcut.
 
-- The tray icon counts down the minutes to your next meeting.
+- The tray icon counts down the minutes to your next meeting (on Windows 11, drag the bell out from behind the ^ arrow to keep it in view).
 
 - A normal notification too while a screen reader is on, or when the plane can't be seen (the screen locked, or you stepped away).
 
@@ -766,7 +770,7 @@ All downloads
 
 Address: https://meetbell.accessisight.com/adhd-meeting-reminders.html
 
-Updated 7 December 2026 · by Abhishek Johri, who makes Meetbell
+Updated 11 December 2026 · by Abhishek Johri, who makes Meetbell
 
 If you lose track of time when you are focused, a small notification in the corner is easy to miss. A reminder
 that crosses the screen, comes early enough to finish a thought, and has the Join button on it is harder to
@@ -799,6 +803,8 @@ Microsoft StoreMac App Store
 - Reminders at any of 15, 10, 5, 2 and 1 minutes before and at the start; 5 and 1 by default.
 
 - The final call stays on screen until you join, snooze or dismiss it, up to 10 minutes after the start, and comes big if you have stepped away from the computer.
+
+- The tray icon (the menu bar on a Mac) counts down the minutes to your next meeting.
 
 - The widget always shows your next meeting with a countdown; the morning boarding pass lists the day.
 
@@ -1073,7 +1079,7 @@ More guides
 
 Address: https://meetbell.accessisight.com/guide-teams-meeting-reminder.html
 
-Updated 7 December 2026 · by Abhishek Johri
+Updated 11 December 2026 · by Abhishek Johri
 
 Install Meetbell (free), let it read your Teams meetings from Outlook (classic) on the same PC with no sign-in,
 or from your Microsoft 365 calendar, and a plane flies across your screen 5 and 1 minutes before each meeting.
@@ -1103,9 +1109,9 @@ Before each meeting a plane with "Teams" on its side flies in. Join now (or Alt+
 
 ## If Microsoft says "Need admin approval"
 
-Many companies let only IT approve apps that read calendars. You can still get reminders today from Outlook
-(classic) on your PC. Meanwhile, press Request approval on Microsoft's page if it offers it, or
-send IT the message Meetbell writes for you: one approval covers everyone at your company. Point IT to
+Many companies let only IT approve apps that read calendars. Press Request approval on
+Microsoft's page if it offers it, or send IT the message Meetbell writes for you: one approval covers everyone
+at your company. If Outlook (classic) is set up on this PC, Meetbell can read your meetings from it. Point IT to
 Meetbell for IT administrators: read-only Calendars.Read, no server.
 
 ## While you are already in a Teams call
@@ -1890,7 +1896,7 @@ What Meetbell does
 
 Address: https://meetbell.accessisight.com/full-screen-meeting-reminder-windows.html
 
-Updated 7 December 2026 · by Abhishek Johri, who makes Meetbell
+Updated 11 December 2026 · by Abhishek Johri, who makes Meetbell
 
 Seven Windows apps make meetings hard to miss. In Your Face, Ahem!,
 Aligrio and Meeting On Time cover the whole screen; Meeting
@@ -1936,11 +1942,11 @@ Microsoft StoreMac App Store
 
 - You want to hear it: Meeting Ringer rings like a call; NextUp Alert speaks the reminder.
 
-- You want a countdown always in view: NextUp Alert's taskbar icon, or Meetbell's widget.
+- You want a countdown always in view: NextUp Alert's taskbar icon, or Meetbell's tray icon and widget.
 
 - You present or share your screen a lot: Meetbell notices calls and presentations on Windows and comes small and silent in a corner, hidden from the share. Ahem! has a privacy mode that hides meeting names while you share.
 
-- Your calendar isn't Google or Microsoft: Meetbell also reads iCloud, Fastmail, Yahoo, Zoho, Nextcloud and any CalDAV or .ics calendar, and Outlook (classic) with no sign-in, which helps on work PCs where IT must approve calendar apps.
+- Your calendar isn't Google or Microsoft: Meetbell also reads iCloud, Fastmail, Yahoo, Zoho, Nextcloud and any CalDAV or .ics calendar, and Outlook (classic) on the PC with no sign-in.
 
 - Your calendar is classic Outlook: Meetbell, Aligrio and Meeting On Time read it on the PC.
 
@@ -2274,7 +2280,7 @@ See every feature
 
 Address: https://meetbell.accessisight.com/for-it.html
 
-Last updated: 3 December 2026
+Last updated: 11 December 2026
 
 Someone at your organization asked to use Meetbell, a free desktop app for Windows and Mac (Microsoft Store and Mac App
 Store) that flies a small animated reminder across the screen before each meeting,
@@ -2337,9 +2343,11 @@ apply as they are. Where only managed or compliant devices may sign in, Meetbell
 words (from Microsoft's error codes AADSTS53000 to 53003) and points them to classic Outlook on a company PC, or
 to you; it never tries to work around a policy.
 
-## Without approval
+## Classic Outlook on the PC
 
-On Windows, Meetbell can read classic Outlook on the same PC with no sign-in. For work calendars it doesn't
+On Windows, Meetbell can read classic Outlook on the same PC through Outlook itself: no Microsoft sign-in is
+involved, so no consent is asked. To switch that off for everyone, set the Sources policy without
+outlook. For work calendars it doesn't
 suggest publishing a calendar link: a published link is an address anyone can open, with the meetings' join
 links in it, so it's offered only behind "Other ways", with a note to check with you first.
 
@@ -2349,6 +2357,31 @@ Intune: Apps › Windows › Add › Microsoft Store app (new), search "Meetbell
 9P13SJFZP6DD). Or with winget: winget install 9P13SJFZP6DD -s msstore. The Microsoft Store keeps it up to date.
 Meetbell needs no administrator rights, opens no network ports (sign-in uses a loopback address on the PC for
 the moment of sign-in only) and installs no service or driver.
+
+## What it runs on the PC
+
+reg.exe query, read-only (Outlook's set-up, the work account, do not disturb, these policies). One
+hidden Windows PowerShell child process (powershell.exe -NoProfile -NonInteractive -WindowStyle Hidden -Command -,
+its script on stdin; no -EncodedCommand, no -ExecutionPolicy Bypass, nothing written to
+disk) for classic Outlook, the full-screen check and, only if the user turns it on, reading the new Outlook's
+window through UI Automation. Under Constrained Language Mode (WDAC, AppLocker) it doesn't run, and Meetbell says
+so. No service, no driver, no administrator rights.
+
+## What it connects to
+
+|
+
+| Host | When
+
+| login.microsoftonline.com, graph.microsoft.com | Microsoft sign-in and calendar
+
+| accounts.google.com, oauth2.googleapis.com, www.googleapis.com | Only with Google sign-in
+
+| The calendar's own server | iCloud, another CalDAV service, a calendar link
+
+| api.open-meteo.com, geocoding-api.open-meteo.com, air-quality-api.open-meteo.com | Only with the weather on (policy Weather)
+
+Nothing else: no analytics, no crash upload.
 
 ## Policy templates
 
@@ -2504,7 +2537,7 @@ About Meetbell
 
 Address: https://meetbell.accessisight.com/privacy.html
 
-Last updated: 9 December 2026
+Last updated: 11 December 2026
 
 Meetbell is a desktop app that reminds you of your meetings. It is built so that nothing about you leaves your computer except what is needed to show your calendar and the weather, and none of it reaches us: the app has no servers, no accounts, no analytics and no advertising. Meetbell is made by Abhishek Johri, an independent developer in India.
 
@@ -2636,7 +2669,7 @@ Meetbell treats your calendar events, sign-in tokens, app passwords and calendar
 
 - Secure sign-in. You sign in on Google's or Microsoft's own page in your browser (OAuth 2.0 with PKCE), so Meetbell never sees your Google or Microsoft password.
 
-- Kept briefly, on your computer only. Meeting details are kept only in the app's folder in your own user profile, protected by your operating system's account permissions: the last meetings read from each calendar for 24 hours at most, today's meeting titles until the next day, and a series you mute keeps its title until you unmute it. Disconnecting a calendar deletes its tokens or app password, revokes the tokens where the provider supports it, and removes its meetings from the cache.
+- Kept briefly, on your computer only. Meeting details are kept only in the app's folder in your own user profile, protected by your operating system's account permissions: the last meetings read from each calendar for 24 hours at most (those read from the new Outlook's window: up to 14 days), today's meeting titles until the next day, and a series you mute keeps its title until you unmute it. Disconnecting a calendar deletes its tokens or app password, revokes the tokens where the provider supports it, and removes its meetings from the cache.
 
 - An isolated app. Meetbell's windows run in Chromium's sandbox with a strict content security policy. They show only Meetbell's own pages and can't send anything to the internet themselves.
 

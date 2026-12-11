@@ -943,3 +943,40 @@ test('the Outlook for Mac guide: linked both ways with the Windows guide, no cal
   assert.doesNotMatch(text, /\bcalls?\b|presenting|microphone|camera/i);
   assert.match(text, /doesn't read Outlook for Mac itself/);
 });
+
+test('no page, llms.txt or llms-full.txt sells classic Outlook as the way round IT ("no approval", "without approval")', () => {
+  const bad = /no approval|without (IT )?approval|hasn't approved|IT must approve/i;
+  const files = [...PAGES, 'llms.txt', 'llms-full.txt'];
+  for (const f of files) {
+    const m = read(f).match(bad);
+    assert.equal(m, null, `${f}: "${m && m[0]}"`);
+  }
+  for (const f of fs.readdirSync(path.join(ROOT, '_src')).filter((x) => x.endsWith('.html') || x.endsWith('.txt'))) {
+    const m = fs.readFileSync(path.join(ROOT, '_src', f), 'utf8').match(bad);
+    assert.equal(m, null, `_src/${f}: "${m && m[0]}"`);
+  }
+});
+
+test('the privacy policy and the IT page: "Last updated" is the day their text last changed (the sitemap\'s lastmod)', () => {
+  const lastmod = JSON.parse(fs.readFileSync(path.join(ROOT, '_src', 'lastmod.json'), 'utf8'));
+  for (const p of ['privacy.html', 'for-it.html']) {
+    const m = html[p].match(/Last updated: (\d{1,2}) (\w+) (\d{4})/);
+    assert.ok(m, `${p}: has a Last updated line`);
+    const iso = new Date(`${m[1]} ${m[2]} ${m[3]} UTC`).toISOString().slice(0, 10);
+    assert.equal(iso, lastmod[p].date, `${p}: Last updated ${m[0]} vs lastmod ${lastmod[p].date}`);
+  }
+});
+
+test('the privacy policy says the new Outlook\'s meetings are kept up to 14 days in the "Kept briefly" list too', () => {
+  assert.match(html['privacy.html'], /for 24 hours at most \(those read from the new Outlook's window: up to 14 days\)/);
+});
+
+test('L-8: the policy templates offered for download name the new Outlook\'s value (newoutlook) and are the same on both sites', () => {
+  const GH = process.env.MEETBELL_SITE_GH || path.join(ROOT, '..', 'site-gh');
+  for (const f of ['en-US/Meetbell.adml', 'mac/Meetbell.mobileconfig']) {
+    assert.match(read(`policy/${f}`), /newoutlook/, `${f} names newoutlook`);
+    if (fs.existsSync(path.join(GH, 'policy', f))) {
+      assert.equal(fs.readFileSync(path.join(GH, 'policy', f), 'utf8'), fs.readFileSync(path.join(ROOT, 'policy', f), 'utf8'), `${f}: same on both sites`);
+    }
+  }
+});

@@ -139,6 +139,11 @@ function checkConfig(config) {
     if (!n || !VERSION.test(n.version || '') || typeof n.live !== 'boolean') throw new Error(`build-site: ${k} must be { "version": "1.2.3", "live": true | false }.`);
     if (n.date !== undefined && !ISO_DATE.test(n.date)) throw new Error(`build-site: ${k}.date must be a YYYY-MM-DD date.`);
   }
+  // Features, What's new, the FAQ and llms.txt describe a Mac in the same words as a PC: flip both stores' switches in
+  // one build, once both stores show the version (until then the pages say "coming soon", which is true).
+  if (config.winNext && config.macNext && config.winNext.live !== config.macNext.live && !config.splitRelease) {
+    throw new Error('build-site: winNext.live and macNext.live must change together (both stores show the version), or set "splitRelease": true on purpose.');
+  }
   for (const [id, r] of Object.entries(config.rivals || {})) {
     if (!/^[a-z0-9]+$/.test(id)) throw new Error(`build-site: rivals: "${id}" must be lower-case letters and digits.`);
     for (const f of ['name', 'price', 'platforms', 'calendars']) if (typeof r[f] !== 'string' || !r[f].trim() || /[<>%]/.test(r[f])) throw new Error(`build-site: rivals.${id}.${f} must be plain text.`);

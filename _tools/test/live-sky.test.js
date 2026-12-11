@@ -199,3 +199,45 @@ test("lightPlanes: the plane's pictures for the light; one with no variant keeps
   Live.lightPlanes([loaded], 'twilight');
   assert.equal(loaded.srcset, 'night-gearup.webp 725w', 'already loaded: its source changes');
 });
+
+// S-6: the page may switch its words to white only when the painted sky really is there, and the dark behind them
+// must not depend on the canvas alone.
+const vm = require('vm');
+function runPage({ t, hostWidth }) {
+  const style = () => ({ props: {}, setProperty(k, v) { this.props[k] = v; }, getPropertyValue: () => '' });
+  const ctx = {
+    createImageData: (w, h) => ({ data: new Uint8ClampedArray(w * h * 4) }),
+    putImageData() {}, drawImage() {}, beginPath() {}, arc() {}, fill() {},
+  };
+  const fakeCanvas = () => ({ width: 0, height: 0, className: '', attrs: {}, listeners: {}, setAttribute() {}, getContext: () => ctx,
+    addEventListener(n, f) { this.listeners[n] = f; } });
+  const hero = { clientWidth: 1440, clientHeight: 900, offsetTop: 0, style: Object.assign(style(), { backgroundColor: '' }), dataset: {},
+    querySelector: () => null, prepend() {}, getClientRects: () => [1] };
+  const world = { clientWidth: hostWidth, clientHeight: 900, style: Object.assign(style(), { backgroundColor: '' }), prepend(c) { this.canvas = c; }, getClientRects: () => [1] };
+  const document = {
+    readyState: 'complete',
+    documentElement: { dataset: {} },
+    querySelector: (s) => (s === '[data-live-sky]' ? hero : s === '[data-live-sky-host]' ? world : null),
+    querySelectorAll: () => [],
+    createElement: () => fakeCanvas(),
+  };
+  const sandbox = { document, performance: { now: () => 100 }, location: { search: `?t=${t}` }, devicePixelRatio: 1, setTimeout, console,
+    getComputedStyle: () => ({ getPropertyValue: () => '' }), addEventListener() {}, URLSearchParams, Date, Math, Promise, Float64Array, Uint8ClampedArray };
+  sandbox.window = sandbox;
+  const context = vm.createContext(sandbox);
+  for (const f of ['astro.js', 'sky.js', 'scene.js', 'live-sky.js']) vm.runInContext(fs.readFileSync(path.join(SRC, f), 'utf8'), context, { filename: f });
+  return new Promise((resolve) => setTimeout(() => resolve({ hero, world }), 1500));
+}
+
+test('S-6: after dark the fixed sky gets the words\' dark under its canvas, so a blank canvas never leaves white words on gold', async () => {
+  const { hero, world } = await runPage({ t: '2026-12-25T22:30:00Z', hostWidth: 1440 });
+  assert.equal(hero.dataset.ink, 'light', 'white ink at night');
+  assert.ok(world.style.backgroundColor, 'the host carries the backdrop colour');
+  assert.equal(world.style.backgroundColor, hero.style.backgroundColor);
+});
+
+test('S-6: a sky that has no pixels (a zero-size canvas) changes nothing: no ink, no phase, the golden picture stays', async () => {
+  const { hero, world } = await runPage({ t: '2026-12-25T22:30:00Z', hostWidth: 0 });
+  assert.equal(hero.dataset.ink, undefined);
+  assert.equal(world.style.backgroundColor, '');
+});

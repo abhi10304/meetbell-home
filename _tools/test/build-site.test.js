@@ -430,3 +430,12 @@ test("storesLine: one sentence when both stores have the same version and the sa
   assert.equal(B.storesLine(c('1.1.4', null, '1.1.3', null)), 'The Microsoft Store has Meetbell 1.1.4. The Mac App Store has 1.1.3.');
   for (const s of [B.storesLine(c('1.1.4', { version: '1.2.0', live: false }, '1.1.4', { version: '1.2.0', live: false }))]) assert.doesNotMatch(s, /coming soon and the Mac App Store/);
 });
+
+test('S-14: winNext.live and macNext.live flip together unless splitRelease says it is on purpose', () => {
+  const both = (win, mac, extra) => ({ ...GOOD, winNext: { version: '1.2.0', live: win }, macNext: { version: '1.2.0', live: mac }, ...extra });
+  assert.doesNotThrow(() => B.checkConfig(both(false, false)));
+  assert.doesNotThrow(() => B.checkConfig(both(true, true)));
+  assert.throws(() => B.checkConfig(both(true, false)), /change together/);
+  assert.throws(() => B.checkConfig(both(false, true)), /change together/);
+  assert.doesNotThrow(() => B.checkConfig(both(true, false, { splitRelease: true })));
+});

@@ -1442,8 +1442,17 @@ else root.Astro = api;
       }
     };
     paint();
+    // a sky that was not drawn (a lost or blank canvas) must never switch the words to white: the golden picture stays
+    if (!canvas.width || !canvas.height) throw new Error('no sky');
     host.prepend(canvas);
     root.addEventListener('resize', paint);
+    // a 2D canvas the GPU took back (sleep / wake, a driver reset) is drawn again from the pixels kept here
+    const again = () => {
+      sctx.putImageData(img, 0, 0);
+      paint();
+    };
+    canvas.addEventListener('contextrestored', again);
+    small.addEventListener('contextrestored', again);
     await yieldNow();
 
     const words = hero.querySelector('.say');
@@ -1461,6 +1470,8 @@ else root.Astro = api;
     hero.style.setProperty('--scrim', String(pick.scrim));
     hero.style.setProperty('--nav-scrim', String(navScrim(gridPixels(grid, TOP[0], TOP[1]))));
     hero.style.backgroundColor = css(pick.backdrop); // the colour behind the words where they read worst
+    // the same dark under the fixed sky itself, so a canvas that shows nothing leaves a plain dark sky, never gold
+    if (host !== hero) host.style.backgroundColor = pick.ink === 'light' ? css(pick.backdrop) : '';
     await yieldNow();
 
     // the plane for this light: the golden picture the page starts with, the day one, or after dark its cabin lights on

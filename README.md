@@ -33,7 +33,7 @@ canonical. New pages go here only. The privacy policy's text must stay the same 
 4. When facts change (a new version on a store, a re-checked competitor), change `_src/site.config.json`
    (`winVersion`, `macVersion`, `updated`, `competitorsChecked`). Each store's next version waits behind a switch:
    `winNext` / `macNext` (`{ "version": "1.2.0", "live": false }`) make every page say "1.2.0 coming soon" beside that
-   store's live version; when the store publishes it, set its `live` to true (and `winNext.date`, the day, for the
+   store's live version; flip `winNext.live` and `macNext.live` in the same build, only once both stores show the version (a pre-1.2.0 Mac store would otherwise be described by 1.2.0's Mac sentences; until then the pages say "coming soon", which is true; `"splitRelease": true` in the config allows one on purpose). Set its `live` to true (and `winNext.date`, the day, for the
    changelog's heading) and build (then, at leisure, `winVersion` / `macVersion` to it). A version's new features are
    written ahead between `<!--next-->` and `<!--/next-->` (what they replace between `<!--now-->` and `<!--/now-->`),
    shown once `winNext.live` is true; the Mac pages' own between `<!--mac-next-->` / `<!--mac-now-->` (`macNext.live`).
