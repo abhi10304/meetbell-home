@@ -338,7 +338,7 @@ function pagePicture(p) {
   // and the article moved down when it came (layout shift on four guides, SL-3)
   return `<figure class="figure lead-pic${p.srcset ? '' : ` small w-${p.width}`}"><img src="${p.src}"${set} width="${p.width}" height="${p.height}" alt="${p.alt}" loading="lazy" decoding="async" /></figure>`;
 }
-function articleLayout(html, vars, page, pictures = {}) {
+function articleLayout(html, vars, page, pictures = {}, compare = false) {
   if (NO_SIDE.has(page)) return html;
   const m = html.match(/<main id="main" class="doc">([\s\S]*?)<\/main>/);
   if (!m) return html;
@@ -363,6 +363,21 @@ function articleLayout(html, vars, page, pictures = {}) {
   // stood between that section's picture and its words, and the page's own "Send the link" came two screens later);
   // from 1100 px it still stands beside that section (style.css: it spans both rows)
   const end = fix ? rest.search(/\n\s*<h2 id="sources"|\n\s*<div class="cta/) : -1;
+  // A comparison page (S-11) leads with its evidence: under 1100 px the picture and the card come after the section that
+  // holds the table (a phone met the maker's ad, then a 13-line list, 3.3 screens before the first row); from 1100 px
+  // nothing moves (the picture ends the first section, the card stands beside the article, which is cut in rows).
+  const tableAt = !fix && compare ? rest.search(/<table[\s>]/) : -1;
+  if (tableAt >= 0) {
+    const nextH2 = rest.slice(tableAt).search(/\n\s*<h2[\s>]/);
+    const split = nextH2 >= 0 ? tableAt + nextH2 : rest.length;
+    const toc = tocLinks(body);
+    const tocBox = toc.length >= 3 ? `<!--llms-skip--><details class="toc"><summary>On this page</summary><ol>${toc.join('')}</ol></details><!--/llms-skip-->` : '';
+    const narrowPic = pic ? `<div class="article narrow-pic">${pic}</div>` : '';
+    const wideFirst = `${first}${pic ? '\n        ' + pic.replace('class="figure lead-pic', 'class="figure wide-pic lead-pic') : ''}`;
+    const cardCmp = card.replace('<aside class="side"', '<aside class="side cmp"').replace('<nav class="side-toc"', `${tocBox}<nav class="side-toc"`);
+    const main = `<main id="main" class="doc has-side cmp-side"><div class="article">${wideFirst}\n        </div><div class="article rest">${rest.slice(0, split)}</div>${narrowPic}${cardCmp}<div class="article rest">${rest.slice(split)}</div></main>`;
+    return html.replace(m[0], () => main);
+  }
   const after = end > 0 ? `<div class="article rest">${rest.slice(0, end)}\n        </div>${card}<div class="article rest">${rest.slice(end)}</div>` : `${card}<div class="article rest">${rest}</div>`;
   // A fix guide's "On this page" comes before its first fix in the reading order (a screen reader met it after the
   // last one): its intro, the list, then the fixes; from 1100 px the list still stands beside the intro and the fixes
@@ -819,7 +834,7 @@ function buildSite({ srcDir = SRC, outDir = ROOT, imgDir = path.join(ROOT, 'img'
     const date = d.date || vars.UPDATED;
     let html = markCurrent(render(d.source, { ...d.pageVars, UPDATED: vars.UPDATED, UPDATED_LONG: vars.UPDATED_LONG, MODIFIED: date, MODIFIED_LONG: longDate(date) }, d.ctx), d.name);
     if (d.name === '404.html') html = absoluteAddresses(html, vars.SITE_URL);
-    html = allowInlineScripts(phoneSend(articleLayout(html, d.pageVars, d.name, config.pictures), d.pageVars));
+    html = allowInlineScripts(phoneSend(articleLayout(html, d.pageVars, d.name, config.pictures, !!(config.competitorsCheckedOn || {})[d.name]), d.pageVars));
     write(d.name, html);
     pages.push({ ...pageMeta(html, d.name, vars.UPDATED), lastmod: date });
     if (d.stale) stale.push(d.name);

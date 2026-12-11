@@ -724,3 +724,15 @@ test('S-4: the city picture\'s top edge fades in (a mask over the horizon row, 1
   const horizon = (0.146 * 820) / 2400;
   assert.ok(horizon > 0.0485 && horizon < 0.0555 + 0.002, `the horizon row (${horizon.toFixed(4)} rw) is inside the fade`);
 });
+
+test('S-9: the hero card has 1.2.0\'s stage words and Snooze chevron inside next blocks (shown only when 1.2.0 is live)', () => {
+  const src = read('_src/index.html');
+  assert.equal((src.match(/<!--next-->Get ready · <!--\/next-->Starting in/g) || []).length, 4);
+  assert.match(src, /<!--next-->Time to join · <!--\/next-->Starting in <span class="flap">1<\/span> minute/);
+  assert.match(src, /Snooze 2 min<!--next--><svg class="chev"[^>]*aria-hidden="true">[\s\S]*?<\/svg><!--\/next-->/);
+  assert.match(read('_src/home.css'), /\.rcard \.snooze \.chev \{ width: 10px;[^}]*margin-inline-start: 6px; \}/);
+  const built = read('index.html');
+  if (!/winNext|live/.test(JSON.stringify(require('../../_src/site.config.json').winNext || {}) ) || !(require('../../_src/site.config.json').winNext || {}).live) {
+    assert.doesNotMatch(built, /Get ready · |class="chev"/, 'not live yet: the 1.1.4 card stays');
+  }
+});

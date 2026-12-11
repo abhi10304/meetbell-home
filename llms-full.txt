@@ -412,6 +412,10 @@ The card: the meeting, its start, Join now, Snooze and Running late.
 
 - Offline and asleep: reminders keep working offline and through sleep; one due while your screen is locked waits and flies when you are back, and none flies for a meeting that is already over.
 
+[Picture: Three planes over a week calendar, one for each of three meetings at the same time]
+
+Meetings at the same time arrive together, in formation.
+
 Lose track of time while you focus? Meeting reminders for ADHD and time blindness says what helps, with Meetbell and other apps.
 
 ## Join in one click
@@ -477,6 +481,10 @@ or an e-mail draft for the others: you press Send. Every button has a keyboard s
 
 The widget, under this moment's real sky.
 
+[Picture: Today's boarding pass: three meetings printed as flights with their times, gates (Teams, Zoom, a room) and boarding times, and the frequent-flyer miles]
+
+The morning boarding pass.
+
 - The widget: your next meeting with a countdown and Join, the rest of today, the weather and air quality for your city (India's AQI for Indian cities, the US AQI elsewhere), and CPU, memory and storage gauges.
 
 - Morning boarding pass: today's meetings as flights, with times, services and Join buttons.
@@ -484,6 +492,10 @@ The widget, under this moment's real sky.
 - Evening landing report: how the day went, meeting by meeting, with frequent-flyer miles for joining on time.
 
 ## Your calendars
+
+[Picture: The Calendars window: connect a calendar by typing its e-mail address]
+
+Type your e-mail address; Meetbell finds the way in.
 
 Type your calendar's e-mail address and Meetbell finds the easiest way in: Microsoft 365 and Outlook.com
 (sign in), Outlook (classic) on the same Windows PC with no sign-in, Google Calendar (its private address
@@ -495,6 +507,10 @@ iCloud and
 CalDAV services.
 
 ## Festivals, sound and your own plane
+
+[Picture: The plane in its Diwali livery at night, with diyas on its card and fireworks on both sides]
+
+Diwali: the plane in its own livery, with diyas and fireworks.
 
 25 festivals switch on by themselves on the day, each with its own animation and sound; on Diwali, Holi, Eid,
 Christmas, Lunar New Year, Halloween and India's national days the plane flies in its own livery
@@ -1655,8 +1671,6 @@ The question here: Which meeting reminder app suits you, on Windows or on a Mac?
 
 [Picture: A plane flies across a document towing a reminder for a Teams meeting, with Join now, Snooze and Running late]
 
-Microsoft StoreMac App Store
-
 ## How I chose
 
 Apps that read your calendar and remind you on your computer before each meeting, with a page I could read on
@@ -1690,6 +1704,10 @@ another currency. I read the pages; I did not run every app for a week, and I do
 | Aligrio | A menu-bar countdown, then a full-screen overlay | A$10 once after a 30-day trial; one computer per license | macOS 13 or later, Windows 10 (1903) and 11 | Google, Outlook.com, Microsoft 365, classic Outlook for Windows, Apple Calendar | 5 December 2026
 
 | Meeting On Time | Full-screen reminders for Outlook meetings | $5 once | Windows (Microsoft Store) | Microsoft Outlook | 5 December 2026
+
+[Picture: A plane flies across a document towing a reminder for a Teams meeting, with Join now, Snooze and Running late]
+
+Microsoft StoreMac App Store
 
 ## Where other apps do better than Meetbell
 
@@ -1914,8 +1932,6 @@ $3.99 a month, $24.99 a year or $69 once.
 
 [Picture: A plane flies across a document towing a reminder for a Teams meeting, with Join now, Snooze and Running late]
 
-Microsoft StoreMac App Store
-
 ## At a glance
 
 |
@@ -1935,6 +1951,10 @@ Microsoft StoreMac App Store
 | Meeting On Time | "Full Screen Meeting Reminders For Outlook" | $5 once | Microsoft Outlook | Windows (Microsoft Store)
 
 | Meeting Ringer | An incoming-call banner that rings until you click Join | Free for personal addresses; $1 a month, billed $12 a year, for work domains (free during its public beta) | Google Calendar; Outlook and iCloud "in active development" | Mac, Windows, Linux, iPhone, Android
+
+[Picture: A plane flies across a document towing a reminder for a Teams meeting, with Join now, Snooze and Running late]
+
+Microsoft StoreMac App Store
 
 ## Which one fits you
 
@@ -2001,8 +2021,6 @@ The question here: Ahem! or Meetbell, which reminder suits you? The other compar
 
 [Picture: A plane flies across a document towing a reminder for a Teams meeting, with Join now, Snooze and Running late]
 
-Microsoft StoreMac App Store
-
 ## Where Ahem! is better
 
 - It stops you. "Ahem! fills your screen", its page says, with "semi-transparent reminders" over any app. Meetbell's plane and card take part of the screen, and you can keep working around them.
@@ -2035,6 +2053,10 @@ Microsoft StoreMac App Store
 
 Ahem!'s page says its store versions cover one computer each and come with a free trial: 14 days on the Mac App
 Store, 15 on the Microsoft Store.
+
+[Picture: A plane flies across a document towing a reminder for a Teams meeting, with Join now, Snooze and Running late]
+
+Microsoft StoreMac App Store
 
 ## Which one fits you
 
@@ -2073,8 +2095,6 @@ The question here: In Your Face or Meetbell, which reminder suits you? The other
 
 [Picture: A plane flies across a document towing a reminder for a Teams meeting, with Join now, Snooze and Running late]
 
-Microsoft StoreMac App Store
-
 ## Where In Your Face is better
 
 - It stops you. "In Your Face blocks your entire screen just in time for the next meeting." Meetbell's plane and card take part of the screen, and you can keep working around them.
@@ -2106,6 +2126,10 @@ Microsoft StoreMac App Store
 | Meetbell | A plane flies across the top of the screen towing a card with Join now, Snooze and Running late | Free | Windows, Mac | Microsoft 365, Outlook (classic) on the PC, Google (private address), iCloud, CalDAV services, .ics links | No servers, no account, no analytics
 
 | In Your Face | "Blocks your entire screen just in time for the next meeting"; supported video calls join straight from the alert | $3.99 a month, $24.99 a year or $69 once; free trial | Mac (macOS 14 or later), Windows (Microsoft Store), iPhone, iPad, Watch | Google and Microsoft accounts; Apple Calendar on Apple devices | Analytics by TelemetryDeck and crash reports by Sentry, without your calendar's content
+
+[Picture: A plane flies across a document towing a reminder for a Teams meeting, with Join now, Snooze and Running late]
+
+Microsoft StoreMac App Store
 
 ## Which one fits you
 
@@ -2146,8 +2170,6 @@ The question here: Which Windows app does MeetingBar's job, since MeetingBar doe
 
 [Picture: A computer desktop with a week calendar open; a plane painted Teams flies in towing a reminder card]
 
-Microsoft StoreMac App Store
-
 ## What MeetingBar, Dato and QuakPit do
 
 MeetingBar shows your current or next meeting in the macOS menu bar, joins it in one click,
@@ -2183,6 +2205,10 @@ Prices and platforms as each app's own page gave them on 5 December 2026.
 For a closer look at the full-screen ones, see
 full-screen meeting reminder apps for Windows; for
 Windows and Mac together, the best meeting reminder apps.
+
+[Picture: A computer desktop with a week calendar open; a plane painted Teams flies in towing a reminder card]
+
+Microsoft StoreMac App Store
 
 ## Where Meetbell fits, and where it doesn't
 

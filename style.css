@@ -840,3 +840,58 @@ footer .row {
 .doc h2 {
   clear: both;
 }
+
+/* S-11, the comparison pages: the evidence first on a phone. Under 1100 px the picture and the card come after the
+   table's section and "On this page" is a closed disclosure; from 1100 px the picture ends the first section and
+   the card stands beside all of the article as before */
+.cmp-side .narrow-pic,
+.cmp-side .toc {
+  display: block;
+}
+.cmp-side .wide-pic {
+  display: none;
+}
+.cmp-side .side-toc {
+  display: none;
+}
+.toc {
+  margin: 18px 20px 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 14.5px;
+}
+.toc summary {
+  cursor: pointer;
+  padding: 6px 0;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.toc ol {
+  display: grid;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.toc a {
+  display: inline-block;
+  padding: 4px 0;
+  color: var(--text);
+}
+@media (min-width: 1100px) {
+  .cmp-side .narrow-pic,
+  .cmp-side .toc {
+    display: none;
+  }
+  .cmp-side .wide-pic {
+    display: block;
+  }
+  .cmp-side .side-toc {
+    display: block;
+  }
+  .has-side.cmp-side > .side {
+    grid-row: 1 / span 3;
+  }
+}

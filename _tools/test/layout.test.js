@@ -94,10 +94,10 @@ test('a fix guide keeps Meetbell for its last section: its card and picture come
 test('every inner page but download, approved, 404, privacy and for-it (pinned to the github.io copy) has the side card, its stores a phone\'s button too', () => {
   for (const f of fs.readdirSync(ROOT).filter((n) => n.endsWith('.html') && n !== 'index.html')) {
     const html = read(f);
-    const has = /<main id="main" class="doc has-side( late-side)?">/.test(html);
+    const has = /<main id="main" class="doc has-side( late-side| cmp-side)?">/.test(html);
     assert.equal(has, !['download.html', 'approved.html', '404.html', 'privacy.html', 'for-it.html'].includes(f), f);
     if (!has) continue;
-    assert.match(html, /<aside class="side" aria-label="Get Meetbell">[\s\S]*?<div class="cta has-send">/, `${f}: the phone's button in the card`);
+    assert.match(html, /<aside class="side( cmp)?" aria-label="Get Meetbell">[\s\S]*?<div class="cta has-send">/, `${f}: the phone's button in the card`);
     assert.match(html, /<img src="img\/sky\/plane-golden-725\.webp" width="725" height="363" alt="" loading="lazy"/, `${f}: the plane, decoration`);
   }
   assert.doesNotMatch(read('llms-full.txt'), /On this page|No account\nWindows and Mac/);
@@ -175,4 +175,20 @@ test('S-3: a card\'s title sits at the card\'s padding, not under .doc h3\'s 26 
   const doc = css.indexOf('.doc h3 {');
   const card = css.search(/\.doc \.card h3 \{\s*margin: 0 0 6px;/);
   assert.ok(card > doc, '.doc .card h3 comes after .doc h3 and puts the card\'s margin back');
+});
+
+test('S-11: a comparison page puts its picture and the side card after the table\'s section (under 1100 px), and "On this page" is a closed disclosure', () => {
+  for (const f of ['best-meeting-reminder-apps.html', 'meetbell-vs-ahem.html', 'meetbell-vs-in-your-face.html', 'meetingbar-for-windows.html', 'compare-windows-notifications.html']) {
+    const html = read(f);
+    if (!/class="doc has-side cmp-side"/.test(html)) continue;
+    const table = html.search(/<table[\s>]/);
+    const card = html.indexOf('<aside class="side cmp"');
+    assert.ok(table > 0 && card > table, `${f}: the card comes after the table`);
+    assert.match(html, /<details class="toc"><summary>On this page<\/summary>/, `${f}: the list is a disclosure`);
+    assert.doesNotMatch(html, /<details class="toc" open/, `${f}: closed`);
+  }
+  assert.ok(/class="doc has-side cmp-side"/.test(read('best-meeting-reminder-apps.html')), 'the best-apps page is laid out so');
+  const css = read('style.css');
+  assert.match(css, /\.cmp-side \.narrow-pic,\s*\.cmp-side \.toc \{\s*display: block;/);
+  assert.match(css, /@media \(min-width: 1100px\) \{\s*\.cmp-side \.narrow-pic,\s*\.cmp-side \.toc \{\s*display: none;/, 'from 1100 px the old layout');
 });
