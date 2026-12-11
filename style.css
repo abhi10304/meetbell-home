@@ -809,3 +809,34 @@ footer .row {
 .nw {
   white-space: nowrap;
 }
+
+/* S-13, Features: small pictures beside their sections. A row of two (the widget, cropped so its words read, and the
+   boarding pass), and a picture floated to the end side from 760 px (full width, capped, below that) */
+.figure-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  margin: 22px 0;
+}
+.figure-row .figure {
+  margin: 0;
+  width: min(300px, 100%);
+}
+.figure.float {
+  width: min(320px, 100%);
+  margin: 22px auto;
+}
+@media (min-width: 760px) {
+  .figure.float {
+    float: inline-end;
+    width: 280px;
+    margin: 4px 0 16px 28px;
+  }
+  [dir='rtl'] .figure.float {
+    margin: 4px 28px 16px 0;
+  }
+}
+.doc h2 {
+  clear: both;
+}
