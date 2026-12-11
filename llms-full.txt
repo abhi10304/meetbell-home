@@ -1,6 +1,6 @@
 # Meetbell: the full text of every page
 
-Windows 1.1.4 (1.2.0 coming soon), Mac 1.1.4 (1.2.0 coming soon); site updated 2026-12-11. The short guide is https://meetbell.accessisight.com/llms.txt.
+Windows 1.1.4 (1.2.0 coming soon), Mac 1.1.4 (1.2.0 coming soon); site updated 2026-12-12. The short guide is https://meetbell.accessisight.com/llms.txt.
 
 ---
 
@@ -2388,7 +2388,7 @@ the moment of sign-in only) and installs no service or driver.
 
 ## What it runs on the PC
 
-reg.exe query, read-only (Outlook's set-up, the work account, do not disturb, these policies). One
+reg.exe query, read-only, by its full path (Outlook's set-up, the work account, do not disturb, these policies, which apps hold the microphone or camera for the call check, the browsers registered for "Open web meetings in", whether Windows will start Meetbell at login, and, only when the user presses Check my setup, the notification-area icon and Meetbell's notification switch). One
 hidden Windows PowerShell child process (powershell.exe -NoProfile -NonInteractive -WindowStyle Hidden -Command -,
 its script on stdin; no -EncodedCommand, no -ExecutionPolicy Bypass, nothing written to
 disk) for classic Outlook, the full-screen check and, only if the user turns it on, reading the new Outlook's
@@ -2404,6 +2404,10 @@ so. No service, no driver, no administrator rights.
 | login.microsoftonline.com, graph.microsoft.com | Microsoft sign-in and calendar
 
 | accounts.google.com, oauth2.googleapis.com, www.googleapis.com | Only with Google sign-in
+
+| abhi10304.github.io | Once a day, the version check of the installer's and the portable exe's copies (policy CheckUpdates); the privacy policy page when the user opens it
+
+| The domain of an e-mail address the user types (never the address) | Microsoft's public OpenID configuration, DNS, and that domain's own /.well-known/caldav; only for an address that isn't Gmail, Outlook.com, iCloud or another big service
 
 | The calendar's own server | iCloud, another CalDAV service, a calendar link
 
@@ -2445,7 +2449,7 @@ identifiers and your organization's name before you upload it. Key names are cas
 
 | Weather | The widget's weather on or off (off: no weather requests)
 
-| CheckUpdates | The daily version check of copies downloaded from the website (store copies never check)
+| CheckUpdates | The daily version check of copies installed from the installer or the portable exe, given on request (store copies never check)
 
 | StartWithWindows | Start at login on or off (on a Mac, only for copies not from the Mac App Store)
 
@@ -2663,8 +2667,8 @@ Meetbell is a desktop app that reminds you of your meetings. It is built so that
 | To remember your choices, show your boarding pass and landing report, make your flight-log picture, and stop reminders for a muted series
 | Stored on your computer in the app's folder. Today's meeting log keeps the meetings' titles until the next day: once Meetbell runs on a later day, only that day's counts are kept, and the summary keeps the counts of up to 400 days. A muted series keeps its title until you unmute it. Never sent anywhere. The flight-log picture is made on your computer and leaves it only if you copy, save or post it yourself.
 
-| A request for the latest version number (only in the versions downloaded from Meetbell's website, not the Microsoft Store or Mac App Store ones)
-| To tell you when a new version is out: the stores update their copies, but a downloaded copy doesn't update itself
+| A request for the latest version number (only in copies installed from the installer or the portable exe, given on request; never the Microsoft Store or Mac App Store ones)
+| To tell you when a new version is out: the stores update their copies, but an installer or portable copy doesn't update itself
 | Once a day, https://abhi10304.github.io/meetbell-site/version.json is asked, with no cookies and nothing about you or your computer: no ID, no settings, no app or system version. The answer is a version number, a link and sometimes one line about what's new. The website has no analytics; like any website, its host, GitHub, sees your internet (IP) address. Turn it off in Settings › General.
 
 | A log of what the app did and crash reports
@@ -2721,7 +2725,7 @@ Meetbell treats your calendar events, sign-in tokens, app passwords and calendar
 
 - Turn the weather off, or remove your city, in Settings › General.
 
-- Turn the version check off in Settings › General (in the versions downloaded from the website).
+- Turn the version check off in Settings › General (in copies installed from the installer or the portable exe).
 
 - Uninstalling Meetbell from the Microsoft Store removes everything it stored. The Windows installer removes your sign-ins, calendar links and cache.json; your settings, miles, reminders, today's meeting log and muted series stay in &#37;APPDATA&#37;\Meetbell for a reinstall, and you can delete that folder (the portable version removes nothing). On a Mac, remove your calendars in Meetbell before deleting the app; what remains is in ~/Library/Containers/com.meetbell.app, plus the app's “Meetbell Safe Storage” key in Keychain Access.
 
