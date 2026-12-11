@@ -715,3 +715,12 @@ test('Segoe UI Variable is asked for only from 760 px', () => {
   assert.match(css, /@media \(min-width: 760px\) \{\s*\.sky-hero h1 \{ font-family: 'Segoe UI Variable Display'/);
   assert.ok(css.lastIndexOf("@media (min-width: 760px) { .rcard { font-family: 'Segoe UI Variable Text'") > css.indexOf('.rcard {'), 'the card\'s after its base rule');
 });
+
+test('S-4: the city picture\'s top edge fades in (a mask over the horizon row, 14.6 % of its 2400 x 820 and 1200 x 410 pictures), so no hard line crosses the dusk', () => {
+  const css = read('_src/home.css');
+  assert.match(css, /\.art \.ground \.city \{ -webkit-mask-image: linear-gradient\(to bottom, transparent calc\(0\.0485 \* var\(--rw\)\), #000 calc\(0\.0555 \* var\(--rw\)\)\)/);
+  assert.match(read('home.css'), /mask-image: linear-gradient\(to bottom, transparent calc\(0\.0485/, 'the built file has it too');
+  // the horizon row of the picture (0.146 of its height) lies inside the ramp, in rw units: 0.146 * 820 / 2400
+  const horizon = (0.146 * 820) / 2400;
+  assert.ok(horizon > 0.0485 && horizon < 0.0555 + 0.002, `the horizon row (${horizon.toFixed(4)} rw) is inside the fade`);
+});

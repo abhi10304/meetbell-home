@@ -354,6 +354,7 @@ html:not(.ready) .world > :not(.golden, .sky-light), html:not(.ready) .world.fro
 .ground-show, .ground-in { position: absolute; inset: 0; }
 .ground .city { left: 0; top: 0; width: 100%; height: 100%; background: linear-gradient(transparent calc(0.06 * var(--rw)), #06070f calc(0.06 * var(--rw))) 0 0 / 100% 100% no-repeat; }
 .art .ground .city { background: url(img/world/city-desktop.webp) 0 0 / 100% auto no-repeat, linear-gradient(transparent calc(0.06 * var(--rw)), #06070f calc(0.06 * var(--rw))) 0 0 / 100% 100% no-repeat; }
+.art .ground .city { -webkit-mask-image: linear-gradient(to bottom, transparent calc(0.0485 * var(--rw)), #000 calc(0.0555 * var(--rw))); mask-image: linear-gradient(to bottom, transparent calc(0.0485 * var(--rw)), #000 calc(0.0555 * var(--rw))); }
 .ground .dusk-tint { left: 0; right: 0; bottom: 0; top: calc(0.05 * var(--rw)); background: linear-gradient(rgba(150, 130, 190, 0.5), rgba(60, 64, 120, 0.42) 8vh, rgba(24, 28, 70, 0.3) 30vh); }
 .runway { left: var(--g-left); top: calc(var(--g-top) + 0.025 * var(--rw)); width: var(--rw); aspect-ratio: 2400 / 520; background: center / 100% 100% no-repeat; opacity: 0; }
 .art .runway { background-image: url(img/world/runway-desktop.webp); }
