@@ -168,3 +168,11 @@ test('the press kit\'s logo and plane sit centred in their tiles, the plane on t
 test('the side card lists its three facts one a line', () => {
   assert.match(read('style.css'), /\n\.side-facts \{\s*display: grid;\s*gap: 6px;/);
 });
+
+test('S-3: a card\'s title sits at the card\'s padding, not under .doc h3\'s 26 px (the later, equal rule must not win)', () => {
+  const css = read('style.css');
+  assert.match(css, /\.doc h3 \{[^}]*margin: 26px 0 6px;[^}]*\}/, 'the article\'s h3 keeps its top room');
+  const doc = css.indexOf('.doc h3 {');
+  const card = css.search(/\.doc \.card h3 \{\s*margin: 0 0 6px;/);
+  assert.ok(card > doc, '.doc .card h3 comes after .doc h3 and puts the card\'s margin back');
+});

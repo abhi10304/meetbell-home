@@ -376,6 +376,10 @@ h2 {
   font-size: 19px;
   margin: 26px 0 6px;
 }
+
+.doc .card h3 {
+  margin: 0 0 6px;
+}
 .doc .lead {
   margin: 14px 0 0;
   max-width: none;
