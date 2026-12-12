@@ -2306,7 +2306,7 @@ See every feature
 
 Address: https://meetbell.accessisight.com/for-it.html
 
-Last updated: 11 December 2026
+Last updated: 12 December 2026
 
 Someone at your organization asked to use Meetbell, a free desktop app for Windows and Mac (Microsoft Store and Mac App
 Store) that flies a small animated reminder across the screen before each meeting,
