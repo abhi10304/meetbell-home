@@ -584,7 +584,7 @@ test("the IT page offers the policy templates it names, and its table lists exac
 });
 
 test("every count of Meetbell's languages, festivals and meeting services comes from the config", () => {
-  const want = { languages: String(CONFIG.languages.length), festivals: String(CONFIG.festivals), services: B.siteVars(CONFIG).SERVICES };
+  const want = { languages: String(CONFIG.languages.length), festivals: B.siteVars(CONFIG).FESTIVALS, services: B.siteVars(CONFIG).SERVICES };
   // a sentence about another product keeps that product's own numbers ("17 languages" is Ahem!'s)
   const OTHER = /Ahem|In Your Face|MeetingBar|QuakPit|Meeting Ringer|Dato|Slapss|Aligrio|Meeting On Time|NextUp|Fantastical|Calendly|Zoom's|Outlook's|Teams'/i;
   // each paragraph, list item, cell or line on its own: a section about another app says so in its own words

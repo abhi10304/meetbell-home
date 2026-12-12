@@ -85,6 +85,19 @@ test('organization: Meetbell with its logo and sentence, the maker as founder, s
   assert.equal(vars.MAC_SHARE, GOOD.macShare, 'one wording of what screen shares show on a Mac');
 });
 
+test('the festival count follows the Windows version the site names (1.2.0 flies 40, by country)', () => {
+  const counts = { ...GOOD, festivals: { '1.1.2': 25, '1.2.0': 40 } };
+  assert.doesNotThrow(() => B.checkConfig(counts));
+  assert.equal(B.siteVars(counts).FESTIVALS, '25', 'the store\'s version');
+  const soon = { ...counts, winNext: { version: '1.2.0', live: false }, macNext: { version: '1.2.0', live: false } };
+  assert.equal(B.siteVars(soon).FESTIVALS, '25', 'still the store\'s while the next one is coming');
+  const live = { ...counts, winNext: { version: '1.2.0', live: true }, macNext: { version: '1.2.0', live: true } };
+  assert.equal(B.siteVars(live).FESTIVALS, '40', 'the new version\'s once it is on the store');
+  assert.throws(() => B.checkConfig({ ...GOOD, festivals: { '1.2.0': 40 } }), /no count for 1\.1\.2/);
+  assert.throws(() => B.checkConfig({ ...soon, festivals: { '1.1.2': 25 } }), /no count for 1\.2\.0/);
+  assert.throws(() => B.checkConfig({ ...GOOD, festivals: { '1.1.2': 0 } }), /festivals/);
+});
+
 test('longDate writes an ISO date in words', () => {
   assert.equal(B.longDate('2026-11-08'), '8 November 2026');
   assert.equal(B.longDate('2026-01-31'), '31 January 2026');

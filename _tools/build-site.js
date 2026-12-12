@@ -22,7 +22,8 @@
 //                                     one sentence a store when their versions differ (storesLine)
 //   %LANG_COUNT% %LANGUAGES_JSON%     the app's languages (count, and a JSON list of codes for inLanguage)
 //   %FESTIVALS%      how many festivals the app dresses up for (config.festivals; app/backend/logic/themes.js, New Year's
-//                    Eve and Day counted once, Makar Sankranti, Pongal and Lohri one)
+//                    Eve and Day counted once, Makar Sankranti, Pongal and Lohri one): a number, or one per version
+//                    like services ({ "1.1.4": 25, "1.2.0": 40 }), the Windows version the site names
 //   %SERVICES% %SERVICE_NAMES%        the meeting services the app recognises besides Teams, Zoom, Meet, Webex and
 //                                     Slack, in the Windows version the site names (config.services[version]: the
 //                                     names from app/backend/logic/platforms.js; their count, and the names in a line)
@@ -150,7 +151,13 @@ function checkConfig(config) {
     if (!/^https:\/\/[^\s"<>]+$/.test(r.source || '')) throw new Error(`build-site: rivals.${id}.source must be the https page its facts come from.`);
     if (!ISO_DATE.test(r.checked || '')) throw new Error(`build-site: rivals.${id}.checked must be the YYYY-MM-DD it was read.`);
   }
-  if (!Number.isInteger(config.festivals) || config.festivals < 1) throw new Error('build-site: festivals must be how many festivals the app has.');
+  const counts = typeof config.festivals === 'number' ? { any: config.festivals } : config.festivals || {};
+  if (!Object.keys(counts).length || Object.entries(counts).some(([v, n]) => (v !== 'any' && !VERSION.test(v)) || !Number.isInteger(n) || n < 1)) throw new Error('build-site: festivals must be how many festivals the app has (a number, or one per version).');
+  if (!('any' in counts)) {
+    for (const v of [config.winVersion, config.winNext && config.winNext.version].filter(Boolean)) {
+      if (!counts[v]) throw new Error(`build-site: festivals has no count for ${v}.`);
+    }
+  }
   const services = config.services || {};
   if (!Object.keys(services).length || Object.entries(services).some(([v, names]) => !VERSION.test(v) || !Array.isArray(names) || !names.length || names.some((n) => typeof n !== 'string' || !n.trim()))) throw new Error('build-site: services must map each version to the names of the meeting services it recognises.');
   for (const v of [config.winVersion, config.winNext && config.winNext.version].filter(Boolean)) {
@@ -704,7 +711,7 @@ function siteVars(config) {
     STORES_LINE: storesLine(config),
     LANG_COUNT: String(config.languages.length),
     LANGUAGES_JSON: JSON.stringify(config.languages),
-    FESTIVALS: String(config.festivals),
+    FESTIVALS: String(typeof config.festivals === 'number' ? config.festivals : config.festivals[winFacts(config).WIN_VERSION]),
     SERVICES: String(config.services[winFacts(config).WIN_VERSION].length),
     SERVICE_NAMES: config.services[winFacts(config).WIN_VERSION].join(', '),
     UPDATED: config.updated,
