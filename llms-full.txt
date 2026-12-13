@@ -1,6 +1,6 @@
 # Meetbell: the full text of every page
 
-Windows 1.1.4 (1.2.0 coming soon), Mac 1.1.4 (1.2.0 coming soon); site updated 2026-12-12. The short guide is https://meetbell.accessisight.com/llms.txt.
+Windows 1.1.4 (1.2.0 coming soon), Mac 1.1.4 (1.2.0 coming soon); site updated 2026-12-13. The short guide is https://meetbell.accessisight.com/llms.txt.
 
 ---
 
@@ -2306,7 +2306,7 @@ See every feature
 
 Address: https://meetbell.accessisight.com/for-it.html
 
-Last updated: 12 December 2026
+Last updated: 13 December 2026
 
 Someone at your organization asked to use Meetbell, a free desktop app for Windows and Mac (Microsoft Store and Mac App
 Store) that flies a small animated reminder across the screen before each meeting,
@@ -2384,11 +2384,11 @@ links in it, so it's offered only behind "Other ways", with a note to check with
 Intune: Apps › Windows › Add › Microsoft Store app (new), search "Meetbell" (product ID
 9P13SJFZP6DD). Or with winget: winget install 9P13SJFZP6DD -s msstore. The Microsoft Store keeps it up to date.
 Meetbell needs no administrator rights, opens no network ports (sign-in uses a loopback address on the PC for
-the moment of sign-in only) and installs no service or driver.
+the moment of sign-in only) and installs no service or driver. A pen-test summary, the software bill of materials and SHA-256 sums of the installers are available on request.
 
 ## What it runs on the PC
 
-reg.exe query, read-only, by its full path (Outlook's set-up, the work account, do not disturb, these policies, which apps hold the microphone or camera for the call check, the browsers registered for "Open web meetings in", whether Windows will start Meetbell at login, and, only when the user presses Check my setup, the notification-area icon and Meetbell's notification switch). One
+reg.exe query, read-only, by its full path (Outlook's set-up, the work account, do not disturb, these policies, which apps hold the microphone or camera for the call check, the browsers registered for "Open web meetings in", whether Windows will start Meetbell at login, the regional format (the date, time and week your country uses), and, only when the user presses Check my setup, the notification-area icon and Meetbell's notification switch). One
 hidden Windows PowerShell child process (powershell.exe -NoProfile -NonInteractive -WindowStyle Hidden -Command -,
 its script on stdin; no -EncodedCommand, no -ExecutionPolicy Bypass, nothing written to
 disk) for classic Outlook, the full-screen check and, only if the user turns it on, reading the new Outlook's
@@ -2569,7 +2569,7 @@ About Meetbell
 
 Address: https://meetbell.accessisight.com/privacy.html
 
-Last updated: 12 December 2026
+Last updated: 13 December 2026
 
 Meetbell is a desktop app that reminds you of your meetings. It is built so that nothing about you leaves your computer except what is needed to show your calendar and the weather, and none of it reaches us: the app has no servers, no accounts, no analytics and no advertising. Meetbell is made by Abhishek Johri, an independent developer in India.
 
@@ -2658,6 +2658,10 @@ Meetbell is a desktop app that reminds you of your meetings. It is built so that
 | A voice installed on your computer (only if you turn on "Read each reminder aloud", or press Listen on the boarding pass)
 | To read the reminder, or your day, aloud
 | Spoken on your computer, only with a voice that runs on it: a voice that would send the words to an online service is never used. Nothing is sent or recorded.
+
+| Your computer's region (country), time zone and date format
+| To write dates and times your country's way and fly the festivals people celebrate there
+| Read on your computer from the operating system's settings (on Windows from the registry, without changing it). Your festival choices are kept in your settings. Nothing is sent.
 
 | Settings your organization chose for Meetbell (only if your IT department sets any)
 | To follow them: a setting your organization set shows "Set by your organization" in Settings
