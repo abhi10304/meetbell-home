@@ -1,6 +1,6 @@
 # Meetbell: the full text of every page
 
-Windows 1.1.4 (1.2.0 coming soon), Mac 1.1.4 (1.2.0 coming soon); site updated 2026-12-13. The short guide is https://meetbell.accessisight.com/llms.txt.
+Windows 1.1.4 (1.2.0 coming soon), Mac 1.1.4 (1.2.0 coming soon); site updated 2026-12-14. The short guide is https://meetbell.accessisight.com/llms.txt.
 
 ---
 
@@ -67,7 +67,7 @@ A widget with your next meeting, the weather and the air quality, plus a boardin
 
 ### 25 festivals
 
-Each has its own animation and sound. On Diwali, Holi, Eid, Christmas, Lunar New Year, Halloween and India's national days the plane wears its own colors.
+Each has its own look. On Diwali, Holi, Eid, Christmas, Lunar New Year, Halloween and India's national days the plane wears its own colors.
 
 Everything Meetbell does
 
@@ -512,7 +512,7 @@ CalDAV services.
 
 Diwali: the plane in its own livery, with diyas and fireworks.
 
-25 festivals switch on by themselves on the day, each with its own animation and sound; on Diwali, Holi, Eid,
+25 festivals switch on by themselves on the day, each with its own look; on Diwali, Holi, Eid,
 Christmas, Lunar New Year, Halloween and India's national days the plane flies in its own livery
 (all 25). The app makes its sounds as it plays them; there are no sound files. You
 can also fly your company's own picture.
@@ -536,7 +536,7 @@ Read the questions
 
 Address: https://meetbell.accessisight.com/festivals.html
 
-Meetbell dresses up for 25 festivals: a greeting on the card, decorations, its own animation and sound,
+Meetbell dresses up for 25 festivals: a greeting on the card, decorations, its own look,
 and on the biggest days a plane in its own livery. It switches on by itself, and the dates are worked out for
 each year.
 
@@ -754,7 +754,7 @@ Not sure which? In the Calendars window type your calendar's e-mail address, and
 - For IT: Group Policy templates let a company set Meetbell's defaults for everyone (the templates and what each policy sets).
 
 The rest is the same on every computer: the boarding pass of your day, the evening landing report, VIP meetings,
-focus time, 25 festivals, each with its own animation and sound (nine with their own plane), and a widget with the weather. All the
+focus time, 25 festivals, each with its own look (nine with their own plane), and a widget with the weather. All the
 features.
 
 ## What it doesn't do
@@ -2498,7 +2498,7 @@ Microsoft StoreMac App Store
 
 - Meeting apps: Teams, Zoom, Google Meet, Webex, Slack and 24 other services
 
-- Festivals: 25, each with its own animation and sound
+- Festivals: 25, each with its own look
 
 - Your data: Read on the user's computer and kept there; there is no Meetbell server (privacy policy)
 
