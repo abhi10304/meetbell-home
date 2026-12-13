@@ -77,6 +77,12 @@ function stackPngs(buffers) {
   return encodePng({ width, height, colorType, channels, pixels: Buffer.concat(imgs.map((i) => i.pixels)) });
 }
 
+// The pictures a visitor sees now have come: every image is complete but a lazy one outside the viewport, which Chrome
+// doesn't fetch until it comes near. (Waiting for those too cost 20 s, the whole wait, on every page opened: the home's
+// lazy pictures below the fold never complete, so its folder of tests took 20 minutes and looked hung.) A full-page
+// shot grows the viewport to the page first, so every picture is in it then and waited for.
+const IMAGES_READY = "[...document.images].every((i) => { if (i.complete) return true; if (i.loading !== 'lazy') return false; const r = i.getBoundingClientRect(); return !(r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth); })";
+
 // One headless Chrome for many captures. open() loads a page in a fresh tab
 // at a size, a pixel ratio and a colour scheme, and waits for it (and its
 // fonts and images) to be ready; capture() takes the picture.
@@ -143,14 +149,14 @@ async function launchChrome() {
     await send('Page.navigate', { url }, s);
     await until("document.readyState === 'complete'", s);
     await evaluate('document.fonts.ready.then(() => true)', s);
-    await until('[...document.images].every((i) => i.complete)', s);
+    await until(IMAGES_READY, s);
     return {
       session: s,
       send: (method, params) => send(method, params, s),
       evaluate: (expr) => evaluate(expr, s),
       resize: async (h) => {
         await send('Emulation.setDeviceMetricsOverride', { ...metrics, height: h }, s);
-        await until('[...document.images].every((i) => i.complete)', s);
+        await until(IMAGES_READY, s);
       },
       capture: async (opts = {}) => Buffer.from((await send('Page.captureScreenshot', { format: 'png', ...opts }, s)).data, 'base64'),
       close: () => send('Target.closeTarget', { targetId })
@@ -201,7 +207,7 @@ async function shootPages({ dir, pages, widths = [1440, 390], themes = ['dark'],
   return shots;
 }
 
-module.exports = { shotPlan, deviceName, shootPages, launchChrome, fileUrl, tilePlan, stackPngs };
+module.exports = { shotPlan, deviceName, shootPages, launchChrome, fileUrl, tilePlan, stackPngs, IMAGES_READY };
 
 if (require.main === module) {
   const args = process.argv.slice(2);

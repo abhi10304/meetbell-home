@@ -447,6 +447,13 @@ test('in Chrome: in the white-out the line is there to read at every size, clear
     await withHome(view, async (tab) => {
       await tab.evaluate(INPAGE + ';true');
       const r = await tab.evaluate(`(async () => {
+        // the page settled first, as a reader scrolling down meets it: every sign the first paint skipped laid out (the
+        // wait of the test above), so the deck's middle measured here is where it stays. (Measured before, the deck's
+        // place moved under the scroll and the white-out was missed; the 20 s open() used to wait hid that.)
+        const signs = [...document.querySelectorAll('.stage:not(.land) .sign, .foot .sign')];
+        const t0 = Date.now();
+        while (signs.some((s) => !s.classList.contains('laid')) && Date.now() - t0 < 30000) await new Promise((r) => setTimeout(r, 200));
+        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
         const deck = document.getElementById('st-deck');
         const top = deck.getBoundingClientRect().top + scrollY;
         // the deck's view timeline (cover): its middle, where the veil is brightest
