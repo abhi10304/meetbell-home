@@ -91,6 +91,8 @@ A real flight, recorded from the app: the plane arrives, its card comes down, Jo
 
 Festivals all year: on Diwali the plane flies in its own livery.
 
+Get it from the Microsoft StoreGet it from the Mac App Store
+
 ## Meetbell in short
 
 - What it is: A desktop meeting reminder: it reads the calendars you already use and flies a reminder across your screen before each meeting.
