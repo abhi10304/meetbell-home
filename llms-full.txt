@@ -23,7 +23,7 @@ Get it from the Mac App Store
 
 Five minutes before Design review, over whatever you are working on, the plane flies in towing its card. Answer it, and it climbs away into a cloud.
 
-[Picture: A computer desktop with a week calendar open. Over it a little airliner painted Teams flies in towing a reminder card: Design review, Teams meeting at 9:30 AM, starting in 5 minutes, with Join now, Snooze 2 min and Running late?]
+A real flight, recorded from the app: the plane arrives, its card comes down, Join, and it climbs away.
 
 - [Picture: The Calendars window: connect a calendar by typing its e-mail address]
 
@@ -85,7 +85,9 @@ All day: the next meeting, the weather and the air, under a live sky.
 
 ## See it fly
 
-A real flight, recorded from the app: the plane arrives, its card comes down, Join, and it climbs away.
+[Picture: A computer desktop with a week calendar open. Over it a little airliner painted Teams flies in towing a reminder card: Design review, Teams meeting at 9:30 AM, starting in 5 minutes, with Join now, Snooze 2 min and Running late?]
+
+Over a desktop, a few minutes before a meeting.
 
 [Picture: The plane in its Diwali livery at night, with diyas on its card and fireworks on both sides]
 
