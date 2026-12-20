@@ -1,6 +1,6 @@
 # Meetbell: the full text of every page
 
-Windows 1.1.4 (1.2.0 coming soon), Mac 1.1.4 (1.2.0 coming soon); site updated 2026-12-14. The short guide is https://meetbell.accessisight.com/llms.txt.
+Windows 1.1.4 (1.2.0 coming soon), Mac 1.1.4 (1.2.0 coming soon); site updated 2026-12-21. The short guide is https://meetbell.accessisight.com/llms.txt.
 
 ---
 
@@ -2569,7 +2569,7 @@ About Meetbell
 
 Address: https://meetbell.accessisight.com/privacy.html
 
-Last updated: 13 December 2026
+Last updated: 21 December 2026
 
 Meetbell is a desktop app that reminds you of your meetings. It is built so that nothing about you leaves your computer except what is needed to show your calendar and the weather, and none of it reaches us: the app has no servers, no accounts, no analytics and no advertising. Meetbell is made by Abhishek Johri, an independent developer in India.
 
@@ -2671,6 +2671,14 @@ Meetbell is a desktop app that reminds you of your meetings. It is built so that
 | To warn you if Meetbell won't start tomorrow, with a way to turn it back on, and to list what may stop a reminder from reaching you
 | Read on your computer from the operating system's own settings (on Windows from the registry, without changing it): the login setting about once an hour and when Settings opens, the others only when you open "Check my setup". Nothing is changed unless you press a button there. Nothing is sent.
 
+| How long since you last used the keyboard or mouse (a number of seconds), and whether your screen is locked
+| To fly a small plane while you are typing and a big one that waits when you have stepped away, to hold a reminder until you unlock, and to read your calendars less often while you are away
+| Read on your computer from the operating system when a reminder is about to fly and when calendars are read: only the number, never what you typed or clicked. Not stored. Nothing is sent.
+
+| How busy your computer's processor, memory and storage are, and whether it runs on battery
+| To draw the widget's three gauges, and to update the widget less often on battery
+| Read on your computer only while the widget shows the gauges (every 30 seconds; every 2 minutes on battery). Not stored. Nothing is sent.
+
 | A voice installed on your computer (only if you turn on "Read each reminder aloud", or press Listen on the boarding pass)
 | To read the reminder, or your day, aloud
 | Spoken on your computer, only with a voice that runs on it: a voice that would send the words to an online service is never used. Nothing is sent or recorded.
@@ -2685,7 +2693,7 @@ Meetbell is a desktop app that reminds you of your meetings. It is built so that
 
 | Your settings, frequent-flyer miles, the reminders you add, today's meeting log, a count-only summary of past days (how many meetings, how many on time; no titles or people) and the recurring series you mute
 | To remember your choices, show your boarding pass and landing report, make your flight-log picture, and stop reminders for a muted series
-| Stored on your computer in the app's folder. Today's meeting log keeps the meetings' titles until the next day: once Meetbell runs on a later day, only that day's counts are kept, and the summary keeps the counts of up to 400 days. A muted series keeps its title until you unmute it. Never sent anywhere. The flight-log picture is made on your computer and leaves it only if you copy, save or post it yourself.
+| Stored on your computer in the app's folder. Today's meeting log keeps the meetings' titles until the next day: once Meetbell runs on a later day, only that day's counts are kept, and the summary keeps the counts of up to 400 days. A series you mute, or set to be reminded earlier, keeps its title until you undo it. Never sent anywhere. The flight-log picture is made on your computer and leaves it only if you copy, save or post it yourself.
 
 | A request for the latest version number (only in copies installed from the installer or the portable exe, given on request; never the Microsoft Store or Mac App Store ones)
 | To tell you when a new version is out: the stores update their copies, but an installer or portable copy doesn't update itself
@@ -2721,7 +2729,7 @@ Meetbell treats your calendar events, sign-in tokens, app passwords and calendar
 
 - Secure sign-in. You sign in on Google's or Microsoft's own page in your browser (OAuth 2.0 with PKCE), so Meetbell never sees your Google or Microsoft password.
 
-- Kept briefly, on your computer only. Meeting details are kept only in the app's folder in your own user profile, protected by your operating system's account permissions: the last meetings read from each calendar for 24 hours at most (those read from the new Outlook's window: up to 14 days), today's meeting titles until the next day, and a series you mute keeps its title until you unmute it. Disconnecting a calendar deletes its tokens or app password, revokes the tokens where the provider supports it, and removes its meetings from the cache.
+- Kept briefly, on your computer only. Meeting details are kept only in the app's folder in your own user profile, protected by your operating system's account permissions: the last meetings read from each calendar for 24 hours at most (those read from the new Outlook's window: up to 14 days), today's meeting titles until the next day, and a series you mute, or set to be reminded earlier, keeps its title until you undo it. Disconnecting a calendar deletes its tokens or app password, revokes the tokens where the provider supports it, and removes its meetings from the cache.
 
 - An isolated app. Meetbell's windows run in Chromium's sandbox with a strict content security policy. They show only Meetbell's own pages and can't send anything to the internet themselves.
 
