@@ -2761,7 +2761,7 @@ Meetbell treats your calendar events, sign-in tokens, app passwords and calendar
 
 ## This website
 
-This website uses no cookies, no analytics and no scripts from other sites. It is hosted on GitHub Pages, which logs each visitor's IP address for security, as GitHub's Pages documentation says; how GitHub handles it is in the GitHub Privacy Statement.
+This website uses no cookies, no analytics and no scripts from other sites. It is hosted on GitHub Pages, which logs each visitor's IP address for security, as GitHub's Pages documentation says; how GitHub handles it is in the GitHub Privacy Statement. Links from this website to the Microsoft Store carry the tag cid=site, so the Store can count how many visits came from here; it says nothing about you.
 
 ## Children
 
