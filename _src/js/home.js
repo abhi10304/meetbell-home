@@ -173,7 +173,8 @@
     // the signs the first paint skipped, laid out one a frame from now on (with reduced motion too)
     layOut(doc.querySelectorAll('.stage:not(.land) .sign, .foot .sign'), idle);
     posterNear([...doc.querySelectorAll('video.flight-clip')], root.IntersectionObserver);
-    watchClips([...doc.querySelectorAll('video.flight-clip')], root.IntersectionObserver, reduce);
+    // (a visitor who asked the browser to save data gets the poster and the play button)
+    if (!(root.navigator.connection && root.navigator.connection.saveData)) watchClips([...doc.querySelectorAll('video.flight-clip')], root.IntersectionObserver, reduce);
     shareSend(doc.querySelectorAll('.send a[href^="mailto:"]'), root.navigator, (href) => root.location.assign(href));
 
     function measure() {

@@ -238,6 +238,9 @@ async function auditPage(chrome, base, page, { runs = 1 } = {}) {
   }
   for (const theme of ['dark']) {
     const tab = await chrome.open(url, { width: 1280, height: 900, theme });
+    // (once js/home.js has laid out the signs: until then a sign off the screen stands as a 320 px stand-in, and a link in
+    // one was measured on top of the next one's question, S2)
+    await tab.evaluate("new Promise((r) => { const t = Date.now(); (function w() { !document.querySelector('.stage:not(.land) .sign:not(.laid), .foot .sign:not(.laid)') || Date.now() - t > 8000 ? r(true) : setTimeout(w, 100); })(); })");
     await tab.evaluate(INPAGE + ';true');
     const r = await tab.evaluate('({ text: __a11y.textScan(), ui: __a11y.uiScan(), targets: __a11y.targetScan() })');
     const a = {

@@ -752,6 +752,8 @@ function render(text, vars, ctx = {}) {
     if (!meta.ogAlt && OG.ART[ctx.ogArt]) meta.ogAlt = OG.ogAlt(OG.ogHeadline((out.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1] || ''), ctx.ogArt);
     const article = out.includes('%ARTICLE_JSONLD%') ? articleDates(out) : null;
     out = out.replace('%SOCIAL%', () => socialTags(meta, vars.SITE_URL, ctx.ogImage || 'img/og.jpg', article));
+    // (the build's own input: its words are og:image:alt now)
+    out = out.replace(/^[ \t]*<meta name="og-alt"[^>]*>\r?\n/m, '');
   }
   if (out.includes('%BREADCRUMB_JSONLD%')) out = out.replace('%BREADCRUMB_JSONLD%', () => breadcrumbJsonLd(out, vars.SITE_URL));
   if (out.includes('%ARTICLE_JSONLD%')) out = out.replace('%ARTICLE_JSONLD%', () => articleJsonLd(out, vars, ctx.ogImage || 'img/og.jpg'));

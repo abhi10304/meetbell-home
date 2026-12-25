@@ -52,7 +52,7 @@ body {
 @media (min-width: 1200px) and (max-width: 1279px) and (min-height: 880px) and (max-height: 939px) { body { --w: 540px; --cz: 1.12; --top: 92px; } }
 @media (min-width: 1100px) and (max-width: 1199px) and (min-height: 780px) and (max-height: 939px) { body { --w: 380px; --cz: 0.79; --top: 78px; } }
 @media (min-width: 1366px) and (min-height: 780px) and (max-height: 859px) { body { --w: 440px; --cz: 0.92; --top: 82px; } }
-@media (max-width: 759px) { body { --w: 318px; --cz: 1; --top: 116px; --s: 0.72; --cruise-top: 58px; --touch-y: 31svh; --rw: 300vw; } }
+@media (max-width: 759px) { body { --w: 318px; --cz: 1; --top: 116px; --s: 0.72; --cruise-top: 58px; --touch-y: 29svh; --rw: 300vw; } }
 @media (max-width: 380px) { body { --w: 272px; --cz: 0.8; } }
 .col { position: relative; z-index: 5; width: var(--col); margin-inline: auto; }
 .col { pointer-events: none; }
@@ -209,7 +209,9 @@ header.top {
 .rig .reel { display: flex; flex-direction: column; align-items: center; transform-origin: 50% calc(-1 * var(--up)); }
 .rig .rope { width: 2px; height: calc(40px + var(--up)); margin-top: calc(-1 * var(--up)); border-radius: 1px; background: linear-gradient(color-mix(in srgb, var(--glow) 80%, transparent), var(--glow)); box-shadow: 0 0 8px var(--glow); }
 @media (max-width: 1023px), (max-width: 1099px) and (min-height: 700px) {
-  .rig { left: calc(50% - var(--w) / 2); transform-origin: 50% 0; --dx: 0px; }
+  .rig { left: calc(50% - var(--w) / 2); --dx: 0px; }
+  .rig .slot { transform-origin: 50% 0; }
+  .sky-hero .say { z-index: 4; }
 }
 @media (max-height: 699px) and (min-width: 760px) {
   body { --w: min(460px, 44vw); --cz: 0.96; --top: 84px; }
@@ -341,6 +343,7 @@ html:not(.ready) .world > :not(.golden, .sky-light), html:not(.ready) .world.fro
 .art .deck.front { background-image: url(img/world/deck-golden-front-960.webp); }
 .art .deck.fog { background-image: url(img/world/deck-fog-back-960.webp); }
 .art .deck.fog-front { background-image: url(img/world/deck-fog-front-960.webp); }
+.deck.fog, .deck.fog-front { -webkit-mask-image: linear-gradient(90deg, transparent 6%, #000 30%, #000 70%, transparent 94%); mask-image: linear-gradient(90deg, transparent 6%, #000 30%, #000 70%, transparent 94%); }
 .deck.d1 { width: 90vw; left: -24vw; top: 0; }
 .deck.d2 { width: 70vw; left: 40vw; top: 14vh; }
 .deck.d3 { width: 86vw; left: 30vw; top: 30vh; }
@@ -516,6 +519,8 @@ footer .row { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: sp
 .cl.soft.w-dusk.d-near { --tl: --dusk; --r0: cover 35%; --r1: cover 62%; --x0: 80vw; --y0: 10vh; --s0: 2.2; --x1: -150vw; --y1: -30vh; --s1: 2.8; --o0: 0; --om: 0.6; --o1: 0; }
 .cl.soft.w-night.n-near { --tl: --night; --r0: cover 20%; --r1: cover 48%; --x0: 80vw; --y0: 6vh; --s0: 2.2; --x1: -150vw; --y1: -24vh; --s1: 2.8; --o0: 0; --om: 0.55; --o1: 0; }
 .rig { --tl: --hero; --r0: exit 0%; --r1: exit 100%; }
+@media (max-width: 1023px), (max-width: 1099px) and (min-height: 700px) { .rig { --r0: cover 100svh; --r1: cover 178svh; } }
+.rig .slot { --tl: --hero; --r0: exit 88%; --r1: exit 118%; }
 .descent { --tl: --land; --r0: cover 0%; --r1: contain 0%; }
 .att-a { --tl: --golden; --r0: cover 0%; --r1: cover 100%; }
 .att-b { --tl: --dusk; --r0: cover 0%; --r1: cover 100%; }
@@ -527,7 +532,7 @@ footer .row { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: sp
 .sky-light { --tl: --golden; --r0: contain 0%; --r1: contain 10%; }
 .sky-light > i { --tl: --say; --r0: cover 12%; --r1: cover 26%; }
 .rig .rcard::after { --tl: --hero; --r0: exit 0%; --r1: exit 18%; }
-.rig .banner { --tl: --hero; --r0: exit 30%; --r1: exit 50%; }
+.rig .banner { --tl: --hero; --r0: exit 64%; --r1: exit 80%; }
 .plane.p-dusk { --tl: --deck; --r0: cover 46%; --r1: cover 54%; }
 .plane.p-nightgu { --tl: --dusk; --r0: cover 70%; --r1: cover 95%; }
 .plane.p-night { --tl: --land; --r0: cover 30%; --r1: cover 40%; }
@@ -542,7 +547,7 @@ footer .row { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: sp
 .runway .rabbit:nth-child(6) { --i: 5; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .sc, .cl, .sea, .sea-in, .veil, .ground, .ground-in, .ground .dusk-tint, .runway, .rig, .rig .descent, .rig :is(.att-a, .att-b, .att-c),
+  .sc, .cl, .sea, .sea-in, .veil, .ground, .ground-in, .ground .dusk-tint, .runway, .rig, .rig .slot, .rig .descent, .rig :is(.att-a, .att-b, .att-c),
   .rig .plane + .plane, .geared .rig .plane.p-golden, .rig .beam, .rig .reel, .count-strip, .sky.dusk, .sky.night, .sky.live, .sky-light, .sky-light > i, .dome, .ground-show, .deck-line, .rig .banner {
     animation-timing-function: linear;
     animation-fill-mode: both;
@@ -550,7 +555,8 @@ footer .row { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: sp
     animation-timeline: var(--tl);
     animation-range: var(--r0) var(--r1);
   }
-  .rig { animation-name: rig-cruise; animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1); }
+  .rig { animation-name: page-away; }
+  .rig .slot { animation-name: fly-in; }
   .rig .descent { animation-name: descend; animation-timing-function: cubic-bezier(0.35, 0, 0.25, 1); }
   .rig .att-a { animation-name: att-golden; }
   .rig .att-b { animation-name: att-dusk; }
@@ -581,13 +587,14 @@ footer .row { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: sp
 }
 @media (prefers-reduced-motion: no-preference) and (min-width: 1100px), (prefers-reduced-motion: no-preference) and (min-width: 1024px) and (max-height: 699px) {
   .rig { animation-name: rig-climb; }
+  .rig .slot { animation-name: none; }
 }
 @media (prefers-reduced-motion: no-preference) and (min-width: 1100px) and (min-height: 700px) {
   .sky-hero { max-height: 100svh; justify-content: safe flex-end; }
   .sky-hero h1 { animation-name: hand-over; animation-timing-function: linear; animation-fill-mode: both; animation-duration: auto; animation-timeline: var(--tl); animation-range: var(--r0) var(--r1); }
 }
 .sky-hero h1 { --tl: --hero; --r0: exit 8%; --r1: exit 20%; }
-@media (prefers-reduced-motion: no-preference) and (max-width: 759px) {
+@media (prefers-reduced-motion: no-preference) and (max-width: 1023px), (prefers-reduced-motion: no-preference) and (max-width: 1099px) and (min-height: 700px) {
   .rig .banner { animation-name: card-away; }
 }
 @keyframes card-away { to { opacity: 0; visibility: hidden; } }
@@ -596,7 +603,12 @@ footer .row { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: sp
 @keyframes beam-in { from { opacity: 0; visibility: hidden; } to { opacity: 1; visibility: visible; } }
 @keyframes shade { to { opacity: 0.35; } }
 @keyframes fade-out { from { opacity: 1; } to { opacity: 0; } }
-@keyframes rig-cruise { to { transform: translate(var(--dx), var(--dy)) scale(var(--s)); } }
+@keyframes page-away { to { transform: translateY(-78svh); } }
+@keyframes fly-in {
+  0% { transform: none; }
+  0.01% { transform: translate(calc(-50vw - var(--w)), calc(var(--dy) + 78svh + 5svh)) scale(var(--s)); animation-timing-function: cubic-bezier(0.25, 0.7, 0.35, 1); }
+  to { transform: translate(0, calc(var(--dy) + 78svh)) scale(var(--s)); }
+}
 @keyframes rig-climb { 0% { transform: none; animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1); } 15% { transform: scale(var(--s)); animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1); } to { transform: translate(var(--dx), var(--dy)) scale(var(--s)); } }
 @keyframes descend { to { transform: translateY(var(--land-y)); } }
 @keyframes att-golden { 0% { transform: none; } 22% { transform: rotate(-2.4deg); } 48% { transform: rotate(0deg); } 85%, 100% { transform: rotate(1.8deg); } }
@@ -617,7 +629,7 @@ footer .row { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: sp
   100% { transform: translate(var(--x1), var(--y1)) scale(var(--s1)); opacity: var(--o1); }
 }
 @keyframes sea-rise { from { transform: translateY(108vh); } to { transform: translateY(42vh); } }
-@keyframes sea-pass { from { transform: none; } to { transform: translate(-30vw, -200vh); } }
+@keyframes sea-pass { from { transform: none; } 78% { opacity: 1; } to { transform: translate(-30vw, -200vh); opacity: 0; } }
 @keyframes white-out { 0% { opacity: 0; } 30% { opacity: 0.3; } 44%, 56% { opacity: 0.86; } 72% { opacity: 0.2; } 100% { opacity: 0; } }
 @keyframes deck-line { 0%, 38% { opacity: 0; } 44%, 56% { opacity: 1; } 60%, 100% { opacity: 0; } }
 @keyframes ground-dusk { from { transform: translateY(16vh); } to { transform: none; } }
@@ -656,7 +668,7 @@ footer .row { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: sp
 }
 
 .sda-fallback .rig .rcard::after { animation-timeline: auto !important; animation-range: normal !important; animation-duration: 1s !important; animation-delay: 0s !important; animation-play-state: paused !important; }
-.sda-fallback :is(.cl, .sea, .sea-in, .veil, .deck-line, .rig .banner, .sky-hero h1, .ground, .ground-show, .ground-in, .ground .dusk-tint, .runway, .rig, .rig .descent, .rig .att-a, .rig .att-b, .rig .att-c, .rig .plane + .plane, .geared .rig .plane.p-golden, .rig .beam, .rig .reel, .count-strip, .sky.dusk, .sky.night, .sky.live, .sky-light, .sky-light > i, .dome) {
+.sda-fallback :is(.cl, .sea, .sea-in, .veil, .deck-line, .rig .banner, .sky-hero h1, .ground, .ground-show, .ground-in, .ground .dusk-tint, .runway, .rig, .rig .slot, .rig .descent, .rig .att-a, .rig .att-b, .rig .att-c, .rig .plane + .plane, .geared .rig .plane.p-golden, .rig .beam, .rig .reel, .count-strip, .sky.dusk, .sky.night, .sky.live, .sky-light, .sky-light > i, .dome) {
   animation-timeline: auto !important;
   animation-range: normal !important;
   animation-duration: 1s !important;
@@ -665,7 +677,7 @@ footer .row { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: sp
 }
 .sda-fallback .sign { animation: none !important; }
 @supports not ((animation-timeline: scroll()) and (timeline-scope: --a)) {
-  :is(.cl, .sea, .sea-in, .veil, .deck-line, .rig .banner, .sky-hero h1, .ground, .ground-show, .ground-in, .ground .dusk-tint, .runway, .rig, .rig .descent, .rig .att-a, .rig .att-b, .rig .att-c, .rig .plane + .plane, .geared .rig .plane.p-golden, .rig .beam, .rig .reel, .count-strip, .sky.dusk, .sky.night, .sky.live, .sky-light, .sky-light > i, .dome) {
+  :is(.cl, .sea, .sea-in, .veil, .deck-line, .rig .banner, .sky-hero h1, .ground, .ground-show, .ground-in, .ground .dusk-tint, .runway, .rig, .rig .slot, .rig .descent, .rig .att-a, .rig .att-b, .rig .att-c, .rig .plane + .plane, .geared .rig .plane.p-golden, .rig .beam, .rig .reel, .count-strip, .sky.dusk, .sky.night, .sky.live, .sky-light, .sky-light > i, .dome) {
     animation-duration: 1s;
     animation-delay: 0s;
     animation-play-state: paused;

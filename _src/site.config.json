@@ -267,43 +267,43 @@
     "outlook-reminders-not-showing-mac.html": "night"
   },
   "pictures": {
-      "meetbell-vs-meeting-ringer.html": {"src":"img/1-sky-800.webp","srcset":"img/1-sky-800.webp 800w, img/1-sky.webp 1600w","width":1600,"height":900,"alt":"A plane flies across a document towing a reminder for a Teams meeting, with Join now, Snooze and Running late"},
-      "windows-calendar-notifications.html": {"src":"img/1-sky-800.webp","srcset":"img/1-sky-800.webp 800w, img/1-sky.webp 1600w","width":1600,"height":900,"alt":"A plane flies across a document towing a reminder for a Teams meeting, with Join now, Snooze and Running late"},
+      "meetbell-vs-meeting-ringer.html": {"src":"img/1-sky-800.webp","srcset":"img/1-sky-800.webp 800w, img/1-sky.webp 1600w","width":1600,"height":900,"alt":"A plane painted Teams stands on its reminder card over a document, door open: a meeting in 5 minutes, with Join now, Snooze and Running late"},
+      "windows-calendar-notifications.html": {"src":"img/1-sky-800.webp","srcset":"img/1-sky-800.webp 800w, img/1-sky.webp 1600w","width":1600,"height":900,"alt":"A plane painted Teams stands on its reminder card over a document, door open: a meeting in 5 minutes, with Join now, Snooze and Running late"},
       "need-admin-approval-calendar.html": {"src":"img/calendars.webp","width":542,"height":522,"alt":"The Calendars window: connect a calendar by typing its e-mail address"},
       "outlook-reminders-not-showing-mac.html": {
           "src": "img/1-sky-800.webp",
           "srcset": "img/1-sky-800.webp 800w, img/1-sky.webp 1600w",
           "width": 1600,
           "height": 900,
-          "alt": "A plane flies across a document towing a reminder for a Teams meeting, with Join now, Snooze and Running late"
+          "alt": "A plane painted Teams stands on its reminder card over a document, door open: a meeting in 5 minutes, with Join now, Snooze and Running late"
       },
       "meetbell-vs-ahem.html": {
           "src": "img/1-sky-800.webp",
           "srcset": "img/1-sky-800.webp 800w, img/1-sky.webp 1600w",
           "width": 1600,
           "height": 900,
-          "alt": "A plane flies across a document towing a reminder for a Teams meeting, with Join now, Snooze and Running late"
+          "alt": "A plane painted Teams stands on its reminder card over a document, door open: a meeting in 5 minutes, with Join now, Snooze and Running late"
       },
       "meetbell-vs-in-your-face.html": {
           "src": "img/1-sky-800.webp",
           "srcset": "img/1-sky-800.webp 800w, img/1-sky.webp 1600w",
           "width": 1600,
           "height": 900,
-          "alt": "A plane flies across a document towing a reminder for a Teams meeting, with Join now, Snooze and Running late"
+          "alt": "A plane painted Teams stands on its reminder card over a document, door open: a meeting in 5 minutes, with Join now, Snooze and Running late"
       },
       "guide-teams-meeting-reminder.html": {
           "src": "img/desk-800.webp",
           "srcset": "img/desk-800.webp 800w, img/desk.webp 1440w",
           "width": 1440,
           "height": 810,
-          "alt": "A computer desktop with a week calendar open; a plane painted Teams flies in towing a reminder card"
+          "alt": "A computer desktop with a week calendar open; a plane painted Teams has landed on its reminder card"
       },
       "outlook-reminders-not-showing.html": {
           "src": "img/1-sky-800.webp",
           "srcset": "img/1-sky-800.webp 800w, img/1-sky.webp 1600w",
           "width": 1600,
           "height": 900,
-          "alt": "A plane flies across a document towing a reminder for a Teams meeting, with Join now, Snooze and Running late"
+          "alt": "A plane painted Teams stands on its reminder card over a document, door open: a meeting in 5 minutes, with Join now, Snooze and Running late"
       },
       "new-outlook-reminders-not-working.html": {
           "src": "img/calendars.webp",
@@ -322,7 +322,7 @@
           "srcset": "img/2-call-800.webp 800w, img/2-call.webp 1600w",
           "width": 1600,
           "height": 900,
-          "alt": "A plane at golden hour, lit warm by the setting sun, towing a reminder for a Zoom client call"
+          "alt": "A plane at golden hour, lit warm by the setting sun, standing on the reminder card for a Zoom client call"
       },
       "guide-icloud-calendar-windows.html": {
           "src": "img/calendars.webp",
@@ -347,21 +347,21 @@
           "srcset": "img/1-sky-800.webp 800w, img/1-sky.webp 1600w",
           "width": 1600,
           "height": 900,
-          "alt": "A plane flies across a document towing a reminder for a Teams meeting, with Join now, Snooze and Running late"
+          "alt": "A plane painted Teams stands on its reminder card over a document, door open: a meeting in 5 minutes, with Join now, Snooze and Running late"
       },
       "meetingbar-for-windows.html": {
           "src": "img/desk-800.webp",
           "srcset": "img/desk-800.webp 800w, img/desk.webp 1440w",
           "width": 1440,
           "height": 810,
-          "alt": "A computer desktop with a week calendar open; a plane painted Teams flies in towing a reminder card"
+          "alt": "A computer desktop with a week calendar open; a plane painted Teams has landed on its reminder card"
       },
       "full-screen-meeting-reminder-windows.html": {
         "src": "img/1-sky-800.webp",
         "srcset": "img/1-sky-800.webp 800w, img/1-sky.webp 1600w",
         "width": 1600,
         "height": 900,
-        "alt": "A plane flies across a document towing a reminder for a Teams meeting, with Join now, Snooze and Running late"
+        "alt": "A plane painted Teams stands on its reminder card over a document, door open: a meeting in 5 minutes, with Join now, Snooze and Running late"
     },
     "compare-windows-notifications.html": {
           "src": "img/formation-800.webp",
@@ -396,7 +396,7 @@
       "recordedOn": "windows",
       "name": "Meetbell 1.2.0: the 3D plane brings a reminder",
       "label": "A real reminder in Meetbell 1.2.0 on Windows, recorded from the app: a 3D airliner painted Teams lands over a document, brings its card for Design review, Join now is clicked, and the plane climbs away into a cloud.",
-      "caption": "Recorded from Meetbell 1.2.0, on its way to the stores: the new 3D plane, here at its Extra large size, lands with your card. Join, and it climbs into a cloud."
+      "caption": "Coming in Meetbell 1.2.0 (the stores have 1.1.4 today): the new 3D plane, here at its Extra large size, lands with your card. Join, and it climbs into a cloud."
     },
     "nevermiss": {
       "webm": "video/nevermiss.webm",

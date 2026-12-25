@@ -106,7 +106,8 @@ if (require.main === module) {
         }
         const tab = await chrome.open(url, { ...SIZE, theme: 'dark' });
         if (art !== 'page') await tab.evaluate(`(() => { const h = document.querySelector('h1'), s = h.firstElementChild; let f = 66; while (f > 40 && s.offsetHeight > h.clientHeight) h.style.fontSize = (f -= 2) + 'px'; return f; })()`);
-        else await new Promise((r) => setTimeout(r, 1500));
+        // (the page wears Christmas by the date: a share picture is kept all year, so without it)
+        else await tab.evaluate("document.documentElement.classList.remove('xmas'), new Promise((r) => setTimeout(r, 2500, true))");
         const jpg = await tab.capture({ format: 'jpeg', quality: 86 });
         await tab.close();
         const out = path.join(B.ROOT, 'img', `og-${path.basename(page, '.html')}.jpg`);

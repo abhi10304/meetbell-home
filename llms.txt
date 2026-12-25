@@ -2,6 +2,8 @@
 
 > Meetbell is a free meeting reminder app for Windows and Mac: before each meeting a small airliner flies across your screen, towing a card with Join, Snooze and Running late. The card shows the meeting's name and start time; one click joins: Teams and Zoom open in their desktop apps, Google Meet, Webex and other services in the browser. No account, no ads, no tracking.
 
+Full text of every page: https://meetbell.accessisight.com/llms-full.txt
+
 ## Key facts
 
 - Type: desktop meeting reminder app (Windows tray app, Mac menu-bar app). Not a calendar: it reads the calendars you already use.

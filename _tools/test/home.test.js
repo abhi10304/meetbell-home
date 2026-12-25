@@ -186,10 +186,10 @@ test('on a desktop the plane climbs away first (shrinks where it is), then glide
   // 552 px of scroll when it moved and shrank together, 368 px shrinking over the first 15 %; at 40 % the card sat
   // over the words longer (600 px), moving down first was worse too (600 px); a phone gained nothing (400 px either way)
   const css = read('home.css');
-  assert.match(css, /@keyframes rig-cruise \{ to \{ transform: translate\(var\(--dx\), var\(--dy\)\) scale\(var\(--s\)\); \} \}/, 'the one move, as before');
+  assert.match(css, /@keyframes fly-in \{[^@]*to \{ transform: translate\(0, calc\(var\(--dy\) \+ 78svh\)\) scale\(var\(--s\)\); \}/, 'in from the left to the same slot, the 78svh it went up given back');
   // (the climb then set off at once, ease-out, so the card is away before the kicker under it has risen)
   assert.match(css, /@keyframes rig-climb \{ 0% \{ transform: none; animation-timing-function: cubic-bezier\(0\.2, 0\.6, 0\.4, 1\); \} 15% \{ transform: scale\(var\(--s\)\); animation-timing-function: cubic-bezier\(0\.45, 0, 0\.3, 1\); \} to \{ transform: translate\(var\(--dx\), var\(--dy\)\) scale\(var\(--s\)\); \} \}/);
-  assert.match(css, /@media \(prefers-reduced-motion: no-preference\) and \(min-width: 1100px\), \(prefers-reduced-motion: no-preference\) and \(min-width: 1024px\) and \(max-height: 699px\) \{\n  \.rig \{ animation-name: rig-climb; \}\n\}/, 'on the desktop flight only, never with reduced motion');
+  assert.match(css, /@media \(prefers-reduced-motion: no-preference\) and \(min-width: 1100px\), \(prefers-reduced-motion: no-preference\) and \(min-width: 1024px\) and \(max-height: 699px\) \{\n  \.rig \{ animation-name: rig-climb; \}\n  \.rig \.slot \{ animation-name: none; \}\n\}/, 'on the desktop flight only, never with reduced motion');
 });
 
 test('on a tall desktop the headline hands over to the plane: the kicker and h1 fade out before the plane\'s lane reaches them, the climb starts with the first scroll', () => {
@@ -250,11 +250,16 @@ test('on a phone the dark signs are a little more opaque, so the white card on i
   assert.match(css, /\.sign\.light \{\s*background: rgba\(250, 247, 242, 0\.92\);/, 'the light signs keep their own glass');
 });
 
-test('on a phone the card on its tow line goes once the hero has gone, so it never shows between or through the signs (WEB-8)', () => {
+test('where the plane stands over the words, it and its card go up with them (S4); the card is gone before the plane flies in again, so it never shows between or through the signs (WEB-8)', () => {
   const css = read('home.css');
-  assert.match(css, /\.rig \.banner \{ --tl: --hero; --r0: exit 30%; --r1: exit 50%; \}/, "on the hero's way out");
-  const phone = css.match(/@media \(prefers-reduced-motion: no-preference\) and \(max-width: 759px\) \{([^}]*\})\s*\}/);
-  assert.ok(phone && /\.rig \.banner \{ animation-name: card-away; \}/.test(phone[1]), 'phones only, and never with reduced motion');
+  assert.match(css, /\.rig \.banner \{ --tl: --hero; --r0: exit 64%; --r1: exit 80%; \}/, 'once it is off the screen');
+  const over = css.match(/@media \(prefers-reduced-motion: no-preference\) and \(max-width: 1023px\), \(prefers-reduced-motion: no-preference\) and \(max-width: 1099px\) and \(min-height: 700px\) \{([^}]*\})\s*\}/);
+  assert.ok(over && /\.rig \.banner \{ animation-name: card-away; \}/.test(over[1]), 'on every screen with the centred layout, and never with reduced motion');
+  const tablet = /@media \(max-width: 1023px\), \(max-width: 1099px\) and \(min-height: 700px\) \{([\s\S]*?)\n\}/g;
+  assert.ok([...css.matchAll(tablet)].some((m) => /\n  \.rig \{ left: calc\(50% - var\(--w\) \/ 2\);/.test(m[1]) && /\n  \.sky-hero \.say \{ z-index: 4; \}/.test(m[1])), 'the last of the words pass in front of the plane (its z-index is 3)');
+  assert.match(css, /@media \(max-width: 1023px\), \(max-width: 1099px\) and \(min-height: 700px\) \{\s*\.rig \{ --r0: cover 100svh; --r1: cover 178svh; \}\s*\}/, 'from the first px of scroll');
+  assert.match(css, /@keyframes page-away \{ to \{ transform: translateY\(-78svh\); \} \}/, 'as far up as the scroll goes: 78 of 78');
+  assert.match(css, /\.rig \.slot \{ --tl: --hero; --r0: exit 88%; --r1: exit 118%; \}/, 'and in again after the card has gone');
   assert.match(css, /@keyframes card-away \{ to \{ opacity: 0; visibility: hidden; \} \}/, 'hidden at the end, so its buttons leave the Tab order too');
   assert.match(css, /\.sda-fallback :is\([^)]*\.rig \.banner/, 'the Firefox fallback drives it');
 });
@@ -291,7 +296,7 @@ test('a short laptop (under 700 px tall) lays the first screen in two columns, a
   assert.match(short[1], /\[data-ink='light'\] \.cl\.w-golden\.hero-cloud \{ --om: 0; \}/, 'behind white words the moonlit cloud fades out early');
   assert.match(css, /@media \(max-height: 699px\) and \(min-width: 760px\) and \(max-width: 1023px\) \{[^@]*body \{ --wheel-x: calc\(4vw \+ 0\.547 \* var\(--w\) \* var\(--s\)\); \}\s*\.rig \{ --dx: 0px; \}/, 'narrower, the plane keeps to the left, the runway under its wheels');
   // seo-1's breakpoint: a 1093 px wide laptop (1366 x 768 at 125 %) is a desktop, not a tablet
-  for (const m of css.matchAll(/@media ([^{]*1099px[^{]*)\{/g)) assert.equal(m[1].trim(), '(max-width: 1023px), (max-width: 1099px) and (min-height: 700px)', 'every tablet rule leaves out short screens from 1024 px');
+  for (const m of css.matchAll(/@media ([^{]*1099px[^{]*)\{/g)) assert.equal(m[1].trim().replaceAll('(prefers-reduced-motion: no-preference) and ', ''), '(max-width: 1023px), (max-width: 1099px) and (min-height: 700px)', 'every tablet rule leaves out short screens from 1024 px');
   assert.match(css, /@media \(min-width: 1100px\), \(min-width: 1024px\) and \(max-height: 699px\) \{\n  body \{ --col: min\(680px, 46vw\);/);
 });
 
