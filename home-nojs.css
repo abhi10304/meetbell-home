@@ -28,5 +28,5 @@ html:not(.ready) .world > :not(.golden, .sky-light), html:not(.ready) .world.fro
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .rig .bob { animation: bob 7s ease-in-out infinite; }
+  .rig .bob { animation: bob 4.8s ease-in-out; }
 }

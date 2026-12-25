@@ -369,7 +369,7 @@ test('the hero paints cheaply: one baked plane picture to start, no filter or bl
   assert.doesNotMatch(css, /mix-blend-mode/, 'no blend mode on the home');
   assert.doesNotMatch(css, /filter:/, 'no filter on the home, not even a backdrop blur behind the signs (a render pass of the moving world for each, every frame)');
   assert.doesNotMatch(css, /^\s*\.rig \.bob \{[^}]*animation/m, 'the bob never runs during the first paint');
-  assert.match(css, /\.ready \.rig \.bob \{ animation: bob/);
+  assert.match(css, /\.ready \.rig \.bob\.moving \{ animation: bob/);
   assert.match(css, /\.ready \.cl\.hero-cloud, \.ready \.cl\.hero-far \{ background-image: url\(img\/sky\/golden-whole\.webp\)/);
   // (one exception: from 18 to 26 December the first plane is the Christmas one from the first paint, WEB-17, in place of
   // the golden plane, never beside it)

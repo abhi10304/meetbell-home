@@ -580,9 +580,9 @@ footer .row { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: sp
   .sky.night { --tl: --dusk; --r0: cover 55%; --r1: cover 100%; }
   .ground-show { animation-name: fade-in; --tl: --deck; --r0: cover 50%; --r1: cover 62%; }
   .rig .rcard::after { animation: shade linear both; animation-timeline: --hero; animation-range: exit 0% exit 18%; }
-  .ready .rig .bob { animation: bob 7s ease-in-out infinite; }
+  .ready .rig .bob.moving { animation: bob 4.8s ease-in-out; }
   .sky-hero :is(.btn, .alt, .send-btn).nudge { animation: nudge 1.2s ease-in-out 2; }
-  .runway .rabbit { animation: rabbit 0.5s linear infinite; animation-delay: calc(var(--i) * 70ms); }
+  .runway.moving .rabbit { animation: rabbit 0.5s linear 8; animation-delay: calc(var(--i) * 70ms); }
   .sign { animation: sign-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
 }
 @media (prefers-reduced-motion: no-preference) and (min-width: 1100px), (prefers-reduced-motion: no-preference) and (min-width: 1024px) and (max-height: 699px) {

@@ -252,6 +252,28 @@
       raf = root.requestAnimationFrame(frame);
     }
     if (swing || fallback) root.addEventListener('scroll', onScroll, { passive: true });
+
+    // the plane's drift and the runway's running lights: one short round each time the visitor moves on, then rest
+    if (!reduce.matches) {
+      const drift = round(doc.querySelector('.rig .bob'));
+      const lights = round(doc.querySelector('.runway'));
+      drift();
+      root.addEventListener('scroll', () => {
+        drift();
+        lights();
+      }, { passive: true });
+    }
+  }
+
+  // Nothing on the page moves by itself for more than five seconds (WCAG 2.2.2): the returned function starts one round
+  // of `el`'s own animation (home.css: .moving, under 5 s), and nothing while a round is on. The round ends with the
+  // animation of `el`, or of its last child.
+  function round(el) {
+    if (!el) return () => {};
+    el.addEventListener('animationend', (e) => {
+      if (e.target === el || e.target === el.lastElementChild) el.classList.remove('moving');
+    });
+    return () => el.classList.add('moving');
   }
 
   // The flight clips (WEB-10, muted): each plays while at least half of it is in view and pauses when it leaves, so
@@ -359,5 +381,5 @@
     })();
   }
 
-  return { timeText, point, progress, swingStep, SPRING, urlsOf, layOut, watchClips, posterNear, shareSend, festive, afterRender, start };
+  return { timeText, point, progress, swingStep, SPRING, urlsOf, layOut, watchClips, posterNear, shareSend, festive, afterRender, round, start };
 });

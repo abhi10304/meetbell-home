@@ -740,11 +740,12 @@ footer .row { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: sp
   .sky.dusk { --tl: --deck; --r0: cover 44%; --r1: cover 56%; }
   .sky.night { --tl: --dusk; --r0: cover 55%; --r1: cover 100%; }
   .ground-show { animation-name: fade-in; --tl: --deck; --r0: cover 50%; --r1: cover 62%; }
-  /* the time-based ones: the plane's drift and nod (the app's), the runway's flashers */
+  /* the time-based ones: the plane's drift and nod (the app's), the runway's flashers. Each is one round under 5 s,
+     started when the visitor moves on (home.js, round), so nothing keeps moving beside the words (WCAG 2.2.2) */
   .rig .rcard::after { animation: shade linear both; animation-timeline: --hero; animation-range: exit 0% exit 18%; }
-  .ready .rig .bob { animation: bob 7s ease-in-out infinite; }
+  .ready .rig .bob.moving { animation: bob 4.8s ease-in-out; }
   .sky-hero :is(.btn, .alt, .send-btn).nudge { animation: nudge 1.2s ease-in-out 2; }
-  .runway .rabbit { animation: rabbit 0.5s linear infinite; animation-delay: calc(var(--i) * 70ms); }
+  .runway.moving .rabbit { animation: rabbit 0.5s linear 8; animation-delay: calc(var(--i) * 70ms); }
   /* signs rise into place as they come in: transform only, so the words stay whole and readable */
   .sign { animation: sign-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
 }

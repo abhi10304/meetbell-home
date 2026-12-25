@@ -748,3 +748,31 @@ test('S-9: the hero card has 1.2.0\'s stage words and Snooze chevron inside next
     assert.doesNotMatch(built, /Get ready · |class="chev"/, 'not live yet: the 1.1.4 card stays');
   }
 });
+
+test('nothing on the home moves by itself for more than five seconds (WCAG 2.2.2): one round a scroll, then rest', () => {
+  const css = read('_src/home.css');
+  assert.doesNotMatch(css + read('_src/home-nojs.css'), /animation[^;]*\binfinite\b/, 'no endless animation');
+  const [, bob] = css.match(/\.ready \.rig \.bob\.moving \{ animation: bob ([\d.]+)s ease-in-out; \}/);
+  assert.ok(Number(bob) < 5, `the drift is ${bob} s`);
+  const [, one, times, step] = css.match(/\.runway\.moving \.rabbit \{ animation: rabbit ([\d.]+)s linear (\d+); animation-delay: calc\(var\(--i\) \* (\d+)ms\); \}/);
+  assert.ok(one * times + (5 * step) / 1000 < 5, 'the lights run under five seconds, the last one\'s start included');
+
+  // the round: a second start while it runs does nothing, the last child's end closes it, an earlier child's does not
+  let ended;
+  const classes = new Set();
+  const last = {};
+  const el = { lastElementChild: last, addEventListener: (n, fn) => n === 'animationend' && (ended = fn), classList: { add: (c) => classes.add(c), remove: (c) => classes.delete(c) } };
+  const go = Home.round(el);
+  assert.equal(classes.size, 0, 'nothing before the first start');
+  go();
+  go();
+  assert.deepEqual([...classes], ['moving']);
+  ended({ target: {} });
+  assert.equal(classes.size, 1, 'the first light\'s end is not the round\'s');
+  ended({ target: last });
+  assert.equal(classes.size, 0);
+  go();
+  ended({ target: el });
+  assert.equal(classes.size, 0, 'the element\'s own animation ends it too');
+  assert.doesNotThrow(Home.round(null), 'a page without the plane');
+});

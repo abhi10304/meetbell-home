@@ -35,7 +35,7 @@ test('without script the flight looks as it does with script: a no-script styles
   assert.match(nojs, /html:not\(\.ready\) \.world > :not\(\.golden, \.sky-light\), html:not\(\.ready\) \.world\.front \{ display: block; \}/, 'the layers home.css keeps off until .ready');
   assert.match(css, /html:not\(\.ready\) \.world > :not\(\.golden, \.sky-light\), html:not\(\.ready\) \.world\.front \{ display: none; \}/, 'which a visitor with script still gets for the first paint');
   assert.match(nojs, /@media \(max-width: 759px\) \{\s*html:not\(\.ready\) \.world > :is\(\.cl\.hero-far, \.cl\.g-far2, \.cl\.d-high2, \.cl\.n-far2, \.g-mid\) \{ display: none; \}/, 'a phone shows fewer, as with script');
-  assert.match(nojs, /@media \(prefers-reduced-motion: no-preference\) \{\s*\.rig \.bob \{ animation: bob 7s ease-in-out infinite; \}/, 'the drift, not with reduced motion');
+  assert.match(nojs, /@media \(prefers-reduced-motion: no-preference\) \{\s*\.rig \.bob \{ animation: bob 4\.8s ease-in-out; \}/, 'one drift, under five seconds, not with reduced motion');
   assert.match(nojs, /@media \(prefers-reduced-motion: no-preference\) and \(forced-colors: none\) \{\s*html:not\(\.ready\) \.deck-line \{ display: block; \}/, 'the white-out line with the veil, never where home.css hides both');
   assert.deepEqual(read('home-nojs.css').match(/\/\*[\s\S]*?\*\//g), ['/* Built by _tools/build-site.js from _src/home-nojs.css, its comments left out: edit that, not this file. */']);
 });
