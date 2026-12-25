@@ -1296,7 +1296,7 @@ Outlook reminder not popping up,
 New Outlook reminders not working and
 calendar notifications on Windows.
 
-## If it still asks, and the app is Meetbell
+## If it still asks for approval
 
 [Picture: The Calendars window: connect a calendar by typing its e-mail address]
 
