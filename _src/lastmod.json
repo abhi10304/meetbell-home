@@ -13,7 +13,7 @@
   },
   "best-meeting-reminder-apps.html": {
     "date": "2026-12-25",
-    "text": "fe1cd60077e8c3a3"
+    "text": "ac84ae3af0001141"
   },
   "changelog.html": {
     "date": "2026-12-07",
@@ -28,8 +28,8 @@
     "text": "b28665c001968db3"
   },
   "faq.html": {
-    "date": "2026-12-11",
-    "text": "b3e0707a0071685c"
+    "date": "2026-12-25",
+    "text": "b2d6ba8e561f16c3"
   },
   "features.html": {
     "date": "2026-12-21",
@@ -64,24 +64,28 @@
     "text": "ef7a9e26cc82e5e2"
   },
   "guides.html": {
-    "date": "2026-12-07",
-    "text": "2ffc0cbcf4381706"
+    "date": "2026-12-25",
+    "text": "8b62054f8d2f8b0e"
   },
   "index.html": {
     "date": "2026-12-21",
     "text": "7532ad61717aed9d"
   },
   "meetbell-vs-ahem.html": {
-    "date": "2026-12-07",
-    "text": "7747b4865c2af6b4"
+    "date": "2026-12-25",
+    "text": "8081fe128f4c4393"
   },
   "meetbell-vs-in-your-face.html": {
-    "date": "2026-12-07",
-    "text": "46e480743be4b3a9"
+    "date": "2026-12-25",
+    "text": "959604ff1b9e53c0"
+  },
+  "meetbell-vs-meeting-ringer.html": {
+    "date": "2026-12-25",
+    "text": "5b6a4e2e18eebe56"
   },
   "meeting-reminder-app-mac.html": {
-    "date": "2026-12-07",
-    "text": "570cc496efc5c462"
+    "date": "2026-12-25",
+    "text": "e749e305bd72c9ab"
   },
   "meeting-reminder-app-windows.html": {
     "date": "2026-12-14",
@@ -90,6 +94,10 @@
   "meetingbar-for-windows.html": {
     "date": "2026-12-25",
     "text": "5d307578155ff860"
+  },
+  "need-admin-approval-calendar.html": {
+    "date": "2026-12-25",
+    "text": "ae578a7f00c21486"
   },
   "never-miss-a-zoom-meeting.html": {
     "date": "2026-12-07",
@@ -104,8 +112,8 @@
     "text": "05f78b7d96eb9d83"
   },
   "outlook-reminders-not-showing.html": {
-    "date": "2026-12-07",
-    "text": "8702a50481227f11"
+    "date": "2026-12-25",
+    "text": "145cf219af9fe5d4"
   },
   "press.html": {
     "date": "2026-12-14",
@@ -114,5 +122,9 @@
   "privacy.html": {
     "date": "2026-12-21",
     "text": "1cd6246ba2f1c79c"
+  },
+  "windows-calendar-notifications.html": {
+    "date": "2026-12-25",
+    "text": "3c5ed0e902fac932"
   }
 }

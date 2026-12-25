@@ -293,6 +293,14 @@ Microsoft StoreMac App Store
 
 ## The basics
 
+**What is Meetbell?**
+
+Meetbell is a free meeting reminder app for Windows and Mac: before each meeting a small airliner flies across your screen, towing a card with Join, Snooze and Running late. It is free, needs no account and works with the calendars you already use.
+
+**Why did I miss a meeting reminder in Outlook or Windows?**
+
+The usual reasons: the meeting has no reminder set, the app's notifications are off, or Do not disturb held the banner back. Fixes: Outlook reminder not popping up and calendar notifications on Windows.
+
 **Is Meetbell free?**
 
 Yes, on both stores. There are no in-app purchases, no subscription and no account.
@@ -333,7 +341,7 @@ Yes. Meetbell finds the meeting link in your calendar event. Join now opens Team
 
 **My company's Outlook says "Need admin approval". Now what?**
 
-Many companies let only IT allow apps that read calendars. Press Request approval on Microsoft's page, or send IT the ready-made message from the Calendars window; one approval covers everyone, and IT can read what Meetbell asks for. If Outlook (classic) is set up on your Windows PC, Meetbell can also read your calendar from Outlook itself, with no sign-in.
+Many companies let only IT allow apps that read calendars. Press Request approval on Microsoft's page, or send IT the ready-made message from the Calendars window; one approval covers everyone, and IT can read what Meetbell asks for. If Outlook (classic) is set up on your Windows PC, Meetbell can also read your calendar from Outlook itself, with no sign-in. What the message means, and what to send IT.
 
 **Can I get reminders for meetings that aren't in a calendar?**
 
@@ -684,7 +692,7 @@ The rest is on the features page.
 ## More
 
 On Windows too: Meetbell for Windows. Looking at other reminder
-apps? MeetingBar and the apps people compare it with. Questions: the FAQ.
+apps? MeetingBar and the apps people compare it with. Questions: the FAQ. Outlook's own reminders on a Mac: Outlook for Mac reminders not showing.
 
 Get it from the Mac App Store
 All downloads
@@ -1186,6 +1194,14 @@ Show Event Reminders, the Notification Center style, macOS notifications that st
 
 Calendar notifications, the Reminder style, reminders while new Outlook is closed, and banners that vanish.
 
+### Calendar notifications not showing on Windows
+
+App notifications, Do not disturb, priority apps and how long banners stay.
+
+### "Need admin approval" for your work calendar
+
+What it means, how to ask IT, and a message you can send.
+
 ### A reminder before every Teams meeting
 
 From Outlook (classic) with no sign-in, or Microsoft 365; Join opens the Teams app.
@@ -1232,12 +1248,77 @@ What each built-in reminder does when you are busy, focused or sharing your scre
 
 A see-through reminder over the whole screen, or a plane across the top: price, calendars and privacy.
 
+### Meetbell vs Meeting Ringer
+
+A call that rings until you answer, or a plane that flies past: price, calendars and platforms.
+
 ### Meetbell vs In Your Face
 
 A screen blocker on your computer, phone and watch, or a free plane with Join: price, calendars and privacy.
 
 Get Meetbell, free
 See every feature
+
+---
+
+# "Need admin approval" when you connect your work calendar
+
+Address: https://meetbell.accessisight.com/need-admin-approval-calendar.html
+
+Updated 25 December 2026 · by Abhishek Johri, who makes Meetbell
+
+Short answer: the message comes from Microsoft, not from the app: your company's settings let only
+an administrator allow it. Press Request approval if Microsoft offers it, or send IT a short
+message naming the app and what it reads. Only your IT team can approve it.
+
+## Why you see it
+
+Before an app can read your company's data, someone must grant it permission. Microsoft's default lets users
+grant permissions that don't need an administrator, but your organization can limit or turn that off, and then
+the sign-in shows Need admin approval instead of the usual consent screen.
+
+## 1. Ask for approval
+
+If your company uses Microsoft's admin consent workflow, the screen has a Request approval
+button: your administrator gets the request and can approve it for you. If there is no button, write to your IT
+helpdesk yourself.
+
+## 2. A message you can send to IT
+
+Could you approve [the app's name] for me? Microsoft shows "Need admin approval" when I sign in. It asks to read
+my calendar. Its maker describes the permissions it needs here: [link to the app's page for IT]. Please tell me
+if our policy does not allow it.
+
+## 3. Meanwhile, fix the reminders you already have
+
+Outlook and Windows have their own reminders, which need no new app:
+Outlook reminder not popping up,
+New Outlook reminders not working and
+calendar notifications on Windows.
+
+## If it still asks, and the app is Meetbell
+
+[Picture: The Calendars window: connect a calendar by typing its e-mail address]
+
+Meetbell (free, Windows and Mac) asks for the delegated Microsoft Graph permission Calendars.Read
+(read only), with openid, profile, email and offline_access. It has no server of its own and reads the calendar
+from your computer. Its Calendars window writes a ready-made message with the approval link; one approval covers
+everyone in your organization. Your IT team can read Meetbell for IT administrators.
+
+If Outlook (classic) is set up on your Windows PC, Meetbell can also read your calendar from Outlook itself, with
+no sign-in. Your organization's policies still apply: if your company does not allow tools like this, don't use
+one, and ask IT first when unsure.
+
+Microsoft StoreMac App Store
+
+## Sources
+
+Microsoft's page, checked on 25 December 2026:
+
+- Microsoft Learn, Configure how users consent to applications
+
+Get Meetbell, free
+For IT administrators
 
 ---
 
@@ -1520,7 +1601,7 @@ More guides
 
 Address: https://meetbell.accessisight.com/outlook-reminders-not-showing.html
 
-Updated 7 December 2026 · by Abhishek Johri, who makes Meetbell
+Updated 25 December 2026 · by Abhishek Johri, who makes Meetbell
 
 Short answer: first check the meeting has a reminder. In classic Outlook, turn on
 File › Options › Advanced › Show reminders on top of other windows. In the new Outlook, turn
@@ -1613,6 +1694,8 @@ duplicate your display, play a game or use an app full screen, and for the first
 
 - Banners gone too fast? Settings › Accessibility › Visual effects › Dismiss notifications after this amount of time keeps them up longer.
 
+Other calendar apps too: calendar notifications not showing on Windows.
+
 ## 7. Teams: a status of Do not disturb
 
 Microsoft notes that a Teams status of Do not disturb can stop Outlook's notifications, so set
@@ -1652,6 +1735,81 @@ Each Microsoft page checked on 23 November 2026:
 - Microsoft Support, Make Windows easier to hear (how long notifications stay)
 
 - Microsoft Support, Manage notifications in Microsoft Teams
+
+Get Meetbell, free
+More guides
+
+---
+
+# Calendar notifications not showing on Windows 11 or 10
+
+Address: https://meetbell.accessisight.com/windows-calendar-notifications.html
+
+Updated 25 December 2026 · by Abhishek Johri, who makes Meetbell
+
+Short answer: open Settings › System › Notifications, check that notifications
+are on for Windows and for your calendar app, then turn off Do not disturb or add the app to the
+priority notifications. Windows 10 calls the page Notifications & actions.
+
+## 1. Turn notifications on, for Windows and for the app
+
+- Open Start › Settings › System › Notifications (Windows 10: Notifications & actions).
+
+- Check the Notifications switch at the top is on (Windows 10: Get notifications from apps and other senders).
+
+- Under the list of apps, choose your calendar app (Outlook, Teams or your browser) and turn on its banners and sound.
+
+## 2. Do not disturb holds banners back
+
+With Do not disturb on, Windows 11 sends most banners straight to the notification center. Open the notification
+center and switch the bell icon off, or look at Turn on do not disturb automatically in the
+Notifications settings: Windows can turn it on at set times, when you duplicate your display, play a game, use an
+app full screen, or for the first hour after a feature update.
+
+## 3. Let reminders through anyway
+
+Under Set priority notifications, allow Calls and reminders, and use
+Add apps to let your calendar app through while Do not disturb is on. In an app's own
+notification settings you can also set its priority to Top, High or Normal.
+
+## 4. Banners that disappear before you read them
+
+Windows takes a banner away after a few seconds. Keep them longer in Settings › Accessibility › Visual
+effects › Dismiss notifications after this amount of time. A banner you missed waits in the notification
+center.
+
+## 5. The app's own settings
+
+The calendar app has to ask for the notification first. In classic Outlook, New Outlook and Teams the switches are
+different: see Outlook reminder not popping up,
+New Outlook reminders not working and
+Teams meeting reminders. A calendar in a browser tab, such as
+Google Calendar, notifies only while the tab is open
+(Google Calendar reminders on the desktop).
+
+## If banners still slip by
+
+[Picture: A plane flies across a document towing a reminder for a Teams meeting, with Join now, Snooze and Running late]
+
+A reminder that crosses your screen is harder to miss than a banner in the corner. Meetbell (free, Windows and Mac)
+flies a small plane across the top of your screen a few minutes before each meeting, towing its name and a
+Join now button. It is not a Windows notification, so banner settings don't hide it. While Do not
+disturb is on it comes small and quiet in a corner, except the final call and VIP meetings, which still fly big.
+On a call or while presenting it comes small and silent.
+
+It reads your calendar itself (Outlook (classic) on the same PC with no sign-in, Microsoft 365, Google's private
+calendar address, iCloud, CalDAV or an .ics link); it does not read Windows notifications. More:
+Meetbell, the meeting reminder app for Windows.
+
+Microsoft StoreMac App Store
+
+## Sources
+
+Microsoft's pages, checked on 25 December 2026:
+
+- Microsoft Support, Notifications and Do Not Disturb in Windows
+
+- Microsoft Support, Make Windows easier to hear (how long notifications stay)
 
 Get Meetbell, free
 More guides
@@ -1768,6 +1926,8 @@ Calendars: an .ics link or iCloud (one calendar free); Google and Outlook later.
 Best for: Mac users who want a playful reminder with a character.
 
 ## Meeting Ringer
+
+Meetbell vs Meeting Ringer, side by side.
 
 What it is: a reminder that rings like an incoming call until you join. Price:
 free for personal addresses; $12 a year for work domains after a 14-day trial (free during its public beta). Platforms: Mac, Windows, Linux, iPhone, Android.
@@ -2013,7 +2173,7 @@ Compare with Windows' own reminders
 
 Address: https://meetbell.accessisight.com/meetbell-vs-ahem.html
 
-Updated 7 December 2026 · by Abhishek Johri, who makes Meetbell
+Updated 25 December 2026 · by Abhishek Johri, who makes Meetbell
 
 Ahem! ($12.99 once) covers your whole screen with a see-through reminder before each
 meeting; Meetbell (free) flies a plane towing a card with Join across the top and leaves the rest
@@ -2021,7 +2181,7 @@ of your screen to you. Both run on Windows and Mac and keep your calendar on you
 
 I make Meetbell, so read what I say about it with that in mind. What this page says about Ahem! comes from its own page, read on 6 December 2026 (links under Sources).
 
-The question here: Ahem! or Meetbell, which reminder suits you? The other comparisons: The best meeting reminder apps · Full-screen reminder apps for Windows · MeetingBar for Windows · Meetbell vs Windows, Outlook and Teams · Meetbell vs In Your Face.
+The question here: Ahem! or Meetbell, which reminder suits you? The other comparisons: The best meeting reminder apps · Full-screen reminder apps for Windows · MeetingBar for Windows · Meetbell vs Windows, Outlook and Teams · Meetbell vs Meeting Ringer · Meetbell vs In Your Face.
 
 [Picture: A plane flies across a document towing a reminder for a Teams meeting, with Join now, Snooze and Running late]
 
@@ -2087,7 +2247,7 @@ See every feature
 
 Address: https://meetbell.accessisight.com/meetbell-vs-in-your-face.html
 
-Updated 7 December 2026 · by Abhishek Johri, who makes Meetbell
+Updated 25 December 2026 · by Abhishek Johri, who makes Meetbell
 
 In Your Face ($3.99 a month, $24.99 a year or $69 once) blocks your whole screen before each meeting;
 Meetbell (free) flies a plane towing a card with Join across the top and leaves the rest of your
@@ -2095,7 +2255,7 @@ screen to you. Both read Google and Microsoft calendars on Windows and Mac. (I m
 
 I make Meetbell, so read what I say about it with that in mind. What this page says about In Your Face comes from its own pages and its App Store listing, read on 6 December 2026 (links under Sources).
 
-The question here: In Your Face or Meetbell, which reminder suits you? The other comparisons: The best meeting reminder apps · Full-screen reminder apps for Windows · MeetingBar for Windows · Meetbell vs Windows, Outlook and Teams · Meetbell vs Ahem!.
+The question here: In Your Face or Meetbell, which reminder suits you? The other comparisons: The best meeting reminder apps · Full-screen reminder apps for Windows · MeetingBar for Windows · Meetbell vs Windows, Outlook and Teams · Meetbell vs Meeting Ringer · Meetbell vs Ahem!.
 
 [Picture: A plane flies across a document towing a reminder for a Teams meeting, with Join now, Snooze and Running late]
 
@@ -2154,6 +2314,79 @@ In Your Face's own pages and listing, read on 6 December 2026:
 - Ratings: its Mac App Store listing
 
 - Windows version: its Microsoft Store listing
+
+Get Meetbell, free
+See every feature
+
+---
+
+# Meetbell vs Meeting Ringer
+
+Address: https://meetbell.accessisight.com/meetbell-vs-meeting-ringer.html
+
+Updated 25 December 2026 · by Abhishek Johri, who makes Meetbell
+
+Meeting Ringer rings like an incoming phone call until you answer it; Meetbell
+(free) flies a plane towing a card with Join across the top of your screen and then leaves. Meeting Ringer also
+runs on Linux, iPhone and Android; Meetbell is for Windows and Mac. (I make Meetbell.)
+
+I make Meetbell, so read what I say about it with that in mind. What this page says about Meeting Ringer comes from its own site, read on 25 December 2026 (link under Sources).
+
+The question here: Meeting Ringer or Meetbell, which reminder suits you? The other comparisons: The best meeting reminder apps · Full-screen reminder apps for Windows · MeetingBar for Windows · Meetbell vs Windows, Outlook and Teams · Meetbell vs Ahem! · Meetbell vs In Your Face.
+
+[Picture: A plane flies across a document towing a reminder for a Teams meeting, with Join now, Snooze and Running late]
+
+## Where Meeting Ringer is better
+
+- It does not let go. Its page says it "rings until you click Join" and breaks through Focus and Do Not Disturb.
+
+- Linux, iPhone and Android. Meetbell is for Windows and Mac only.
+
+- Sound first. If you are away from the screen, a ringing call is heard where a plane is only seen.
+
+## Where Meetbell is better
+
+- Free for work calendars too. Meetbell costs nothing on both stores. Meeting Ringer's page says it is free for personal e-mail addresses and, after its public beta, $1 a month ($12 a year) for work domains.
+
+- More calendars. Besides Google and Microsoft 365, Meetbell reads Outlook (classic) on the same PC with no sign-in, iCloud, Fastmail, Yahoo, Zoho, Nextcloud and any CalDAV or .ics calendar.
+
+- Quiet when you are busy. On Windows, Meetbell notices calls and presentations and then comes small and silent in a corner, hidden from the screen share.
+
+- More ways to answer. The card has Join now, Snooze and Running late, which drafts a "running 5 minutes late" note to the organizer for you to send.
+
+- 24 languages, including Hindi, Tamil, Bengali, Arabic and Urdu.
+
+## At a glance
+
+|
+
+| App | How it reminds you | Price | Platforms | Calendars
+
+| Meetbell | A plane flies across the top of the screen towing a card with Join now, Snooze and Running late; 5 and 1 minutes before by default | Free | Windows, Mac | Microsoft 365, Outlook (classic) on the PC, Google (private address), iCloud, CalDAV services, .ics links
+
+| Meeting Ringer | An incoming-call screen that rings until you click Join, Snooze or Dismiss | Free for personal addresses; $1 a month, billed $12 a year, for work domains (free during its public beta) | Mac, Windows, Linux, iPhone, Android | Google Calendar, Outlook / Microsoft 365; iCloud "in active development"
+
+Both say your calendar is read on your own computer: Meeting Ringer's page says "Schedule parsed locally; zero
+events uploaded"; Meetbell has no server of its own and no account (privacy policy).
+
+[Picture: A plane flies across a document towing a reminder for a Teams meeting, with Join now, Snooze and Running late]
+
+Microsoft StoreMac App Store
+
+## Which one fits you
+
+- You miss meetings unless something keeps ringing, or you need your phone: Meeting Ringer.
+
+- You want to keep working, pay nothing, or your calendar is classic Outlook, CalDAV or a link: Meetbell.
+
+Every feature: Meetbell's features. Fixing a reminder that never appears:
+Outlook reminder not popping up.
+
+## Sources
+
+Meeting Ringer's own site, read on 25 December 2026:
+
+- Meeting Ringer: meetingringer-site.pages.dev (price, platforms, calendars, how it reminds, privacy)
 
 Get Meetbell, free
 See every feature

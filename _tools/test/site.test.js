@@ -539,7 +539,9 @@ test('the roundup: the disclosure comes first, every row is dated the day its pa
   assert.ok(disclosure > 0 && disclosure < leadEnd && disclosure < main.indexOf('<h2'), 'the disclosure in the lead (its last words), before the first section');
   const rows = [...pick(main, /<h2 id="table">[\s\S]*?<tbody>([\s\S]*?)<\/tbody>/).matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map((m) => m[1]);
   assert.ok(rows.length >= 10, `${rows.length} apps`);
-  for (const r of rows) assert.ok(r.includes(`<td data-th="Checked"><time datetime="${B.checkedFor(CONFIG, p)}">`), `every row is dated: ${B.htmlToText(r).slice(0, 40)}`);
+  // a row re-read on a later day than the rest carries its own app's date (config.rivals.<id>.checked)
+  const own = (r) => Object.values(CONFIG.rivals).find((c) => B.htmlToText(r).startsWith(c.name) && c.checked > B.checkedFor(CONFIG, p));
+  for (const r of rows) assert.ok(r.includes(`<td data-th="Checked"><time datetime="${own(r) ? own(r).checked : B.checkedFor(CONFIG, p)}">`), `every row is dated: ${B.htmlToText(r).slice(0, 40)}`);
   assert.match(main, /<h2 id="where-others-win">/, 'where other apps do better');
   for (const w of ['whole screen', 'iPhone', 'open', 'ratings', 'Linux']) assert.ok(B.htmlToText(pick(main, /<h2 id="where-others-win">[\s\S]*?<ul>([\s\S]*?)<\/ul>/)).includes(w), `others win on: ${w}`);
   for (const link of ['meeting-reminder-app-windows.html', 'meeting-reminder-app-mac.html', 'meetingbar-for-windows.html', 'full-screen-meeting-reminder-windows.html']) assert.ok(main.includes(`href="${link}"`), `links ${link}`);
@@ -999,4 +1001,21 @@ test('L-8: the policy templates offered for download name the new Outlook\'s val
 test('no comparison says Meeting Ringer lacks Outlook', () => {
   assert.match(CONFIG.rivals.meetingringer.calendars, /^Google Calendar, Outlook \/ Microsoft 365;/);
   for (const p of PAGES) assert.doesNotMatch(B.htmlToText(html[p]), /Outlook (and iCloud )?\(?"?in active development|Outlook and iCloud "in active/i, p);
+});
+
+test('robots.txt names the AI search crawlers and lets them in', () => {
+  const robots = read('robots.txt');
+  for (const a of ['GPTBot', 'OAI-SearchBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended']) assert.match(robots, new RegExp(`^User-agent: ${a}$`, 'm'), a);
+});
+
+test('every indexable page is linked from at least three other pages', () => {
+  const inbound = Object.fromEntries(indexable.map((p) => [p, new Set()]));
+  for (const from of PAGES) {
+    for (const m of html[from].matchAll(/<a [^>]*href="([^"#?]+)/g)) {
+      const to = m[1].replace(CONFIG.siteUrl, '').replace(/^\.\//, '') || 'index.html';
+      if (to !== from && inbound[to]) inbound[to].add(from);
+    }
+  }
+  const lonely = indexable.filter((p) => inbound[p].size < 3).map((p) => `${p} (${inbound[p].size})`);
+  assert.deepEqual(lonely, []);
 });
