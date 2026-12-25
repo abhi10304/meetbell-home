@@ -2543,7 +2543,7 @@ See every feature
 
 Address: https://meetbell.accessisight.com/for-it.html
 
-Last updated: 13 December 2026
+Last updated: 25 December 2026
 
 Someone at your organization asked to use Meetbell, a free desktop app for Windows and Mac (Microsoft Store and Mac App
 Store) that flies a small animated reminder across the screen before each meeting,
@@ -2681,6 +2681,8 @@ identifiers and your organization's name before you upload it. Key names are cas
 | HideFromScreenShare | The planes in screen shares: auto (hidden during calls and presentations), always, private (the plane shows, its card names no meeting) or never. On a Mac, to keep meeting titles out of every share, use private
 
 | NeverMiss | Never-miss mode, which dims the screen for a meeting's last call: off, vip or all (1.2.0 and later)
+
+| Plane3D | The 3D plane: on (it flies where the computer is fast enough, and people can't turn it off) or off (the plane's photographs) (1.2.0 and later)
 
 | Widget | The desktop widget on or off
 
