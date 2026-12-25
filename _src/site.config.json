@@ -32,7 +32,8 @@
     "meetingbar-for-windows.html": "2026-12-05",
     "adhd-meeting-reminders.html": "2026-12-05",
     "meetbell-vs-ahem.html": "2026-12-06",
-    "meetbell-vs-in-your-face.html": "2026-12-06"
+    "meetbell-vs-in-your-face.html": "2026-12-06",
+    "meetbell-vs-meeting-ringer.html": "2026-12-25"
   },
   "rivals": {
     "ahem": {
@@ -81,9 +82,9 @@
       "price": "Free for personal addresses; $1 a month, billed $12 a year, for work domains (free during its public beta)",
       "priceShort": "free for personal addresses; $12 a year for work domains",
       "platforms": "Mac, Windows, Linux, iPhone, Android",
-      "calendars": "Google Calendar; Outlook and iCloud \"in active development\"",
-      "calendarsShort": "Google Calendar (Outlook and iCloud \"in active development\")",
-      "checked": "2026-12-05"
+      "calendars": "Google Calendar, Outlook / Microsoft 365; iCloud \"in active development\"",
+      "calendarsShort": "Google Calendar, Outlook / Microsoft 365 (iCloud \"in active development\")",
+      "checked": "2026-12-25"
     },
     "dato": {
       "name": "Dato",
@@ -260,9 +261,15 @@
     "press.html": "dusk",
     "meetbell-vs-ahem.html": "golden",
     "meetbell-vs-in-your-face.html": "dusk",
+    "meetbell-vs-meeting-ringer.html": "golden",
+    "windows-calendar-notifications.html": "night",
+    "need-admin-approval-calendar.html": "dusk",
     "outlook-reminders-not-showing-mac.html": "night"
   },
   "pictures": {
+      "meetbell-vs-meeting-ringer.html": {"src":"img/1-sky-800.webp","srcset":"img/1-sky-800.webp 800w, img/1-sky.webp 1600w","width":1600,"height":900,"alt":"A plane flies across a document towing a reminder for a Teams meeting, with Join now, Snooze and Running late"},
+      "windows-calendar-notifications.html": {"src":"img/1-sky-800.webp","srcset":"img/1-sky-800.webp 800w, img/1-sky.webp 1600w","width":1600,"height":900,"alt":"A plane flies across a document towing a reminder for a Teams meeting, with Join now, Snooze and Running late"},
+      "need-admin-approval-calendar.html": {"src":"img/calendars.webp","width":542,"height":522,"alt":"The Calendars window: connect a calendar by typing its e-mail address"},
       "outlook-reminders-not-showing-mac.html": {
           "src": "img/1-sky-800.webp",
           "srcset": "img/1-sky-800.webp 800w, img/1-sky.webp 1600w",

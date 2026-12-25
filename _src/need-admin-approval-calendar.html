@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Need admin approval for a calendar app: what to do</title>
+    <meta name="description" content="Microsoft shows Need admin approval when your company lets only IT allow an app to read calendars. What it means and how to ask IT properly." />
+    <meta name="article:published" content="2026-12-25" />
+    <link rel="canonical" href="%SITE_URL%need-admin-approval-calendar.html" />
+%HEAD%
+    <script type="application/ld+json">
+%BREADCRUMB_JSONLD%
+    </script>
+    <script type="application/ld+json">
+%ARTICLE_JSONLD%
+    </script>
+  </head>
+  <body>
+    <div class="wrap">
+%HEADER%
+
+      <main id="main" class="doc">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Home</a></li><li><a href="guides.html">Guides</a></li><li><span aria-current="page">Need admin approval</span></li></ol></nav>
+        <h1>"Need admin approval" when you connect your work calendar</h1>
+        <p class="dateline">Updated <time datetime="%MODIFIED%">%MODIFIED_LONG%</time> · by <a href="about.html">Abhishek Johri</a>, who makes Meetbell</p>
+        <p class="lead">
+          <strong>Short answer:</strong> the message comes from Microsoft, not from the app: your company's settings let only
+          an administrator allow it. Press <strong>Request approval</strong> if Microsoft offers it, or send IT a short
+          message naming the app and what it reads. Only your IT team can approve it.
+        </p>
+
+        <h2 id="why">Why you see it</h2>
+        <p>
+          Before an app can read your company's data, someone must grant it permission. Microsoft's default lets users
+          grant permissions that don't need an administrator, but your organization can limit or turn that off, and then
+          the sign-in shows <strong>Need admin approval</strong> instead of the usual consent screen.
+        </p>
+
+        <h2 id="request">1. Ask for approval</h2>
+        <p>
+          If your company uses Microsoft's admin consent workflow, the screen has a <strong>Request approval</strong>
+          button: your administrator gets the request and can approve it for you. If there is no button, write to your IT
+          helpdesk yourself.
+        </p>
+
+        <h2 id="message">2. A message you can send to IT</h2>
+        <p>
+          Could you approve [the app's name] for me? Microsoft shows "Need admin approval" when I sign in. It asks to read
+          my calendar. Its maker describes the permissions it needs here: [link to the app's page for IT]. Please tell me
+          if our policy does not allow it.
+        </p>
+
+        <h2 id="meanwhile">3. Meanwhile, fix the reminders you already have</h2>
+        <p>
+          Outlook and Windows have their own reminders, which need no new app:
+          <a href="outlook-reminders-not-showing.html">Outlook reminder not popping up</a>,
+          <a href="new-outlook-reminders-not-working.html">New Outlook reminders not working</a> and
+          <a href="windows-calendar-notifications.html">calendar notifications on Windows</a>.
+        </p>
+
+        <h2 id="still-missing">If it still asks for approval</h2>
+        <p>
+          Meetbell (free, Windows and Mac) asks for the delegated Microsoft Graph permission <strong>Calendars.Read</strong>
+          (read only), with openid, profile, email and offline_access. It has no server of its own and reads the calendar
+          from your computer. Its Calendars window writes a ready-made message with the approval link; one approval covers
+          everyone in your organization. Your IT team can read <a href="for-it.html">Meetbell for IT administrators</a>.
+        </p>
+        <p>
+          If Outlook (classic) is set up on your Windows PC, Meetbell can also read your calendar from Outlook itself, with
+          no sign-in. Your organization's policies still apply: if your company does not allow tools like this, don't use
+          one, and ask IT first when unsure.
+        </p>
+
+        <h2 id="sources">Sources</h2>
+        <p class="sources">Microsoft's page, checked on <time datetime="2026-12-25">25 December 2026</time>:</p>
+        <ul class="sources">
+          <li>Microsoft Learn, <a href="https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-user-consent" rel="noopener">Configure how users consent to applications</a></li>
+        </ul>
+
+        <div class="cta">
+          <a class="pill" href="download.html">Get Meetbell, free</a>
+          <a class="pill ghost" href="for-it.html">For IT administrators</a>
+        </div>
+      </main>
+
+%FOOTER%
+    </div>
+  </body>
+</html>

@@ -581,7 +581,7 @@ function htmlToMarkdown(html) {
 // for what can be skipped).
 const LLMS_GROUPS = [
   ['Product', /^(index|features|meeting-reminder-app-windows|meeting-reminder-app-mac|download|faq|changelog|about|festivals)\.html$/],
-  ['Guides and fixes', /^(guides|guide-|outlook-|new-outlook-|google-|never-|adhd-)/],
+  ['Guides and fixes', /^(guides|guide-|outlook-|new-outlook-|google-|never-|adhd-|windows-|need-)/],
   ['Comparisons', /^(best-|compare-|meetingbar-|full-screen-|meetbell-vs-)/],
   ['Optional', /./]
 ];
