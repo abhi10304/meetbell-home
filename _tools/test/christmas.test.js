@@ -52,11 +52,11 @@ test('the festivals page shows the Christmas plane, with its size and words', ()
   assert.match(read('festivals.html'), /<img src="img\/sky\/plane-christmas-725\.webp" srcset="[^"]+" sizes="[^"]+" width="1360" height="681" alt="The plane in its Christmas livery[^"]+"/);
 });
 
-// SL-10: the list said "pine green with a gold wreath", the caption "pine green and red": one wording, as the picture.
+// SL-10: the list said "pine green with a gold wreath", the caption "pine green and red": one wording, as the picture (the 3D plane's since 25 Dec 2026).
 test('the festivals page names the Christmas plane\'s colours the same way in its list, picture and caption', () => {
   const html = read('festivals.html');
   const list = html.match(/<li><strong>Christmas:<\/strong> ([^<]+)<\/li>/)[1];
   const alt = html.match(/alt="The plane in its Christmas livery: ([^"]+)"/)[1];
   const caption = html.match(/<figcaption>Christmas, [^<]*<\/figcaption>/)[0];
-  for (const words of [list, alt, caption]) for (const c of ['pine green', 'red', 'gold wreath']) assert.ok(words.includes(c), `${c} in: ${words}`);
+  for (const words of [list, alt, caption]) for (const c of ['pine green', 'gold', 'red']) assert.ok(words.includes(c), `${c} in: ${words}`);
 });

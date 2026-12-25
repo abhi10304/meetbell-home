@@ -49,10 +49,10 @@ body {
   --w: 640px;
   --cz: 1.32;
   --top: 104px;
-  --s: 0.62;
+  --s: 0.78;
   --cruise-top: calc(50vh - 190px);
   --lane-c: calc((100vw - var(--col) - 4vw) / 2);
-  --wheel-x: calc(var(--lane-c) + 0.09 * var(--w) * var(--s));
+  --wheel-x: calc(var(--lane-c) + 0.047 * var(--w) * var(--s));
   --touch-y: 76vh;
   --rw: 150vw;
 }
@@ -63,7 +63,7 @@ body {
 @media (max-height: 879px) and (min-width: 1100px), (max-height: 699px) and (min-width: 1024px) { body { --w: 540px; --cz: 1.12; --top: 92px; } }
 @media (max-height: 779px) and (min-width: 1100px), (max-height: 699px) and (min-width: 1024px) { body { --w: 440px; --cz: 0.92; --top: 82px; } }
 @media (max-height: 749px) and (min-width: 1100px) { body { --w: 380px; --cz: 0.79; --top: 78px; } }
-@media (max-width: 1023px), (max-width: 1099px) and (min-height: 700px) { body { --w: 540px; --cz: 1.25; --top: 104px; --s: 0.6; --cruise-top: 64px; --wheel-x: calc(50vw + 0.09 * var(--w) * var(--s)); --touch-y: 34vh; --rw: 200vw; } }
+@media (max-width: 1023px), (max-width: 1099px) and (min-height: 700px) { body { --w: 540px; --cz: 1.25; --top: 104px; --s: 0.6; --cruise-top: 64px; --wheel-x: calc(50vw + 0.047 * var(--w) * var(--s)); --touch-y: 34vh; --rw: 200vw; } }
 /* (FIX-SITE) a landscape tablet or small laptop window (a tablet's width from 760 px, 700 to 899 px tall: 1024 x 768): a smaller
    plane and card (about 1280 x 720's), so the card stays clear of the words and the headline, the lead and the store
    button are in the first screen (at 540 px the card covered the kicker and the button was past the fold) */
@@ -248,7 +248,7 @@ header.top {
   width: var(--w);
   --dx: calc(var(--lane-c) - var(--w) * var(--s) / 2 - (50vw - 470px));
   --dy: calc(var(--cruise-top) - var(--top));
-  /* the landing: the main wheels (0.59, 0.41 of the plane's width in its box) 8 px over the runway's touchdown point,
+  /* the landing: the main wheels (0.547, 0.41 of the plane's width in its box) 8 px over the runway's touchdown point,
      on short final (the bob never takes them into it) */
   /* (inside the scaled rig, so divided by its scale) */
   --land-y: calc((var(--touch-y) - 8px - var(--cruise-top) - 0.41 * var(--w) * var(--s)) / var(--s));
@@ -267,7 +267,7 @@ header.top {
 .rig .beam {
   /* the light is transparent from 0.405 of the plane's width past its start, so the box ends there and stays on a
      narrow screen (it was 0.9 wide: the same gradient, radius 0.54 of the plane, and the same cone, then nothing) */
-  position: absolute; left: 66%; top: 62%; width: 40.5%; height: 46%;
+  position: absolute; z-index: -1; left: 77%; top: 72%; width: 40.5%; height: 46%; /* (behind the plane: it comes out from under the nose) */
   translate: 0 -50%;
   background: radial-gradient(133.333% 50% at 0% 50%, rgba(255, 246, 220, 0.42), rgba(255, 238, 200, 0.12) 55%, transparent 75%);
   clip-path: polygon(0 46%, 100% 25.3%, 100% 74.7%, 0 54%);
@@ -278,12 +278,12 @@ header.top {
 .art .rig .beam { visibility: visible; }
 /* (SL-20) the card swings (js/home.js) and is reeled in (reel-in) about the rope's top, where it meets the near nacelle,
    not about the picture's foot under it: --up (SL-7, below) is set here so the banner, the reel and the rope share it */
-.rig .banner { --up: calc(0.1733 * var(--w) / var(--cz) + 6px); position: absolute; top: calc(100% + 4px); left: 50%; translate: -50% 0; zoom: var(--cz); transform-origin: 50% calc(-1 * var(--up)); }
+.rig .banner { --up: calc(0.1508 * var(--w) / var(--cz) + 6px); position: absolute; top: calc(100% + 4px); left: 50%; translate: -50% 0; zoom: var(--cz); transform-origin: 50% calc(-1 * var(--up)); }
 .rig .reel { display: flex; flex-direction: column; align-items: center; transform-origin: 50% calc(-1 * var(--up)); }
 /* (SL-7) the tow line reaches up to the near engine's nacelle, so the card hangs from the plane, not from the air below
    its wheels. The banner hangs from the picture's foot (measured in snap at eight sizes, 320 x 568 to 1920 x 1080: its
-   top is the picture's bottom edge, within a few px), and the nacelle's bottom is the picture's row 473 of 681 at the
-   rope's column: 0.1733 x --w above that edge. The rope grows upward by it (zoomed by the card's --cz, so divided by
+   top is the picture's bottom edge, within a few px), and the nacelle's bottom is the picture's row 500 of 681 at the
+   rope's column: 0.1508 x --w above that edge. The rope grows upward by it (zoomed by the card's --cz, so divided by
    it), 6 px more so it tucks under the nacelle; the card keeps its place */
 .rig .rope { width: 2px; height: calc(40px + var(--up)); margin-top: calc(-1 * var(--up)); border-radius: 1px; background: linear-gradient(color-mix(in srgb, var(--glow) 80%, transparent), var(--glow)); box-shadow: 0 0 8px var(--glow); }
 @media (max-width: 1023px), (max-width: 1099px) and (min-height: 700px) {
@@ -308,7 +308,7 @@ header.top {
 @media (max-height: 699px) and (min-width: 760px) and (max-width: 1023px) {
   /* narrower (a small window, a phone on its side), the signs take the middle and pass over the plane: it keeps to
      the left all the way (sliding to the middle, it crossed the lead and the store button), the runway under it */
-  body { --wheel-x: calc(4vw + 0.59 * var(--w) * var(--s)); }
+  body { --wheel-x: calc(4vw + 0.547 * var(--w) * var(--s)); }
   .rig { --dx: 0px; }
 }
 

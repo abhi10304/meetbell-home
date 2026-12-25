@@ -23,7 +23,7 @@ Get it from the Mac App Store
 
 Five minutes before Design review, over whatever you are working on, the plane flies in towing its card. Answer it, and it climbs away into a cloud.
 
-A real flight, recorded from the app: the plane arrives, its card comes down, Join, and it climbs away.
+Recorded from Meetbell 1.2.0, on its way to the stores: the new 3D plane, here at its Extra large size, lands with your card. Join, and it climbs into a cloud.
 
 - [Picture: The Calendars window: connect a calendar by typing its e-mail address]
 
@@ -568,15 +568,15 @@ Microsoft StoreMac App Store
 
 - Eid al-Fitr and Eid al-Adha: emerald and gold, a crescent and stars; lanterns.
 
-- Christmas: pine green with a red tail and a gold wreath; snow.
+- Christmas: pine green and gold with a red tail; snow.
 
 - Lunar New Year: red and gold cloud scrolls; lanterns.
 
 - Halloween: a harvest moon and bats.
 
-[Picture: The plane in its Christmas livery: pine green, with a red tail and a gold wreath round the bell]
+[Picture: The plane in its Christmas livery: pine green and gold, with Meetbell on its side and a white bell on its red tail]
 
-Christmas, from 18 to 26 December: the plane flies in pine green and red, with a gold wreath on its tail.
+Christmas, from 18 to 26 December: the plane flies in pine green and gold, with a red tail.
 
 ## Every festival
 

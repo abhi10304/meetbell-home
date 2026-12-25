@@ -35,10 +35,10 @@ body {
   --w: 640px;
   --cz: 1.32;
   --top: 104px;
-  --s: 0.62;
+  --s: 0.78;
   --cruise-top: calc(50vh - 190px);
   --lane-c: calc((100vw - var(--col) - 4vw) / 2);
-  --wheel-x: calc(var(--lane-c) + 0.09 * var(--w) * var(--s));
+  --wheel-x: calc(var(--lane-c) + 0.047 * var(--w) * var(--s));
   --touch-y: 76vh;
   --rw: 150vw;
 }
@@ -46,7 +46,7 @@ body {
 @media (max-height: 879px) and (min-width: 1100px), (max-height: 699px) and (min-width: 1024px) { body { --w: 540px; --cz: 1.12; --top: 92px; } }
 @media (max-height: 779px) and (min-width: 1100px), (max-height: 699px) and (min-width: 1024px) { body { --w: 440px; --cz: 0.92; --top: 82px; } }
 @media (max-height: 749px) and (min-width: 1100px) { body { --w: 380px; --cz: 0.79; --top: 78px; } }
-@media (max-width: 1023px), (max-width: 1099px) and (min-height: 700px) { body { --w: 540px; --cz: 1.25; --top: 104px; --s: 0.6; --cruise-top: 64px; --wheel-x: calc(50vw + 0.09 * var(--w) * var(--s)); --touch-y: 34vh; --rw: 200vw; } }
+@media (max-width: 1023px), (max-width: 1099px) and (min-height: 700px) { body { --w: 540px; --cz: 1.25; --top: 104px; --s: 0.6; --cruise-top: 64px; --wheel-x: calc(50vw + 0.047 * var(--w) * var(--s)); --touch-y: 34vh; --rw: 200vw; } }
 @media (max-width: 1023px), (max-width: 1099px) and (min-height: 700px) { @media (min-width: 760px) and (min-height: 700px) and (max-height: 899px) { body { --w: 360px; --cz: 0.8; --top: 72px; } } }
 @media (min-width: 1100px) and (max-width: 1365px) and (min-height: 780px) and (max-height: 879px) { body { --w: 440px; --cz: 0.92; --top: 82px; } }
 @media (min-width: 1200px) and (max-width: 1279px) and (min-height: 880px) and (max-height: 939px) { body { --w: 540px; --cz: 1.12; --top: 92px; } }
@@ -197,7 +197,7 @@ header.top {
 .rig img.plane:not([src], [srcset]) { visibility: hidden; }
 .rig :is(.att-a, .att-b, .att-c) { transform-origin: 50% 50%; }
 .rig .beam {
-  position: absolute; left: 66%; top: 62%; width: 40.5%; height: 46%;
+  position: absolute; z-index: -1; left: 77%; top: 72%; width: 40.5%; height: 46%;
   translate: 0 -50%;
   background: radial-gradient(133.333% 50% at 0% 50%, rgba(255, 246, 220, 0.42), rgba(255, 238, 200, 0.12) 55%, transparent 75%);
   clip-path: polygon(0 46%, 100% 25.3%, 100% 74.7%, 0 54%);
@@ -205,7 +205,7 @@ header.top {
   visibility: hidden;
 }
 .art .rig .beam { visibility: visible; }
-.rig .banner { --up: calc(0.1733 * var(--w) / var(--cz) + 6px); position: absolute; top: calc(100% + 4px); left: 50%; translate: -50% 0; zoom: var(--cz); transform-origin: 50% calc(-1 * var(--up)); }
+.rig .banner { --up: calc(0.1508 * var(--w) / var(--cz) + 6px); position: absolute; top: calc(100% + 4px); left: 50%; translate: -50% 0; zoom: var(--cz); transform-origin: 50% calc(-1 * var(--up)); }
 .rig .reel { display: flex; flex-direction: column; align-items: center; transform-origin: 50% calc(-1 * var(--up)); }
 .rig .rope { width: 2px; height: calc(40px + var(--up)); margin-top: calc(-1 * var(--up)); border-radius: 1px; background: linear-gradient(color-mix(in srgb, var(--glow) 80%, transparent), var(--glow)); box-shadow: 0 0 8px var(--glow); }
 @media (max-width: 1023px), (max-width: 1099px) and (min-height: 700px) {
@@ -221,7 +221,7 @@ header.top {
   [data-ink='light'] .cl.w-golden.hero-cloud { --om: 0; }
 }
 @media (max-height: 699px) and (min-width: 760px) and (max-width: 1023px) {
-  body { --wheel-x: calc(4vw + 0.59 * var(--w) * var(--s)); }
+  body { --wheel-x: calc(4vw + 0.547 * var(--w) * var(--s)); }
   .rig { --dx: 0px; }
 }
 

@@ -289,7 +289,7 @@ test('a short laptop (under 700 px tall) lays the first screen in two columns, a
   assert.match(short[1], /\.rig \{ left: 4vw;[^}]*--dx: calc\(var\(--lane-c\) - var\(--w\) \* var\(--s\) \/ 2 - 4vw\);/, 'the plane on the left half, its cruise slot where it always was');
   assert.match(short[1], /body \{ --w: min\(460px, 44vw\); --cz: 0\.96;/);
   assert.match(short[1], /\[data-ink='light'\] \.cl\.w-golden\.hero-cloud \{ --om: 0; \}/, 'behind white words the moonlit cloud fades out early');
-  assert.match(css, /@media \(max-height: 699px\) and \(min-width: 760px\) and \(max-width: 1023px\) \{[^@]*body \{ --wheel-x: calc\(4vw \+ 0\.59 \* var\(--w\) \* var\(--s\)\); \}\s*\.rig \{ --dx: 0px; \}/, 'narrower, the plane keeps to the left, the runway under its wheels');
+  assert.match(css, /@media \(max-height: 699px\) and \(min-width: 760px\) and \(max-width: 1023px\) \{[^@]*body \{ --wheel-x: calc\(4vw \+ 0\.547 \* var\(--w\) \* var\(--s\)\); \}\s*\.rig \{ --dx: 0px; \}/, 'narrower, the plane keeps to the left, the runway under its wheels');
   // seo-1's breakpoint: a 1093 px wide laptop (1366 x 768 at 125 %) is a desktop, not a tablet
   for (const m of css.matchAll(/@media ([^{]*1099px[^{]*)\{/g)) assert.equal(m[1].trim(), '(max-width: 1023px), (max-width: 1099px) and (min-height: 700px)', 'every tablet rule leaves out short screens from 1024 px');
   assert.match(css, /@media \(min-width: 1100px\), \(min-width: 1024px\) and \(max-height: 699px\) \{\n  body \{ --col: min\(680px, 46vw\);/);
@@ -606,7 +606,7 @@ test('the hero\'s kicker and facts wrap balanced, and a Mac reads macOS first', 
   assert.match(facts, /<!--llms-skip--><li class="on-mac">/, 'the Mac\'s copy isn\'t read twice into llms-full.txt');
 });
 
-// SL-7: the tow line began under the picture's foot, 0.17 plane widths below the near engine's nacelle (row 473 of
+// SL-7: the tow line began under the picture's foot, 0.17 plane widths below the near engine's nacelle (row 500 of
 // 681 at the rope's column, the picture's middle), and faded in from 30 %: the card hung from the air. The banner hangs
 // from the picture's bottom edge (snap, eight sizes): the rope grows up from there to the nacelle.
 test('the tow line reaches up to the plane nacelle and the card stays where it was', () => {
@@ -619,7 +619,7 @@ test('the tow line reaches up to the plane nacelle and the card stays where it w
   assert.ok(up && line, 'the rope grows upward by --up, its height and its margin together');
   const rope = [null, up[1], up[2], line[1]];
   const row = 681 - (Number(rope[1]) / height) * 681;
-  assert.ok(Math.abs(row - 473) < 2, `the rope reaches the picture's row ${row.toFixed(1)}, the nacelle's foot (473)`);
+  assert.ok(Math.abs(row - 500) < 2, `the rope reaches the picture's row ${row.toFixed(1)}, the nacelle's foot (500)`);
   assert.ok(Number(rope[2]) <= 8, 'and tucks under it by a few px, no more');
   assert.ok(Number(rope[3]) >= 80, 'seen from its start');
 });

@@ -56,7 +56,7 @@
     flight.removeAttribute('role');
     flight.removeAttribute('aria-label');
     const plane = flight.querySelector('.plane');
-    if (plane) plane.alt = doc.documentElement.classList.contains('xmas') ? 'A little airliner in its Christmas colours' : 'A little airliner painted Teams';
+    if (plane) plane.alt = doc.documentElement.classList.contains('xmas') ? 'A little airliner in its Christmas colours' : 'A little airliner with Meetbell on its side';
     banner.removeAttribute('aria-hidden');
     card.setAttribute('role', 'group');
     card.setAttribute('aria-label', 'Try the reminder card');

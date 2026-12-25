@@ -385,6 +385,19 @@
       "label": "A real Meetbell reminder on Windows, recorded from the app: a plane painted Teams flies in over a document, lowers its card for Design review, Join now is clicked, and the plane climbs away.",
       "caption": "A real flight, recorded from the app: the plane arrives, its card comes down, Join, and it climbs away."
     },
+    "flight-3d": {
+      "webm": "video/flight-3d.webm",
+      "mp4": "video/flight-3d.mp4",
+      "poster": "img/clip-flight-3d.webp",
+      "width": 1280,
+      "height": 720,
+      "uploadDate": "2026-12-25",
+      "duration": "PT9S",
+      "recordedOn": "windows",
+      "name": "Meetbell 1.2.0: the 3D plane brings a reminder",
+      "label": "A real reminder in Meetbell 1.2.0 on Windows, recorded from the app: a 3D airliner painted Teams lands over a document, brings its card for Design review, Join now is clicked, and the plane climbs away into a cloud.",
+      "caption": "Recorded from Meetbell 1.2.0, on its way to the stores: the new 3D plane, here at its Extra large size, lands with your card. Join, and it climbs into a cloud."
+    },
     "nevermiss": {
       "webm": "video/nevermiss.webm",
       "mp4": "video/nevermiss.mp4",

@@ -40,14 +40,15 @@ test('a clip\'s figure: muted, looping, inline, nothing loaded before it is play
 });
 
 test('the home, Features and the Windows page show the flight, each with its VideoObject', () => {
-  for (const p of ['index.html', 'features.html', 'meeting-reminder-app-windows.html']) {
+  // (the home shows the new 3D plane's flight, 25 Dec 2026; the inner pages the one people have today)
+  for (const [p, id] of [['index.html', 'flight-3d'], ['features.html', 'flight'], ['meeting-reminder-app-windows.html', 'flight']]) {
     const html = read(p);
     assert.ok(html.includes('<video class="flight-clip"'), `${p}: the clip`);
     const objects = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1])).filter((o) => o['@type'] === 'VideoObject');
     assert.equal(objects.length, 1, `${p}: one VideoObject`);
     const v = objects[0];
-    assert.equal(v.contentUrl, CONFIG.siteUrl + 'video/flight.mp4');
-    assert.deepEqual(v.thumbnailUrl, [CONFIG.siteUrl + 'img/clip-flight.webp']);
+    assert.equal(v.contentUrl, CONFIG.siteUrl + CONFIG.clips[id].mp4);
+    assert.deepEqual(v.thumbnailUrl, [CONFIG.siteUrl + CONFIG.clips[id].poster]);
     assert.match(v.duration, /^PT\d+S$/);
     assert.match(v.uploadDate, /^\d{4}-\d{2}-\d{2}$/);
   }
@@ -182,7 +183,7 @@ test('watchClips follows reduced motion turned on or off mid-visit, and never ta
 // The home's poster (SL-1's attribute) was fetched with the page and took the home to 409 KB of its 400 KB budget.
 test('the home clip\'s poster waits in data-poster until the clip is a screen away; other pages keep poster=', () => {
   const home = read('index.html').match(/<video class="flight-clip"[^>]*>/)[0];
-  assert.match(home, / data-poster="img\/clip-flight\.webp"/);
+  assert.match(home, / data-poster="img\/clip-flight-3d\.webp"/);
   assert.doesNotMatch(home, / poster=/);
   for (const p of ['features.html', 'meeting-reminder-app-windows.html', 'press.html']) assert.match(read(p), /<video class="flight-clip"[^>]* poster="img\/clip-flight\.webp"/, p);
   const watchers = [];
