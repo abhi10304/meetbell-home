@@ -1420,6 +1420,11 @@ else root.Astro = api;
     // the home's sky is fixed behind the page (data-live-sky-host, in its world); where that is not drawn (reduced
     // motion), the hero carries it, as it did before
     const world = doc.querySelector('[data-live-sky-host]');
+    // js/home.js lays that world out (html.ready) and may arrive after this script: painted before it, the sky would sit
+    // under the golden picture with the words already white. Never laid out (3 s): the golden picture and its dark words stay
+    const laidOut = () => !world || doc.documentElement.classList.contains('ready');
+    for (let n = 0; n < 30 && !laidOut(); n++) await new Promise((resolve) => root.setTimeout(resolve, 100));
+    if (!laidOut()) return;
     const host = world && world.getClientRects().length ? world : hero;
     const paint = () => {
       const dpr = Math.min(1.5, root.devicePixelRatio || 1);

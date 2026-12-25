@@ -215,7 +215,7 @@ test('lightPlanes at Christmas: no everyday picture is fetched under the festive
 // S-6: the page may switch its words to white only when the painted sky really is there, and the dark behind them
 // must not depend on the canvas alone.
 const vm = require('vm');
-function runPage({ t, hostWidth }) {
+function runPage({ t, hostWidth, readyAfter = 0, look = 1500 }) {
   const style = () => ({ props: {}, setProperty(k, v) { this.props[k] = v; }, getPropertyValue: () => '' });
   const ctx = {
     createImageData: (w, h) => ({ data: new Uint8ClampedArray(w * h * 4) }),
@@ -224,11 +224,13 @@ function runPage({ t, hostWidth }) {
   const fakeCanvas = () => ({ width: 0, height: 0, className: '', attrs: {}, listeners: {}, setAttribute() {}, getContext: () => ctx,
     addEventListener(n, f) { this.listeners[n] = f; } });
   const hero = { clientWidth: 1440, clientHeight: 900, offsetTop: 0, style: Object.assign(style(), { backgroundColor: '' }), dataset: {},
-    querySelector: () => null, prepend() {}, getClientRects: () => [1] };
-  const world = { clientWidth: hostWidth, clientHeight: 900, style: Object.assign(style(), { backgroundColor: '' }), prepend(c) { this.canvas = c; }, getClientRects: () => [1] };
+    querySelector: () => null, prepend(c) { this.canvas = c; }, getClientRects: () => [1] };
+  const born = Date.now();
+  const ready = () => Date.now() - born >= readyAfter;
+  const world = { clientWidth: hostWidth, clientHeight: 900, style: Object.assign(style(), { backgroundColor: '' }), prepend(c) { this.canvas = c; }, getClientRects: () => (ready() ? [1] : []) };
   const document = {
     readyState: 'complete',
-    documentElement: { dataset: {} },
+    documentElement: { dataset: {}, classList: { contains: (c) => c === 'ready' && ready() } },
     querySelector: (s) => (s === '[data-live-sky]' ? hero : s === '[data-live-sky-host]' ? world : null),
     querySelectorAll: () => [],
     createElement: () => fakeCanvas(),
@@ -238,7 +240,7 @@ function runPage({ t, hostWidth }) {
   sandbox.window = sandbox;
   const context = vm.createContext(sandbox);
   for (const f of ['astro.js', 'sky.js', 'scene.js', 'live-sky.js']) vm.runInContext(fs.readFileSync(path.join(SRC, f), 'utf8'), context, { filename: f });
-  return new Promise((resolve) => setTimeout(() => resolve({ hero, world }), 1500));
+  return new Promise((resolve) => setTimeout(() => resolve({ hero, world }), look));
 }
 
 test('S-6: after dark the fixed sky gets the words\' dark under its canvas, so a blank canvas never leaves white words on gold', async () => {
@@ -252,4 +254,14 @@ test('S-6: a sky that has no pixels (a zero-size canvas) changes nothing: no ink
   const { hero, world } = await runPage({ t: '2026-12-25T22:30:00Z', hostWidth: 0 });
   assert.equal(hero.dataset.ink, undefined);
   assert.equal(world.style.backgroundColor, '');
+});
+
+test('the live sky waits for home.js to lay the world out: never in the hero under the golden picture with white words', async () => {
+  const late = await runPage({ t: '2026-12-25T22:30:00Z', hostWidth: 1440, readyAfter: 700, look: 2600 });
+  assert.ok(late.world.canvas, 'the sky is in the world once it is there');
+  assert.equal(late.hero.canvas, undefined);
+  assert.equal(late.hero.dataset.ink, 'light');
+  const never = await runPage({ t: '2026-12-25T22:30:00Z', hostWidth: 1440, readyAfter: Infinity, look: 4500 });
+  assert.equal(never.hero.canvas || never.world.canvas, undefined, 'home.js never came: no sky');
+  assert.equal(never.hero.dataset.ink, undefined, 'and the words stay dark on the golden picture');
 });
