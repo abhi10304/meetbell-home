@@ -1,6 +1,6 @@
 # Meetbell: the full text of every page
 
-Windows 1.1.4 (1.2.0 coming soon), Mac 1.1.4 (1.2.0 coming soon); site updated 2026-12-21. The short guide is https://meetbell.accessisight.com/llms.txt.
+Windows 1.1.4 (1.2.0 coming soon), Mac 1.1.4 (1.2.0 coming soon); site updated 2026-12-25. The short guide is https://meetbell.accessisight.com/llms.txt.
 
 ---
 
@@ -1662,7 +1662,7 @@ More guides
 
 Address: https://meetbell.accessisight.com/best-meeting-reminder-apps.html
 
-Updated 7 December 2026 · by Abhishek Johri, who makes Meetbell
+Updated 25 December 2026 · by Abhishek Johri, who makes Meetbell
 
 Short version: Ahem! and In Your Face take over the whole screen;
 MeetingBar is a free Mac menu-bar app; Meeting Ringer rings like a call;
@@ -1697,7 +1697,7 @@ another currency. I read the pages; I did not run every app for a week, and I do
 
 | QuakPit | A duck in a plane flies across the screen towing a banner | Free; Pro $4.99 once | Mac; Windows 10 and 11 coming soon | An .ics link or iCloud (one calendar free) | 5 December 2026
 
-| Meeting Ringer | An incoming-call screen that rings | Free for personal addresses; $1 a month, billed $12 a year, for work domains (free during its public beta) | Mac, Windows, Linux, iPhone, Android | Google Calendar; Outlook and iCloud "in active development" | 5 December 2026
+| Meeting Ringer | An incoming-call screen that rings | Free for personal addresses; $1 a month, billed $12 a year, for work domains (free during its public beta) | Mac, Windows, Linux, iPhone, Android | Google Calendar, Outlook / Microsoft 365; iCloud "in active development" | 25 December 2026
 
 | Dato | Menu-bar calendar; full-screen notification at the start | $18 once | Mac (version 5.8.4 needs macOS 26) | Apple's Calendar app | 5 December 2026
 
@@ -1771,7 +1771,7 @@ Best for: Mac users who want a playful reminder with a character.
 
 What it is: a reminder that rings like an incoming call until you join. Price:
 free for personal addresses; $12 a year for work domains after a 14-day trial (free during its public beta). Platforms: Mac, Windows, Linux, iPhone, Android.
-Calendars: Google Calendar (Outlook and iCloud "in active development").
+Calendars: Google Calendar, Outlook / Microsoft 365 (iCloud "in active development").
 Best for: Google Calendar users who want to hear a ring, on any system.
 
 ## Dato
@@ -1918,7 +1918,7 @@ What Meetbell does
 
 Address: https://meetbell.accessisight.com/full-screen-meeting-reminder-windows.html
 
-Updated 11 December 2026 · by Abhishek Johri, who makes Meetbell
+Updated 25 December 2026 · by Abhishek Johri, who makes Meetbell
 
 Seven Windows apps make meetings hard to miss. In Your Face, Ahem!,
 Aligrio and Meeting On Time cover the whole screen; Meeting
@@ -1954,7 +1954,7 @@ $3.99 a month, $24.99 a year or $69 once.
 
 | Meeting On Time | "Full Screen Meeting Reminders For Outlook" | $5 once | Microsoft Outlook | Windows (Microsoft Store)
 
-| Meeting Ringer | An incoming-call banner that rings until you click Join | Free for personal addresses; $1 a month, billed $12 a year, for work domains (free during its public beta) | Google Calendar; Outlook and iCloud "in active development" | Mac, Windows, Linux, iPhone, Android
+| Meeting Ringer | An incoming-call banner that rings until you click Join | Free for personal addresses; $1 a month, billed $12 a year, for work domains (free during its public beta) | Google Calendar, Outlook / Microsoft 365; iCloud "in active development" | Mac, Windows, Linux, iPhone, Android
 
 [Picture: A plane flies across a document towing a reminder for a Teams meeting, with Join now, Snooze and Running late]
 
@@ -2164,7 +2164,7 @@ See every feature
 
 Address: https://meetbell.accessisight.com/meetingbar-for-windows.html
 
-Updated 7 December 2026 · by Abhishek Johri, who makes Meetbell
+Updated 25 December 2026 · by Abhishek Johri, who makes Meetbell
 
 MeetingBar has no Windows version; Dato is Mac-only, and QuakPit's Windows version is "coming soon". On
 Windows, these show your next meeting and join it in one click: Meetbell (free), NextUp Alert (free), Ahem! (paid once, Windows and Mac) and In Your Face (a trial, then paid). (I make Meetbell, one of
@@ -2202,7 +2202,7 @@ Prices and platforms as each app's own page gave them on 5 December 2026.
 
 | In Your Face | A full-screen alert that blocks the screen just before the meeting | $3.99 a month, $24.99 a year or $69 once; free trial | Google and Microsoft accounts; Apple Calendar on Apple devices
 
-| Meeting Ringer | An incoming-call style banner that rings until you join | Free for personal addresses; $1 a month, billed $12 a year, for work domains (free during its public beta) | Google Calendar; Outlook and iCloud "in active development"
+| Meeting Ringer | An incoming-call style banner that rings until you join | Free for personal addresses; $1 a month, billed $12 a year, for work domains (free during its public beta) | Google Calendar, Outlook / Microsoft 365; iCloud "in active development"
 
 | Aligrio | A countdown, then a full-screen overlay with the meeting and a join button | A$10 once after a 30-day trial; one computer per license | Google, Outlook.com, Microsoft 365, classic Outlook for Windows, Apple Calendar
 

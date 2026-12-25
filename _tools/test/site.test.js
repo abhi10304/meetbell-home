@@ -994,3 +994,9 @@ test('L-8: the policy templates offered for download name the new Outlook\'s val
     }
   }
 });
+
+// Meeting Ringer's own page (read 25 Dec 2026) says it connects to Outlook / Microsoft 365; only iCloud is still coming
+test('no comparison says Meeting Ringer lacks Outlook', () => {
+  assert.match(CONFIG.rivals.meetingringer.calendars, /^Google Calendar, Outlook \/ Microsoft 365;/);
+  for (const p of PAGES) assert.doesNotMatch(B.htmlToText(html[p]), /Outlook (and iCloud )?\(?"?in active development|Outlook and iCloud "in active/i, p);
+});

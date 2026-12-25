@@ -81,9 +81,9 @@
       "price": "Free for personal addresses; $1 a month, billed $12 a year, for work domains (free during its public beta)",
       "priceShort": "free for personal addresses; $12 a year for work domains",
       "platforms": "Mac, Windows, Linux, iPhone, Android",
-      "calendars": "Google Calendar; Outlook and iCloud \"in active development\"",
-      "calendarsShort": "Google Calendar (Outlook and iCloud \"in active development\")",
-      "checked": "2026-12-05"
+      "calendars": "Google Calendar, Outlook / Microsoft 365; iCloud \"in active development\"",
+      "calendarsShort": "Google Calendar, Outlook / Microsoft 365 (iCloud \"in active development\")",
+      "checked": "2026-12-25"
     },
     "dato": {
       "name": "Dato",
