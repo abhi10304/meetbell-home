@@ -69,7 +69,7 @@ test('in Chrome without script: the first screen\'s clouds, the deck\'s white-ou
       const go = (q, p) => tab.evaluate(`(() => { const el = document.querySelector('${q}'); const top = el.getBoundingClientRect().top + scrollY; scrollTo(0, top - innerHeight + (el.offsetHeight + innerHeight) * ${p}); return 0; })()`);
       await until("document.readyState === 'complete'", Boolean);
       const r = await until(
-        `(() => { ${cs} return { ready: document.documentElement.classList.contains('ready'), cloud: cs('.cl.hero-cloud').display + ' ' + cs('.cl.hero-cloud').backgroundImage, bob: document.getAnimations().some((a) => a.animationName === 'bob') }; })()`,
+        `(() => { ${cs} return { ready: document.documentElement.classList.contains('ready'), cloud: cs('.cl.hero-cloud').display + ' ' + cs('.cl.hero-cloud').backgroundImage, bob: cs('.rig .bob').animationName === 'bob' && cs('.rig .bob').animationIterationCount === '1' }; })()`,
         (v) => /^block .*golden-whole\.webp/.test(v.cloud) && v.bob,
       );
       // without script the signs are laid out as they come near (their real sizes, not the first paint's guess), so the

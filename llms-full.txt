@@ -412,7 +412,7 @@ Microsoft StoreMac App Store
 
 [Picture: A plane painted Teams stands on its reminder card over a document, door open: a meeting in 5 minutes, with Join now, Snooze and Running late buttons]
 
-The card: the meeting, its start, Join now, Snooze and Running late.
+The card: the meeting, its start, Join now, Snooze and Running late. Shown: the 3D plane of Meetbell 1.2.0, coming soon.
 
 - When: 5 and 1 minutes before each meeting by default; choose any of 15, 10, 5, 2 and 1 minutes and "when it starts". Joining a meeting cancels its other reminders.
 
@@ -2765,7 +2765,7 @@ The plane, transparent PNG, 1600 × 543
 
 ## Screenshots
 
-Taken from the app. Each opens at full size.
+Taken from the app (Meetbell 1.2.0, on its way to the stores; 1.1.4 has the earlier plane). Each opens at full size.
 
 [Picture: A plane painted Teams stands on its reminder card over a document, door open: a meeting in 5 minutes, with Join now, Snooze and Running late]
 
