@@ -987,12 +987,21 @@ test('the IT page says classic Outlook is read as soon as Meetbell starts, and h
   assert.match(sec.replace(/\s+/g, ' '), /It's read as soon as Meetbell starts, when Outlook is set up on the PC; a user can stop that with "Stop reading it" on its row in the Calendars window\./);
 });
 
+const crlfToLf = (text) => text.replace(/\r\n/g, '\n');
+
+test('crlfToLf: only CRLF becomes LF, so different text still differs', () => {
+  assert.equal(crlfToLf('a\r\nb\r\n'), 'a\nb\n');
+  assert.equal(crlfToLf('a \r b\t\n'), 'a \r b\t\n');
+  assert.notEqual(crlfToLf('a\r\nb'), crlfToLf('a\r\nc'));
+});
+
 test('L-8: the policy templates offered for download name the new Outlook\'s value (newoutlook) and are the same on both sites', () => {
   const GH = process.env.MEETBELL_SITE_GH || path.join(ROOT, '..', 'site-gh');
   for (const f of ['en-US/Meetbell.adml', 'mac/Meetbell.mobileconfig']) {
     assert.match(read(`policy/${f}`), /newoutlook/, `${f} names newoutlook`);
     if (fs.existsSync(path.join(GH, 'policy', f))) {
-      assert.equal(fs.readFileSync(path.join(GH, 'policy', f), 'utf8'), fs.readFileSync(path.join(ROOT, 'policy', f), 'utf8'), `${f}: same on both sites`);
+      // (the other site's Windows checkout has CRLF line endings; the text is what must match)
+      assert.equal(crlfToLf(fs.readFileSync(path.join(GH, 'policy', f), 'utf8')), crlfToLf(fs.readFileSync(path.join(ROOT, 'policy', f), 'utf8')), `${f}: same on both sites`);
     }
   }
 });
