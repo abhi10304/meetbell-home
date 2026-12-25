@@ -200,6 +200,18 @@ test("lightPlanes: the plane's pictures for the light; one with no variant keeps
   assert.equal(loaded.srcset, 'night-gearup.webp 725w', 'already loaded: its source changes');
 });
 
+test('lightPlanes at Christmas: no everyday picture is fetched under the festive ones the stylesheet shows', () => {
+  const pic = (ds, srcset = '') => ({ dataset: { ...ds }, srcset });
+  const first = pic({ nightSrcset: 'plane-night-725.webp 725w' }, 'plane-golden-725.webp 725w');
+  const back = pic({ daySrcset: 'plane-golden-gearup-725.webp 725w', nightSrcset: 'plane-dusk-gearup-725.webp 725w' });
+  Live.lightPlanes([first, back], 'night', true);
+  assert.equal(first.srcset, 'plane-golden-725.webp 725w', 'it has a source and wears Christmas already');
+  assert.equal(back.srcset, 'plane-christmas-night-gearup-725.webp 725w', 'a first source, or it would stay hidden: the file it shows');
+  const day = pic({ daySrcset: 'plane-golden-gearup-725.webp 725w' });
+  Live.lightPlanes([day], 'day', true);
+  assert.equal(day.srcset, 'plane-christmas-gearup-725.webp 725w');
+});
+
 // S-6: the page may switch its words to white only when the painted sky really is there, and the dark behind them
 // must not depend on the canvas alone.
 const vm = require('vm');

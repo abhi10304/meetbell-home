@@ -167,14 +167,17 @@
   // The plane's pictures for this light: the golden ones the page starts with, the day ones, or after dark (twilight
   // too) the ones with the cabin lights on. A picture with no variant for this light keeps its own; one that has no
   // source yet gets it in data-srcset, which the page's script (js/home.js) turns into its source after load.
-  function lightPlanes(pictures, phase) {
+  // At Christmas (html.xmas) home.css dresses every picture that has a source, so those are left alone, and one that gets
+  // its first source here gets the Christmas file it will show: the everyday ones were fetched and never seen (53 KB).
+  function lightPlanes(pictures, phase, xmas = false) {
     const kind = phase === 'golden' ? null : phase === 'day' ? 'daySrcset' : 'nightSrcset';
     if (!kind) return;
     for (const el of pictures) {
       const set = el.dataset[kind];
       if (!set) continue;
       if (el.dataset.srcset) el.dataset.srcset = set;
-      else el.srcset = set;
+      else if (!xmas) el.srcset = set;
+      else if (!el.srcset) el.srcset = set.replace(/plane-(?:night|dusk)-gearup-/g, 'plane-christmas-night-gearup-').replace(/plane-(?:day|golden)-gearup-/g, 'plane-christmas-gearup-');
     }
   }
 
@@ -313,7 +316,7 @@
     await yieldNow();
 
     // the plane for this light: the golden picture the page starts with, the day one, or after dark its cabin lights on
-    lightPlanes(doc.querySelectorAll('[data-day-srcset], [data-night-srcset]'), phase);
+    lightPlanes(doc.querySelectorAll('[data-day-srcset], [data-night-srcset]'), phase, doc.documentElement.classList.contains('xmas'));
     // the cloud for this light comes from the stylesheet (data-phase), mirrored when the Sun is east (data-sun)
 
     await yieldNow();
