@@ -233,7 +233,7 @@ const OTHERS = {
   Slapss: 'apps.apple.com/app/id6767488326',
   Aligrio: 'time-blind-web.pages.dev',
   // its Microsoft Store page could not be read on 23 Nov 2026; its AlternativeTo listing is cited and named as such
-  'Meeting On Time': 'alternativeto.net/software/meeting-on-time'
+  'Meeting On Time': 'apps.microsoft.com/detail/9NB6F9CQ10R8'
 };
 
 test('a page that describes another product links that product\'s own page as its source and says when it was checked', () => {
@@ -1029,4 +1029,22 @@ test('every indexable page is linked from at least three other pages', () => {
   }
   const lonely = indexable.filter((p) => inbound[p].size < 3).map((p) => `${p} (${inbound[p].size})`);
   assert.deepEqual(lonely, []);
+});
+
+// The owner, 26 Dec 2026: nothing on the site about another company may be wrong or claim a tie. Star counts go stale in
+// days, so none is printed; every fact comes from the app's own page or store listing; every such page says there is no
+// tie and where to write about a mistake.
+test('the pages about other apps: no star counts, no second-hand sources, no tie claimed, and a way to correct them', () => {
+  const pages = Object.keys(CONFIG.competitorsCheckedOn);
+  assert.equal(pages.length, 7);
+  for (const r of Object.values(CONFIG.rivals)) assert.doesNotMatch(JSON.stringify(r), /alternativeto|g2\.com|capterra|\bstars?\b|\d+ ratings/i, r.name);
+  for (const p of pages) {
+    const main = pick(html[p], /<main[^>]*>([\s\S]*?)<\/main>/);
+    const text = B.htmlToText(main);
+    assert.doesNotMatch(text, /\d(\.\d)? stars|\d+ ratings|\d out of 5/i, `${p}: no star counts`);
+    assert.doesNotMatch(main, /href="https:\/\/(www\.)?(alternativeto|g2|capterra)\./i, `${p}: the apps' own pages only`);
+    assert.match(text, /Meetbell isn't connected with [^.]*(its maker|their makers)\./, `${p}: no tie`);
+    assert.match(main, /wrong or out of date\? Write to <a href="mailto:/, `${p}: where to write`);
+    assert.doesNotMatch(text, /\b(partner(s|ed|ship)?|endorsed|sponsored|official app of)\b/i, `${p}: no partnership words`);
+  }
 });
