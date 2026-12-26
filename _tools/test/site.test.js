@@ -513,7 +513,9 @@ test('the Windows and Mac landings: the canonical sentence, the store, a six-row
     assert.equal(app.offers.price, '0');
     assert.equal(app.publisher['@id'], `${CONFIG.siteUrl}#org`);
     const reads = pick(main, /<h2 id="reads">[\s\S]*?<tbody>([\s\S]*?)<\/tbody>/);
-    assert.equal((reads.match(/<tr>/g) || []).length, 6, `${p}: six calendars in "what it reads"`);
+    // (the new Outlook's own window is a seventh row on Windows once the Store has 1.2.0)
+    const rows = p.includes('windows') && B.releaseFlags(CONFIG).win ? 7 : 6;
+    assert.equal((reads.match(/<tr>/g) || []).length, rows, `${p}: ${rows} calendars in "what it reads"`);
     assert.match(main, /<h2 id="not">What it doesn't do/, `${p}: what it does not do`);
     for (const other of ['index.html', 'download.html']) assert.ok(html[other].includes(`href="${p}"`), `${other} links ${p}`);
     assert.ok(pick(html['faq.html'], /<footer>([\s\S]*?)<\/footer>/).includes(`href="${p}"`), `the footer links ${p}`);

@@ -15,9 +15,11 @@
   },
   "winVersion": "1.1.4",
   "macVersion": "1.1.4",
+  "splitRelease": true,
   "winNext": {
     "version": "1.2.0",
-    "live": false
+    "live": true,
+    "date": "2026-12-26"
   },
   "macNext": {
     "version": "1.2.0",
@@ -396,7 +398,7 @@
       "recordedOn": "windows",
       "name": "Meetbell 1.2.0: the 3D plane brings a reminder",
       "label": "A real reminder in Meetbell 1.2.0 on Windows, recorded from the app: a 3D airliner painted Teams lands over a document, brings its card for Design review, Join now is clicked, and the plane climbs away into a cloud.",
-      "caption": "Coming in Meetbell 1.2.0 (the stores have 1.1.4 today): the new 3D plane, here at its Extra large size, lands with your card. Join, and it climbs into a cloud."
+      "caption": "New in Meetbell 1.2.0 on Windows: the 3D plane, here at its Extra large size, lands with your card. Join, and it climbs into a cloud."
     },
     "nevermiss": {
       "webm": "video/nevermiss.webm",

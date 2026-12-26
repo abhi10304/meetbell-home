@@ -1,55 +1,55 @@
 {
   "about.html": {
-    "date": "2026-12-07",
-    "text": "60dd2288b048432b"
+    "date": "2026-12-26",
+    "text": "7de2851a2d2b9892"
   },
   "accessibility.html": {
-    "date": "2026-12-07",
-    "text": "9a65dcbcad7906cd"
+    "date": "2026-12-26",
+    "text": "7ad54fe947ee21aa"
   },
   "adhd-meeting-reminders.html": {
-    "date": "2026-12-11",
-    "text": "17147c230364dcab"
+    "date": "2026-12-26",
+    "text": "bb48bae78563c025"
   },
   "best-meeting-reminder-apps.html": {
-    "date": "2026-12-25",
-    "text": "ac84ae3af0001141"
+    "date": "2026-12-26",
+    "text": "0febf945ad926d33"
   },
   "changelog.html": {
-    "date": "2026-12-07",
-    "text": "9c9e39df478cb3bd"
+    "date": "2026-12-26",
+    "text": "ab9634dc1038e78a"
   },
   "compare-windows-notifications.html": {
     "date": "2026-12-07",
     "text": "73c979db1b6ecb4c"
   },
   "download.html": {
-    "date": "2026-12-11",
-    "text": "b28665c001968db3"
+    "date": "2026-12-26",
+    "text": "9aa08cd41e44c2ac"
   },
   "faq.html": {
-    "date": "2026-12-25",
-    "text": "b2d6ba8e561f16c3"
+    "date": "2026-12-26",
+    "text": "3016e2a8d3680c1c"
   },
   "features.html": {
-    "date": "2026-12-25",
-    "text": "f60ee8911773d33d"
+    "date": "2026-12-26",
+    "text": "34a9ba5e72845bdd"
   },
   "festivals.html": {
-    "date": "2026-12-25",
-    "text": "35b7a80fe57ca3e5"
+    "date": "2026-12-26",
+    "text": "b1f63508fc0fdbf6"
   },
   "for-it.html": {
     "date": "2026-12-25",
     "text": "8db9b64b5904f9af"
   },
   "full-screen-meeting-reminder-windows.html": {
-    "date": "2026-12-25",
-    "text": "f027072185ad671d"
+    "date": "2026-12-26",
+    "text": "7a252c470626101b"
   },
   "google-calendar-reminders-windows.html": {
-    "date": "2026-12-07",
-    "text": "5b7bbddf2aa6f77d"
+    "date": "2026-12-26",
+    "text": "87abe26963674f23"
   },
   "guide-caldav-calendars.html": {
     "date": "2026-12-07",
@@ -68,28 +68,28 @@
     "text": "8b62054f8d2f8b0e"
   },
   "index.html": {
-    "date": "2026-12-25",
-    "text": "eb45ca0e8e09c9dc"
+    "date": "2026-12-26",
+    "text": "28fc889558ec6f09"
   },
   "meetbell-vs-ahem.html": {
-    "date": "2026-12-25",
-    "text": "8081fe128f4c4393"
+    "date": "2026-12-26",
+    "text": "4306a60e2435a0b9"
   },
   "meetbell-vs-in-your-face.html": {
-    "date": "2026-12-25",
-    "text": "959604ff1b9e53c0"
+    "date": "2026-12-26",
+    "text": "8b0848640afa956c"
   },
   "meetbell-vs-meeting-ringer.html": {
-    "date": "2026-12-25",
-    "text": "5b6a4e2e18eebe56"
+    "date": "2026-12-26",
+    "text": "a4fceb8c02316799"
   },
   "meeting-reminder-app-mac.html": {
     "date": "2026-12-25",
     "text": "e749e305bd72c9ab"
   },
   "meeting-reminder-app-windows.html": {
-    "date": "2026-12-14",
-    "text": "03b4fa569f7b423a"
+    "date": "2026-12-26",
+    "text": "72141aa8e94b2f10"
   },
   "meetingbar-for-windows.html": {
     "date": "2026-12-25",
@@ -100,24 +100,24 @@
     "text": "7964a411a53ae09e"
   },
   "never-miss-a-zoom-meeting.html": {
-    "date": "2026-12-07",
-    "text": "e203c1f55fae859e"
+    "date": "2026-12-26",
+    "text": "965530caede0c151"
   },
   "new-outlook-reminders-not-working.html": {
-    "date": "2026-12-07",
-    "text": "d2cb9321640d4219"
+    "date": "2026-12-26",
+    "text": "33740e39af5353d0"
   },
   "outlook-reminders-not-showing-mac.html": {
     "date": "2026-12-07",
     "text": "05f78b7d96eb9d83"
   },
   "outlook-reminders-not-showing.html": {
-    "date": "2026-12-25",
-    "text": "145cf219af9fe5d4"
+    "date": "2026-12-26",
+    "text": "fe4ece6e9af6b721"
   },
   "press.html": {
-    "date": "2026-12-25",
-    "text": "8f355ad3c56d83fb"
+    "date": "2026-12-26",
+    "text": "968d168f791b5a2e"
   },
   "privacy.html": {
     "date": "2026-12-21",

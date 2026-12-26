@@ -40,13 +40,16 @@ test('a clip\'s figure: muted, looping, inline, nothing loaded before it is play
 });
 
 test('the home, Features and the Windows page show the flight, each with its VideoObject', () => {
-  // (the home shows the new 3D plane's flight, 25 Dec 2026; the inner pages the one people have today)
-  for (const [p, id] of [['index.html', 'flight-3d'], ['features.html', 'flight'], ['meeting-reminder-app-windows.html', 'flight']]) {
+  // (the home shows the new 3D plane's flight, 25 Dec 2026; the inner pages the one people have today: the 3D one, and
+  // Features never-miss mode's clip too, once the Microsoft Store has 1.2.0)
+  const live = Boolean(CONFIG.winNext && CONFIG.winNext.live);
+  const today = live ? 'flight-3d' : 'flight';
+  for (const [p, id, more] of [['index.html', 'flight-3d'], ['features.html', today, live ? ['nevermiss'] : []], ['meeting-reminder-app-windows.html', today]]) {
     const html = read(p);
     assert.ok(html.includes('<video class="flight-clip"'), `${p}: the clip`);
     const objects = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1])).filter((o) => o['@type'] === 'VideoObject');
-    assert.equal(objects.length, 1, `${p}: one VideoObject`);
-    const v = objects[0];
+    assert.deepEqual(objects.map((o) => o.contentUrl).sort(), [id, ...(more || [])].map((c) => CONFIG.siteUrl + CONFIG.clips[c].mp4).sort(), `${p}: one VideoObject a clip`);
+    const v = objects.find((o) => o.contentUrl === CONFIG.siteUrl + CONFIG.clips[id].mp4);
     assert.equal(v.contentUrl, CONFIG.siteUrl + CONFIG.clips[id].mp4);
     assert.deepEqual(v.thumbnailUrl, [CONFIG.siteUrl + CONFIG.clips[id].poster]);
     assert.match(v.duration, /^PT\d+S$/);
@@ -185,7 +188,12 @@ test('the home clip\'s poster waits in data-poster until the clip is a screen aw
   const home = read('index.html').match(/<video class="flight-clip"[^>]*>/)[0];
   assert.match(home, / data-poster="img\/clip-flight-3d\.webp"/);
   assert.doesNotMatch(home, / poster=/);
-  for (const p of ['features.html', 'meeting-reminder-app-windows.html', 'press.html']) assert.match(read(p), /<video class="flight-clip"[^>]* poster="img\/clip-flight\.webp"/, p);
+  const today = CONFIG.winNext && CONFIG.winNext.live ? CONFIG.clips['flight-3d'].poster : CONFIG.clips.flight.poster;
+  for (const p of ['features.html', 'meeting-reminder-app-windows.html', 'press.html']) {
+    const clips = read(p).match(/<video class="flight-clip"[^>]*>/g);
+    assert.ok(clips.every((c) => / poster="/.test(c) && !/data-poster/.test(c)), `${p}: every clip keeps its poster`);
+    assert.ok(clips.some((c) => c.includes(` poster="${today}"`)), `${p}: ${today}`);
+  }
   const watchers = [];
   class IO {
     constructor(cb, opts) { this.cb = cb; this.opts = opts; this.els = []; this.gone = []; watchers.push(this); }

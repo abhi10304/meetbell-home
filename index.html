@@ -48,8 +48,8 @@
   "url": "https://meetbell.accessisight.com/",
   "image": "https://meetbell.accessisight.com/img/og.jpg",
   "screenshot": ["https://meetbell.accessisight.com/img/1-sky.webp", "https://meetbell.accessisight.com/img/2-call.webp", "https://meetbell.accessisight.com/img/4-festival.webp", "https://meetbell.accessisight.com/img/5-widget.webp"],
-  "softwareVersion": "1.1.4",
-  "dateModified": "2026-12-25",
+  "softwareVersion": "1.2.0",
+  "dateModified": "2026-12-26",
   "isAccessibleForFree": true,
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
   "inLanguage": ["en","hi","bn","ta","te","mr","gu","kn","ml","pa","ur","es","fr","de","pt-BR","it","ru","ar","zh-CN","ja","ko","tr","id","vi"],
@@ -60,11 +60,12 @@
     "A small airliner flies across the screen a few minutes before each meeting, towing a card with the meeting's name, start time and Join now",
     "Join in one click: Teams and Zoom open straight in their desktop apps, Google Meet, Webex and other services in the browser",
     "Snooze, or draft a running-late note to the organizer in one click",
+    "Never miss a meeting (off by default): a meeting's last call dims the screen and shows one big card; Enter joins",
     "On Windows, small and silent in a corner while you are on a call or presenting, and hidden from screen shares",
     "Reads Microsoft 365, Outlook.com, classic Outlook on the PC, Google Calendar, iCloud, Fastmail, Yahoo, Zoho, GMX, WEB.DE, Nextcloud, Synology, any CalDAV calendar and calendar links",
     "A widget with the next meeting, the weather and air quality, a morning boarding pass and an evening landing report",
     "Optional: join a meeting you accepted by itself at its start, remind only for meetings you accepted, and give your company's own meeting sites a Join button",
-    "25 festivals, each with its own look",
+    "40 festivals, each with its own look",
     "24 languages; no account, no ads, no tracking"
   ],
   "author": { "@id": "https://meetbell.accessisight.com/about.html#abhishek" },
@@ -183,17 +184,17 @@
                                   <div class="title">Design review</div>
                                   <div class="meta" data-live-time="Teams meeting · {time}">Teams meeting · 4:30 PM</div>
                                   <div class="countdown"><div class="count-strip">
-                                    <div>Starting in <span class="flap">5</span> minutes</div>
-                                    <div>Starting in <span class="flap">4</span> minutes</div>
-                                    <div>Starting in <span class="flap">3</span> minutes</div>
-                                    <div>Starting in <span class="flap">2</span> minutes</div>
-                                    <div>Starting in <span class="flap">1</span> minute</div>
+                                    <div>Get ready · Starting in <span class="flap">5</span> minutes</div>
+                                    <div>Get ready · Starting in <span class="flap">4</span> minutes</div>
+                                    <div>Get ready · Starting in <span class="flap">3</span> minutes</div>
+                                    <div>Get ready · Starting in <span class="flap">2</span> minutes</div>
+                                    <div>Time to join · Starting in <span class="flap">1</span> minute</div>
                                     <div>Starting <span class="flap now">now</span></div>
                                   </div></div>
                                 </div>
                               </div>
                               <div class="actions">
-                                <span class="join">Join now</span><span class="snooze">Snooze 2 min</span>
+                                <span class="join">Join now</span><span class="snooze">Snooze 2 min<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
                                 <span class="late"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10.5" r="6.6" fill="none" stroke="currentColor" stroke-width="1.7" /><path d="M10 7v3.7l2.4 1.5M8 2.5h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>Running late?</span>
                               </div>
                               <div class="tools">
@@ -234,8 +235,8 @@
         <section class="col" id="how" aria-labelledby="how-h">
           <div class="sign light">
             <h2 id="how-h">How a reminder looks</h2>
-            <p class="intro">Five minutes before Design review, over whatever you are working on, the plane flies in towing its card. Answer it, and it climbs away into a cloud.</p>
-            <div class="gallery"><figure class="clip"><div class="clip-box"><video class="flight-clip" controls muted loop playsinline preload="none" data-poster="img/clip-flight-3d.webp" width="1280" height="720" aria-label="A real reminder in Meetbell 1.2.0 on Windows, recorded from the app: a 3D airliner painted Teams lands over a document, brings its card for Design review, Join now is clicked, and the plane climbs away into a cloud."><source src="video/flight-3d.webm" type="video/webm" /><source src="video/flight-3d.mp4" type="video/mp4" /></video></div><figcaption>Coming in Meetbell 1.2.0 (the stores have 1.1.4 today): the new 3D plane, here at its Extra large size, lands with your card. Join, and it climbs into a cloud.</figcaption></figure></div>
+            <p class="intro">Five minutes before Design review, over whatever you are working on, the plane lands, opens its door and brings your card. Answer it, and it climbs away into a cloud.</p>
+            <div class="gallery"><figure class="clip"><div class="clip-box"><video class="flight-clip" controls muted loop playsinline preload="none" data-poster="img/clip-flight-3d.webp" width="1280" height="720" aria-label="A real reminder in Meetbell 1.2.0 on Windows, recorded from the app: a 3D airliner painted Teams lands over a document, brings its card for Design review, Join now is clicked, and the plane climbs away into a cloud."><source src="video/flight-3d.webm" type="video/webm" /><source src="video/flight-3d.mp4" type="video/mp4" /></video></div><figcaption>New in Meetbell 1.2.0 on Windows: the 3D plane, here at its Extra large size, lands with your card. Join, and it climbs into a cloud.</figcaption></figure></div>
           </div>
           <ol class="how">
             <li class="sign light">
@@ -261,12 +262,12 @@
             <h2 id="features-h">Hard to miss. Never in your way.</h2>
           </div>
           <div class="grid">
-            <div class="card sign light"><h3>A plane before every meeting</h3><p>The meeting's name, when it starts, and a Join now button. It flies in your real sky: golden at sunset, its lights on at night, into a cloud that matches the weather.</p></div>
+            <div class="card sign light"><h3>A 3D plane before every meeting</h3><p>It lands, opens its door and hands you the meeting's name, when it starts, and a Join now button. It flies in your real sky: golden at sunset, its lights on at night.</p></div>
             <div class="card sign light"><h3>Quiet on calls</h3><p>On Windows, when you are on a call or presenting, it comes small and silent in a corner, and people watching your screen don't see it.</p></div>
-            <div class="card sign light"><h3>Fly where you like</h3><p>Across the screen, small in a corner, or a spot you pick.</p></div>
+            <div class="card sign light"><h3>Never miss a meeting</h3><p>Turn it on, and a meeting's last call dims your screen and shows one big card. Enter joins.</p></div>
             <div class="card sign light"><h3>Snooze or running late</h3><p>Snooze, or draft a note to the organizer that you're running late, in one click.</p></div>
             <div class="card sign light"><h3>Your day at a glance</h3><p>A widget with your next meeting, the weather and the air quality, plus a boarding pass for the day.</p></div>
-            <div class="card sign light"><h3>25 festivals</h3><p>Each has its own look. On Diwali, Holi, Eid, Christmas, Lunar New Year, Halloween and India's national days the plane wears its own colors.</p></div>
+            <div class="card sign light"><h3>40 festivals</h3><p>Each has its own look. On Diwali, Holi, Eid, Christmas, Lunar New Year, Halloween and India's national days the plane wears its own colors.</p></div>
           </div>
           <p class="sign light more"><a href="features.html">Everything Meetbell does</a></p>
         </section>
@@ -304,9 +305,9 @@
             <dl class="facts">
               <dt>What it is</dt><dd>A desktop meeting reminder: it reads the calendars you already use and flies a reminder across your screen before each meeting.</dd>
               <dt>Price</dt><dd>Free. No in-app purchases, no subscription, no account.</dd>
-              <dt>Windows</dt><dd>Windows 10 (version 1809) or later and Windows 11, x64 and Arm64, from the <a href="https://apps.microsoft.com/detail/9P13SJFZP6DD?cid=site" rel="noopener">Microsoft Store</a> (version 1.1.4; 1.2.0 is coming soon), or in a terminal: <code><span class="nw">winget</span> <span class="nw">install</span> <span class="nw">9P13SJFZP6DD</span> <span class="nw">-s</span> <span class="nw">msstore</span></code>. <a href="meeting-reminder-app-windows.html">Meetbell for Windows</a></dd>
+              <dt>Windows</dt><dd>Windows 10 (version 1809) or later and Windows 11, x64 and Arm64, from the <a href="https://apps.microsoft.com/detail/9P13SJFZP6DD?cid=site" rel="noopener">Microsoft Store</a> (version 1.2.0), or in a terminal: <code><span class="nw">winget</span> <span class="nw">install</span> <span class="nw">9P13SJFZP6DD</span> <span class="nw">-s</span> <span class="nw">msstore</span></code>. <a href="meeting-reminder-app-windows.html">Meetbell for Windows</a></dd>
               <dt>Mac</dt><dd>macOS 13 or later, from the <a href="https://apps.apple.com/app/meetbell-meeting-reminders/id6820375345" rel="noopener">Mac App Store</a> (version 1.1.4; 1.2.0 is coming soon). <a href="meeting-reminder-app-mac.html">Meetbell for Mac</a></dd>
-              <dt>Meeting apps</dt><dd>Teams, Zoom, Google Meet, Webex, Slack, 24 other services and your company's own meeting sites; in-person meetings show the room.</dd>
+              <dt>Meeting apps</dt><dd>Teams, Zoom, Google Meet, Webex, Slack, 33 other services and your company's own meeting sites; in-person meetings show the room.</dd>
               <dt>Languages</dt><dd>24, including Hindi and eight more Indian languages, Arabic and Urdu.</dd>
               <dt>Your data</dt><dd>Read on your computer and kept there. No analytics.</dd>
               <dt>Made by</dt><dd><a href="about.html">Abhishek Johri</a>, an independent developer in India.</dd>
@@ -421,7 +422,7 @@
   </nav>
   <div class="row">
     <span>Made with <span class="heart">♥</span> by Abhishek Johri in India</span>
-    <span>Windows 1.1.4 (1.2.0 coming soon) · Mac 1.1.4 (1.2.0 coming soon) · site updated <time datetime="2026-12-25">25 December 2026</time></span>
+    <span>Windows 1.2.0 · Mac 1.1.4 (1.2.0 coming soon) · site updated <time datetime="2026-12-26">26 December 2026</time></span>
   </div>
   <p>© 2026 Abhishek Johri. Teams, Outlook, Microsoft 365, Zoom, Google Meet, Google Calendar, Webex, Slack, iCloud and other names are trademarks of their owners; Meetbell is not affiliated with them.</p>
 </footer>

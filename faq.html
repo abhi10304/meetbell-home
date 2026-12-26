@@ -125,7 +125,7 @@
       "name": "Does it work with the new Outlook?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, through the same calendar: sign in with Microsoft, or add a calendar link you publish from Outlook on the web. Meetbell doesn't read the new Outlook app itself; if Outlook (classic) is also set up on the PC, it reads that with no sign-in. Outlook's own reminders not showing? What to check."
+        "text": "Yes. Sign in with Microsoft, or, if you turn it on in the Calendars window, Meetbell reads the meetings the new Outlook's Calendar shows on your PC while Outlook is open (Outlook in English for now; nothing leaves the PC). If Outlook (classic) is also set up, it reads that with no sign-in. Outlook's own reminders not showing? What to check."
       }
     },
     {
@@ -141,7 +141,7 @@
       "name": "Does it work with Teams, Zoom and Google Meet?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Meetbell finds the meeting link in your calendar event. Join now opens Teams and Zoom in their desktop apps when they are installed, and Google Meet, Webex, Slack and 24 other services in your browser. See Teams and Zoom."
+        "text": "Yes. Meetbell finds the meeting link in your calendar event. Join now opens Teams and Zoom in their desktop apps when they are installed, and Google Meet, Webex, Slack and 33 other services in your browser. See Teams and Zoom."
       }
     },
     {
@@ -189,7 +189,15 @@
       "name": "Does it get in the way of my work?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The plane window lets clicks through everywhere except the card, never takes your keyboard, and is gone after its card. Nothing animates between reminders."
+        "text": "The plane window lets clicks through everywhere except the card, never takes your keyboard unless you turn on \"Never miss a meeting\", whose big card does (Esc closes it and gives the keyboard back), and is gone after its card. Nothing animates between reminders."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can it take over my screen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only if you turn on \"Never miss a meeting\" (off by default) in Settings › Reminders: for VIP meetings or all of them, a meeting's last call dims the screen and shows one big card. Enter joins, S snoozes, Esc closes. On Windows it never comes while you present, are on a call, use a full-screen app, are in focus time or in Do not disturb. On a Mac, Return joins; it never comes on a locked screen or in Meetbell's focus time, and you choose I'm presenting in the menu bar before a presentation."
       }
     },
     {
@@ -272,9 +280,9 @@
 
         <h2 id="calendars">Calendars and meeting apps</h2>
         <details class="qa"><summary>Which calendars does it work with?</summary><div><p>Microsoft 365 and Outlook.com (sign in with Microsoft), Outlook (classic) on the same Windows PC with no sign-in, Google Calendar, iCloud, Fastmail, Yahoo, Zoho, GMX, WEB.DE, Nextcloud, Synology or any CalDAV calendar (with an app password), any calendar link (.ics), and on a Mac the calendars in Apple's Calendar app. Type your calendar's e-mail address and Meetbell opens the easiest way in.</p></div></details>
-        <details class="qa"><summary>Does it work with the new Outlook?</summary><div><p>Yes, through the same calendar: sign in with Microsoft, or add a calendar link you publish from Outlook on the web. Meetbell doesn't read the new Outlook app itself; if Outlook (classic) is also set up on the PC, it reads that with no sign-in. Outlook's own reminders not showing? <a href="new-outlook-reminders-not-working.html">What to check</a>.</p></div></details>
+        <details class="qa"><summary>Does it work with the new Outlook?</summary><div><p>Yes. Sign in with Microsoft, or, if you turn it on in the Calendars window, Meetbell reads the meetings the new Outlook's Calendar shows on your PC while Outlook is open (Outlook in English for now; nothing leaves the PC). If Outlook (classic) is also set up, it reads that with no sign-in. Outlook's own reminders not showing? <a href="new-outlook-reminders-not-working.html">What to check</a>.</p></div></details>
         <details class="qa"><summary>Does it work with Google Calendar?</summary><div><p>Yes, through Google Calendar's private address in iCal format today: no sign-in, read-only. Signing in with Google comes once Google finishes verifying the app. Steps: <a href="google-calendar-reminders-windows.html">Google Calendar reminders on the desktop</a>.</p></div></details>
-        <details class="qa"><summary>Does it work with Teams, Zoom and Google Meet?</summary><div><p>Yes. Meetbell finds the meeting link in your calendar event. <strong>Join now</strong> opens Teams and Zoom in their desktop apps when they are installed, and Google Meet, Webex, Slack and 24 other services in your browser. See <a href="guide-teams-meeting-reminder.html">Teams</a> and <a href="never-miss-a-zoom-meeting.html">Zoom</a>.</p></div></details>
+        <details class="qa"><summary>Does it work with Teams, Zoom and Google Meet?</summary><div><p>Yes. Meetbell finds the meeting link in your calendar event. <strong>Join now</strong> opens Teams and Zoom in their desktop apps when they are installed, and Google Meet, Webex, Slack and 33 other services in your browser. See <a href="guide-teams-meeting-reminder.html">Teams</a> and <a href="never-miss-a-zoom-meeting.html">Zoom</a>.</p></div></details>
         <details class="qa"><summary>My company's Outlook says "Need admin approval". Now what?</summary><div><p>Many companies let only IT allow apps that read calendars. Press <em>Request approval</em> on Microsoft's page, or send IT the ready-made message from the Calendars window; one approval covers everyone, and IT can read <a href="for-it.html">what Meetbell asks for</a>. If Outlook (classic) is set up on your Windows PC, Meetbell can also read your calendar from Outlook itself, with no sign-in. <a href="need-admin-approval-calendar.html">What the message means, and what to send IT</a>.</p></div></details>
         <details class="qa"><summary>Can I get reminders for meetings that aren't in a calendar?</summary><div><p>Yes: in the tray (the menu bar on a Mac), <em>Add a reminder…</em> takes a title, a time and an optional link.</p></div></details>
 
@@ -282,7 +290,8 @@
         <details class="qa"><summary>When does the plane come?</summary><div><p>5 and 1 minutes before each meeting by default. Choose any of 15, 10, 5, 2 and 1 minutes and "when it starts" in Settings › Reminders. Joining a meeting stops its other reminders.</p></div></details>
         <details class="qa"><summary>What happens while I'm on a call or presenting?</summary><div><p>On Windows, Meetbell notices when another app is using your microphone or camera, a full-screen app or slide show is running, or you tick <em>I'm presenting</em>. The plane then comes small and silent in a corner, or waits until you are free, as you choose.</p></div></details>
         <details class="qa"><summary>Will people see the plane when I share my screen?</summary><div><p>On Windows, not while you are on a call or presenting: Meetbell hides its planes from screen shares and recordings then (Settings › Privacy can make that always or never). That needs Windows 10 version 2004 or later; on older versions the card says only "Meeting" instead. On a Mac, screenshots and older sharing apps don't show the planes. On macOS 15 or later, Zoom, Teams and Meet do show them, so choose "Show the plane, hide the meeting" and the card says only "Meeting".</p></div></details>
-        <details class="qa"><summary>Does it get in the way of my work?</summary><div><p>The plane window lets clicks through everywhere except the card, never takes your keyboard, and is gone after its card. Nothing animates between reminders.</p></div></details>
+        <details class="qa"><summary>Does it get in the way of my work?</summary><div><p>The plane window lets clicks through everywhere except the card, never takes your keyboard unless you turn on "Never miss a meeting", whose big card does (Esc closes it and gives the keyboard back), and is gone after its card. Nothing animates between reminders.</p></div></details>
+        <details class="qa"><summary>Can it take over my screen?</summary><div><p>Only if you turn on "Never miss a meeting" (off by default) in Settings › Reminders: for VIP meetings or all of them, a meeting's last call dims the screen and shows one big card. Enter joins, S snoozes, Esc closes. On Windows it never comes while you present, are on a call, use a full-screen app, are in focus time or in Do not disturb. On a Mac, Return joins; it never comes on a locked screen or in Meetbell's focus time, and you choose <em>I'm presenting</em> in the menu bar before a presentation.</p></div></details>
         <details class="qa"><summary>How much memory does it use?</summary><div><p>On Windows, about 150 MB while it waits with no window open, and about 235 MB with the widget showing. Most of that is Electron, the engine Meetbell runs on. In a two-hour test with the widget open and a plane every ten minutes, it stayed mostly between 250 and 340 MB and didn't keep growing.</p></div></details>
         <details class="qa"><summary>What if my computer was asleep or offline?</summary><div><p>Reminders keep working from the last calendar read while you are offline. A reminder due while your screen is locked waits and flies when you are back, and none flies for a meeting that is already over.</p></div></details>
 
@@ -351,7 +360,7 @@
   </nav>
   <div class="row">
     <span>Made with <span class="heart">♥</span> by Abhishek Johri in India</span>
-    <span>Windows 1.1.4 (1.2.0 coming soon) · Mac 1.1.4 (1.2.0 coming soon) · site updated <time datetime="2026-12-25">25 December 2026</time></span>
+    <span>Windows 1.2.0 · Mac 1.1.4 (1.2.0 coming soon) · site updated <time datetime="2026-12-26">26 December 2026</time></span>
   </div>
   <p>© 2026 Abhishek Johri. Teams, Outlook, Microsoft 365, Zoom, Google Meet, Google Calendar, Webex, Slack, iCloud and other names are trademarks of their owners; Meetbell is not affiliated with them.</p>
 </footer>
