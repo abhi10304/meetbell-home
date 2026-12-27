@@ -9,6 +9,10 @@
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-group(root) { animation-duration: 160ms; }
+}
 html {
   background: #0b1030;
   timeline-scope: --hero, --say, --golden, --deck, --dusk, --night, --land;

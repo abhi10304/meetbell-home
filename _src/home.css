@@ -18,6 +18,12 @@
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
+/* From one page to the next: a short cross-fade in place of a white blink (Chrome, Edge, Safari; elsewhere the page
+   changes as before). Both pages must ask for it: style.css has the same rule. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-group(root) { animation-duration: 160ms; }
+}
 html {
   background: #0b1030;
   /* the stages' view timelines, visible to the fixed world and the plane */
