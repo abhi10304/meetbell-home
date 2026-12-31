@@ -1,6 +1,6 @@
 # Meetbell: the full text of every page
 
-Windows 1.2.0, Mac 1.1.4 (1.2.0 coming soon); site updated 2026-12-26. The short guide is https://meetbell.accessisight.com/llms.txt.
+Windows 1.2.0, Mac 1.2.0; site updated 2026-12-31. The short guide is https://meetbell.accessisight.com/llms.txt.
 
 ---
 
@@ -103,7 +103,7 @@ Get it from the Microsoft StoreGet it from the Mac App Store
 
 - Windows: Windows 10 (version 1809) or later and Windows 11, x64 and Arm64, from the Microsoft Store (version 1.2.0), or in a terminal: winget install 9P13SJFZP6DD -s msstore. Meetbell for Windows
 
-- Mac: macOS 13 or later, from the Mac App Store (version 1.1.4; 1.2.0 is coming soon). Meetbell for Mac
+- Mac: macOS 13 or later, from the Mac App Store (version 1.2.0). Meetbell for Mac
 
 - Meeting apps: Teams, Zoom, Google Meet, Webex, Slack, 33 other services and your company's own meeting sites; in-person meetings show the room.
 
@@ -245,7 +245,7 @@ page for IT administrators explains what Meetbell reads and asks for.
 
 ## Mac
 
-- Store: Meetbell on the Mac App Store (version 1.1.4; 1.2.0 is coming soon)
+- Store: Meetbell on the Mac App Store (version 1.2.0)
 
 - Needs: macOS 13 or later
 
@@ -665,7 +665,7 @@ Microsoft StoreMac App Store
 
 ## At a glance
 
-- Version: 1.1.4; 1.2.0 is coming soon on the Mac App Store ("Meetbell: Meeting Reminders"), which keeps it updated
+- Version: 1.2.0 on the Mac App Store ("Meetbell: Meeting Reminders"), which keeps it updated
 
 - Needs: macOS 13 or later
 
@@ -707,6 +707,8 @@ Not sure which? In the Calendars window (the menu's Calendars & sign-in), type y
 
 - Join in one click: Teams and Zoom open in their apps; Google Meet, Webex, Slack and other services, and your company's own meeting sites, in your browser. ⌃⌥⌘N joins your next meeting from any app, and every button on the card has a shortcut (⌥⌘J joins, ⌥⌘S snoozes).
 
+- Never miss a meeting (off by default): for VIP meetings or all of them, a meeting's last reminder dims the screen and shows one big card. Return joins, S snoozes, Esc closes. Never on a locked screen or in Meetbell's focus time; before a presentation, choose I'm presenting in the menu bar.
+
 - Join by itself (off by default): opens the link of a meeting you accepted at its start, never while your screen is locked or I'm presenting is on.
 
 - Less noise: remind only for meetings you accepted, skip free events, mute a recurring series.
@@ -723,7 +725,7 @@ The rest is on the features page.
 
 - It can't keep the planes out of every screen share. On a Mac, screenshots and older sharing apps don't show the planes. On macOS 15 or later, Zoom, Teams and Meet do show them, so choose "Show the plane, hide the meeting" and the card says only "Meeting".
 
-- It doesn't take over the whole screen: the plane flies across and its card stays a few seconds (the final call stays until you answer it).
+- It doesn't take over the screen unless you turn on "Never miss a meeting" (off by default): the plane flies across and its card stays a few seconds (the final call stays until you answer it).
 
 - No iPhone or iPad app: apps there aren't allowed to draw over other apps, which is what the plane does.
 
@@ -2792,7 +2794,7 @@ Microsoft StoreMac App Store
 
 - Windows: Windows 10 (version 1809) or later and Windows 11, x64 and Arm64, from the Microsoft Store (version 1.2.0)
 
-- Mac: macOS 13 or later, from the Mac App Store (version 1.1.4; 1.2.0 is coming soon)
+- Mac: macOS 13 or later, from the Mac App Store (version 1.2.0)
 
 - Languages: 24, among them Hindi and eight more Indian languages, Arabic and Urdu
 
@@ -3084,7 +3086,7 @@ Questions about Meetbell
 
 Address: https://meetbell.accessisight.com/changelog.html
 
-The Microsoft Store has Meetbell 1.2.0. The Mac App Store has 1.1.4 (1.2.0 coming soon). Store copies update themselves. Newest first:
+Both stores have Meetbell 1.2.0. Store copies update themselves. Newest first:
 
 Microsoft StoreMac App Store
 

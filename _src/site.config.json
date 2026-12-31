@@ -15,7 +15,6 @@
   },
   "winVersion": "1.1.4",
   "macVersion": "1.1.4",
-  "splitRelease": true,
   "winNext": {
     "version": "1.2.0",
     "live": true,
@@ -23,7 +22,7 @@
   },
   "macNext": {
     "version": "1.2.0",
-    "live": false
+    "live": true
   },
   "updated": "2026-11-23",
   "competitorsChecked": "2026-11-08",
