@@ -31,7 +31,7 @@ test('every page of the github.io copy names its home-domain twin as canonical a
 });
 
 test('what the installed apps and Microsoft use is where it was, as it was', { skip: !HAVE && 'no meetbell-site checkout beside this one' }, () => {
-  assert.equal(read('version.json').trim(), '{ "version": "1.1.1", "url": "https://abhi10304.github.io/meetbell-site/" }');
+  assert.equal(read('version.json').trim(), '{ "version": "1.2.0", "url": "https://abhi10304.github.io/meetbell-site/" }');
   assert.ok(fs.existsSync(path.join(GH, 'demo.ics')));
   assert.equal(read('google39cb00ef8223d8fe.html').trim(), 'google-site-verification: google39cb00ef8223d8fe.html');
   const approved = read('approved.html');
